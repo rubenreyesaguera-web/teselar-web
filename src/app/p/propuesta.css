@@ -46,7 +46,8 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--acento);
+  /* Azul de marca, no el cian: el contorno del foco tiene que llegar a 3:1 sobre blanco y el cian da 2,33 (Rubén, 2/12). */
+  outline: 3px solid var(--marca);
   outline-offset: 2px;
 }
 
@@ -330,7 +331,8 @@ h2 {
 }
 
 h2 .num {
-  color: var(--acento);
+  /* Verde azulado oscuro, no el cian: es texto y tiene que llegar a 4,5:1; el cian da 2,33 y este 7,9 (Rubén, 2/12). */
+  color: var(--ok-tinta);
   font-size: 15px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
