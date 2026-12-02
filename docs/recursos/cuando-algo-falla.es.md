@@ -35,7 +35,8 @@ pasos para arreglar cada «no». · [correo] · [casilla de consentimiento] · *
 - **Uno o dos «no»:** Tienes [N] por arreglar: [cuáles]. Empieza por [la primera]. Los pasos ya van de camino a tu correo.
 - **Tres o más:** Si mañana algo falla, lo más probable es que te enteres tarde o que no lo puedas recuperar. Empieza por
   la copia: es lo único que no tiene arreglo después. Los pasos ya van de camino a tu correo.
-  - *Sin decidir:* «Si prefieres que lo mire alguien, el diagnóstico de 30 minutos es gratis.» Mientras no se decida, fuera.
+  Si prefieres que lo mire yo, el diagnóstico de 30 minutos es gratis. [enlace a la página de reservas] *(solo en este
+  resultado; decidido por Rubén el 2/12: «no "alguien" sino yo»)*
 
 **Texto para Google:**
 
@@ -94,10 +95,10 @@ persona, pídele que los pase al tuyo.
 - iPhone: Ajustes → Chats → Copia de seguridad → Copia automática → la frecuencia que quieras. Para hacer una ahora,
   Realizar copia ahora.
 
-En la misma pantalla se ve la fecha de la última copia. *(Por confirmar por Rubén: que en WhatsApp Business son los
-mismos menús.)*
+En la misma pantalla se ve la fecha de la última copia. En WhatsApp Business es el mismo camino: Ajustes → Chats →
+Copia de seguridad (confirmado por Rubén en su móvil, 2/12).
 
-**Cierre:** Si prefieres que lo mire alguien, reserva un diagnóstico gratuito de 30 minutos: [enlace a la página de
+**Cierre:** Si prefieres que lo mire yo, reserva un diagnóstico gratuito de 30 minutos: [enlace a la página de
 reservas]. — Rubén Reyes, Teselar Software.
 
 ## Fuentes (leídas el 2/12/2026)
