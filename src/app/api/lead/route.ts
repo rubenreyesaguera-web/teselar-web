@@ -8,7 +8,7 @@ export const maxDuration = 30;
 // cuando el aviso y el archivo son la misma cosa, al romperse el aviso se pierde el dato.
 export async function POST(req: Request) {
   const cuerpo = await req.json();
-  const { email, telefono, nombre, negocio, quePedia, slug, titulo, consentimiento, origen } = cuerpo;
+  const { email, telefono, nombre, negocio, quePedia, slug, titulo, consentimiento, origen, idioma } = cuerpo;
 
   // El lead de un recurso sigue exigiendo lo de siempre; los otros solo piden una
   // forma de devolver la llamada, que en el chat es un telefono y no un correo.
@@ -39,6 +39,8 @@ export async function POST(req: Request) {
       slug: slug || '',
       titulo: titulo || '',
       consentimiento: String(consentimiento ?? ''),
+      // Para que Make mande el PDF en el idioma de la página («Cuando algo falla», R4 del doc 06, 2/12/2026).
+      idioma: idioma === 'ca' || idioma === 'en' ? idioma : 'es',
     }),
   });
 

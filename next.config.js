@@ -19,7 +19,17 @@ const nextConfig = {
   // Enlace corto para el perfil personal de Ruben en Instagram (bio e historias; doc 11, 25/11): lo que entre por ahi
   // llega con la etiqueta ?origen=ig-ruben y sale en Estadisticas del panel. Temporal (307), por si cambia el destino.
   async redirects() {
-    return [{ source: '/ruben', destination: '/es?origen=ig-ruben', permanent: false }];
+    // Los cinco recursos de julio se retiran con «Cuando algo falla» (R5, Rubén, 2/12/2026): sus páginas, su página de
+    // gracias y sus PDF llevan al recurso nuevo en el mismo idioma. Permanentes: no van a volver.
+    const deJulio = ['checklist-autodiagnostico', 'guia-metodologia', 'analisis-rentabilidad', 'guia-seguridad', 'comparativa-erp'];
+    return [
+      { source: '/ruben', destination: '/es?origen=ig-ruben', permanent: false },
+      ...deJulio.flatMap((slug) => [
+        { source: `/:lng(es|ca|en)/recursos/${slug}`, destination: '/:lng/recursos/cuando-algo-falla', permanent: true },
+        { source: `/:lng(es|ca|en)/recursos/${slug}/gracias`, destination: '/:lng/recursos/cuando-algo-falla', permanent: true },
+        { source: `/pdfs/${slug}.pdf`, destination: '/es/recursos/cuando-algo-falla', permanent: true },
+      ]),
+    ];
   },
   async headers() {
     return [

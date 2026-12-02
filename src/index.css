@@ -573,3 +573,87 @@
   color: rgba(255, 255, 255, 0.5);
 }
 
+
+/* «Cuando algo falla» (recurso de la semana 6, 2/12/2026). Movimiento con las normas de Emil Kowalski (ADR-111):
+   solo color y transform, curva que frena al final, nada que tape la lectura; se apaga con «reducir movimiento». */
+.caf-opcion {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+.caf-opcion > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  min-width: 6.5rem;
+  padding: 0 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(3, 22, 34, 0.55);
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .caf-opcion:hover > span { border-color: rgba(0, 191, 165, 0.6); }
+}
+.caf-opcion:active > span { transform: scale(0.97); }
+.caf-opcion input:focus-visible + span { outline: 2px solid var(--color-innovacion); outline-offset: 3px; }
+.caf-opcion input:checked + span {
+  background: var(--color-innovacion);
+  border-color: var(--color-innovacion);
+  color: #031622;
+}
+.caf-opcion[data-op='no'] input:checked + span,
+.caf-opcion[data-op='nose'] input:checked + span {
+  background: #ff9b8f;
+  border-color: #ff9b8f;
+  color: #031622;
+}
+.caf-opcion input:disabled + span { cursor: default; }
+@media (max-width: 767px) {
+  .caf-opcion > span { min-width: 0; padding: 0 0.5rem; font-size: 0.95rem; }
+}
+
+.caf-pregunta { transition: border-color 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+.caf-pregunta[data-respondida] { border-color: rgba(0, 191, 165, 0.28); }
+
+.caf-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 1.75rem;
+  border-radius: 14px;
+  background: var(--color-innovacion);
+  color: #031622;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .caf-boton:hover { background: #ffffff; }
+}
+.caf-boton:active { transform: scale(0.97); }
+.caf-boton:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+.caf-boton:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.caf-boton-sec { background: transparent; color: var(--color-innovacion); border: 1px solid var(--color-innovacion); }
+@media (hover: hover) and (pointer: fine) {
+  .caf-boton-sec:hover { background: var(--color-innovacion); color: #031622; }
+}
+
+.caf-entra { animation: caf-entra 220ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes caf-entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caf-entra { animation: none; }
+  .caf-opcion > span, .caf-pregunta, .caf-boton { transition: none; }
+}
