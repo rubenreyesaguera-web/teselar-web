@@ -23,7 +23,7 @@ et dic què et falta, amb els passos per arreglar-ho al teu correu.
 4. **Si perds el mòbil avui, podries tornar a entrar al teu correu?**
    Com saber-ho: al teu compte de Google o Microsoft, mira el telèfon i el correu de recuperació. Són teus i estan al dia?
 5. **El WhatsApp del teu negoci fa còpia sol?** [?]
-   Com saber-ho: a WhatsApp, Ajustos → Xats → Còpia de seguretat, mira la data de l'última.
+   Com saber-ho: a WhatsApp, Ajustes → Chats → Copia de seguridad, mira la data de l'última.
 
 **En acabar:** Per veure el teu resultat, deixa'm el teu correu. També t'arribarà el PDF amb els passos per arreglar
 cada «no». · [correu] · [casella de consentiment] · **Veure el meu resultat**
@@ -59,10 +59,10 @@ canviat de nom, busca'l a la seva ajuda.
 
 **1 · La còpia.** Si no en tens, tria'n una (Google Drive, OneDrive o iCloud) i desa-hi les coses del negoci. Per
 provar-la, esborra un arxiu que no t'importi i recupera'l:
-- Google Drive: drive.google.com → Paperera → botó dret sobre l'arxiu → Restaura. Es guarda 30 dies. [?]
-- OneDrive: onedrive.com → Paperera de reciclatge → marca l'arxiu → Restaura. Es guarda 30 dies als comptes personals i
-  93 als de feina. [?]
-- iCloud: icloud.com/iclouddrive → Eliminat recentment → Recupera. Es guarda 30 dies. [?]
+- Google Drive: drive.google.com → Paperera → botó dret sobre el fitxer → Restaura. Es guarda 30 dies.
+- OneDrive: onedrive.com → Papelera de reciclaje → marca l'arxiu → Restaurar. Es guarda 30 dies als comptes personals i
+  93 als de feina.
+- iCloud: icloud.com/iclouddrive → Eliminat recentment → Recuperar. Es guarda 30 dies.
 
 La paperera no és una còpia: passats 30 dies, el que has esborrat no torna. El que sigui important, guarda-ho també en
 un altre lloc, com un disc o un altre compte.
@@ -74,36 +74,33 @@ anglès; hi crees un vigilant amb l'adreça de la teva web.
 **3 · Els accessos.** Fes la llista d'on entrava: correu, Instagram, la web, el banc, el teu programa de factures. Canvia
 primer la contrasenya del correu. Després tanca-li les sessions:
 - Google: Compte de Google → Seguretat i inici de sessió → Els teus dispositius → Gestiona tots els dispositius → tria
-  el dispositiu → Tanca la sessió. [?]
-- Instagram: Configuració → Centre de comptes → Contrasenya i seguretat → On has iniciat sessió → el teu compte →
-  Selecciona els dispositius per tancar la sessió → Tanca la sessió. [?]
-- Microsoft: al tauler de seguretat del teu compte, Tanca la sessió a tot arreu. Pot trigar fins a 24 hores. [?]
+  el dispositiu → Tanca la sessió.
+- Instagram: Configuración → Centro de cuentas → Contraseña y seguridad → Dónde has iniciado sesión → el teu compte → Selecciona los dispositivos para cerrar sesión → Cerrar sesión.
+- Microsoft: al tauler de seguretat del teu compte, Cerrar sesión en todas partes. Pot trigar fins a 24 hores.
 
 Si entrava amb el seu propi usuari a la web o al teu programa, esborra'l. Si el domini o la web són a nom d'una altra
 persona, demana-li que els passi al teu.
 
 **4 · El correu, si perds el mòbil.**
-- Google: Seguretat i inici de sessió → Com inicies la sessió a Google → Telèfon de recuperació i Correu de recuperació
-  → Edita. Els canvis poden trigar fins a 7 dies. [?]
-- Microsoft: account.microsoft.com/security → Gestiona com inicio la sessió → Afegeix una manera nova d'iniciar la
-  sessió o de verificar-la. [?]
+- Google: Seguretat i inici de sessió → Com inicies la sessió a Google → Telèfon de recuperació i Adreça electrònica de recuperació → Edita. Els canvis poden trigar fins a 7 dies.
+- Microsoft: account.microsoft.com/security → Administrar cómo inicio sesión → Agregar una nueva forma de iniciar sesión o comprobación.
 
 **5 · WhatsApp.**
-- Android: Ajustos → Xats → Còpia de seguretat → Còpies de seguretat automàtiques → Diàriament. [?]
-- iPhone: Ajustos → Xats → Còpia de seguretat → Còpia automàtica → la freqüència que vulguis. Per fer-ne una ara,
-  Fes una còpia ara. [?]
+- Android: Ajustes → Chats → Copia de seguridad → Copias de seguridad automáticas → Diario.
+- iPhone: Ajustes → Chats → Copia de seguridad → Copia automática → la freqüència que vulguis. Per fer-ne una ara, Realizar copia ahora.
 
-A la mateixa pantalla es veu la data de l'última còpia. A WhatsApp Business és el mateix camí: Ajustos → Xats → Còpia
-de seguretat.
+A la mateixa pantalla es veu la data de l'última còpia. A WhatsApp Business és el mateix camí: Ajustes → Chats → Copia de seguridad.
 
 **Tancament:** Si prefereixes no fer-ho sol, ho mirem junts per videotrucada: una xerrada gratuïta de 30 minuts. Reserva-la aquí: [enllaç a la pàgina de
 reserves]. — Rubén Reyes, Teselar Software.
 
 ## Notes per a la revisió (en castellà, per a Rubén)
 
-- **[?] en los menús:** los nombres de los menús están traducidos, pero **no los he comprobado en la interfaz en catalán**
-  de cada servicio (Google, Microsoft, Instagram, WhatsApp, iCloud). Si el lector tiene el móvil en castellano, los verá en
-  castellano. Hay que decidir si el PDF en catalán lleva los menús en catalán (comprobándolos uno a uno) o en castellano.
+- **Menús (Rubén, 3/12, opción C):** en catalán donde la ayuda oficial en catalán lo confirma (Google Drive, dispositivos
+  y recuperación de Google en support.google.com con `hl=ca`; iCloud en support.apple.com/ca-es: «Eliminat recentment →
+  Recuperar»); en castellano donde el servicio no tiene ayuda en catalán y no se puede comprobar (WhatsApp, Instagram,
+  OneDrive y Microsoft: sus páginas en catalán redirigen a la castellana). Corregido al comprobar: «Correu de
+  recuperació» → «Adreça electrònica de recuperació», «Recupera» → «Recuperar» y «arxiu» → «fitxer» en Drive.
 - **Errores del traductor corregidos por Claude:** «quins feixos» → «què fas»; «Feix la llista» → «Fes la llista»;
   «Ajustis» → «Ajustos»; «Teselar Programari» → «Teselar Software»; «li vas llevar» → «li vas treure»; «compte com no» →
   «compta com a no»; «guarda còpia només» → «fa còpia sol» [?]; «en el teu correu/compte» → «al teu…»; el género de «web»,

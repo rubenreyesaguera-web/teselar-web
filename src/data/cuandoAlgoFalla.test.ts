@@ -47,6 +47,19 @@ describe('Cuando algo falla: el resultado', () => {
     }
   });
 
+  test('la puerta dice cuántas hay por arreglar, en singular y en plural, sin decir cuáles', () => {
+    expect(TEXTOS.es.puerta.tituloFallos(1)).toBe('Tienes 1 cosa por arreglar');
+    expect(TEXTOS.es.puerta.tituloFallos(3)).toBe('Tienes 3 cosas por arreglar');
+    expect(TEXTOS.ca.puerta.tituloFallos(2)).toBe('Tens 2 coses per arreglar');
+    expect(TEXTOS.en.puerta.tituloFallos(1)).toBe('You have 1 thing to fix');
+    for (const lng of ['es', 'ca', 'en'] as const) {
+      // «correo» no: en inglés su nombre corto es «your email», que sale en «Leave your email».
+      for (const p of TEXTOS[lng].preguntas.filter((q) => q.id !== 'correo')) {
+        expect(TEXTOS[lng].puerta.textoFallos(2)).not.toContain(p.corto);
+      }
+    }
+  });
+
   test('la lista junta con comas y la última con «y»', () => {
     expect(lista(['a', 'b', 'c'], 'y')).toBe('a, b y c');
     expect(lista(['a'], 'y')).toBe('a');

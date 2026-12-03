@@ -9,6 +9,7 @@ import {
   type Respuesta,
 } from '../../../../data/cuandoAlgoFalla';
 import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
+import { WHATSAPP_RUBEN } from '../../../../lib/demo/enlace';
 
 const ORDEN: Respuesta[] = ['si', 'no', 'nose'];
 
@@ -25,7 +26,7 @@ export function Comprobacion({ idioma }: { idioma: Idioma }) {
   const [email, setEmail] = useState('');
   const [consiente, setConsiente] = useState(false);
   const [enviando, setEnviando] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<'consentimiento' | 'envio' | null>(null);
   const [visto, setVisto] = useState(false);
   const puertaRef = useRef<HTMLDivElement>(null);
   const resultadoRef = useRef<HTMLHeadingElement>(null);
@@ -52,7 +53,7 @@ export function Comprobacion({ idioma }: { idioma: Idioma }) {
     e.preventDefault();
     setError(null);
     if (!consiente) {
-      setError(t.puerta.errorConsentimiento);
+      setError('consentimiento');
       return;
     }
     if (new FormData(e.currentTarget).get('botcheck')) return;
@@ -80,7 +81,7 @@ export function Comprobacion({ idioma }: { idioma: Idioma }) {
       if (!r.ok || datos.error) throw new Error('envio');
       setVisto(true);
     } catch {
-      setError(t.puerta.errorEnvio);
+      setError('envio');
     } finally {
       setEnviando(false);
     }
@@ -154,8 +155,12 @@ export function Comprobacion({ idioma }: { idioma: Idioma }) {
             noValidate
           >
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">{t.puerta.titulo}</h2>
-              <p className="text-base md:text-lg leading-relaxed text-claridad/85">{t.puerta.texto}</p>
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3 text-balance">
+                {resultado && resultado.fallos.length > 0 ? t.puerta.tituloFallos(resultado.fallos.length) : t.puerta.titulo}
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-claridad/85 text-pretty">
+                {resultado && resultado.fallos.length > 0 ? t.puerta.textoFallos(resultado.fallos.length) : t.puerta.texto}
+              </p>
             </div>
             <div className="grid gap-4">
               <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
@@ -195,7 +200,22 @@ export function Comprobacion({ idioma }: { idioma: Idioma }) {
               </label>
               {error && (
                 <p role="alert" className="text-sm text-[#ff9b8f]">
-                  {error}
+                  {error === 'consentimiento' ? (
+                    t.puerta.errorConsentimiento
+                  ) : (
+                    <>
+                      {t.puerta.errorEnvio}{' '}
+                      <a
+                        href={`https://wa.me/${WHATSAPP_RUBEN}?text=${encodeURIComponent(t.puerta.whatsappTexto)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2 hover:text-claridad"
+                      >
+                        {t.puerta.errorEnvioEnlace}
+                      </a>
+                      .
+                    </>
+                  )}
                 </p>
               )}
               <button type="submit" disabled={enviando || !email} className="caf-boton">

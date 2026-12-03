@@ -35,7 +35,13 @@ export interface TextosRecurso {
     boton: string;
     enviando: string;
     errorConsentimiento: string;
+    // Con algún «no», el título dice cuántos y el correo se pide para ver cuáles (Rubén, 3/12, C); con cinco «sí», el de siempre.
+    tituloFallos: (n: number) => string;
+    textoFallos: (n: number) => string;
+    // Si falla el envío, el enlace a WhatsApp para que no se pierda el contacto (Rubén, 3/12).
     errorEnvio: string;
+    errorEnvioEnlace: string;
+    whatsappTexto: string;
   };
   resultado: {
     titulo: string;
@@ -113,7 +119,14 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       boton: 'Ver mi resultado',
       enviando: 'Enviando…',
       errorConsentimiento: 'Para enviártelo, marca la casilla de la política de privacidad.',
-      errorEnvio: 'No se ha podido enviar. Vuelve a intentarlo en unos segundos.',
+      tituloFallos: (n) => (n === 1 ? 'Tienes 1 cosa por arreglar' : `Tienes ${n} cosas por arreglar`),
+      textoFallos: (n) =>
+        n === 1
+          ? 'Déjame tu correo para ver cuál. Te mando también el PDF con los pasos para arreglarla.'
+          : 'Déjame tu correo para ver cuáles. Te mando también el PDF con los pasos para arreglarlas.',
+      errorEnvio: 'No se ha podido enviar. Vuelve a intentarlo en unos segundos; si sigue fallando,',
+      errorEnvioEnlace: 'escríbeme por WhatsApp',
+      whatsappTexto: 'Hola, Rubén: quería el recurso «Cuando algo falla» y el formulario no me deja enviarlo.',
     },
     resultado: {
       titulo: 'Tu resultado',
@@ -133,7 +146,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
     },
     salida: {
       titulo: 'Antes de irte: 5\u00a0comprobaciones rápidas',
-      texto: 'Si mañana algo falla en tu negocio, ¿te enteras y lo recuperas? Contesta cinco preguntas y lo sabes.',
+      texto: 'Si mañana falla algo, ¿te enteras a tiempo y lo recuperas? Cinco preguntas de sí o no, y sabes qué te falta.',
       boton: 'Hacer la comprobación',
       cerrar: 'No, gracias',
     },
@@ -201,7 +214,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       {
         id: 'whatsapp',
         pregunta: 'El WhatsApp del teu negoci fa còpia sol?',
-        comoSaberlo: 'A WhatsApp, Ajustos → Xats → Còpia de seguretat, mira la data de l’última.',
+        comoSaberlo: 'A WhatsApp, Ajustes → Chats → Copia de seguridad, mira la data de l’última.',
         corto: 'WhatsApp',
       },
     ],
@@ -217,7 +230,14 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       boton: 'Veure el meu resultat',
       enviando: 'Enviant…',
       errorConsentimiento: 'Per enviar-te’l, marca la casella de la política de privacitat.',
-      errorEnvio: 'No s’ha pogut enviar. Torna-ho a provar d’aquí a uns segons.',
+      tituloFallos: (n) => (n === 1 ? 'Tens 1 cosa per arreglar' : `Tens ${n} coses per arreglar`),
+      textoFallos: (n) =>
+        n === 1
+          ? 'Deixa’m el teu correu per veure quina. També t’envio el PDF amb els passos per arreglar-la.'
+          : 'Deixa’m el teu correu per veure quines. També t’envio el PDF amb els passos per arreglar-les.',
+      errorEnvio: 'No s’ha pogut enviar. Torna-ho a provar d’aquí a uns segons; si continua fallant,',
+      errorEnvioEnlace: 'escriu-me per WhatsApp',
+      whatsappTexto: 'Hola, Rubén: volia el recurs «Quan alguna cosa falla» i el formulari no em deixa enviar-lo.',
     },
     resultado: {
       titulo: 'El teu resultat',
@@ -236,7 +256,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
     },
     salida: {
       titulo: 'Abans de marxar: 5\u00a0comprovacions ràpides',
-      texto: 'Si demà alguna cosa falla al teu negoci, te n’assabentes i ho recuperes? Contesta cinc preguntes i ho sabràs.',
+      texto: 'Si demà falla alguna cosa, te n’assabentes a temps i ho recuperes? Cinc preguntes de sí o no, i sabràs què et falta.',
       boton: 'Fer la comprovació',
       cerrar: 'No, gràcies',
     },
@@ -320,7 +340,14 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       boton: 'See my result',
       enviando: 'Sending…',
       errorConsentimiento: 'To send it, tick the privacy policy box.',
-      errorEnvio: 'It couldn’t be sent. Try again in a few seconds.',
+      tituloFallos: (n) => (n === 1 ? 'You have 1 thing to fix' : `You have ${n} things to fix`),
+      textoFallos: (n) =>
+        n === 1
+          ? 'Leave your email to see which one. I’ll also send you the PDF with the steps to fix it.'
+          : 'Leave your email to see which ones. I’ll also send you the PDF with the steps to fix them.',
+      errorEnvio: 'It couldn’t be sent. Try again in a few seconds; if it still fails,',
+      errorEnvioEnlace: 'message me on WhatsApp',
+      whatsappTexto: 'Hi Rubén, I wanted the “When something breaks” resource and the form won’t let me send it.',
     },
     resultado: {
       titulo: 'Your result',
@@ -339,7 +366,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
     },
     salida: {
       titulo: 'Before you go: 5\u00a0quick checks',
-      texto: 'If something broke in your business tomorrow, would you find out and get it back? Answer five questions and you’ll know.',
+      texto: 'If something broke tomorrow, would you find out in time and get it back? Five yes-or-no questions, and you’ll know what’s missing.',
       boton: 'Take the check',
       cerrar: 'No, thanks',
     },
