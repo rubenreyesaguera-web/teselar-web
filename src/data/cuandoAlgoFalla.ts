@@ -1,5 +1,5 @@
 // «Cuando algo falla»: el recurso del hilo «Cuando algo falla» (semana 6 de Instagram).
-// Textos aprobados por Rubén el 2/12/2026 en castellano; catalán (Softcatalà) e inglés pendientes de su revisión.
+// Textos aprobados por Rubén el 2/12/2026 en castellano y el 3/12 en catalán (Softcatalà más su revisión); inglés pendiente de su revisión.
 // Fuente y fuentes oficiales de cada paso: docs/recursos/cuando-algo-falla.{es,ca,en}.md. Doc 06 de la bóveda.
 
 export type Idioma = 'es' | 'ca' | 'en';
@@ -213,7 +213,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       },
       {
         id: 'whatsapp',
-        pregunta: 'El WhatsApp del teu negoci fa còpia sol?',
+        pregunta: 'El WhatsApp del teu negoci fa còpia tot sol?',
         comoSaberlo: 'A WhatsApp, Ajustes → Chats → Copia de seguridad, mira la data de l’última.',
         corto: 'WhatsApp',
       },

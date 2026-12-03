@@ -1,8 +1,8 @@
 # Quan alguna cosa falla · text en català
 
 Esborrany del traductor de Softcatalà (2/12/2026) sobre el text en castellà aprovat per Rubén, amb les errades evidents
-corregides per Claude (llista al final) i passat pel corrector de Softcatalà. **Pendent de la revisió de Rubén**, sobretot
-les paraules dubtoses marcades amb [?].
+corregides per Claude (llista al final) i passat pel corrector de Softcatalà. **Revisat per Rubén el 3/12/2026** (textos nous, menús
+i l'última paraula dubtosa).
 
 ## Pàgina `/ca/recursos/cuando-algo-falla`
 
@@ -22,7 +22,7 @@ et dic què et falta, amb els passos per arreglar-ho al teu correu.
    Google, «Els teus dispositius».
 4. **Si perds el mòbil avui, podries tornar a entrar al teu correu?**
    Com saber-ho: al teu compte de Google o Microsoft, mira el telèfon i el correu de recuperació. Són teus i estan al dia?
-5. **El WhatsApp del teu negoci fa còpia sol?** [?]
+5. **El WhatsApp del teu negoci fa còpia tot sol?**
    Com saber-ho: a WhatsApp, Ajustes → Chats → Copia de seguridad, mira la data de l'última.
 
 **En acabar:** Per veure el teu resultat, deixa'm el teu correu. També t'arribarà el PDF amb els passos per arreglar
@@ -103,7 +103,7 @@ reserves]. — Rubén Reyes, Teselar Software.
   recuperació» → «Adreça electrònica de recuperació», «Recupera» → «Recuperar» y «arxiu» → «fitxer» en Drive.
 - **Errores del traductor corregidos por Claude:** «quins feixos» → «què fas»; «Feix la llista» → «Fes la llista»;
   «Ajustis» → «Ajustos»; «Teselar Programari» → «Teselar Software»; «li vas llevar» → «li vas treure»; «compte com no» →
-  «compta com a no»; «guarda còpia només» → «fa còpia sol» [?]; «en el teu correu/compte» → «al teu…»; el género de «web»,
+  «compta com a no»; «guarda còpia només» → «fa còpia tot sol» (Rubén, 3/12, C); «en el teu correu/compte» → «al teu…»; el género de «web»,
   siempre femenino («la web»), como la mayoría del diccionario de la web (16 frente a 8); «guarda aquí això del negoci» →
   «desa-hi les coses del negoci»; el slug se queda `cuando-algo-falla` en los tres idiomas.
 - **Corrector de Softcatalà (2/12, formes centrals):** sin faltas ni errores de gramática. Solo marca el slug (se queda en
