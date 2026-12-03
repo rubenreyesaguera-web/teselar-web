@@ -34,7 +34,7 @@ Answer five questions and I'll tell you what's missing, with the steps to fix it
 - **One or two "no":** You have [N] to fix: [which]. Start with [the first]. The steps are on their way to your inbox.
 - **Three or more:** If something breaks tomorrow, you'll most likely find out late or be unable to get it back. Start
   with the backup: it's the only one you can't fix afterwards. The steps are on their way to your inbox.
-  If you'd rather I took a look, the 30-minute intro call is free. [link to the booking page]
+  If you'd rather not do it alone, we can go through it together over video: a free 30-minute intro call. [link to the booking page]
 
 **Text for Google:**
 
@@ -92,7 +92,7 @@ name, ask them to transfer them to yours.
 
 The date of the last backup is on the same screen. In WhatsApp Business it's the same path.
 
-**Closing:** If you'd rather I took a look, book a free 30-minute intro call: [link to the booking page]. — Rubén Reyes,
+**Closing:** If you'd rather not do it alone, we can go through it together over video: a free 30-minute intro call. Book it here: [link to the booking page]. — Rubén Reyes,
 Teselar Software.
 
 ## Sources (read on 2/12/2026)

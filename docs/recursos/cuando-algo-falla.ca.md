@@ -34,7 +34,7 @@ cada «no». · [correu] · [casella de consentiment] · **Veure el meu resultat
 - **Un o dos «no»:** Tens [N] per arreglar: [quins]. Comença per [la primera]. Els passos ja van de camí al teu correu.
 - **Tres o més:** Si demà alguna cosa falla, el més probable és que te n'assabentis tard o que no ho puguis recuperar.
   Comença per la còpia: és l'única cosa que no té solució després. Els passos ja van de camí al teu correu.
-  Si prefereixes que ho miri jo, la xerrada de 30 minuts és gratuïta. [enllaç a la pàgina de reserves]
+  Si prefereixes no fer-ho sol, ho mirem junts per videotrucada: una xerrada gratuïta de 30 minuts. [enllaç a la pàgina de reserves]
 
 **Text per a Google:**
 
@@ -96,7 +96,7 @@ persona, demana-li que els passi al teu.
 A la mateixa pantalla es veu la data de l'última còpia. A WhatsApp Business és el mateix camí: Ajustos → Xats → Còpia
 de seguretat.
 
-**Tancament:** Si prefereixes que ho miri jo, reserva una xerrada gratuïta de 30 minuts: [enllaç a la pàgina de
+**Tancament:** Si prefereixes no fer-ho sol, ho mirem junts per videotrucada: una xerrada gratuïta de 30 minuts. Reserva-la aquí: [enllaç a la pàgina de
 reserves]. — Rubén Reyes, Teselar Software.
 
 ## Notes per a la revisió (en castellà, per a Rubén)
