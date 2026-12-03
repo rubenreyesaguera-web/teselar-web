@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { TEXTOS, calcularResultado, lista, type Respuesta } from './cuandoAlgoFalla';
+import { TEXTOS, calcularResultado, lista, respuestasValidas, type Respuesta } from './cuandoAlgoFalla';
 
 const ids = ['copia', 'aviso', 'accesos', 'correo', 'whatsapp'];
 const con = (noes: string[], nose: string[] = []): Record<string, Respuesta> =>
@@ -58,6 +58,20 @@ describe('Cuando algo falla: el resultado', () => {
         expect(TEXTOS[lng].puerta.textoFallos(2)).not.toContain(p.corto);
       }
     }
+  });
+
+  test('el correo solo acepta las cinco respuestas y nada más', () => {
+    expect(respuestasValidas(con(['copia']))).not.toBeNull();
+    expect(respuestasValidas({ ...con([]), copia: '<b>hola</b>' })).toBeNull();
+    expect(respuestasValidas({ ...con([]), extra: 'si' })).toBeNull();
+    const { whatsapp, ...cuatro } = con([]);
+    expect(respuestasValidas(cuatro)).toBeNull();
+    expect(respuestasValidas('si')).toBeNull();
+    expect(respuestasValidas(null)).toBeNull();
+  });
+
+  test('en catalán, sin el sustantivo, «En tens»', () => {
+    expect(calcularResultado(con(['copia']), 'ca').texto).toMatch(/^En tens 1 per arreglar/);
   });
 
   test('la lista junta con comas y la última con «y»', () => {

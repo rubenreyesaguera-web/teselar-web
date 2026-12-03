@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { SLUG, TEXTOS, calcularResultado, respuestasValidas } from '../../../data/cuandoAlgoFalla';
 
 export const maxDuration = 30;
 
@@ -8,7 +9,7 @@ export const maxDuration = 30;
 // cuando el aviso y el archivo son la misma cosa, al romperse el aviso se pierde el dato.
 export async function POST(req: Request) {
   const cuerpo = await req.json();
-  const { email, telefono, nombre, negocio, quePedia, slug, titulo, consentimiento, origen, idioma } = cuerpo;
+  const { email, telefono, nombre, negocio, quePedia, slug, titulo, consentimiento, origen, idioma, respuestas } = cuerpo;
 
   // El lead de un recurso sigue exigiendo lo de siempre; los otros solo piden una
   // forma de devolver la llamada, que en el chat es un telefono y no un correo.
@@ -18,6 +19,21 @@ export async function POST(req: Request) {
   }
   if (!esRecurso && !email && !telefono) {
     return NextResponse.json({ error: 'missing-contact' }, { status: 400 });
+  }
+
+  // Desde el 3/12 el único recurso es «Cuando algo falla»: otro slug no lleva a ningún PDF, y su resultado se recalcula
+  // aquí para que el correo de Make solo lleve textos nuestros (Rubén, 3/12).
+  const lengua = idioma === 'ca' || idioma === 'en' ? idioma : 'es';
+  let resultado = '';
+  let nivel = '';
+  if (esRecurso) {
+    const r = respuestasValidas(respuestas);
+    if (slug !== SLUG || titulo !== TEXTOS.es.tituloCorto || !r) {
+      return NextResponse.json({ error: 'invalid-resource' }, { status: 400 });
+    }
+    const calc = calcularResultado(r, lengua);
+    resultado = calc.texto;
+    nivel = calc.nivel;
   }
 
   const webhookUrl = process.env.MAKE_LEADS_WEBHOOK_URL;
@@ -40,7 +56,10 @@ export async function POST(req: Request) {
       titulo: titulo || '',
       consentimiento: String(consentimiento ?? ''),
       // Para que Make mande el PDF en el idioma de la página («Cuando algo falla», R4 del doc 06, 2/12/2026).
-      idioma: idioma === 'ca' || idioma === 'en' ? idioma : 'es',
+      idioma: lengua,
+      // Para el correo: el resultado en su idioma y si lleva la charla (solo con «muchos»).
+      resultado,
+      nivel,
     }),
   });
 

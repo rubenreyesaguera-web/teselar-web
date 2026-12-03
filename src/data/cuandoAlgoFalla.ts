@@ -243,7 +243,8 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       titulo: 'El teu resultat',
       todoSi:
         'Si alguna cosa falla, te n’assabentes i ho recuperes. Guarda els passos per a quan canviï alguna cosa: un empleat nou, una web nova, un altre mòbil.',
-      pocos: (n, cuales, primera) => `Tens ${n} per arreglar: ${cuales}. Comença per ${primera}.`,
+      // «En tens»: sin el sustantivo hace falta el pronom «en» (corrector de Softcatalà; Rubén, 3/12).
+      pocos: (n, cuales, primera) => `En tens ${n} per arreglar: ${cuales}. Comença per ${primera}.`,
       muchos:
         'Si demà alguna cosa falla, el més probable és que te n’assabentis tard o que no ho puguis recuperar. Comença per la còpia: és l’única cosa que no té solució després.',
       muchosSinCopia: (p) =>
@@ -289,7 +290,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
     titulo: 'When something breaks: 5 quick checks for your business',
     tituloCorto: 'When something breaks',
     descripcion:
-      'Five questions to find out whether, when something breaks in your business, you find out and get it back: backups, your website, access, email and WhatsApp.',
+      'Five questions to see whether you’d find out in time, and get it back, when something breaks: backups, your website, access, email and WhatsApp.',
     entradilla:
       'If your phone broke tomorrow, your website went down or the person who built it left, what would you lose? Answer five questions and I’ll tell you what’s missing, with the steps to fix it in your inbox.',
     respuestas: { si: 'Yes', no: 'No', nose: 'I don’t know' },
@@ -425,4 +426,15 @@ export function calcularResultado(respuestas: Record<string, Respuesta>, idioma:
     fallos,
     texto: conCopia ? t.resultado.muchos : t.resultado.muchosSinCopia(fallos[0].corto),
   };
+}
+
+// Para el correo (Rubén, 3/12, C): el servidor recalcula el resultado desde las cinco respuestas, con nuestros textos.
+// La página no manda texto libre: si lo mandara, cualquiera podría hacer que Make enviara lo que quisiera desde la cuenta.
+export function respuestasValidas(x: unknown): Record<string, Respuesta> | null {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+  const r = x as Record<string, unknown>;
+  const ids = TEXTOS.es.preguntas.map((p) => p.id);
+  if (Object.keys(r).length !== ids.length) return null;
+  for (const id of ids) if (r[id] !== 'si' && r[id] !== 'no' && r[id] !== 'nose') return null;
+  return r as Record<string, Respuesta>;
 }

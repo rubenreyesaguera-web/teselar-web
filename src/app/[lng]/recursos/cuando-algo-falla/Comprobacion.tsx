@@ -73,6 +73,8 @@ export function Comprobacion({ idioma }: { idioma: Idioma }) {
           titulo: TEXTOS.es.tituloCorto,
           consentimiento: consiente,
           idioma,
+          // Solo las respuestas: el texto del correo lo calcula el servidor (ver respuestasValidas).
+          respuestas,
           origen: origenDeLaUrl() || 'landing-recursos',
           quePedia: `${TEXTOS.es.tituloCorto} · ${resumen}`,
         }),
