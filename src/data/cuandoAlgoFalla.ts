@@ -59,7 +59,7 @@ export interface TextosRecurso {
 
 export const TEXTOS: Record<Idioma, TextosRecurso> = {
   es: {
-    titulo: 'Cuando algo falla: 5 comprobaciones de 10 minutos para tu negocio',
+    titulo: 'Cuando algo falla: 5 comprobaciones rápidas para tu negocio',
     tituloCorto: 'Cuando algo falla',
     descripcion:
       'Cinco preguntas para saber si, cuando algo falla en tu negocio, te enteras y lo recuperas: la copia de seguridad, la web, los accesos, el correo y WhatsApp.',
@@ -127,12 +127,12 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
         `Si mañana algo falla, lo más probable es que te enteres tarde o que no lo puedas recuperar. Empieza por ${p}.`,
       enCamino: 'Los pasos ya van de camino a tu correo.',
       spam: 'Si en unos minutos no lo ves, mira en la carpeta de spam.',
-      diagnostico: 'Si prefieres que lo mire yo, el diagnóstico de 30 minutos es gratis.',
-      diagnosticoBoton: 'Reservar el diagnóstico',
+      diagnostico: 'Si prefieres que lo mire yo, la charla de 30 minutos es gratuita.',
+      diagnosticoBoton: 'Reservar la charla gratuita',
       otraVez: 'Volver a contestar',
     },
     salida: {
-      titulo: 'Antes de irte: 5\u00a0comprobaciones de 10 minutos',
+      titulo: 'Antes de irte: 5\u00a0comprobaciones rápidas',
       texto: 'Si mañana algo falla en tu negocio, ¿te enteras y lo recuperas? Contesta cinco preguntas y lo sabes.',
       boton: 'Hacer la comprobación',
       cerrar: 'No, gracias',
@@ -163,7 +163,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
     y: 'y',
   },
   ca: {
-    titulo: 'Quan alguna cosa falla: 5 comprovacions de 10 minuts per al teu negoci',
+    titulo: 'Quan alguna cosa falla: 5 comprovacions ràpides per al teu negoci',
     tituloCorto: 'Quan alguna cosa falla',
     descripcion:
       'Cinc preguntes per saber si, quan alguna cosa falla al teu negoci, te n’assabentes i ho recuperes: la còpia de seguretat, la web, els accessos, el correu i WhatsApp.',
@@ -230,12 +230,12 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
         `Si demà alguna cosa falla, el més probable és que te n’assabentis tard o que no ho puguis recuperar. Comença per ${p}.`,
       enCamino: 'Els passos ja van de camí al teu correu.',
       spam: 'Si d’aquí a uns minuts no el veus, mira a la carpeta de correu brossa.',
-      diagnostico: 'Si prefereixes que ho miri jo, el diagnòstic de 30 minuts és gratis.',
-      diagnosticoBoton: 'Reservar el diagnòstic',
+      diagnostico: 'Si prefereixes que ho miri jo, la xerrada de 30 minuts és gratuïta.',
+      diagnosticoBoton: 'Reservar la xerrada gratuïta',
       otraVez: 'Tornar a contestar',
     },
     salida: {
-      titulo: 'Abans de marxar: 5\u00a0comprovacions de 10 minuts',
+      titulo: 'Abans de marxar: 5\u00a0comprovacions ràpides',
       texto: 'Si demà alguna cosa falla al teu negoci, te n’assabentes i ho recuperes? Contesta cinc preguntes i ho sabràs.',
       boton: 'Fer la comprovació',
       cerrar: 'No, gràcies',
@@ -266,7 +266,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
     y: 'i',
   },
   en: {
-    titulo: 'When something breaks: 5 ten-minute checks for your business',
+    titulo: 'When something breaks: 5 quick checks for your business',
     tituloCorto: 'When something breaks',
     descripcion:
       'Five questions to find out whether, when something breaks in your business, you find out and get it back: backups, your website, access, email and WhatsApp.',
@@ -333,12 +333,12 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
         `If something breaks tomorrow, you’ll most likely find out late or be unable to get it back. Start with ${p}.`,
       enCamino: 'The steps are on their way to your inbox.',
       spam: 'If you don’t see it in a few minutes, check your spam folder.',
-      diagnostico: 'If you’d rather I took a look, the 30-minute diagnosis is free.',
-      diagnosticoBoton: 'Book the diagnosis',
+      diagnostico: 'If you’d rather I took a look, the 30-minute intro call is free.',
+      diagnosticoBoton: 'Book a free intro call',
       otraVez: 'Answer again',
     },
     salida: {
-      titulo: 'Before you go: 5\u00a0ten-minute checks',
+      titulo: 'Before you go: 5\u00a0quick checks',
       texto: 'If something broke in your business tomorrow, would you find out and get it back? Answer five questions and you’ll know.',
       boton: 'Take the check',
       cerrar: 'No, thanks',
