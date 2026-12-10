@@ -33,7 +33,7 @@ interface Pdf {
   carta: string[]; saludo: string; nombre: string; cargo: string;
   indiceTitulo: string; indiceFicha: string; hecho: string;
   apartados: Apartado[];
-  cierre: string; boton: string;
+  cierreTitulo: string; cierre: string; boton: string;
   ficha: { titulo: string; entrada: string; aviso: string; bloques: { titulo: string; campos: Campo[] }[]; actualizada: string; charla: string; charlaEnlace: string; privacidad: string };
   pie: string;
 }
@@ -115,7 +115,9 @@ const PDFS: Partial<Record<Lng, Pdf>> = {
         despues: ['La copia guarda tus chats, también los de grupo, con sus fotos y archivos. Los vídeos, solo si activas «Incluir vídeos en los chats». En la misma pantalla se ve la fecha de la última copia.', 'Si hablas con pacientes por WhatsApp, lo de los datos de salud del apartado 1 vale también para esta copia.'],
       },
     ],
-    cierre: 'Si prefieres no hacerlo solo, lo miramos juntos por videollamada: una charla gratuita de 30 minutos. También podemos mirar lo que te quita tiempo en el día a día: citas, avisos, fichajes o lo que lleves en libretas y WhatsApp sueltos.',
+    // La charla, para lo que de verdad sirve (Rubén, 10/12, A): los dolores de los siete sectores de la demo, sin cifras.
+    cierreTitulo: '¿Y lo que te quita tiempo cada semana?',
+    cierre: 'Avisos y técnicos que se cruzan, horas que no llegan a la factura, presupuestos a mano, citas y recordatorios por WhatsApp, contactos que entran por varios sitios… En una charla gratuita de 30 minutos lo miramos y te digo qué se puede quitar de en medio. Si lo que tienes ya te sirve, también te lo digo.',
     boton: 'Reservar la charla gratuita',
     ficha: {
       titulo: 'Para guardar: tu ficha de emergencia',
@@ -259,9 +261,11 @@ function htmlGuia(lng: Lng, p: Pdf, soloPortada: boolean): string {
   .hecho .raya { display: inline-block; width: 24mm; border-bottom: 1px solid #9fb3bf; height: 3.5mm; }
 
   .cierre { margin-top: 6mm; padding: 7mm; background: #083C58; color: #fff; border-radius: 4mm; display: grid; grid-template-columns: 16mm 1fr; align-items: start; gap: 6mm; break-inside: avoid; }
-  .cierre div { display: grid; gap: 4.5mm; justify-items: start; }
+  .cierre div { display: grid; gap: 3mm; justify-items: start; }
+  .cierretit { margin: 0; font-size: 15pt; letter-spacing: -0.01em; line-height: 1.2; }
+  .cierre a { margin-top: 1.5mm; }
   .cierre img { width: 16mm; height: 16mm; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.5); }
-  .cierre p { margin: 0; font-size: 11.5pt; font-weight: 500; line-height: 1.45; }
+  .cierre p { margin: 0; font-size: 11pt; font-weight: 400; line-height: 1.5; color: rgba(255,255,255,0.9); }
   .cierre a { background: #00BFA5; color: #031622; font-weight: 700; text-decoration: none; padding: 3.2mm 5mm; border-radius: 2.5mm; white-space: nowrap; font-size: 10pt; }
 </style></head><body>
   ${soloPortada ? `<div class="portada">
@@ -286,7 +290,7 @@ function htmlGuia(lng: Lng, p: Pdf, soloPortada: boolean): string {
   </div>
   <div class="indice"><h3>${p.indiceTitulo}</h3><ol>${indice}</ol></div>
   ${apartados}
-  <div class="cierre"><img src="data:image/jpeg;base64,${FOTO}" alt=""><div><p>${p.cierre}</p><a href="${RESERVA}">${p.boton}</a></div></div>`}
+  <div class="cierre"><img src="data:image/jpeg;base64,${FOTO}" alt=""><div><h3 class="cierretit">${p.cierreTitulo}</h3><p>${p.cierre}</p><a href="${RESERVA}">${p.boton}</a></div></div>`}
 </body></html>`;
 }
 
