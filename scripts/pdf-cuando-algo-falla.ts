@@ -157,7 +157,7 @@ const PDFS: Partial<Record<Lng, Pdf>> = {
       'En aquesta guia tens els passos per arreglar cada «no» de la teva comprovació, trets de l’ajuda oficial de cada servei. Els menús canvien de tant en tant: si algun ja no es diu igual, busca’l a l’ajuda d’aquell servei.',
       'Cada apartat es llegeix per separat. Comença pels teus «no» i guarda la resta per quan canviï alguna cosa: un empleat nou, una altra web, un altre mòbil.',
       'Al final hi ha una fitxa per apuntar on és cada cosa. És opcional, però el dia que alguna cosa falli t’estalvia haver de buscar.',
-      'Soc el Rubén, de Teselar Software: ajudo negocis de la zona a treure’s feina repetitiva, com cites, avisos, fitxatges, papers o el que es porti en llibretes i WhatsApp solts.',
+      'Soc en Rubén, de Teselar Software: ajudo negocis de la zona a treure’s feina repetitiva, com cites, avisos, fitxatges, papers o el que es porti en llibretes i WhatsApp solts.',
       'Si t’encalles en algun pas, respon al correu amb què t’ha arribat aquesta guia.',
     ],
     saludo: 'Una salutació,',
