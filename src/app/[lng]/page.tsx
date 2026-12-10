@@ -8,11 +8,12 @@ import { ChatWidget } from '../../components/ChatWidget';
 import { dictionaries } from '../../i18n/dictionaries';
 import { RUBEN } from '../../lib/colaboradores/enlaces';
 import { RESERVA_DIAGNOSTICO } from '../../lib/reserva';
+import { recursoDestacado } from '../../lib/recursoDestacado';
 import {
   Search, Zap, Laptop, Brain, Briefcase, ShoppingCart, Languages, Monitor, Building2,
   ArrowRight, CheckCircle2, AlertCircle, Info, Menu, X, Mail, Phone, MapPin,
   CreditCard, ChevronRight, ChevronDown, Calendar, Sparkles,
-  Gift, Send, MessageCircle, Linkedin, Instagram, CalendarCheck
+  Gift, MessageCircle, Linkedin, Instagram, CalendarCheck
 } from 'lucide-react';
 
 interface PageProps {
@@ -39,6 +40,7 @@ export default function Page({ params }: PageProps) {
   const [currentLng, setCurrentLng] = useState(urlLng);
   const lng = currentLng;
   const t = dictionaries[currentLng as 'es' | 'ca' | 'en'] || dictionaries.en;
+  const destacado = recursoDestacado(currentLng);
   
   // Keep local language state synchronized if URL is directly navigated
   useEffect(() => {
@@ -105,8 +107,6 @@ export default function Page({ params }: PageProps) {
   const [showScrollToast, setShowScrollToast] = useState(false);
   const [scrollToastShown, setScrollToastShown] = useState(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
-  const [exitFormSubmitting, setExitFormSubmitting] = useState(false);
-  const [exitFormSuccess, setExitFormSuccess] = useState(false);
   const contactSectionRef = useRef<HTMLElement>(null);
 
   // La cabecera se ve desde el principio (20/10). Antes esperaba a que el rotulo central
@@ -184,41 +184,6 @@ export default function Page({ params }: PageProps) {
   }, []);
 
   // Exit-intent mini form handler
-  const handleExitFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setExitFormSubmitting(true);
-
-    // Mismo destino que los demas leads. Iba a Web3Forms, que no entrega desde
-    // servidor y aqui respondia success sin dejar rastro en ninguna parte (ADR-050).
-    const formData = new FormData(e.currentTarget);
-
-    try {
-      const response = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          origen: 'exit-intent',
-          nombre: String(formData.get('name') ?? '').trim(),
-          email: String(formData.get('email') ?? '').trim(),
-          telefono: String(formData.get('phone') ?? '').trim(),
-          quePedia: 'salio por el popup de salida',
-          consentimiento: 'si',
-        })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (response.ok && data.error === undefined) {
-        setExitFormSuccess(true);
-        setTimeout(() => {
-          setShowExitPopup(false);
-          setExitFormSuccess(false);
-        }, 3000);
-      }
-    } catch {
-      // If there's an error, just close the popup
-      setShowExitPopup(false);
-    }
-    setExitFormSubmitting(false);
-  };
 
   const handleLanguageChange = (newLng: string) => {
     setCurrentLng(newLng);
@@ -1597,6 +1562,7 @@ export default function Page({ params }: PageProps) {
               <a href="#pricing" className="hover:text-innovacion transition-colors">{t.nav.pricing}</a>
               <a href="#process" className="hover:text-innovacion transition-colors">{t.nav.process}</a>
               <a href="#faq" className="hover:text-innovacion transition-colors">{t.nav.faq}</a>
+              <a href={`${destacado.href}?origen=pie`} className="hover:text-innovacion transition-colors">{destacado.tituloCorto}</a>
             </div>
           </div>
 
@@ -1769,72 +1735,28 @@ export default function Page({ params }: PageProps) {
                 <X size={20} aria-hidden="true" />
               </button>
               
-              <div className="text-center mb-6 mt-2">
+              {/* Desde el 2/12/2026 ofrece el recurso destacado en vez de pedir nombre y correo para llamar (doc 06): el correo
+                  se pide en el recurso, para ver el resultado (R2), y no dos veces. */}
+              <div className="text-center mt-2">
                 <div className="w-16 h-16 rounded-full bg-innovacion/15 border border-innovacion/30 flex items-center justify-center mx-auto mb-4 text-innovacion">
-                  <Gift size={32} />
+                  <Gift size={32} aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-black text-glow-cyan mb-2">
-                  {t.leads.exit_title}
-                </h3>
-                <p className="text-sm text-claridad/80 font-light leading-relaxed">
-                  {t.leads.exit_subtitle}
-                </p>
+                <h3 className="text-2xl font-black mb-2 [text-wrap:balance]">{destacado.salida.titulo}</h3>
+                <p className="text-sm text-claridad/80 font-light leading-relaxed mb-6 [text-wrap:pretty]">{destacado.salida.texto}</p>
+                <a
+                  href={`${destacado.href}?origen=salida`}
+                  className="w-full bg-innovacion text-teselar-dark font-black py-4 rounded-xl hover:bg-claridad transition-colors duration-200 flex items-center justify-center"
+                >
+                  {destacado.salida.boton}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowExitPopup(false)}
+                  className="w-full text-center text-xs text-claridad/70 hover:text-claridad transition-colors mt-4"
+                >
+                  {destacado.salida.cerrar}
+                </button>
               </div>
-
-              {!exitFormSuccess ? (
-                <form onSubmit={handleExitFormSubmit} className="space-y-4">
-                  <input 
-                    type="text" 
-                    name="name" 
-                    required 
-                    className="mini-form-input" 
-                    placeholder={t.leads.exit_name} 
-                  />
-                  <input 
-                    type="email" 
-                    name="email" 
-                    required 
-                    className="mini-form-input" 
-                    placeholder={t.leads.exit_email} 
-                  />
-                  <div className="flex items-start gap-2 pt-1">
-                    <input type="checkbox" id="exit-gdpr" required className="mt-1" />
-                    <label htmlFor="exit-gdpr" className="text-xs text-claridad/75 leading-tight">
-                      {t.leads.exit_gdpr}
-                    </label>
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={exitFormSubmitting}
-                    className="w-full bg-innovacion text-teselar-dark font-black tracking-wider uppercase py-4 rounded-xl shadow-lg hover:bg-claridad transition-all duration-300 flex items-center justify-center gap-2 mt-4"
-                  >
-                    {exitFormSubmitting ? (
-                      <div className="w-5 h-5 border-2 border-teselar-dark border-t-transparent rounded-full animate-spin" />
-                    ) : (
-                      <>
-                        <Send size={16} />
-                        {t.leads.exit_btn}
-                      </>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowExitPopup(false)}
-                    className="w-full text-center text-xs text-claridad/70 hover:text-claridad transition-colors mt-2"
-                  >
-                    {t.leads.exit_close}
-                  </button>
-                </form>
-              ) : (
-                <div className="text-center py-6">
-                  <div className="w-16 h-16 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle2 size={32} />
-                  </div>
-                  <p className="text-lg font-bold text-claridad">
-                    {t.contact.success}
-                  </p>
-                </div>
-              )}
             </motion.div>
           </motion.div>
         )}
