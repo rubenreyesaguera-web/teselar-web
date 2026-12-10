@@ -65,7 +65,8 @@ const PDFS: Partial<Record<Lng, Pdf>> = {
         titulo: 'La copia de seguridad',
         porque: 'Muchas copias se hacen solas y nadie las abre nunca. Una copia que no has recuperado puede estar vacía, a medias o ser de otra carpeta, y eso se descubre el día que hace falta.',
         parrafos: [
-          'Si no tienes, elige una (Google Drive, OneDrive o iCloud) y guarda ahí lo del negocio. Si guardas datos de salud, por ejemplo de pacientes, pregunta antes de subirlos a una nube a quien te lleve la protección de datos: la ley les da una protección especial.',
+          'Si no tienes, elige una (Google Drive, OneDrive o iCloud) y guarda ahí lo del negocio. Si lo importante está dentro de un programa (de gestión, de facturas o de citas), pregúntale a quien te lo vende si hace copia, dónde la guarda y cómo se recupera.',
+          'Si guardas datos de salud, por ejemplo de pacientes, pregunta antes de subirlos a una nube a quien te lleve la protección de datos: la ley les da una protección especial. Si no tienes a nadie que te lo lleve, mientras lo aclaras guarda la copia en un disco tuyo, no en una nube.',
           'Para probarla, busca en ella un archivo de hace un mes y ábrelo. Y si borras algo sin querer, así se recupera:',
         ],
         lista: [
@@ -105,13 +106,13 @@ const PDFS: Partial<Record<Lng, Pdf>> = {
       {
         titulo: 'La copia de WhatsApp',
         porque: 'Las conversaciones con tus clientes y los grupos con tu equipo están en el móvil. Si no hay copia automática, un móvil perdido se las lleva.',
-        parrafos: ['Vale igual para WhatsApp y WhatsApp Business. Si nunca has activado la copia, empieza por el primer paso; después, elige cada cuánto se hace:'],
+        parrafos: ['Vale igual para WhatsApp y WhatsApp Business. Si nunca has activado la copia, empieza por el primer paso; luego, elige cada cuánto se hace según tu móvil:'],
         lista: [
-          { app: 'Activarla', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copia de seguridad en la nube', 'Activar copias de seguridad'] },
-          { app: 'Android', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copias de seguridad automáticas', 'Diario'] },
-          { app: 'iPhone', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copia automática', 'la frecuencia que quieras'], nota: 'Para hacer una ahora, Realizar copia ahora.' },
+          { app: 'Primero', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copia de seguridad en la nube', 'Activar copias de seguridad'], nota: 'Igual en Android y en iPhone.' },
+          { app: 'Luego, en Android', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copias de seguridad automáticas', 'Diario'] },
+          { app: 'Luego, en iPhone', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copia automática', 'la frecuencia que quieras'], nota: 'Para hacer una ahora, Realizar copia ahora.' },
         ],
-        despues: ['La copia guarda tus chats, también los de grupo, con sus fotos y archivos. Los vídeos, solo si activas «Incluir vídeos en los chats». En la misma pantalla se ve la fecha de la última copia.'],
+        despues: ['La copia guarda tus chats, también los de grupo, con sus fotos y archivos. Los vídeos, solo si activas «Incluir vídeos en los chats». En la misma pantalla se ve la fecha de la última copia.', 'Si hablas con pacientes por WhatsApp, lo de los datos de salud del apartado 1 vale también para esta copia.'],
       },
     ],
     cierre: 'Si prefieres no hacerlo solo, lo miramos juntos por videollamada: una charla gratuita de 30 minutos. También podemos mirar lo que te quita tiempo en el día a día: citas, avisos, fichajes o lo que lleves en libretas y WhatsApp sueltos.',
@@ -121,7 +122,7 @@ const PDFS: Partial<Record<Lng, Pdf>> = {
       entrada: 'Unos minutos ahora te ahorran buscar el día que haga falta. Se puede rellenar aquí mismo o imprimir.',
       aviso: 'No apuntes contraseñas en esta ficha.',
       bloques: [
-        { titulo: 'La copia de seguridad', campos: [{ id: 'copia_donde', etiqueta: 'Dónde está (servicio y cuenta)' }, { id: 'copia_probada', etiqueta: 'La probé por última vez el' }] },
+        { titulo: 'La copia de seguridad', campos: [{ id: 'copia_donde', etiqueta: 'Dónde está (servicio y cuenta)' }, { id: 'copia_probada', etiqueta: 'La probé por última vez el' }, { id: 'copia_programa', etiqueta: 'La copia de mi programa (quién la hace y dónde)' }] },
         { titulo: 'El aviso si la web se cae', campos: [{ id: 'aviso_quien', etiqueta: 'El aviso le llega a' }, { id: 'web_quien', etiqueta: 'Quién lleva la web (nombre y teléfono)' }] },
         {
           titulo: 'Quién tiene acceso a…',
