@@ -30,7 +30,7 @@ interface Apartado { titulo: string; porque: string; parrafos: string[]; pregunt
 interface Campo { id: string; etiqueta: string }
 interface Pdf {
   titulo: string; antetitulo: string; subtitulo: string; comprobado: string;
-  carta: string[]; saludo: string; nombre: string; cargo: string;
+  hola: string; carta: string[]; saludo: string; nombre: string; cargo: string;
   indiceTitulo: string; indiceFicha: string; hecho: string;
   apartados: Apartado[];
   cierreTitulo: string; cierre: string; boton: string;
@@ -47,6 +47,7 @@ const PDFS: Partial<Record<Lng, Pdf>> = {
     antetitulo: 'Guía para tu negocio',
     subtitulo: 'Cómo arreglar cada «no» de tu comprobación',
     comprobado: 'Pasos comprobados en la ayuda oficial de cada servicio · diciembre de 2026',
+    hola: 'Hola:',
     carta: [
       'En esta guía tienes los pasos para arreglar cada «no» de tu comprobación, sacados de la ayuda oficial de cada servicio. Los menús cambian de vez en cuando: si alguno ya no se llama igual, búscalo en la ayuda de ese servicio.',
       'Cada apartado se lee por separado. Empieza por tus «no» y guarda el resto para cuando cambie algo: un empleado nuevo, otra web, otro móvil.',
@@ -117,7 +118,7 @@ const PDFS: Partial<Record<Lng, Pdf>> = {
     ],
     // La charla, para lo que de verdad sirve (Rubén, 10/12, A): los dolores de los siete sectores de la demo, sin cifras.
     cierreTitulo: '¿Y lo que te quita tiempo cada semana?',
-    cierre: 'Avisos y técnicos que se cruzan, horas que no llegan a la factura, presupuestos a mano, citas y recordatorios por WhatsApp, contactos que entran por varios sitios… En una charla gratuita de 30 minutos lo miramos y te digo qué se puede quitar de en medio. Si lo que tienes ya te sirve, también te lo digo.',
+    cierre: 'Avisos y técnicos que se cruzan, horas que no llegan a la factura, presupuestos a mano, citas y recordatorios por WhatsApp, contactos que entran por varios sitios… En una charla gratuita de 30 minutos por videollamada lo miramos y te digo qué se puede quitar de en medio. Si lo que tienes ya te sirve, también te lo digo.',
     boton: 'Reservar la charla gratuita',
     ficha: {
       titulo: 'Para guardar: tu ficha de emergencia',
@@ -143,6 +144,214 @@ const PDFS: Partial<Record<Lng, Pdf>> = {
       charla: 'Si te atascas con algo, lo miramos juntos en la charla gratuita.',
       privacidad: 'Tu correo solo lo usamos para mandarte lo que pediste y contestarte. Si quieres que lo borremos, escribe a info@teselarsoftware.com.',
       charlaEnlace: 'Reservar',
+    },
+    pie: 'teselarsoftware.com',
+  },
+  ca: {
+    titulo: 'Quan alguna cosa falla',
+    antetitulo: 'Guia per al teu negoci',
+    subtitulo: 'Com arreglar cada «no» de la teva comprovació',
+    comprobado: 'Passos comprovats a l’ajuda oficial de cada servei · desembre de 2026',
+    hola: 'Hola:',
+    carta: [
+      'En aquesta guia tens els passos per arreglar cada «no» de la teva comprovació, trets de l’ajuda oficial de cada servei. Els menús canvien de tant en tant: si algun ja no es diu igual, busca’l a l’ajuda d’aquell servei.',
+      'Cada apartat es llegeix per separat. Comença pels teus «no» i guarda la resta per quan canviï alguna cosa: un empleat nou, una altra web, un altre mòbil.',
+      'Al final hi ha una fitxa per apuntar on és cada cosa. És opcional, però el dia que alguna cosa falli t’estalvia haver de buscar.',
+      'Soc el Rubén, de Teselar Software: ajudo negocis de la zona a treure’s feina repetitiva, com cites, avisos, fitxatges, papers o el que es porti en llibretes i WhatsApp solts.',
+      'Si t’encalles en algun pas, respon al correu amb què t’ha arribat aquesta guia.',
+    ],
+    saludo: 'Una salutació,',
+    nombre: 'Rubén Reyes',
+    cargo: 'Teselar Software · Lloret de Mar',
+    indiceTitulo: 'En aquesta guia',
+    indiceFicha: 'Per guardar: la teva fitxa d’emergència',
+    hecho: 'Fet el',
+    apartados: [
+      {
+        titulo: 'La còpia de seguretat',
+        porque: 'Moltes còpies es fan soles i ningú no les obre mai. Una còpia que no has recuperat pot estar buida, a mig fer o ser d’una altra carpeta, i això es descobreix el dia que fa falta.',
+        parrafos: [
+          'Si no en tens, tria’n una (Google Drive, OneDrive o iCloud) i desa-hi les coses del negoci. Si el que és important és dins d’un programa (de gestió, de factures o de cites), pregunta a qui te’l ven si fa còpia, on la guarda i com es recupera.',
+          'Si guardes dades de salut, per exemple de pacients, abans de pujar-les a un núvol pregunta-ho a qui et porti la protecció de dades: la llei els dona una protecció especial. Si no tens ningú que t’ho porti, mentre ho aclareixes guarda la còpia en un disc teu, no en un núvol.',
+          'Per provar-la, busca-hi un arxiu de fa un mes i obre’l. I si esborres alguna cosa sense voler, així es recupera:',
+        ],
+        lista: [
+          { app: 'Google Drive', ruta: ['drive.google.com', 'Paperera', 'botó dret sobre el fitxer', 'Restaura'], nota: 'Es guarda 30 dies.' },
+          { app: 'OneDrive', ruta: ['onedrive.com', 'Papelera de reciclaje', 'marca l’arxiu', 'Restaurar'], nota: 'Es guarda 30 dies als comptes personals i 93 als de feina.' },
+          { app: 'iCloud', ruta: ['icloud.com/iclouddrive', 'Eliminat recentment', 'Recuperar'], nota: 'Es guarda 30 dies.' },
+        ],
+        despues: ['Compte: si s’esborra alguna cosa de Drive, OneDrive o iCloud, només es queda a la paperera el temps que posa a dalt. Per això, el que sigui important guarda-ho també en un altre lloc, com un disc o un altre compte.'],
+      },
+      {
+        titulo: 'L’avís si la web cau',
+        porque: 'Si ningú no vigila la teva web, el més normal és que el primer a veure-la caiguda sigui un client.',
+        parrafos: ['Pregunta a qui et porta la web:'],
+        pregunta: '«Si cau, a qui li arriba l’avís i què fas?»',
+        despues: ['Si no te la porta ningú, hi ha vigilants gratuïts com UptimeRobot: amb el pla gratuït comprova la web cada 5 minuts i avisa per correu. Està en anglès; hi crees un vigilant amb l’adreça de la teva web.'],
+      },
+      {
+        titulo: 'Els accessos de qui ja no hi és',
+        porque: 'Un empleat, o qui et va fer la web o et portava les xarxes: si ningú no canvia les contrasenyes, hi continua podent entrar.',
+        parrafos: ['Fes la llista d’on entrava: correu, Instagram, la web, el banc, el teu programa de factures. Canvia primer la contrasenya del correu. Després tanca-li les sessions:'],
+        lista: [
+          { app: 'Google', enlace: [{ url: 'https://myaccount.google.com/device-activity', texto: 'Obrir Els teus dispositius' }], ruta: ['Compte de Google', 'Seguretat i inici de sessió', 'Els teus dispositius', 'Gestiona tots els dispositius', 'tria el dispositiu', 'Tanca la sessió'] },
+          { app: 'Instagram', ruta: ['Configuración', 'Centro de cuentas', 'Contraseña y seguridad', 'Dónde has iniciado sesión', 'el teu compte', 'Selecciona los dispositivos para cerrar sesión', 'Cerrar sesión'] },
+          { app: 'Microsoft', enlace: [{ url: 'https://account.microsoft.com/security', texto: 'Obrir la seguretat del teu compte' }], ruta: ['account.microsoft.com/security', 'Cerrar sesión en todas partes'], nota: 'Pot trigar fins a 24 hores.' },
+        ],
+        despues: ['Si entrava amb el seu propi usuari a la web o al teu programa, esborra’l. Si el domini o la web són a nom d’una altra persona, demana-li que els passi al teu.'],
+      },
+      {
+        titulo: 'El correu, si perds el mòbil',
+        porque: 'Amb el correu es recuperen gairebé tots els altres comptes. Si el telèfon o el correu de recuperació ja no són teus, perdre el mòbil et pot deixar fora.',
+        parrafos: ['Mira que el telèfon i el correu de recuperació siguin teus i estiguin al dia:'],
+        lista: [
+          { app: 'Google', enlace: [{ url: 'https://myaccount.google.com/signinoptions/rescuephone', texto: 'Telèfon de recuperació' }, { url: 'https://myaccount.google.com/recovery/email', texto: 'Correu de recuperació' }], ruta: ['Seguretat i inici de sessió', 'Com inicies la sessió a Google', 'Telèfon de recuperació i Adreça electrònica de recuperació', 'Edita'], nota: 'Els canvis poden trigar fins a 7 dies.' },
+          { app: 'Microsoft', enlace: [{ url: 'https://account.microsoft.com/security', texto: 'Obrir la seguretat del teu compte' }], ruta: ['account.microsoft.com/security', 'Administrar cómo inicio sesión', 'Agregar una nueva forma de iniciar sesión o comprobación'] },
+        ],
+      },
+      {
+        titulo: 'La còpia de WhatsApp',
+        porque: 'Les converses amb els teus clients i els grups amb el teu equip són al mòbil. Si no hi ha còpia automàtica, un mòbil perdut se les emporta.',
+        parrafos: ['Val igual per a WhatsApp i WhatsApp Business. Si no has activat mai la còpia, comença pel primer pas; després, tria cada quant es fa segons el teu mòbil:'],
+        lista: [
+          { app: 'Primer', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copia de seguridad en la nube', 'Activar copias de seguridad'], nota: 'Igual a Android i a iPhone.' },
+          { app: 'Després, a Android', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copias de seguridad automáticas', 'Diario'] },
+          { app: 'Després, a iPhone', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copia automática', 'la freqüència que vulguis'], nota: 'Per fer-ne una ara, Realizar copia ahora.' },
+        ],
+        despues: ['La còpia guarda els teus xats, també els de grup, amb les fotos i els arxius. Els vídeos, només si actives «Incluir videos en los chats». A la mateixa pantalla es veu la data de l’última còpia.', 'Si parles amb pacients per WhatsApp, el que diu l’apartat 1 de les dades de salut val també per a aquesta còpia.'],
+      },
+    ],
+    cierreTitulo: 'I el que et treu temps cada setmana?',
+    cierre: 'Avisos i tècnics que es creuen, hores que no arriben a la factura, pressupostos a mà, cites i recordatoris per WhatsApp, contactes que entren per diversos llocs… En una xerrada gratuïta de 30 minuts per videotrucada ho mirem i et dic què es pot treure del mig. Si el que tens ja et serveix, també t’ho dic.',
+    boton: 'Reservar la xerrada gratuïta',
+    ficha: {
+      titulo: 'Per guardar: la teva fitxa d’emergència',
+      entrada: 'Uns minuts ara t’estalvien haver de buscar el dia que faci falta. Es pot omplir aquí mateix o imprimir.',
+      aviso: 'No hi apuntis contrasenyes.',
+      bloques: [
+        { titulo: 'La còpia de seguretat', campos: [{ id: 'copia_donde', etiqueta: 'On és (servei i compte)' }, { id: 'copia_probada', etiqueta: 'L’última vegada que la vaig provar' }, { id: 'copia_programa', etiqueta: 'La còpia del meu programa (qui la fa i on)' }] },
+        { titulo: 'L’avís si la web cau', campos: [{ id: 'aviso_quien', etiqueta: 'L’avís li arriba a' }, { id: 'web_quien', etiqueta: 'Qui porta la web (nom i telèfon)' }] },
+        {
+          titulo: 'Qui té accés a…',
+          campos: [
+            { id: 'acceso_correo', etiqueta: 'El correu' },
+            { id: 'acceso_redes', etiqueta: 'Instagram i les xarxes' },
+            { id: 'acceso_web', etiqueta: 'La web i el domini' },
+            { id: 'acceso_banco', etiqueta: 'El banc' },
+            { id: 'acceso_facturas', etiqueta: 'El programa de factures' },
+          ],
+        },
+        { titulo: 'El correu, si perds el mòbil', campos: [{ id: 'rec_telefono', etiqueta: 'Telèfon de recuperació' }, { id: 'rec_correo', etiqueta: 'Correu de recuperació' }] },
+        { titulo: 'La còpia de WhatsApp', campos: [{ id: 'whatsapp_copia', etiqueta: 'Data de l’última còpia' }] },
+      ],
+      actualizada: 'Fitxa actualitzada el',
+      charla: 'Si t’encalles amb alguna cosa, ho mirem junts a la xerrada gratuïta.',
+      charlaEnlace: 'Reservar',
+      privacidad: 'El teu correu només el fem servir per enviar-te el que vas demanar i respondre’t. Si vols que l’esborrem, escriu a info@teselarsoftware.com.',
+    },
+    pie: 'teselarsoftware.com',
+  },
+  en: {
+    titulo: 'When something breaks',
+    antetitulo: 'A guide for your business',
+    subtitulo: 'How to fix each “no” from your check',
+    comprobado: 'Steps checked against each service’s official help · December 2026',
+    hola: 'Hi,',
+    carta: [
+      'This guide has the steps to fix each “no” from your check, taken from each service’s official help. Menus change now and then: if one has a different name, look it up in that service’s help.',
+      'Each section stands on its own. Start with your “no” answers and keep the rest for when something changes: a new employee, a new website, a new phone.',
+      'At the end there’s a sheet to note down where everything is. It’s optional, but the day something breaks it saves you hunting around.',
+      'I’m Rubén, from Teselar Software: I help local businesses get rid of repetitive work, like appointments, call-outs, timesheets, paperwork or whatever lives in notebooks and loose WhatsApp chats.',
+      'If you get stuck on any step, just reply to the email this guide came with.',
+    ],
+    saludo: 'Best regards,',
+    nombre: 'Rubén Reyes',
+    cargo: 'Teselar Software · Lloret de Mar',
+    indiceTitulo: 'In this guide',
+    indiceFicha: 'To keep: your emergency sheet',
+    hecho: 'Done on',
+    apartados: [
+      {
+        titulo: 'Your backup',
+        porque: 'Many backups run on their own and nobody ever opens them. A backup you’ve never restored could be empty, half done or of the wrong folder, and you find out the day you need it.',
+        parrafos: [
+          'If you don’t have one, pick one (Google Drive, OneDrive or iCloud) and keep your business files there. If what matters is inside a program (for management, invoicing or bookings), ask whoever sells it to you whether it makes backups, where it keeps them and how you restore one.',
+          'If you keep health data, for example about patients, ask whoever handles your data protection before uploading it to a cloud: the law gives it special protection. If nobody handles it for you, keep the backup on a drive of your own, not in a cloud, until you’ve sorted it out.',
+          'To test it, find a file from a month ago in it and open it. And if you delete something by mistake, this is how you get it back:',
+        ],
+        lista: [
+          { app: 'Google Drive', ruta: ['drive.google.com', 'Trash', 'right-click the file', 'Restore'], nota: 'Kept for 30 days.' },
+          { app: 'OneDrive', ruta: ['onedrive.com', 'Recycle bin', 'select the file', 'Restore'], nota: 'Kept for 30 days on personal accounts and 93 on work or school accounts.' },
+          { app: 'iCloud', ruta: ['icloud.com/iclouddrive', 'Recently Deleted', 'Recover'], nota: 'Kept for 30 days.' },
+        ],
+        despues: ['Note: if something is deleted from Drive, OneDrive or iCloud, it only stays in the trash for the time shown above. So keep anything important somewhere else too, like a hard drive or another account.'],
+      },
+      {
+        titulo: 'The alert if your website goes down',
+        porque: 'If nobody watches your website, the first to see it down is usually a customer.',
+        parrafos: ['Ask whoever runs your website:'],
+        pregunta: '“If it goes down, who gets the alert and what do you do?”',
+        despues: ['If nobody runs it, there are free monitors like UptimeRobot: on its free plan it checks your website every 5 minutes and sends an email alert. You create a monitor with your website’s address.'],
+      },
+      {
+        titulo: 'Access for people who have left',
+        porque: 'An employee, or whoever built your website or ran your social media: if nobody changes the passwords, they can still get in.',
+        parrafos: ['List everywhere they could get in: email, Instagram, the website, the bank, your invoicing software. Change the email password first. Then sign them out:'],
+        lista: [
+          { app: 'Google', enlace: [{ url: 'https://myaccount.google.com/device-activity', texto: 'Open Your devices' }], ruta: ['Google Account', 'Security &amp; sign-in', 'Your devices', 'Manage all devices', 'choose the device', 'Sign out'] },
+          { app: 'Instagram', ruta: ['Settings', 'Accounts Center', 'Password and security', 'Where you’re logged in', 'your account', 'Select devices to log out', 'Log out'] },
+          { app: 'Microsoft', enlace: [{ url: 'https://account.microsoft.com/security', texto: 'Open your account security' }], ruta: ['account.microsoft.com/security', 'Sign out everywhere'], nota: 'It can take up to 24 hours.' },
+        ],
+        despues: ['If they used their own user on your website or software, delete it. If the domain or the website are in someone else’s name, ask them to transfer them to yours.'],
+      },
+      {
+        titulo: 'Your email, if you lose your phone',
+        porque: 'Your email can recover almost all your other accounts. If the recovery phone or email are no longer yours, losing your phone can lock you out.',
+        parrafos: ['Check that your recovery phone and email are yours and up to date:'],
+        lista: [
+          { app: 'Google', enlace: [{ url: 'https://myaccount.google.com/signinoptions/rescuephone', texto: 'Recovery phone' }, { url: 'https://myaccount.google.com/recovery/email', texto: 'Recovery email' }], ruta: ['Security &amp; sign-in', 'How you sign in to Google', 'Recovery phone and Recovery email', 'Edit'], nota: 'Changes to the phone can take up to 7 days.' },
+          { app: 'Microsoft', enlace: [{ url: 'https://account.microsoft.com/security', texto: 'Open your account security' }], ruta: ['account.microsoft.com/security', 'Manage how I sign in', 'Add a new way to sign in or verify'] },
+        ],
+      },
+      {
+        titulo: 'Your WhatsApp backup',
+        porque: 'Your conversations with customers and your team groups live on your phone. Without automatic backups, a lost phone takes them with it.',
+        parrafos: ['It works the same for WhatsApp and WhatsApp Business. If you’ve never turned backups on, start with the first step; then choose how often it runs, depending on your phone:'],
+        lista: [
+          { app: 'First', ruta: ['Settings', 'Chats', 'Chat backup', 'Cloud backup', 'Turn on backups'], nota: 'Same on Android and iPhone.' },
+          { app: 'Then, on Android', ruta: ['Settings', 'Chats', 'Chat backup', 'Automatic backups', 'Daily'] },
+          { app: 'Then, on iPhone', ruta: ['Settings', 'Chats', 'Chat backup', 'Auto backup', 'the frequency you want'], nota: 'To make one now, Back up now.' },
+        ],
+        despues: ['The backup keeps your chats, group chats included, with their photos and files. Videos only if you turn on “Include videos in chats”. The date of the last backup is on the same screen.', 'If you talk to patients on WhatsApp, what section 1 says about health data applies to this backup too.'],
+      },
+    ],
+    cierreTitulo: 'And what eats up your time every week?',
+    cierre: 'Call-outs and technicians getting crossed, hours that never make it onto the invoice, quotes done by hand, appointments and reminders over WhatsApp, enquiries coming in from all over… In a free 30-minute video call we look at it together and I’ll tell you what can be taken off your plate. If what you have already works, I’ll tell you that too.',
+    boton: 'Book a free intro call',
+    ficha: {
+      titulo: 'To keep: your emergency sheet',
+      entrada: 'A few minutes now save you hunting around the day you need it. You can fill it in right here or print it.',
+      aviso: 'Don’t write passwords on this sheet.',
+      bloques: [
+        { titulo: 'Your backup', campos: [{ id: 'copia_donde', etiqueta: 'Where it is (service and account)' }, { id: 'copia_probada', etiqueta: 'Last time I tested it' }, { id: 'copia_programa', etiqueta: 'My program’s backup (who makes it and where)' }] },
+        { titulo: 'The alert if your website goes down', campos: [{ id: 'aviso_quien', etiqueta: 'The alert goes to' }, { id: 'web_quien', etiqueta: 'Who runs the website (name and phone)' }] },
+        {
+          titulo: 'Who has access to…',
+          campos: [
+            { id: 'acceso_correo', etiqueta: 'Email' },
+            { id: 'acceso_redes', etiqueta: 'Instagram and social media' },
+            { id: 'acceso_web', etiqueta: 'The website and domain' },
+            { id: 'acceso_banco', etiqueta: 'The bank' },
+            { id: 'acceso_facturas', etiqueta: 'The invoicing software' },
+          ],
+        },
+        { titulo: 'Your email, if you lose your phone', campos: [{ id: 'rec_telefono', etiqueta: 'Recovery phone' }, { id: 'rec_correo', etiqueta: 'Recovery email' }] },
+        { titulo: 'Your WhatsApp backup', campos: [{ id: 'whatsapp_copia', etiqueta: 'Date of the last backup' }] },
+      ],
+      actualizada: 'Sheet updated on',
+      charla: 'If you get stuck on anything, we can go through it together on the free call.',
+      charlaEnlace: 'Book',
+      privacidad: 'We only use your email to send you what you asked for and to reply to you. If you’d like us to delete it, write to info@teselarsoftware.com.',
     },
     pie: 'teselarsoftware.com',
   },
@@ -205,7 +414,7 @@ function htmlGuia(lng: Lng, p: Pdf, soloPortada: boolean): string {
   @page { size: A4; margin: ${soloPortada ? '0' : '15mm 18mm 17mm'}; }
   .blanca { break-after: page; height: 10mm; }
   .portada { width: 210mm; height: 297mm; background: radial-gradient(120% 90% at 85% 100%, #0a4a6b 0%, #083C58 45%, #052638 100%); color: #fff; position: relative; overflow: hidden; break-after: page; }
-  .portada .mosaico { position: absolute; width: 150mm; height: 150mm; right: -14mm; bottom: 26mm; }
+  .portada .mosaico { position: absolute; width: 118mm; height: 118mm; right: -6mm; bottom: 12mm; }
   .portada .marca { position: absolute; top: 22mm; left: 22mm; display: flex; align-items: center; gap: 3.5mm; font-weight: 700; font-size: 11pt; letter-spacing: 0.01em; }
   .portada .marca svg { width: 11mm; height: 11mm; }
   .portada .texto { position: absolute; left: 22mm; right: 22mm; top: 92mm; }
@@ -281,7 +490,7 @@ function htmlGuia(lng: Lng, p: Pdf, soloPortada: boolean): string {
   <div class="carta">
     <img src="data:image/jpeg;base64,${FOTO}" alt="">
     <div>
-      <div class="hola">Hola:</div>
+      <div class="hola">${p.hola}</div>
       ${p.carta.map((t) => `<p>${t}</p>`).join('')}
       <p class="saludo">${p.saludo}</p>
       <p class="nombre">${p.nombre}</p>
