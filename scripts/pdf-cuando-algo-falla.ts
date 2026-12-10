@@ -1,277 +1,402 @@
-// Genera los tres PDF de «Cuando algo falla» («Cómo arreglar cada "no"») en public/pdfs/, con una sola plantilla y los
-// textos de cada idioma (R4, Rubén, 2/12/2026). Textos: docs/recursos/cuando-algo-falla.{es,ca,en}.md, con los pasos
-// comprobados en la ayuda oficial de cada servicio el 2/12/2026. Claro para poder imprimirlo; colores de marca de las
-// propuestas (Brand_Identity, 2/12): números en #0b5c4f, azul de marca #083C58 para destacar, cian solo de adorno.
+// Genera los PDF de «Cuando algo falla» en public/pdfs/: una guía con portada, carta de Rubén, los cinco apartados y
+// una ficha de emergencia rellenable al final (decisiones de Rubén del 10/12/2026, doc 06 de la bóveda, «PDF rehecho
+// como guía»). Es el primer contacto que recibe un lead: tiene que verse serio y profesional, y leerse como una guía,
+// no como un cuaderno (la ficha y las casillas son para quien quiera).
+//
+// Tres piezas que se unen con pdf-lib:
+//   1. Portada y cuerpo, en un solo render: la portada a sangre (@page :first sin márgenes) y el cuerpo con pie y número.
+//   2. La ficha, en un render aparte de una página sin márgenes, para conocer en milímetros dónde va cada campo.
+//   3. Los campos de la ficha (AcroForm), encima de las cajas dibujadas en el HTML: se rellenan en pantalla o a mano.
+//
+// Pasos comprobados en la ayuda oficial de cada servicio el 2/12/2026 (docs/recursos/cuando-algo-falla.{es,ca,en}.md).
+// Colores de las propuestas (Brand_Identity, 2/12): números en #0b5c4f, azul de marca #083C58, cian solo de adorno.
 // En el texto y en los metadatos no hay rastro de con qué se hizo (CLAUDE.md de TESELAR).
 //
-//   bun scripts/pdf-cuando-algo-falla.ts            # los tres
-//   bun scripts/pdf-cuando-algo-falla.ts es         # uno
+//   bun scripts/pdf-cuando-algo-falla.ts                 # los idiomas que haya, a public/pdfs/
+//   SALIDA=/tmp/x bun scripts/pdf-cuando-algo-falla.ts es   # uno, a otra carpeta (para revisar sin tocar la web)
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer');
-const { PDFDocument } = require('pdf-lib');
+const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
 
 type Lng = 'es' | 'ca' | 'en';
-interface Apartado { titulo: string; parrafos: string[]; pasos?: string[]; despues?: string[] }
-interface Pdf { titulo: string; subtitulo: string; entrada: string; apartados: Apartado[]; cierre: string; boton: string; firma: string; pie: string }
+// enlace: solo direcciones documentadas en la ayuda oficial del servicio (comprobadas el 10/12/2026); la ruta va debajo, en
+// pequeño, para quien lo imprime o por si la dirección cambia (decisión 4 de Rubén, 10/12).
+interface Paso { app: string; antes?: string; enlace?: { url: string; texto: string }[]; ruta: string[]; nota?: string }
+interface Apartado { titulo: string; porque: string; parrafos: string[]; pregunta?: string; lista?: Paso[]; despues?: string[] }
+interface Campo { id: string; etiqueta: string }
+interface Pdf {
+  titulo: string; antetitulo: string; subtitulo: string; comprobado: string;
+  carta: string[]; saludo: string; nombre: string; cargo: string;
+  indiceTitulo: string; indiceFicha: string; hecho: string;
+  apartados: Apartado[];
+  cierre: string; boton: string;
+  ficha: { titulo: string; entrada: string; aviso: string; bloques: { titulo: string; campos: Campo[] }[]; actualizada: string; charla: string; charlaEnlace: string; privacidad: string };
+  pie: string;
+}
 
 const RESERVA = 'https://reservas.teselarsoftware.com/teselarsoftware?o=web&d=PDF%20Cuando%20algo%20falla';
-const FECHA = { es: '2 de diciembre de 2026', ca: '2 de desembre de 2026', en: '2 December 2026' };
+const RAIZ = join(import.meta.dir, '..');
 
-const PDFS: Record<Lng, Pdf> = {
+const PDFS: Partial<Record<Lng, Pdf>> = {
   es: {
     titulo: 'Cuando algo falla',
-    subtitulo: 'Cómo arreglar cada «no»',
-    entrada: `Un apartado por pregunta. Los pasos son los de la ayuda oficial de cada servicio, comprobados el ${FECHA.es}. Si un menú ha cambiado de nombre, busca el mismo en su ayuda.`,
+    antetitulo: 'Guía para tu negocio',
+    subtitulo: 'Cómo arreglar cada «no» de tu comprobación',
+    comprobado: 'Pasos comprobados en la ayuda oficial de cada servicio · diciembre de 2026',
+    carta: [
+      'En esta guía tienes los pasos para arreglar cada «no» de tu comprobación, sacados de la ayuda oficial de cada servicio. Los menús cambian de vez en cuando: si alguno ya no se llama igual, búscalo en la ayuda de ese servicio.',
+      'Cada apartado se lee por separado. Empieza por tus «no» y guarda el resto para cuando cambie algo: un empleado nuevo, otra web, otro móvil.',
+      'Al final hay una ficha para apuntar dónde está cada cosa. Es opcional, pero el día que algo falle te ahorra tener que buscar.',
+      'Soy Rubén, de Teselar Software: ayudo a negocios de la zona a quitarse trabajo repetitivo, como citas, avisos, fichajes, papeles o lo que se lleve en libretas y WhatsApp sueltos.',
+      'Si te atascas en algún paso, contesta al correo con el que te llegó esta guía.',
+    ],
+    saludo: 'Un saludo,',
+    nombre: 'Rubén Reyes',
+    cargo: 'Teselar Software · Lloret de Mar',
+    indiceTitulo: 'En esta guía',
+    indiceFicha: 'Para guardar: tu ficha de emergencia',
+    hecho: 'Hecho el',
     apartados: [
       {
-        titulo: 'La copia',
-        parrafos: ['Si no tienes, elige una (Google Drive, OneDrive o iCloud) y guarda ahí lo del negocio. Para probarla, borra un archivo que no te importe y recupéralo:'],
-        pasos: [
-          '<b>Google Drive:</b> drive.google.com → Papelera → botón derecho sobre el archivo → Restaurar. Se guarda 30 días.',
-          '<b>OneDrive:</b> onedrive.com → Papelera de reciclaje → marca el archivo → Restaurar. Se guarda 30 días en las cuentas personales y 93 en las de trabajo.',
-          '<b>iCloud:</b> icloud.com/iclouddrive → Eliminado recientemente → Recuperar. Se guarda 30 días.',
-        ],
-        despues: ['La papelera no es una copia: pasados 30 días, lo borrado no vuelve. Lo importante, guárdalo también en otro sitio, como un disco o otra cuenta.'],
-      },
-      {
-        titulo: 'El aviso',
+        titulo: 'La copia de seguridad',
+        porque: 'Muchas copias se hacen solas y nadie las abre nunca. Una copia que no has recuperado puede estar vacía, a medias o ser de otra carpeta, y eso se descubre el día que hace falta.',
         parrafos: [
-          'Pregúntale a quien te lleva la web: «Si se cae, ¿a quién le llega el aviso y qué haces?».',
-          'Si no la lleva nadie, hay vigilantes gratuitos como UptimeRobot: en su plan gratuito comprueba la web cada 5 minutos y avisa por correo. Está en inglés; creas un vigilante con la dirección de tu web.',
+          'Si no tienes, elige una (Google Drive, OneDrive o iCloud) y guarda ahí lo del negocio. Si guardas datos de salud, por ejemplo de pacientes, pregunta antes de subirlos a una nube a quien te lleve la protección de datos: la ley les da una protección especial.',
+          'Para probarla, busca en ella un archivo de hace un mes y ábrelo. Y si borras algo sin querer, así se recupera:',
         ],
+        lista: [
+          { app: 'Google Drive', ruta: ['drive.google.com', 'Papelera', 'botón derecho sobre el archivo', 'Restaurar'], nota: 'Se guarda 30 días.' },
+          { app: 'OneDrive', ruta: ['onedrive.com', 'Papelera de reciclaje', 'marca el archivo', 'Restaurar'], nota: 'Se guarda 30 días en las cuentas personales y 93 en las de trabajo.' },
+          { app: 'iCloud', ruta: ['icloud.com/iclouddrive', 'Eliminado recientemente', 'Recuperar'], nota: 'Se guarda 30 días.' },
+        ],
+        despues: ['Ojo: si se borra algo de Drive, OneDrive o iCloud, solo se queda en la papelera el tiempo que pone arriba. Por eso, lo importante guárdalo también en otro sitio, como un disco o otra cuenta.'],
       },
       {
-        titulo: 'Los accesos',
+        titulo: 'El aviso si la web se cae',
+        porque: 'Si nadie vigila tu web, lo normal es que el primero en verla caída sea un cliente.',
+        parrafos: ['Pregúntale a quien te lleva la web:'],
+        pregunta: '«Si se cae, ¿a quién le llega el aviso y qué haces?»',
+        despues: ['Si no la lleva nadie, hay vigilantes gratuitos como UptimeRobot: en su plan gratuito comprueba la web cada 5 minutos y avisa por correo. Está en inglés; creas un vigilante con la dirección de tu web.'],
+      },
+      {
+        titulo: 'Los accesos de quien ya no está',
+        porque: 'Un empleado, o quien te hizo la web o te llevaba las redes: si nadie cambia las contraseñas, sigue pudiendo entrar.',
         parrafos: ['Haz la lista de dónde entraba: correo, Instagram, la web, el banco, tu programa de facturas. Cambia primero la contraseña del correo. Después cierra sus sesiones:'],
-        pasos: [
-          '<b>Google:</b> Cuenta de Google → Seguridad e inicio de sesión → Tus dispositivos → Gestionar todos los dispositivos → elige el dispositivo → Cerrar sesión.',
-          '<b>Instagram:</b> Configuración → Centro de cuentas → Contraseña y seguridad → Dónde has iniciado sesión → tu cuenta → Selecciona los dispositivos para cerrar sesión → Cerrar sesión.',
-          '<b>Microsoft:</b> en el panel de seguridad de tu cuenta, Cerrar sesión en todas partes. Puede tardar hasta 24 horas.',
+        lista: [
+          { app: 'Google', enlace: [{ url: 'https://myaccount.google.com/device-activity', texto: 'Abrir Tus dispositivos' }], ruta: ['Cuenta de Google', 'Seguridad e inicio de sesión', 'Tus dispositivos', 'Gestionar todos los dispositivos', 'elige el dispositivo', 'Cerrar sesión'] },
+          { app: 'Instagram', ruta: ['Configuración', 'Centro de cuentas', 'Contraseña y seguridad', 'Dónde has iniciado sesión', 'tu cuenta', 'Selecciona los dispositivos para cerrar sesión', 'Cerrar sesión'] },
+          { app: 'Microsoft', enlace: [{ url: 'https://account.microsoft.com/security', texto: 'Abrir la seguridad de tu cuenta' }], ruta: ['account.microsoft.com/security', 'Cerrar sesión en todas partes'], nota: 'Puede tardar hasta 24 horas.' },
         ],
         despues: ['Si entraba con su propio usuario en la web o en tu programa, bórralo. Si el dominio o la web están a nombre de otra persona, pídele que los pase al tuyo.'],
       },
       {
         titulo: 'El correo, si pierdes el móvil',
-        parrafos: [],
-        pasos: [
-          '<b>Google:</b> Seguridad e inicio de sesión → Cómo inicias sesión en Google → Teléfono de recuperación y Correo de recuperación → Editar. Los cambios pueden tardar hasta 7 días.',
-          '<b>Microsoft:</b> account.microsoft.com/security → Administrar cómo inicio sesión → Agregar una nueva forma de iniciar sesión o comprobación.',
+        porque: 'Con el correo se recuperan casi todas las demás cuentas. Si el teléfono o el correo de recuperación ya no son tuyos, perder el móvil te puede dejar fuera.',
+        parrafos: ['Mira que el teléfono y el correo de recuperación sean tuyos y estén al día:'],
+        lista: [
+          { app: 'Google', enlace: [{ url: 'https://myaccount.google.com/signinoptions/rescuephone', texto: 'Teléfono de recuperación' }, { url: 'https://myaccount.google.com/recovery/email', texto: 'Correo de recuperación' }], ruta: ['Seguridad e inicio de sesión', 'Cómo inicias sesión en Google', 'Teléfono de recuperación y Correo de recuperación', 'Editar'], nota: 'Los cambios pueden tardar hasta 7 días.' },
+          { app: 'Microsoft', enlace: [{ url: 'https://account.microsoft.com/security', texto: 'Abrir la seguridad de tu cuenta' }], ruta: ['account.microsoft.com/security', 'Administrar cómo inicio sesión', 'Agregar una nueva forma de iniciar sesión o comprobación'] },
         ],
       },
       {
-        titulo: 'WhatsApp',
-        parrafos: [],
-        pasos: [
-          '<b>Android:</b> Ajustes → Chats → Copia de seguridad → Copias de seguridad automáticas → Diario.',
-          '<b>iPhone:</b> Ajustes → Chats → Copia de seguridad → Copia automática → la frecuencia que quieras. Para hacer una ahora, Realizar copia ahora.',
+        titulo: 'La copia de WhatsApp',
+        porque: 'Las conversaciones con tus clientes y los grupos con tu equipo están en el móvil. Si no hay copia automática, un móvil perdido se las lleva.',
+        parrafos: ['Vale igual para WhatsApp y WhatsApp Business. Si nunca has activado la copia, empieza por el primer paso; después, elige cada cuánto se hace:'],
+        lista: [
+          { app: 'Activarla', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copia de seguridad en la nube', 'Activar copias de seguridad'] },
+          { app: 'Android', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copias de seguridad automáticas', 'Diario'] },
+          { app: 'iPhone', ruta: ['Ajustes', 'Chats', 'Copia de seguridad', 'Copia automática', 'la frecuencia que quieras'], nota: 'Para hacer una ahora, Realizar copia ahora.' },
         ],
-        despues: ['En la misma pantalla se ve la fecha de la última copia. En WhatsApp Business es el mismo camino: Ajustes → Chats → Copia de seguridad.'],
+        despues: ['La copia guarda tus chats, también los de grupo, con sus fotos y archivos. Los vídeos, solo si activas «Incluir vídeos en los chats». En la misma pantalla se ve la fecha de la última copia.'],
       },
     ],
-    cierre: 'Si prefieres no hacerlo solo, lo miramos juntos por videollamada: una charla gratuita de 30 minutos.',
+    cierre: 'Si prefieres no hacerlo solo, lo miramos juntos por videollamada: una charla gratuita de 30 minutos. También podemos mirar lo que te quita tiempo en el día a día: citas, avisos, fichajes o lo que lleves en libretas y WhatsApp sueltos.',
     boton: 'Reservar la charla gratuita',
-    firma: 'Rubén Reyes · Teselar Software · Lloret de Mar',
-    pie: 'teselarsoftware.com',
-  },
-  ca: {
-    titulo: 'Quan alguna cosa falla',
-    subtitulo: 'Com arreglar cada «no»',
-    entrada: `Un apartat per pregunta. Els passos són els de l’ajuda oficial de cada servei, comprovats el ${FECHA.ca}. Si un menú ha canviat de nom, busca’l a la seva ajuda.`,
-    apartados: [
-      {
-        titulo: 'La còpia',
-        parrafos: ['Si no en tens, tria’n una (Google Drive, OneDrive o iCloud) i desa-hi les coses del negoci. Per provar-la, esborra un arxiu que no t’importi i recupera’l:'],
-        pasos: [
-          '<b>Google Drive:</b> drive.google.com → Paperera → botó dret sobre el fitxer → Restaura. Es guarda 30 dies.',
-          '<b>OneDrive:</b> onedrive.com → Papelera de reciclaje → marca l’arxiu → Restaurar. Es guarda 30 dies als comptes personals i 93 als de feina.',
-          '<b>iCloud:</b> icloud.com/iclouddrive → Eliminat recentment → Recuperar. Es guarda 30 dies.',
-        ],
-        despues: ['La paperera no és una còpia: passats 30 dies, el que has esborrat no torna. El que sigui important, guarda-ho també en un altre lloc, com un disc o un altre compte.'],
-      },
-      {
-        titulo: 'L’avís',
-        parrafos: [
-          'Pregunta a qui et porta la web: «Si cau, a qui li arriba l’avís i què fas?».',
-          'Si no te la porta ningú, hi ha vigilants gratuïts com UptimeRobot: amb el pla gratuït comprova la web cada 5 minuts i avisa per correu. Està en anglès; hi crees un vigilant amb l’adreça de la teva web.',
-        ],
-      },
-      {
-        titulo: 'Els accessos',
-        parrafos: ['Fes la llista d’on entrava: correu, Instagram, la web, el banc, el teu programa de factures. Canvia primer la contrasenya del correu. Després tanca-li les sessions:'],
-        pasos: [
-          '<b>Google:</b> Compte de Google → Seguretat i inici de sessió → Els teus dispositius → Gestiona tots els dispositius → tria el dispositiu → Tanca la sessió.',
-          '<b>Instagram:</b> Configuración → Centro de cuentas → Contraseña y seguridad → Dónde has iniciado sesión → el teu compte → Selecciona los dispositivos para cerrar sesión → Cerrar sesión.',
-          '<b>Microsoft:</b> al tauler de seguretat del teu compte, Cerrar sesión en todas partes. Pot trigar fins a 24 hores.',
-        ],
-        despues: ['Si entrava amb el seu propi usuari a la web o al teu programa, esborra’l. Si el domini o la web són a nom d’una altra persona, demana-li que els passi al teu.'],
-      },
-      {
-        titulo: 'El correu, si perds el mòbil',
-        parrafos: [],
-        pasos: [
-          '<b>Google:</b> Seguretat i inici de sessió → Com inicies la sessió a Google → Telèfon de recuperació i Adreça electrònica de recuperació → Edita. Els canvis poden trigar fins a 7 dies.',
-          '<b>Microsoft:</b> account.microsoft.com/security → Administrar cómo inicio sesión → Agregar una nueva forma de iniciar sesión o comprobación.',
-        ],
-      },
-      {
-        titulo: 'WhatsApp',
-        parrafos: [],
-        pasos: [
-          '<b>Android:</b> Ajustes → Chats → Copia de seguridad → Copias de seguridad automáticas → Diario.',
-          '<b>iPhone:</b> Ajustes → Chats → Copia de seguridad → Copia automática → la freqüència que vulguis. Per fer-ne una ara, Realizar copia ahora.',
-        ],
-        despues: ['A la mateixa pantalla es veu la data de l’última còpia. A WhatsApp Business és el mateix camí: Ajustes → Chats → Copia de seguridad.'],
-      },
-    ],
-    cierre: 'Si prefereixes no fer-ho sol, ho mirem junts per videotrucada: una xerrada gratuïta de 30 minuts.',
-    boton: 'Reservar la xerrada gratuïta',
-    firma: 'Rubén Reyes · Teselar Software · Lloret de Mar',
-    pie: 'teselarsoftware.com',
-  },
-  en: {
-    titulo: 'When something breaks',
-    subtitulo: 'How to fix each “no”',
-    entrada: `One section per question. The steps come from each service’s official help, checked on ${FECHA.en}. If a menu has been renamed, look for the same one in its help pages.`,
-    apartados: [
-      {
-        titulo: 'The backup',
-        parrafos: ['If you don’t have one, pick one (Google Drive, OneDrive or iCloud) and keep your business files there. To test it, delete a file you don’t mind losing and get it back:'],
-        pasos: [
-          '<b>Google Drive:</b> drive.google.com → Trash → right-click the file → Restore. Kept for 30 days.',
-          '<b>OneDrive:</b> onedrive.com → Recycle bin → select the file → Restore. Kept for 30 days on personal accounts and 93 on work or school accounts.',
-          '<b>iCloud:</b> icloud.com/iclouddrive → Recently Deleted → Recover. Kept for 30 days.',
-        ],
-        despues: ['The trash isn’t a backup: after 30 days, what you deleted is gone. Keep anything important somewhere else too, like a hard drive or another account.'],
-      },
-      {
-        titulo: 'The alert',
-        parrafos: [
-          'Ask whoever runs your website: “If it goes down, who gets the alert and what do you do?”.',
-          'If nobody runs it, there are free monitors like UptimeRobot: on its free plan it checks your website every 5 minutes and sends an email alert. You create a monitor with your website’s address.',
-        ],
-      },
-      {
-        titulo: 'Access',
-        parrafos: ['List everywhere they could get in: email, Instagram, the website, the bank, your invoicing software. Change the email password first. Then sign them out:'],
-        pasos: [
-          '<b>Google:</b> Google Account → Security &amp; sign-in → Your devices → Manage all devices → choose the device → Sign out.',
-          '<b>Instagram:</b> Settings → Accounts Center → Password and security → Where you’re logged in → your account → Select devices to log out → Log out.',
-          '<b>Microsoft:</b> on your account’s security dashboard, Sign out everywhere. It can take up to 24 hours.',
-        ],
-        despues: ['If they used their own user on your website or software, delete it. If the domain or the website are in someone else’s name, ask them to transfer them to yours.'],
-      },
-      {
-        titulo: 'Your email, if you lose your phone',
-        parrafos: [],
-        pasos: [
-          '<b>Google:</b> Security &amp; sign-in → How you sign in to Google → Recovery phone and Recovery email → Edit. Changes to the phone can take up to 7 days.',
-          '<b>Microsoft:</b> account.microsoft.com/security → Manage how I sign in → Add a new way to sign in or verify.',
-        ],
-      },
-      {
-        titulo: 'WhatsApp',
-        parrafos: [],
-        pasos: [
-          '<b>Android:</b> Settings → Chats → Chat backup → Automatic backups → daily.',
-          '<b>iPhone:</b> Settings → Chats → Chat backup → Auto backup → the frequency you want. To make one now, Back up now.',
-        ],
-        despues: ['The date of the last backup is on the same screen. In WhatsApp Business it’s the same path.'],
-      },
-    ],
-    cierre: 'If you’d rather not do it alone, we can go through it together over video: a free 30-minute intro call.',
-    boton: 'Book a free intro call',
-    firma: 'Rubén Reyes · Teselar Software · Lloret de Mar',
+    ficha: {
+      titulo: 'Para guardar: tu ficha de emergencia',
+      entrada: 'Unos minutos ahora te ahorran buscar el día que haga falta. Se puede rellenar aquí mismo o imprimir.',
+      aviso: 'No apuntes contraseñas en esta ficha.',
+      bloques: [
+        { titulo: 'La copia de seguridad', campos: [{ id: 'copia_donde', etiqueta: 'Dónde está (servicio y cuenta)' }, { id: 'copia_probada', etiqueta: 'La probé por última vez el' }] },
+        { titulo: 'El aviso si la web se cae', campos: [{ id: 'aviso_quien', etiqueta: 'El aviso le llega a' }, { id: 'web_quien', etiqueta: 'Quién lleva la web (nombre y teléfono)' }] },
+        {
+          titulo: 'Quién tiene acceso a…',
+          campos: [
+            { id: 'acceso_correo', etiqueta: 'El correo' },
+            { id: 'acceso_redes', etiqueta: 'Instagram y las redes' },
+            { id: 'acceso_web', etiqueta: 'La web y el dominio' },
+            { id: 'acceso_banco', etiqueta: 'El banco' },
+            { id: 'acceso_facturas', etiqueta: 'El programa de facturas' },
+          ],
+        },
+        { titulo: 'El correo, si pierdes el móvil', campos: [{ id: 'rec_telefono', etiqueta: 'Teléfono de recuperación' }, { id: 'rec_correo', etiqueta: 'Correo de recuperación' }] },
+        { titulo: 'La copia de WhatsApp', campos: [{ id: 'whatsapp_copia', etiqueta: 'Fecha de la última copia' }] },
+      ],
+      actualizada: 'Ficha actualizada el',
+      charla: 'Si te atascas con algo, lo miramos juntos en la charla gratuita.',
+      privacidad: 'Tu correo solo lo usamos para mandarte lo que pediste y contestarte. Si quieres que lo borremos, escribe a info@teselarsoftware.com.',
+      charlaEnlace: 'Reservar',
+    },
     pie: 'teselarsoftware.com',
   },
 };
 
-function html(lng: Lng): string {
-  const p = PDFS[lng];
-  const logo = readFileSync(join(import.meta.dir, '..', 'public', 'logo.jpeg')).toString('base64');
+const B64 = (f: string) => readFileSync(join(RAIZ, f)).toString('base64');
+const ISOTIPO = readFileSync(join(RAIZ, '..', 'marca', 'teselar-isotipo.svg'), 'utf8').replace(/<title>.*?<\/title>/, '').replace(/<!--.*?-->/s, '');
+const FOTO = B64('public/colaboradores/ruben.jpg');
+
+// El mosaico grande de la portada: las teselas del isotipo, apagadas, y la que falta en cian encajando.
+const MOSAICO = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><g fill="#ffffff" opacity="0.07">
+${[25, 49, 73].flatMap((y) => [25, 49, 73].map((x) => (x === 73 && y === 73 ? '' : `<rect x="${x}" y="${y}" width="22" height="22" rx="4"/>`))).join('')}
+</g><rect x="73" y="73" width="22" height="22" rx="4" fill="#00BFA5" opacity="0.9" transform="translate(5 5) rotate(-12 84 84)"/></svg>`;
+
+// Space Grotesk local (fuente variable, 300-700), incrustada: sin red, el render no depende de Google Fonts.
+const FUENTE = readFileSync(join(process.env.HOME!, '.local/share/fonts/teselar/SpaceGrotesk.ttf')).toString('base64');
+const FUENTES = `<style>@font-face { font-family: 'Space Grotesk'; src: url(data:font/ttf;base64,${FUENTE}) format('truetype'); font-weight: 300 700; }</style>`;
+
+const BASE = `
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Space Grotesk', sans-serif; color: #0d1f2a; font-size: 10.5pt; line-height: 1.46; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  p { margin: 0 0 2.2mm; text-wrap: pretty; max-width: 150mm; }
+  .ante { font-size: 8pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #0b5c4f; }
+`;
+
+function ruta(p: Paso): string {
+  // La flecha va pegada al paso que la sigue, para que nunca quede sola al principio de una línea.
+  const FLECHA = '<svg class="flecha" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.8 6.7 5 3.5 8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const trozos = p.ruta.map((t, k) => `<span class="grupo">${k ? FLECHA : ''}<span class="miga">${t}</span></span>`).join('');
+  return `<li class="paso"><span class="casilla"></span><div class="app">${p.app}</div><div>
+    ${p.antes ? `<div class="antes">${p.antes}</div>` : ''}
+    ${p.enlace ? `<div class="enlaces">${p.enlace.map((e) => `<a class="abrir" href="${e.url}">${e.texto}</a>`).join('')}</div>` : ''}
+    <div class="ruta${p.enlace ? ' pequena' : ''}">${trozos}</div>
+    ${p.nota ? `<div class="notapaso">${p.nota}</div>` : ''}
+  </div></li>`;
+}
+
+function htmlGuia(lng: Lng, p: Pdf, soloPortada: boolean): string {
+  const indice = p.apartados
+    .map((a, i) => `<li><span class="in">${i + 1}</span><span>${a.titulo}</span></li>`)
+    .join('') + `<li class="inficha"><span class="in">·</span><span>${p.indiceFicha}</span></li>`;
   const apartados = p.apartados
     .map(
       (a, i) => `
-    <section class="apartado">
-      <div class="num">${i + 1}</div>
-      <div>
-        <h2>${a.titulo}</h2>
+    <section class="apartado${i === 2 || i === 4 ? ' nueva' : ''}">
+      <div class="junto">
+        <div class="cab"><span class="num">${String(i + 1)}</span><h2>${a.titulo}</h2><div class="hecho"><span class="casilla"></span>${p.hecho} <span class="raya"></span></div></div>
+        <p class="porque">${a.porque}</p>
         ${a.parrafos.map((t) => `<p>${t}</p>`).join('')}
-        ${a.pasos ? `<ul>${a.pasos.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''}
-        ${(a.despues ?? []).map((t) => `<p class="nota">${t}</p>`).join('')}
+        ${a.pregunta ? `<p class="pregunta">${a.pregunta}</p>` : ''}
       </div>
+      ${a.lista ? `<ul class="pasos">${a.lista.map(ruta).join('')}</ul>` : ''}
+      ${(a.despues ?? []).map((t) => `<p class="nota">${t}</p>`).join('')}
     </section>`,
     )
     .join('');
-  return `<!doctype html><html lang="${lng}"><head><meta charset="utf-8"><title>${p.titulo} · ${p.subtitulo} · Teselar Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=block" rel="stylesheet">
-<style>
-  @page { size: A4; margin: 16mm 16mm 18mm; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Space Grotesk', sans-serif; color: #0d1f2a; font-size: 10.5pt; line-height: 1.5; }
-  header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6mm; border-bottom: 2px solid #00BFA5; margin-bottom: 7mm; }
-  header img { width: 13mm; height: 13mm; border-radius: 50%; }
-  header .marca { font-weight: 700; color: #083C58; letter-spacing: 0.01em; display: flex; align-items: center; gap: 3mm; font-size: 11pt; }
-  h1 { font-size: 30pt; line-height: 1.02; margin: 0 0 2mm; color: #083C58; letter-spacing: -0.02em; }
-  .sub { font-size: 15pt; font-weight: 500; color: #0b5c4f; margin: 0 0 5mm; }
-  .entrada { font-size: 10.5pt; color: #33495a; max-width: 150mm; margin: 0 0 8mm; }
-  .apartado { display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; padding: 5mm 0; border-top: 1px solid #d9e3ea; break-inside: avoid; }
-  .num { font-size: 24pt; font-weight: 700; line-height: 1; color: #0b5c4f; }
-  h2 { font-size: 13.5pt; margin: 0.5mm 0 2mm; color: #083C58; }
-  p { margin: 0 0 2mm; text-wrap: pretty; }
-  ul { margin: 1mm 0 2.5mm; padding-left: 4.5mm; }
-  li { margin: 0 0 1.6mm; text-wrap: pretty; }
-  li b { color: #083C58; }
+  return `<!doctype html><html lang="${lng}"><head><meta charset="utf-8"><title>${p.titulo}</title>${FUENTES}
+<style>${BASE}
+  @page { size: A4; margin: ${soloPortada ? '0' : '15mm 18mm 17mm'}; }
+  .blanca { break-after: page; height: 10mm; }
+  .portada { width: 210mm; height: 297mm; background: radial-gradient(120% 90% at 85% 100%, #0a4a6b 0%, #083C58 45%, #052638 100%); color: #fff; position: relative; overflow: hidden; break-after: page; }
+  .portada .mosaico { position: absolute; width: 150mm; height: 150mm; right: -14mm; bottom: 26mm; }
+  .portada .marca { position: absolute; top: 22mm; left: 22mm; display: flex; align-items: center; gap: 3.5mm; font-weight: 700; font-size: 11pt; letter-spacing: 0.01em; }
+  .portada .marca svg { width: 11mm; height: 11mm; }
+  .portada .texto { position: absolute; left: 22mm; right: 22mm; top: 92mm; }
+  .portada .ante { color: #00BFA5; font-size: 9pt; letter-spacing: 0.22em; }
+  .portada h1 { font-size: 50pt; line-height: 0.98; letter-spacing: -0.03em; margin: 6mm 0 7mm; font-weight: 700; }
+  .portada .sub { font-size: 17pt; line-height: 1.3; font-weight: 400; color: rgba(255,255,255,0.86); max-width: 120mm; margin: 0; }
+  .portada .comprobado { position: absolute; left: 22mm; bottom: 22mm; font-size: 8.5pt; color: rgba(255,255,255,0.7); max-width: 95mm; line-height: 1.5; }
+  .portada .comprobado b { display: block; color: #fff; font-weight: 600; font-size: 9pt; margin-bottom: 1mm; }
+
+  .carta { display: grid; grid-template-columns: 34mm 1fr; gap: 10mm; padding-top: 6mm; }
+  .carta img { width: 34mm; height: 34mm; border-radius: 50%; object-fit: cover; }
+  .carta .hola { font-size: 15pt; font-weight: 600; color: #083C58; margin-bottom: 4mm; }
+  .carta p { font-size: 11pt; line-height: 1.6; color: #1d3444; }
+  .carta .saludo { margin-top: 5mm; }
+  .carta .nombre { font-size: 14pt; font-weight: 700; color: #083C58; margin: 1mm 0 0; letter-spacing: -0.01em; }
+  .carta .cargo { font-size: 9pt; color: #557080; }
+  .indice { margin-top: 16mm; border-top: 1px solid #d5e0e7; padding-top: 8mm; break-after: page; }
+  .indice h3 { margin: 2mm 0 5mm; font-size: 16pt; color: #083C58; letter-spacing: -0.01em; }
+  .indice ol { list-style: none; margin: 0; padding: 0; }
+  .indice li { display: flex; gap: 6mm; align-items: baseline; padding: 3.2mm 0; border-bottom: 1px solid #e6edf1; font-size: 12pt; color: #0d1f2a; }
+  .indice .in { width: 7mm; font-weight: 700; color: #0b5c4f; font-variant-numeric: tabular-nums; }
+  .indice .inficha span:last-child { color: #33495a; }
+
+  .apartado { padding: 0 0 5mm; margin-bottom: 6mm; border-bottom: 1px solid #d5e0e7; }
+  .apartado.nueva { break-before: page; }
+  .apartado:has(+ .apartado.nueva), .apartado:has(+ .cierre) { border-bottom: 0; }
+  .junto { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  .apartado:last-of-type { border-bottom: 0; }
+  .cab { display: flex; align-items: baseline; gap: 5mm; margin-bottom: 3.5mm; }
+  .num { font-size: 26pt; font-weight: 700; color: #0b5c4f; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 18pt; margin: 0; color: #083C58; letter-spacing: -0.015em; line-height: 1.15; }
+  .porque { font-size: 12pt; line-height: 1.45; font-weight: 500; color: #083C58; margin: 0 0 4mm; max-width: 150mm; }
+  .pregunta { font-size: 13pt; font-weight: 500; color: #083C58; margin: 1mm 0 4mm; }
+  .pasos { list-style: none; margin: 2mm 0 3.5mm; padding: 0; }
+  .paso { display: grid; grid-template-columns: 5.5mm 25mm 1fr; gap: 0 3mm; padding: 2.8mm 0; border-top: 1px solid #dbe5eb; break-inside: avoid; }
+  .paso:last-child { border-bottom: 1px solid #dbe5eb; }
+  .casilla { display: inline-block; width: 4mm; height: 4mm; border: 1.3px solid #7c95a4; border-radius: 1mm; margin-top: 0.6mm; }
+  .app { font-weight: 700; color: #083C58; font-size: 10pt; line-height: 1.35; padding-top: 0.4mm; }
+  .antes { font-size: 9.5pt; color: #33495a; margin-bottom: 1mm; }
+  .ruta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2mm 1.4mm; font-size: 9.2pt; }
+  .miga { background: #eef3f6; color: #0d2a3a; padding: 0.7mm 2.2mm; border-radius: 1.4mm; white-space: nowrap; }
+  .flecha { color: #0b5c4f; width: 2.6mm; height: 2.6mm; flex: none; }
+  .grupo { display: inline-flex; align-items: center; gap: 1.4mm; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-bottom: 1.6mm; }
+  .abrir { background: #083C58; color: #fff; text-decoration: none; font-weight: 600; font-size: 9.2pt; padding: 1mm 3mm; border-radius: 1.6mm; }
+  .ruta.pequena { font-size: 8pt; }
+  .ruta.pequena .miga { background: transparent; padding: 0; color: #557080; }
+  .notapaso { font-size: 9pt; color: #557080; margin-top: 1.4mm; }
   .nota { color: #33495a; }
-  .cierre { margin-top: 6mm; padding: 6mm; background: #083C58; color: #fff; border-radius: 4mm; display: flex; justify-content: space-between; align-items: center; gap: 6mm; break-inside: avoid; }
-  .cierre p { margin: 0; font-size: 11.5pt; font-weight: 500; }
-  .cierre a { flex-shrink: 0; background: #00BFA5; color: #031622; font-weight: 700; text-decoration: none; padding: 3mm 5mm; border-radius: 2.5mm; }
-  .firma { margin-top: 4mm; font-size: 9pt; color: #33495a; }
+  .hecho { display: flex; align-items: center; gap: 2.5mm; margin-left: auto; font-size: 8.5pt; color: #557080; align-self: center; }
+  .hecho .casilla { margin-top: 0; }
+  .hecho .raya { display: inline-block; width: 24mm; border-bottom: 1px solid #9fb3bf; height: 3.5mm; }
+
+  .cierre { margin-top: 6mm; padding: 7mm; background: #083C58; color: #fff; border-radius: 4mm; display: grid; grid-template-columns: 16mm 1fr; align-items: start; gap: 6mm; break-inside: avoid; }
+  .cierre div { display: grid; gap: 4.5mm; justify-items: start; }
+  .cierre img { width: 16mm; height: 16mm; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.5); }
+  .cierre p { margin: 0; font-size: 11.5pt; font-weight: 500; line-height: 1.45; }
+  .cierre a { background: #00BFA5; color: #031622; font-weight: 700; text-decoration: none; padding: 3.2mm 5mm; border-radius: 2.5mm; white-space: nowrap; font-size: 10pt; }
 </style></head><body>
-  <header><span class="marca"><img src="data:image/jpeg;base64,${logo}" alt="">Teselar Software</span><span>${p.pie}</span></header>
-  <h1>${p.titulo}</h1>
-  <p class="sub">${p.subtitulo}</p>
-  <p class="entrada">${p.entrada}</p>
+  ${soloPortada ? `<div class="portada">
+    <div class="mosaico">${MOSAICO}</div>
+    <div class="marca">${ISOTIPO}Teselar Software</div>
+    <div class="texto">
+      <div class="ante">${p.antetitulo}</div>
+      <h1>${p.titulo}</h1>
+      <p class="sub">${p.subtitulo}</p>
+    </div>
+    <div class="comprobado"><b>${p.pie}</b>${p.comprobado}</div>
+  </div>` : `<div class="blanca"></div>
+  <div class="carta">
+    <img src="data:image/jpeg;base64,${FOTO}" alt="">
+    <div>
+      <div class="hola">Hola:</div>
+      ${p.carta.map((t) => `<p>${t}</p>`).join('')}
+      <p class="saludo">${p.saludo}</p>
+      <p class="nombre">${p.nombre}</p>
+      <p class="cargo">${p.cargo}</p>
+    </div>
+  </div>
+  <div class="indice"><h3>${p.indiceTitulo}</h3><ol>${indice}</ol></div>
   ${apartados}
-  <div class="cierre"><p>${p.cierre}</p><a href="${RESERVA}">${p.boton}</a></div>
-  <p class="firma">${p.firma}</p>
+  <div class="cierre"><img src="data:image/jpeg;base64,${FOTO}" alt=""><div><p>${p.cierre}</p><a href="${RESERVA}">${p.boton}</a></div></div>`}
 </body></html>`;
 }
 
-const idiomas = (process.argv[2] ? [process.argv[2]] : ['es', 'ca', 'en']) as Lng[];
+function htmlFicha(lng: Lng, p: Pdf, numero: string): string {
+  const f = p.ficha;
+  const bloques = f.bloques
+    .map(
+      (b) => `<div class="bloque"><h4>${b.titulo}</h4>${b.campos
+        .map((c) => `<div class="campo"><label>${c.etiqueta}</label><div class="caja" data-campo="${c.id}"></div></div>`)
+        .join('')}</div>`,
+    )
+    .join('');
+  return `<!doctype html><html lang="${lng}"><head><meta charset="utf-8">${FUENTES}<style>${BASE}
+  @page { size: A4; margin: 0; }
+  .hoja { width: 210mm; height: 297mm; padding: 16mm 18mm 0; position: relative; }
+  h3 { font-size: 22pt; color: #083C58; margin: 1.5mm 0 2mm; letter-spacing: -0.02em; }
+  .entrada { color: #33495a; margin: 0 0 1mm; }
+  .aviso { font-size: 9pt; font-weight: 600; color: #0b5c4f; margin: 0 0 5mm; }
+  .bloque { border-top: 1px solid #d5e0e7; padding: 3mm 0 1mm; }
+  h4 { margin: 0 0 1.8mm; font-size: 10.5pt; color: #083C58; }
+  .campo { display: grid; grid-template-columns: 62mm 1fr; align-items: center; gap: 4mm; margin-bottom: 1.6mm; }
+  label { font-size: 9.2pt; color: #33495a; }
+  .caja { height: 7.2mm; } /* la caja la dibuja el campo del PDF (borde y fondo), para que no se vea doble */
+  .pie { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #566a76; }
+  .charla { margin-top: 4mm; display: flex; justify-content: space-between; align-items: center; background: #083C58; color: #fff; border-radius: 3mm; padding: 4mm 5mm; font-size: 10pt; font-weight: 500; }
+  .privacidad { font-size: 8pt; color: #566a76; margin-top: 3mm; max-width: none; }
+  .charla a { color: #031622; background: #00BFA5; text-decoration: none; font-weight: 700; padding: 2mm 4mm; border-radius: 2mm; }
+</style></head><body><div class="hoja">
+  <h3>${f.titulo}</h3>
+  <p class="entrada">${f.entrada}</p>
+  <p class="aviso">${f.aviso}</p>
+  ${bloques}
+  <div class="bloque"><div class="campo"><label><b>${f.actualizada}</b></label><div class="caja" data-campo="actualizada"></div></div></div>
+  <div class="charla"><span>${f.charla}</span><a href="${RESERVA}">${f.charlaEnlace}</a></div>
+  <p class="privacidad">${f.privacidad}</p>
+  <div class="pie"><span>Teselar Software · ${p.titulo}</span><span>${numero}</span></div>
+</div></body></html>`;
+}
+
+const idiomas = (process.argv[2] ? [process.argv[2]] : Object.keys(PDFS)) as Lng[];
+const carpeta = process.env.SALIDA ?? join(RAIZ, 'public', 'pdfs');
+mkdirSync(carpeta, { recursive: true });
 const navegador = await puppeteer.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', headless: 'new' });
 try {
   for (const lng of idiomas) {
-    const pagina = await navegador.newPage();
-    await pagina.setContent(html(lng), { waitUntil: 'networkidle0' });
-    await pagina.evaluate(() => document.fonts.ready);
-    const pdf = await pagina.pdf({
-      format: 'A4',
-      printBackground: true,
-      displayHeaderFooter: true,
+    const p = PDFS[lng];
+    if (!p) throw new Error(`No hay textos para «${lng}» todavía`);
+    const pag = await navegador.newPage();
+    // HTML=<carpeta>: deja también el HTML de cada pieza, para pasarle el detector de Impeccable.
+    if (process.env.HTML) for (const [n, h] of [['portada', htmlGuia(lng, p, true)], ['cuerpo', htmlGuia(lng, p, false)], ['ficha', htmlFicha(lng, p, '6')]] as const) writeFileSync(join(process.env.HTML, `${lng}-${n}.html`), h);
+    await pag.setContent(htmlGuia(lng, p, true), { waitUntil: 'load' });
+    await pag.evaluate(() => document.fonts.ready);
+    const portada = await pag.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
+    await pag.setContent(htmlGuia(lng, p, false), { waitUntil: 'load' });
+    await pag.evaluate(() => document.fonts.ready);
+    const guia = await pag.pdf({
+      format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
       headerTemplate: '<span></span>',
-      footerTemplate:
-        '<div style="width:100%;font-family:sans-serif;font-size:7.5pt;color:#6b7f8c;padding:0 16mm;display:flex;justify-content:space-between"><span>Teselar Software</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
-      margin: { top: '16mm', bottom: '18mm', left: '16mm', right: '16mm' },
+      footerTemplate: `<div style="width:100%;font-family:'Space Grotesk',sans-serif;font-size:7.5pt;color:#566a76;padding:0 18mm;display:flex;justify-content:space-between"><span>Teselar Software · ${p.titulo}</span><span class="pageNumber"></span></div>`,
     });
-    const salida = join(import.meta.dir, '..', 'public', 'pdfs', `cuando-algo-falla-${lng}.pdf`);
+    const docGuia = await PDFDocument.load(guia);
+    // La primera hoja del cuerpo está en blanco a propósito, para que la numeración empiece en 2: no se copia.
+    const cuerpo = docGuia.getPageIndices().slice(1);
+    const total = cuerpo.length + 2;
+
+    await pag.setContent(htmlFicha(lng, p, String(total)), { waitUntil: 'load' });
+    await pag.evaluate(() => document.fonts.ready);
+    // Dónde está cada caja, en puntos PDF (1 px CSS = 0,75 pt; el origen del PDF está abajo).
+    const cajas: { id: string; x: number; y: number; w: number; h: number }[] = await pag.evaluate(() =>
+      [...document.querySelectorAll('[data-campo]')].map((e) => {
+        const r = (e as HTMLElement).getBoundingClientRect();
+        return { id: (e as HTMLElement).dataset.campo!, x: r.left, y: r.top, w: r.width, h: r.height };
+      }),
+    );
+    const ficha = await pag.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
+    await pag.close();
+
+    const doc = await PDFDocument.create();
+    const docPortada = await PDFDocument.load(portada);
+    for (const pg of await doc.copyPages(docPortada, [0])) doc.addPage(pg);
+    for (const pg of await doc.copyPages(docGuia, cuerpo)) doc.addPage(pg);
+    const docFicha = await PDFDocument.load(ficha);
+    const [hojaFicha] = await doc.copyPages(docFicha, [0]);
+    doc.addPage(hojaFicha);
+
+    const form = doc.getForm();
+    const fuente = await doc.embedFont(StandardFonts.Helvetica);
+    const altoPt = hojaFicha.getHeight();
+    for (const c of cajas) {
+      const campo = form.createTextField(`ficha.${c.id}`);
+      campo.addToPage(hojaFicha, {
+        // pdf-lib pone borde negro y fondo blanco si no se le dan: el campo lleva los mismos colores que la caja del HTML.
+        x: c.x * 0.75, y: altoPt - (c.y + c.h) * 0.75, width: c.w * 0.75, height: c.h * 0.75,
+        borderWidth: 0.75, borderColor: rgb(0.788, 0.839, 0.871), backgroundColor: rgb(0.969, 0.98, 0.984),
+        textColor: rgb(0.03, 0.235, 0.345), font: fuente,
+      });
+      campo.setFontSize(10);
+    }
+    form.updateFieldAppearances(fuente);
+
     // Metadatos limpios: sin «HeadlessChrome» ni nada que diga cómo se hizo.
-    const doc = await PDFDocument.load(pdf);
-    doc.setTitle(`${PDFS[lng].titulo} · ${PDFS[lng].subtitulo}`);
+    doc.setTitle(`${p.titulo} · ${p.subtitulo}`);
     doc.setAuthor('Teselar Software');
     doc.setCreator('Teselar Software');
     doc.setProducer('Teselar Software');
-    doc.setSubject(PDFS[lng].subtitulo);
+    doc.setSubject(p.subtitulo);
     doc.setLanguage(lng);
     doc.setKeywords([]);
-    mkdirSync(join(import.meta.dir, '..', 'public', 'pdfs'), { recursive: true });
+    const salida = join(carpeta, `cuando-algo-falla-${lng}.pdf`);
     writeFileSync(salida, await doc.save());
-    console.log(salida);
-    await pagina.close();
+    console.log(salida, total, 'páginas');
   }
 } finally {
   await navegador.close();
