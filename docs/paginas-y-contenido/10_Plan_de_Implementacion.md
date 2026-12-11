@@ -1,0 +1,130 @@
+# 10 · Plan de implementación
+
+> Escrito el 2026-12-11. Dice **en qué orden se construye, qué se entrega en cada fase y con qué prueba se da por hecha**.
+> **Sin duraciones:** se mide la fase 1 y con su medida se estima el resto (norma de estimaciones). Al aprobarlo, se guarda en
+> la bóveda y **se construye en otra sesión**.
+
+## Cómo se trabaja cada fase
+
+- **Una fase, una rama y su PR** en `teselar-web`; Rubén mira la vista previa y **fusionar lo aprueba él** (ADR-111, punto 4).
+- **Skills (ADR-111):** Taste para la dirección, Impeccable para la limpieza y Emil para el movimiento; **detector de
+  Impeccable antes y después**, a 1280 y a 390, y Lighthouse móvil (tres pasadas).
+- **Textos:** se escriben pasados por las skills que toquen (`marketing-psychology`, `offers`, `customer-research` para las
+  investigaciones) desde el primer borrador; **se le enseñan a Rubén marcados como de Claude**; pasan por el **ensayo**
+  (doc 32) antes de publicarse; el catalán, por el corrector de Softcatalà.
+- **Cierre:** las cinco puertas del DoD (`dod-5-puertas.md`) más la prueba de la fase **rota sobre una copia** del fichero.
+  En la web no hay `verify_dod` (Rubén lo descartó): las puertas son `npm run lint`, `npm test` (`bun test`) y `npm run build`.
+- **Producción:** `scripts/en-produccion.sh <ruta> "texto único"` con `curl -L`, sin clics.
+- **Tiempo:** hora de inicio y de cierre de cada fase, descontando las esperas de Rubén; `medir-fase.py` al cerrar.
+
+## Fase 0 · Punto de partida
+
+**Entrega:** las medidas de antes, guardadas en `docs/paginas-y-contenido/medidas/AAAA-MM-DD/`.
+
+- Detector de Impeccable (1280 y 390), Lighthouse móvil ×3 y pantallas de alto de la portada.
+- Visitas por ruta y reservas por origen del contador (panel en local).
+- Comprobar que las skills del ADR-111 siguen instaladas en el repo (sin hook de Impeccable, sin telemetría).
+
+**Lo que hace Rubén:** exportar de Search Console el informe de rendimiento (páginas y consultas, desde el 13/11) y dejarlo en
+el Escritorio, o hacerlo guiado.
+
+**Prueba:** los tres ficheros de medida existen y tienen fecha.
+
+## Fase 1 · Lo que convierte a quien ya llega, y las páginas de servicio
+
+**Entrega:** franja de pruebas (W6), bloque de cierre en todas las páginas públicas (W8), barra de contacto del móvil común,
+«Trabajos reales» con cuatro trabajos y el hueco de Argen (W5), schema `Person` (W8b), las **10 páginas de servicio** en tres
+idiomas con su `Service` (W9), la portada acortada con «Ver qué incluye» a cada página, sitemap y `llms.txt` generados.
+
+Tramos, en orden: (1) componentes comunes y bloque de cierre; (2) franja; (3) capturas y «Trabajos reales»; (4) datos de
+servicios y su página; (5) portada acortada; (6) sitemap, `llms.txt` y schema.
+
+**Prueba:** la suite (datos completos por idioma, sin enlaces rotos, sitemap = rutas, `llms.txt` ⊇ sitemap, palabras vetadas);
+schema validado en las 10 de servicio; `en-produccion.sh` en una ruta por idioma; Impeccable y Lighthouse sin empeorar (Acc.,
+BP y SEO a 100; peso de la portada ≤ ~450 KB). **Rota sobre una copia:** un servicio sin su texto en catalán en la copia de
+`servicios.ts` → la prueba de datos falla.
+
+**Lo que hace Rubén:** aprobar los textos marcados (franja ya decidida; la línea de cada trabajo; la pregunta del bloque de
+cierre de cada página); aprobar la portada acortada con las pantallas delante; enviar el sitemap en Search Console.
+
+**Se mide:** la fase entera y por tramo. **Con esto se estiman las fases 2 a 5 y se escriben aquí.**
+
+## Fase 2 · Gremios con material
+
+**Entrega:** **peluquería y estética** (es, ca, en) e **instaladores** (es, ca), con su ejemplo, su pregunta y sus enlaces de
+servicio; columna «Para tu sector» en el pie.
+
+**Antes de escribir:** sacar de la bóveda el material (docs 13, 26, 29, 19 y 21) y leer las lecciones de `Lecciones/03_Citas`,
+`09_Gestion_a_Medida` y `00_Transversal`.
+
+**Prueba:** la suite; cada gremio enlaza a ≥ 2 servicios y recibe enlace de sus servicios; `hreflang` solo con sus idiomas
+(instaladores sin `en`); `/en/sectors/<instaladores>` da 404. **Rota sobre una copia:** se le añade `en` a instaladores sin
+texto → la prueba falla.
+
+**Lo que hace Rubén:** aprobar los textos de los dos gremios.
+
+## Fase 3 · El resto de gremios
+
+**Entrega:** por cada uno (reformas, talleres, clínicas, inmobiliarias, gestorías), primero **una investigación en fuentes
+públicas** (foros del gremio, reseñas, asociaciones; con `customer-research`) guardada en la bóveda con sus enlaces y fecha; y
+después su página. Inmobiliarias en es, ca, en; el resto en es, ca.
+
+**Antes de clínicas:** que la sesión de FisioVAM diga si la página pisa algo suyo (se apunta en `07_Pendientes` como
+dependencia; no se decide desde aquí).
+
+**Prueba:** la de la fase 2 para cada página; cada ejemplo y cada pregunta citan su fuente en la investigación (ninguno
+inventado).
+
+**Lo que hace Rubén:** aprobar cada investigación (que el problema le suena) y cada texto.
+
+## Fase 4 · Pueblos con contenido propio y glosario
+
+**Entrega:** **Lloret de Mar, Blanes y Tossa de Mar** (es, ca, en; W3b), con cifras agregadas y de la misma fecha; el
+**glosario** con ~15 términos (es, ca) y su índice; columna «Zona» en el pie.
+
+**Antes de escribir:** repetir los escaneos de los tres pueblos (W3b), con el método de los docs 19 y 21; comprobar en la AEAT los
+plazos de Verifactu el mismo día.
+
+**Prueba:** la suite; cada término enlaza a ≥ 1 servicio y a 2 términos; ningún nombre de negocio en las páginas de pueblo
+(prueba con la lista de los escaneos); fuentes con fecha en los términos legales.
+
+**Lo que hace Rubén:** aprobar la lista de términos y los textos.
+
+## Fase 5 · Pueblos a 15 km
+
+**Entrega:** la lista de pueblos a 15 km en línea recta desde Lloret, calculada con coordenadas (no a ojo), con la
+investigación de cada uno; página solo para los que tengan contenido propio.
+
+**Prueba:** la de la fase 4 por página.
+
+**Lo que hace Rubén:** decir si la distancia es en línea recta o por carretera (si no dice nada, línea recta) y aprobar cada
+página.
+
+## Después: medir (Operación)
+
+A las 4 y a las 8 semanas de la F2, Search Console por página: partir gremios (W2), términos nuevos (W7), inglés para un gremio
+(09_Operacion).
+
+## Trazabilidad
+
+| Requisito o decisión | Fase |
+|---|---|
+| W1 · todo, por fases, primero lo que convierte | Orden de F1-F5 |
+| W2 · siete gremios agrupados; partir solo con datos | F2, F3; Operación |
+| W3 · Lloret y Blanes; investigación a 15 km | F4, F5 |
+| W3b · Tossa en la F4, escaneos de los tres repetidos | F4 |
+| W4 · idiomas por página | F1 (servicios ×3), F2-F5 |
+| W5 · «Trabajos reales» con hueco de Argen | F1; Argen cuando conteste |
+| W6 · franja | F1 |
+| W7 · glosario C ampliada | F4; Operación |
+| W8 · bloque de cierre | F1 (y cada página nueva) |
+| W8b · `Person` sin perfiles personales | F1 |
+| W9 · 10 páginas de servicio, portada acortada | F1 |
+| Idea 4 bigseo · enlaces de cuerpo a servicios | F2-F4 (pruebas de enlaces) |
+| Idea 7 bigseo · `llms.txt` por secciones | F1, generado; cada fase |
+| Idea 8 bigseo · `Service` y `Person` | F1 |
+| Idea 9 bigseo · plantillas de artículo y caso | F1 (componentes), F4 (glosario), Argen |
+| ADR-111 · skills y detector antes y después | Todas |
+| ADR-123 · sin decir que el código lo escribe una IA | Todas (prueba de palabras vetadas) |
+| Doc 32 · ensayo de los textos | Todas |
+| ADR-025 · nada inventado | F3, F5 (investigación antes de la página) |
