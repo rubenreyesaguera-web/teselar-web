@@ -155,7 +155,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       {
         titulo: 'Copia de seguridad: tenerla no es lo mismo que haberla probado',
         texto:
-          'Muchas copias se hacen solas y nadie las abre nunca. Una copia que no has recuperado puede estar vacía, a medias o ser de otra carpeta, y eso se descubre el día que hace falta. Probarla es abrir en ella un archivo de hace un mes.',
+          'Muchas copias se hacen solas y nadie las abre nunca. Una copia que no has abierto nunca puede estar vacía, a medias o ser de otra carpeta, y eso se descubre el día que hace falta. Probarla es abrir en ella un archivo de hace un mes.',
       },
       {
         titulo: 'Mi página web no funciona: ¿quién se entera primero?',
@@ -266,7 +266,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       {
         titulo: 'Còpia de seguretat: tenir-la no és el mateix que haver-la provat',
         texto:
-          'Moltes còpies es fan soles i ningú no les obre mai. Una còpia que no has recuperat pot estar buida, a mig fer o ser d’una altra carpeta, i això es descobreix el dia que fa falta. Provar-la és obrir-hi un arxiu de fa un mes.',
+          'Moltes còpies es fan soles i ningú no les obre mai. Una còpia que no has obert mai pot estar buida, a mig fer o ser d’una altra carpeta, i això es descobreix el dia que fa falta. Provar-la és obrir-hi un arxiu de fa un mes.',
       },
       {
         titulo: 'La meva pàgina web no funciona: qui se n’assabenta primer?',
@@ -376,7 +376,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       {
         titulo: 'Backups: having one isn’t the same as having tested it',
         texto:
-          'Many backups run on their own and nobody ever opens them. A backup you’ve never restored could be empty, half done or of the wrong folder, and you find out the day you need it. Testing it means finding a file from a month ago in it and opening it.',
+          'Many backups run on their own and nobody ever opens them. A backup you’ve never opened could be empty, half done or of the wrong folder, and you find out the day you need it. Testing it means finding a file from a month ago in it and opening it.',
       },
       {
         titulo: 'My website isn’t working: who finds out first?',
