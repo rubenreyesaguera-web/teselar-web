@@ -1,12 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dictionaries } from '../i18n/dictionaries';
+import { textoLlms } from '../data/llms';
 
 // Arreglos de la portada tras el ensayo con clientes simulados (24/10, doc 32 de la boveda).
 const LNGS = ['es', 'ca', 'en'] as const;
 const leer = (ruta: string) => readFileSync(new URL(ruta, import.meta.url), 'utf8');
 const TESS = leer('../app/api/chat/route.ts');
-const LLMS = leer('../../public/llms.txt');
+const LLMS = textoLlms(); // generado desde la fase 1, tramo 6 (antes, public/llms.txt)
 const PORTADA = leer('../app/[lng]/page.tsx');
 const LAYOUT = leer('../app/[lng]/layout.tsx');
 

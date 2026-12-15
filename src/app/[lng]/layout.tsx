@@ -109,6 +109,9 @@ export default async function LocaleLayout({ children, params }: Props) {
   const organizationId = `${baseUrl}/#organization`;
   const websiteId = `${baseUrl}/#website`;
   const localBusinessId = `${baseUrl}/#localbusiness`;
+  // Persona con @id propio (W8b, fase 1, tramo 6): nombre y papel de fundador, trabajando para la Organization. Sin
+  // `sameAs` a perfiles personales: la marca es Teselar; los perfiles que se enlazan son los suyos, en la Organization.
+  const founderId = `${baseUrl}/#founder`;
 
   const serviceIds = ['s1', 's9', 's2', 's3', 's6', 's5', 's7', 's8', 's4'] as const;
   const faqIds = ['q1', 'q20', 'q2', 'q3', 'q16', 'q17', 'q18', 'q19', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13', 'q14', 'q15'] as const;
@@ -133,10 +136,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         image: `${baseUrl}/logo_1526x1224.jpeg`,
         email: 'info@teselarsoftware.com',
         telephone: '+34653232735',
-        founder: {
-          '@type': 'Person',
-          name: 'Rubén Reyes',
-        },
+        founder: { '@id': founderId },
         // TODO: añadir la ficha de Google Business en cuanto exista — ver ADR-009 del
         // Segundo Cerebro. (GitHub no se incluye: la cuenta no tiene repos públicos.)
         sameAs: [
@@ -145,6 +145,14 @@ export default async function LocaleLayout({ children, params }: Props) {
         ],
         knowsLanguage: ['es', 'ca', 'en'],
         areaServed: ['Lloret de Mar', 'Blanes', 'Tossa de Mar', 'Girona', 'Costa Brava'],
+      },
+      {
+        '@type': 'Person',
+        '@id': founderId,
+        name: 'Rubén Reyes',
+        jobTitle: { es: 'Fundador', ca: 'Fundador', en: 'Founder' }[locale],
+        worksFor: { '@id': organizationId },
+        knowsLanguage: ['es', 'ca', 'en'],
       },
       {
         '@type': 'WebSite',

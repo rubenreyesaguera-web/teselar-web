@@ -1,4 +1,8 @@
-# Teselar Software
+// Las partes de `llms.txt` escritas a mano (plan de paginas, fase 1, tramo 6; SAD, «`llms.txt`»). Son el texto del antiguo
+// `public/llms.txt` sin cambiar una coma: lo que explica (como se empieza, el catalogo con precios, condiciones) se queda
+// como estaba. Lo que va entre las dos, la lista de paginas, se genera en `llms.ts` desde los mismos datos que el sitemap.
+
+export const CABECERA_LLMS = `# Teselar Software
 
 > Inteligencia artificial, automatizaciones y software a medida para negocios, en Lloret de Mar
 > (Girona, España). Lo hace una sola persona, Rubén Reyes, bajo el concepto
@@ -11,16 +15,9 @@ Idiomas de comunicación y de la web: español, català, English. Los proyectos 
 cualquier idioma mediante traducción asistida por IA (revisada, incluida en el precio). Castellano y catalán van siempre
 juntos, como un solo idioma: en Cataluña lo que un negocio ofrece a particulares en su web tiene que estar también en
 catalán (Código de consumo de Cataluña, art. 128-1). La traducción
-humana profesional o jurada se presupuesta aparte.
+humana profesional o jurada se presupuesta aparte.`;
 
-## Páginas
-
-- [Inicio](https://www.teselarsoftware.com/es): qué hace Teselar, los servicios con sus precios y cómo se empieza. También en [català](https://www.teselarsoftware.com/ca) y en [English](https://www.teselarsoftware.com/en).
-- [Demo](https://www.teselarsoftware.com/es/demo): un programa de gestión de ejemplo para verlo funcionando.
-- [Reservar la charla gratuita](https://reservas.teselarsoftware.com/teselarsoftware): 30 minutos, sin coste ni compromiso.
-- [Aviso legal](https://www.teselarsoftware.com/es/legal/aviso-legal), [privacidad](https://www.teselarsoftware.com/es/legal/privacidad), [cookies](https://www.teselarsoftware.com/es/legal/cookies) y [condiciones](https://www.teselarsoftware.com/es/legal/condiciones).
-
-## Cómo se empieza
+export const CUERPO_LLMS = `## Cómo se empieza
 
 Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida:
 
@@ -244,4 +241,4 @@ websites (2,490€), online shops on Shopify (1,490€), real-estate websites co
 stock) at 5,900€ each (two 10,915€, three 15,930€), always starting with the audit, and AI in your business (custom, after the
 audit; a website assistant like TesS, 990€ + 49€/mo with AI included; AI support 150€/mo for 5 hours). No-lock-in maintenance plans
 from 60€/mo. Contact:
-info@teselarsoftware.com, WhatsApp +34 653 232 735.
+info@teselarsoftware.com, WhatsApp +34 653 232 735.`;

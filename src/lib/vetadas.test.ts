@@ -4,12 +4,13 @@ import { dictionaries } from '../i18n/dictionaries';
 import { TEXTOS } from '../data/cuandoAlgoFalla';
 import { SERVICIOS } from '../data/servicios';
 import { TRABAJOS } from '../data/trabajos';
+import { textoLlms } from '../data/llms';
 
 // Palabras vetadas de la web publica (plan de paginas, fase 1; revision con `textos-teselar` del 15/12; ADR-123 y norma del
 // 31/10). Lo que la revision quito no puede volver por descuido.
 const leer = (ruta: string) => readFileSync(new URL(ruta, import.meta.url), 'utf8');
 const PORTADA = leer('../app/[lng]/page.tsx');
-const PUBLICO = [JSON.stringify(dictionaries), JSON.stringify(TEXTOS), JSON.stringify(SERVICIOS), JSON.stringify(TRABAJOS), PORTADA];
+const PUBLICO = [JSON.stringify(dictionaries), JSON.stringify(TEXTOS), JSON.stringify(SERVICIOS), JSON.stringify(TRABAJOS), PORTADA, textoLlms()];
 
 describe('palabras vetadas', () => {
   test('lo que quito la revision del 15/12', () => {
