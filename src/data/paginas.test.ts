@@ -16,15 +16,23 @@ describe('sitemap', () => {
   });
 
   test('las paginas de servicio son exactamente las que genera su ruta (ni falta ni sobra ninguna)', () => {
-    const deLaRuta = rutasServicio().map((p) => `/${p.lng}/${p.familia}/${p.slug}`).sort();
-    const delSitemap = urls.map(quitarBase).filter((r) => /^\/(es|ca|en)\/(servicios|serveis|services)\//.test(r)).sort();
+    const esServicio = (r: string) => /^\/(es|ca|en)\/(servicios|serveis|services)\//.test(r);
+    const deLaRuta = rutasServicio().map((p) => `/${p.lng}/${p.familia}/${p.slug}`).filter(esServicio).sort();
+    const delSitemap = urls.map(quitarBase).filter(esServicio).sort();
     expect(delSitemap).toEqual(deLaRuta);
     expect(delSitemap).toHaveLength(30);
   });
 
+  test('los gremios son exactamente los que genera la misma ruta, solo en sus idiomas', () => {
+    const deLaRuta = rutasServicio().map((p) => `/${p.lng}/${p.familia}/${p.slug}`).filter((r) => /^\/(es|ca|en)\/(sectores|sectors)\//.test(r)).sort();
+    const delSitemap = urls.map(quitarBase).filter((r) => /^\/(es|ca|en)\/(sectores|sectors)\//.test(r)).sort();
+    expect(delSitemap).toEqual(deLaRuta);
+    expect(delSitemap.length).toBeGreaterThanOrEqual(5);
+  });
+
   test('el resto existe como pagina en `src/app/[lng]/`', () => {
     for (const r of urls.map(quitarBase)) {
-      if (/^\/(es|ca|en)\/(servicios|serveis|services)\//.test(r)) continue;
+      if (/^\/(es|ca|en)\/(servicios|serveis|services|sectores|sectors)\//.test(r)) continue;
       const resto = r.replace(/^\/(es|ca|en)/, '');
       const fichero = new URL(`../app/[lng]${resto}/page.tsx`, import.meta.url);
       expect(existsSync(fichero)).toBe(true);

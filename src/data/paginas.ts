@@ -6,12 +6,13 @@
 // legales y «gracias» (no son paginas que se busquen), y las de colaboradores (`/c/…`) y propuestas (`/p/…`), privadas.
 import type { Locale } from '../i18n/dictionaries';
 import { SLUG, TEXTOS } from './cuandoAlgoFalla';
+import { GREMIOS, rutaGremio } from './gremios';
 import { SERVICIOS, contenidoServicio, rutaServicio } from './servicios';
 
 export const BASE_URL = 'https://www.teselarsoftware.com';
 export const IDIOMAS: Locale[] = ['es', 'ca', 'en'];
 
-export type Seccion = 'inicio' | 'servicios' | 'recursos';
+export type Seccion = 'inicio' | 'servicios' | 'sectores' | 'recursos';
 
 export interface PaginaPublica {
   seccion: Seccion;
@@ -40,6 +41,13 @@ export const PAGINAS: PaginaPublica[] = [
     return {
       seccion: 'servicios', rutas: enTodos((l) => rutaServicio(s, l)), prioridad: 0.9, frecuencia: 'monthly',
       nombre: c.titulo, resumen: `${c.ideal.replace(/\.$/, '')}. Precio: ${c.precio.replace(/^A /, 'a ')}.`,
+    };
+  }),
+  ...GREMIOS.map((g): PaginaPublica => {
+    const tx = g.textos.es ?? g.textos.ca!;
+    return {
+      seccion: 'sectores', rutas: Object.fromEntries(g.idiomas.map((l) => [l, rutaGremio(g, l)!])), prioridad: 0.8,
+      frecuencia: 'monthly', nombre: tx.nombre, resumen: tx.descripcion.replace(/\.$/, '') + '.',
     };
   }),
   {

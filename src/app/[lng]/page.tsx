@@ -9,6 +9,8 @@ import { BarraContactoMovil } from '../../components/BarraContactoMovil';
 import { FranjaPruebas } from '../../components/FranjaPruebas';
 import { TrabajosReales } from '../../components/TrabajosReales';
 import { rutaServicio, servicioDeClave, type ClaveCatalogo } from '../../data/servicios';
+import { ETIQUETAS_GREMIO, GREMIOS, rutaGremio } from '../../data/gremios';
+import type { Locale } from '../../i18n/dictionaries';
 import { dictionaries } from '../../i18n/dictionaries';
 import { RUBEN } from '../../lib/colaboradores/enlaces';
 import { RESERVA_DIAGNOSTICO } from '../../lib/reserva';
@@ -1419,7 +1421,7 @@ export default function Page({ params }: PageProps) {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           
           {/* Column 1: Info and logo */}
-          <div className="md:col-span-5 flex flex-col items-start gap-4">
+          <div className="md:col-span-4 flex flex-col items-start gap-4">
             <div className="flex items-center gap-3">
               <img src="/logo.jpeg" alt="Teselar Logo" className="w-12 h-12 rounded-full border border-innovacion/35 object-cover" />
               <span className="font-extrabold text-2xl tracking-tight">TESELAR <span className="text-innovacion font-black">Software</span></span>
@@ -1469,7 +1471,7 @@ export default function Page({ params }: PageProps) {
           </div>
 
           {/* Column 2: Navigation shortcuts */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h3 className="text-sm font-bold text-innovacion mb-5">{currentLng === 'es' ? 'Navegación' : currentLng === 'ca' ? 'Navegació' : 'Navigation'}</h3>
             <div className="flex flex-col gap-3.5 text-xs text-claridad/65 font-medium">
               <a href="#values" className="hover:text-innovacion transition-colors">{t.nav.values}</a>
@@ -1478,6 +1480,18 @@ export default function Page({ params }: PageProps) {
               <a href="#process" className="hover:text-innovacion transition-colors">{t.nav.process}</a>
               <a href="#faq" className="hover:text-innovacion transition-colors">{t.nav.faq}</a>
               <a href={`${destacado.href}?origen=pie`} className="hover:text-innovacion transition-colors">{destacado.tituloCorto}</a>
+            </div>
+          </div>
+
+          {/* Para tu sector (plan de paginas, fase 2; UX/UI, «Navegacion»): solo los gremios que existen en este idioma */}
+          <div className="md:col-span-2">
+            <h3 className="text-sm font-bold text-innovacion mb-5">{ETIQUETAS_GREMIO[currentLng as Locale].sectores}</h3>
+            <div className="flex flex-col gap-3.5 text-xs text-claridad/65 font-medium">
+              {GREMIOS.filter((g) => rutaGremio(g, currentLng as Locale)).map((g) => (
+                <a key={g.id} href={rutaGremio(g, currentLng as Locale)} className="hover:text-innovacion transition-colors">
+                  {g.textos[currentLng as Locale]!.nombre}
+                </a>
+              ))}
             </div>
           </div>
 
