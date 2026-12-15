@@ -88,6 +88,37 @@ cierre de cada página); aprobar la portada acortada con las pantallas delante; 
 
 **Se mide:** la fase entera y por tramo. **Con esto se estiman las fases 2 a 5 y se escriben aquí.**
 
+### Lo que llevó la fase 1 (medido el 15/12 con `medir-fase.py`)
+
+| Tramo | Mi trabajo | Esperas a Rubén |
+|---|---|---|
+| 1 a 3 · componentes comunes, franja y «Trabajos reales» | 26 min | 12 min |
+| 4 · las diez páginas de servicio (plantilla, datos y pruebas; sin escenas) | 9 min | 6 min |
+| 5 · portada y revisión de textos (con la ley del catalán, que se descuenta abajo) | 26 min | 1 h 30 min |
+| 6 · sitemap, `llms.txt` y `Person` | 5 min | 1 min |
+| Las diez escenas, una a una con Rubén | 14 min | 1 h 10 min |
+| Repaso del catalán y el inglés, y el caso de IKEA | 7 min | 15 min |
+| Titular, subtítulo, ensayo y la pieza de la ilustración | 17 min | 17 min |
+| **Total** | **1 h 44 min** | **4 h 21 min** |
+
+**Descuentos** (hecho aparte de la fase, con su tiempo): las skills `comercial` y `textos-teselar` con los apuntes de Isra,
+~4 min; la investigación de la ley del catalán (doc 40), ~6 min; la pregunta del coste del contador y la contraseña del panel,
+~1 min. **La fase 1, sin ellos: ~1 h 33 min de trabajo mío y ~4 h 20 min de esperas**, más el cierre (medidas y PR).
+
+**Lo que enseña:** el código es lo de menos (la plantilla de diez páginas, 9 min); lo que lleva tiempo son los textos, y casi
+todo es calendario de Rubén decidiendo (las escenas: 14 min míos frente a 1 h 10 min suyos).
+
+### Estimación de las fases 2 a 5 (15/12)
+
+- **Fase 2 · dos gremios:** **~40-50 min míos** (leer el material de la bóveda y las lecciones, ~15 min; la familia de rutas,
+  el pie y sus pruebas, ~15 min, como el tramo 4 más el `hreflang` por idioma; los textos de dos gremios, ~10-15 min) y **~1 h
+  de calendario de Rubén** para decidir los textos, como las escenas. Base: los tramos 4 y las escenas.
+- **Fases 3, 4 y 5: sin base todavía.** Lo que las hace largas, investigar cada gremio en fuentes públicas y repetir los
+  escaneos de los pueblos, no se ha medido nunca. Se estiman al medir la investigación del primer gremio de la fase 3; las
+  páginas en sí, con lo que mida la fase 2 por gremio.
+
+Los plazos que se den a alguien salen del calendario (las revisiones de Rubén), no de mi tiempo (regla 6 del doc 24).
+
 ## Fase 2 · Gremios con material
 
 **Entrega:** **peluquería y estética** (es, ca, en) e **instaladores** (es, ca), con su ejemplo, su pregunta y sus enlaces de
