@@ -19,7 +19,7 @@ export const dictionaries = {
     hero: {
       tagline: 'Teselar Software',
       title: 'La pieza exacta donde la tecnología y tu negocio encajan perfectamente',
-      subtitle: 'Ordeno lo que te come las tardes (citas, recordatorios, papeles, WhatsApps) para que se haga solo. Lo monto yo, en persona, aquí en Lloret de Mar.',
+      subtitle: 'Ordeno lo que te come las tardes (presupuestos, facturas, citas, avisos, WhatsApps), tengas el negocio que tengas. Lo monto yo, en persona, aquí en Lloret de Mar.',
       meta_description: 'Asistentes con inteligencia artificial, automatizaciones y programas a medida para negocios de Lloret de Mar y la Costa Brava. Los hago yo, de principio a fin.',
       cta: 'Solicitar información',
       cta_alt: 'Charla gratis · 30 min',
@@ -578,7 +578,7 @@ export const dictionaries = {
     hero: {
       tagline: 'Teselar Software',
       title: 'La peça exacta on la tecnologia i el teu negoci encaixen perfectament',
-      subtitle: 'Ordeno el que et menja les tardes (cites, recordatoris, papers, WhatsApps) perquè es faci sol. Ho munto jo, en persona, aquí a Lloret de Mar.',
+      subtitle: 'Ordeno el que et menja les tardes (pressupostos, factures, cites, avisos, WhatsApps), tinguis el negoci que tinguis. Ho munto jo, en persona, aquí a Lloret de Mar.',
       meta_description: 'Assistents amb intel·ligència artificial, automatitzacions i programes a mida per a negocis de Lloret de Mar i la Costa Brava. Els faig jo, de principi a fi.',
       cta: 'Sol·licitar informació',
       cta_alt: 'Xerrada gratis · 30 min',
@@ -1114,7 +1114,7 @@ export const dictionaries = {
     hero: {
       tagline: 'Teselar Software',
       title: 'The exact piece where technology and your business fit perfectly',
-      subtitle: 'I sort out what eats up your evenings (bookings, reminders, paperwork, WhatsApps) so it runs by itself. I set it up myself, in person, here in Lloret de Mar.',
+      subtitle: 'I sort out what eats up your evenings (quotes, invoices, bookings, call-outs, WhatsApps), whatever your business. I set it up myself, in person, here in Lloret de Mar.',
       meta_description: 'AI assistants, automations and custom software for businesses in Lloret de Mar and the Costa Brava. I build them myself, end to end.',
       cta: 'Request information',
       cta_alt: 'Free 30-min intro call',
