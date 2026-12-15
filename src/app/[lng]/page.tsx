@@ -1047,7 +1047,7 @@ export default function Page({ params }: PageProps) {
                   const customizedText = lng === 'es'
                     ? `Hola, Rubén: he usado el simulador de tu web y me salen unos ${fmt(yearlyVal)}€ al año en tareas que se repiten (${fmt(yearlyHours)} h al año). Me gustaría ver en la charla qué parte se puede recuperar.`
                     : lng === 'ca'
-                      ? `Hola, Rubén: he fet servir el simulador del teu web i em surten uns ${fmt(yearlyVal)}€ l’any en tasques que es repeteixen (${fmt(yearlyHours)} h l’any). M’agradaria veure a la xerrada quina part es pot recuperar.`
+                      ? `Hola, Rubén: he fet servir el simulador de la teva web i em surten uns ${fmt(yearlyVal)}€ l’any en tasques que es repeteixen (${fmt(yearlyHours)} h l’any). M’agradaria veure a la xerrada quina part es pot recuperar.`
                       : `Hi Rubén, I used the simulator on your website and it comes to about ${fmt(yearlyVal)}€ a year on tasks that repeat (${fmt(yearlyHours)} h a year). I would like to see in the intro call which part can be recovered.`;
                   
                   setContactMessage(customizedText);
@@ -1802,7 +1802,7 @@ const legalTexts = {
         },
         {
           title: '3. Legitimació del Tractament',
-          text: 'La base jurídica que legitima el tractament de les dades és el CONSENTIMENT de l\'usuari. Per poder enviar una sol·licitud a través del formulari de contacte del web, és obligatori acceptar manualment la política de privacitat mitjançant la marcació explícita i inequívoca del checkbox habilitat a aquest efecte (Reglamento General de Protección de Datos - RGPD).'
+          text: 'La base jurídica que legitima el tractament de les dades és el CONSENTIMENT de l\'usuari. Per poder enviar una sol·licitud a través del formulari de contacte de la web, és obligatori acceptar manualment la política de privacitat mitjançant la marcació explícita i inequívoca del checkbox habilitat a aquest efecte (Reglamento General de Protección de Datos - RGPD).'
         },
         {
           title: '4. Conservació de les Dades',
@@ -1826,12 +1826,12 @@ const legalTexts = {
           text: 'Una cookie és un fitxer que es descarrega al seu ordinador en accedir a determinades pàgines web. Les cookies permeten a una pàgina web, entre altres coses, emmagatzemar i recuperar informació sobre els hàbits de navegació d\'un usuari o del seu equip i, depenent de la informació que continguin i de la forma en què utilitzi el seu equip, es poden utilitzar per reconèixer l\'usuari.'
         },
         {
-          title: '2. Quins tipus de Cookies utilitza aquest web?',
+          title: '2. Quins tipus de Cookies utilitza aquesta web?',
           text: 'Aquest lloc web només utilitza cookies tècniques i de personalització essencials per al seu correcte funcionament:\n\n• Cookies Tècniques: Són aquelles que permeten a l\'usuari la navegació a través d\'una pàgina web, plataforma o aplicació i la utilització de les diferents opcions o serveis que hi hagi.\n• Cookies de Personalització: Permeten emmagatzemar la preferència de l\'idioma de l\'usuari (espanyol, català, anglès) de forma temporals per oferir una navegació coherent i fluida.'
         },
         {
           title: '3. Desactivació o Eliminació de Cookies',
-          text: 'L\'usuari pot permetre, bloquejar o eliminar les cookies instal·lades al seu equip mitjançant la configuració de les opcions del navegador instal·lat al seu ordinador. No obstant això, si bloqueja les cookies essencials, és possible que certes funcionalitats del web (com la memorització de l\'idioma) deixin de funcionar correctament.'
+          text: 'L\'usuari pot permetre, bloquejar o eliminar les cookies instal·lades al seu equip mitjançant la configuració de les opcions del navegador instal·lat al seu ordinador. No obstant això, si bloqueja les cookies essencials, és possible que certes funcionalitats de la web (com la memorització de l\'idioma) deixin de funcionar correctament.'
         }
       ]
     }

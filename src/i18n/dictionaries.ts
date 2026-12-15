@@ -577,9 +577,9 @@ export const dictionaries = {
       meta_description: 'Assistents amb intel·ligència artificial, automatitzacions i programes a mida per a negocis de Lloret de Mar i la Costa Brava. Els faig jo, de principi a fi.',
       cta: 'Sol·licitar informació',
       cta_alt: 'Xerrada gratis · 30 min',
-      cta_note: 'Gratis i sense compromís. Abans de parlar miro el teu web, la teva fitxa de Google i com et contacten els teus clients, per no començar de zero.',
+      cta_note: 'Gratis i sense compromís. Abans de parlar miro la teva web, la teva fitxa de Google i com et contacten els teus clients, per no començar de zero.',
       quien: 'Sóc Rubén Reyes, de Teselar Software. T’atenc jo.',
-      franja: ['Preu tancat abans de començar', 'Sense permanència', "T'atenc en castellano, català o English", "El teu web i els teus programes, en l'idioma que vulguis"],
+      franja: ['Preu tancat abans de començar', 'Sense permanència', "T'atenc en castellano, català o English", "La teva web i els teus programes, en l'idioma que vulguis"],
       piezas: ['Clients', 'Factures', 'Agenda', 'Web', 'WhatsApp', 'Equip'],
       pieza_texto: 'El que et falta, fet a la mida del forat',
       piezas_desc: ['Els teus clients i el seu historial, en un sol lloc', 'Pressupostos i factures que surten sols', 'Cites que es reserven sense trucar', 'Una web feta a mà, ràpida', 'Respostes i recordatoris automàtics', 'Avisos, tècnics i parts de treball des del mòbil'],
@@ -601,9 +601,9 @@ export const dictionaries = {
       tres_ia: {
         title: 'Tres maneres d’atendre els teus clients, segons quanta IA vulguis',
         c1_title: 'Sense IA · xatbot guiat, el 03',
-        c1_desc: 'Respostes fixes que escrius tu, amb botons i menús. Si li pregunten alguna cosa fora del guió, ofereix el contacte. Per al teu web o Telegram, 690€ i sense quota.',
+        c1_desc: 'Respostes fixes que escrius tu, amb botons i menús. Si li pregunten alguna cosa fora del guió, ofereix el contacte. Per a la teva web o Telegram, 690€ i sense quota.',
         c2_title: 'Amb IA que respon · el 09',
-        c2_desc: 'Entén el que li escriuen amb paraules normals i respon amb la informació del teu negoci. Informa i recull el contacte, però no toca la teva agenda. Al teu web, 990€ + 49€/mes amb la IA inclosa. És el xat que tens a la cantonada: la TesS. Pregunta-li el que vulguis.',
+        c2_desc: 'Entén el que li escriuen amb paraules normals i respon amb la informació del teu negoci. Informa i recull el contacte, però no toca la teva agenda. A la teva web, 990€ + 49€/mes amb la IA inclosa. És el xat que tens a la cantonada: la TesS. Pregunta-li el que vulguis.',
         c3_title: 'Amb IA que a més reserva · el 02',
         c3_desc: 'Un assistent d\'IA que a més actua: mira els forats que tens lliures de debò, reserva la cita, la confirma i envia el recordatori. És un producte, el mateix per a tots els negocis: es configura amb els teus serveis i els teus horaris, i per això és més barat que un desenvolupament a mida i pot portar garantia.',
         nota: 'La pregunta per triar és quanta IA vols: gens, que respongui o que a més reservi. I si el que perds són cites, no paguis un desenvolupament a mida: el producte de cites et surt més barat.'
@@ -616,7 +616,7 @@ export const dictionaries = {
       vat: '+ IVA',
       s1: {
         title: '01. Auditoria de processos',
-        ideal: 'Negocis que sospiten que perden temps o diners en la seva operativa i volen saber on, per escrit, abans d\'invertir. És el segon pas quan el que necessites va a mida: la porta d\'entrada és la xerrada gratuïta de 30 minuts, i si d\'allà en surt una cosa tancada —les cites, un web, una botiga en línia o una automatització petita— passes directament a la proposta, sense auditoria. Aquests 150€ es descompten del projecte si acceptes la proposta en els 30 dies següents: compten com a part del senyal.',
+        ideal: 'Negocis que sospiten que perden temps o diners en la seva operativa i volen saber on, per escrit, abans d\'invertir. És el segon pas quan el que necessites va a mida: la porta d\'entrada és la xerrada gratuïta de 30 minuts, i si d\'allà en surt una cosa tancada —les cites, una web, una botiga en línia o una automatització petita— passes directament a la proposta, sense auditoria. Aquests 150€ es descompten del projecte si acceptes la proposta en els 30 dies següents: compten com a part del senyal.',
         corta: 'Per saber on perds temps o diners abans de gastar-te res.',
         price: '150€ (descomptable del teu projecte)',
         tag: 'Processos i costos',
@@ -626,7 +626,7 @@ export const dictionaries = {
         f4: 'Els teus números: quantes vegades fas una tasca, quant temps et porta i quant et costa',
         f5: 'Què es pot automatitzar, què no, i en quin ordre',
         f6: 'Informe escrit de 2-3 pàgines amb prioritats, i amb ell la proposta amb el preu del que en sortiria: tu decideixes si l\'acceptes. Si no veig res que et compensi, t\'ho dic i no hi ha proposta',
-        f7: 'Un repàs del teu web i les teves xarxes, inclòs'
+        f7: 'Un repàs de la teva web i les teves xarxes, inclòs'
       },
       s2: {
         title: '03. Automatitzacions específiques',
@@ -637,16 +637,16 @@ export const dictionaries = {
         f1: 'Pressupost en PDF des d’un formulari',
         f2: 'Enviament automàtic de factures per correu amb les dades dels teus clients',
         f3: 'Dades dels teus correus a un full de càlcul',
-        f4: 'Xatbot guiat per al teu web o Telegram, sense IA: respostes fixes que escrius tu i, si li pregunten alguna cosa fora del guió, ofereix el contacte',
+        f4: 'Xatbot guiat per a la teva web o Telegram, sense IA: respostes fixes que escrius tu i, si li pregunten alguna cosa fora del guió, ofereix el contacte',
         f5: 'Recordatoris, avisos i informes automàtics per correu',
         f6: 'Cada automatització senzilla, 690€; diverses juntes, amb descompte. El que va a mida (llegir documents, connectar un programa que no es connecta o que dos programes es passin les dades en tots dos sentits), després de l’auditoria',
-        f7: '3 mesos de manteniment inclosos. Després, un sol Pla Bàsic (60€/mes) cobreix tot el que tinguis amb mi: les teves automatitzacions i el teu web, no un per cada cosa',
+        f7: '3 mesos de manteniment inclosos. Després, un sol Pla Bàsic (60€/mes) cobreix tot el que tinguis amb mi: les teves automatitzacions i la teva web, no un per cada cosa',
         f8: 'On acaba la meva feina: el manteniment no cobreix funcions noves, canvis del procés ni integrar eines que no fossin a l’abast acordat; això es pressuposta a part'
       },
       s3: {
         title: '04. Web Essencial',
-        ideal: 'Negocis que necessiten un web senzill, d’una pàgina o poques seccions, que es vegi bé i els porti contactes.',
-        corta: 'Un web senzill, d’una pàgina o poques seccions, que et porti contactes.',
+        ideal: 'Negocis que necessiten una web senzilla, d’una pàgina o poques seccions, que es vegi bé i els porti contactes.',
+        corta: 'Una web senzilla, d’una pàgina o poques seccions, que et porti contactes.',
         price: '990€',
         tag: 'React + Vite + Tailwind CSS',
         f1: 'Una sola pàgina o fins a 4 seccions',
@@ -657,7 +657,7 @@ export const dictionaries = {
         f6: 'Carrega ràpid, i sense galetes de seguiment: no necessites bàner de galetes',
         f7: 'Textos legals (avís legal i privacitat) i 1 setmana d’ajustaments en viu durant el desplegament',
         f8: '3 mesos de manteniment (Pla Bàsic) inclosos; quan s’acaba el segon t’aviso i decideixes si continues, sense permanència',
-        f9: 'Afegeix-hi un assistent com el d’aquest web: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
+        f9: 'Afegeix-hi un assistent com el d’aquesta web: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
       },
       s4: {
         title: '09. IA a la teva empresa',
@@ -671,15 +671,15 @@ export const dictionaries = {
         f4: 'Formació del teu equip',
         f5: 'Les eines del teu equip van a nom teu i les pagues tu; els assistents que construeixo porten una quota que inclou la IA i que cada mes en revisi les converses',
         f6: 'Acompanyament d’IA: 150€/mes, 5 hores al mes per a dubtes, ajustaments i noves maneres de delegar. Si ja tens el Pla Plus, les seves 5 hores també valen per a això',
-        f7: 'Si només vols un assistent al teu web, no cal auditoria: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
+        f7: 'Si només vols un assistent a la teva web, no cal auditoria: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
       },
       s5: {
         title: '06. Web Completa',
         ideal: 'Pimes que necessiten la web de veritat del seu negoci: catàleg o portfoli, blog i preparada per a clients estrangers.',
-        corta: 'El web del teu negoci amb catàleg, blog i en tres idiomes.',
+        corta: 'La web del teu negoci amb catàleg, blog i en tres idiomes.',
         price: '2.490€ (3 idiomes inclosos)',
         tag: 'React + Vite + Headless CMS',
-        hereda: 'Inclou tot el del Web Essencial (04): disseny responsive, formulari i botó de WhatsApp, SEO bàsic, textos legals, sense galetes de seguiment, 1 setmana d’ajustaments en viu i 3 mesos de manteniment inclosos',
+        hereda: 'Inclou tot el de la Web Essencial (04): disseny responsive, formulari i botó de WhatsApp, SEO bàsic, textos legals, sense galetes de seguiment, 1 setmana d’ajustaments en viu i 3 mesos de manteniment inclosos',
         f1: 'Fins a 8 seccions, que deixem tancades per escrit a la proposta',
         f2: 'Galeria dels teus treballs, que es pot filtrar per tipus',
         f3: 'Secció autogestionable de blog, articles o notícies',
@@ -687,7 +687,7 @@ export const dictionaries = {
         f5: 'Castellà, català i un idioma més, amb detecció automàtica — cada idioma més, +150€',
         f6: 'SEO tècnic complet (sitemap, hreflang, Google Search Console)',
         f7: '1 setmana d\'ajustaments en viu i formació d\'ús inclosa',
-        f8: 'Afegeix-hi un assistent com el d’aquest web: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
+        f8: 'Afegeix-hi un assistent com el d’aquesta web: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
       },
       s6: {
         title: '05. Botiga online / e-commerce',
@@ -707,18 +707,18 @@ export const dictionaries = {
       },
       s7: {
         title: '07. Web Immobiliària',
-        ideal: 'Immobiliàries que ja treballen amb un programa de gestió (Inmovilla, Witei, Mobilia…) i volen un web propi a l’altura, per captar compradors estrangers.',
-        corta: 'Per a immobiliàries amb programa de gestió que volen el seu propi web, connectat a ell.',
+        ideal: 'Immobiliàries que ja treballen amb un programa de gestió (Inmovilla, Witei, Mobilia…) i volen una web pròpia a l’altura, per captar compradors estrangers.',
+        corta: 'Per a immobiliàries amb programa de gestió que volen la seva pròpia web, connectada a ell.',
         price: '2.990€ (3 idiomes inclosos)',
         tag: 'Web + connexió amb el teu programa',
         f1: 'Cercador de propietats amb filtres (zona, preu, tipus, habitacions)',
         f2: 'Fitxes de propietat amb galeria, mapa i sistema de destacats',
-        f3: 'Connectat al programa que ja fas servir: quan puges, canvies o vens un pis, el web s’actualitza sol',
+        f3: 'Connectat al programa que ja fas servir: quan puges, canvies o vens un pis, la web s’actualitza sola',
         f4: 'Castellà, català i un idioma més per a compradors estrangers — cada idioma més, +150€',
         f5: 'Sense pagar dues vegades: els portals (Idealista, Fotocasa, Habitaclia…) els continua portant el teu programa, com fins ara',
         f6: 'Formulari de contacte per propietat i botó de WhatsApp',
         f7: 'SEO local, textos legals, sense galetes de seguiment, 1 setmana d’ajustaments i 3 mesos de manteniment inclosos. Després te’l recomano: és el que vigila que la connexió amb el teu programa no es trenqui; sense ell continua funcionant, però si es trenca te n’assabentes tu',
-        f8: 'Abans de la proposta comprovo que el teu programa deixa connectar el web; si no ho deixa, t’ho dic i no hi ha proposta'
+        f8: 'Abans de la proposta comprovo que el teu programa deixa connectar la web; si no ho deixa, t’ho dic i no hi ha proposta'
       },
       s8: {
         title: '08. Programes de gestió a mida',
@@ -763,7 +763,7 @@ export const dictionaries = {
         title: 'Plan Bàsic',
         price: '60€',
         period: '/ mes',
-        desc: 'El teu web o el teu programa, vigilats i al dia, sense permanència. Inclòs els 3 primers mesos als webs i la botiga en línia, i el primer any als programes de gestió a mida (09); recomanat si tens una automatització o un web immobiliari connectat al teu programa: sense ell continuen funcionant, però ningú no els vigila. Els dos serveis amb IA porten quota pròpia, a part d’aquesta. Les hores són teves, no d’un producte: la del Bàsic i les 5 del Plus valen per al teu web, les teves automatitzacions, la teva gestió o la teva IA; no s’acumulen, i si s’acaben, el que falti es pressuposta a part.',
+        desc: 'La teva web o el teu programa, vigilats i al dia, sense permanència. Inclòs els 3 primers mesos a les webs i la botiga en línia, i el primer any als programes de gestió a mida (09); recomanat si tens una automatització o una web immobiliària connectada al teu programa: sense ell continuen funcionant, però ningú no les vigila. Els dos serveis amb IA porten quota pròpia, a part d’aquesta. Les hores són teves, no d’un producte: la del Bàsic i les 5 del Plus valen per a la teva web, les teves automatitzacions, la teva gestió o la teva IA; no s’acumulen, i si s’acaben, el que falti es pressuposta a part.',
         f1: 'Monitorització automàtica 24/7 i còpies de seguretat setmanals',
         f2: 'Actualitzacions de seguretat i correcció d\'errors',
         f3: '1h/mes de canvis de contingut i ajustos menors',
@@ -775,7 +775,7 @@ export const dictionaries = {
         period: '/ mes',
         desc: 'El Bàsic cobreix el normal. El Plus és per quan no pots esperar: resposta el mateix dia, també en caps de setmana i vacances. Sense permanència.',
         f1: 'Tot el del Bàsic, amb còpies de seguretat diàries',
-        f2: '5h/mes per al que necessitis: el teu web, les teves automatitzacions, la teva gestió o la teva IA (no acumulables)',
+        f2: '5h/mes per al que necessitis: la teva web, les teves automatitzacions, la teva gestió o la teva IA (no acumulables)',
         f3: 'Vigilància de passarel·les de pagament + revisió trimestral de velocitat i SEO',
         f4: 'Resposta el mateix dia, també en caps de setmana, festius i vacances (4h en incidència crítica), i informe mensual'
       },
@@ -794,7 +794,7 @@ export const dictionaries = {
         title: 'Assistents d’IA · quota',
         price: '49€ — a mida',
         period: '/ mes',
-        desc: 'Un assistent no es lliura i s’oblida: cada mes en reviso les converses i corregeixo el que hagi contestat malament. L’assistent per al teu web: 49€/mes, amb la IA inclosa i fins a 500 converses al mes (si te’n passes, no es talla). Els assistents a mida porten la seva quota, també amb la IA inclosa, tancada a la proposta.',
+        desc: 'Un assistent no es lliura i s’oblida: cada mes en reviso les converses i corregeixo el que hagi contestat malament. L’assistent per a la teva web: 49€/mes, amb la IA inclosa i fins a 500 converses al mes (si te’n passes, no es talla). Els assistents a mida porten la seva quota, també amb la IA inclosa, tancada a la proposta.',
         f1: 'Reviso les converses i corregeixo el que s’hagi contestat malament o a mitges',
         f2: 'Mantinc al dia la informació amb què respon: preus, serveis, horaris i textos',
         f3: 'La IA hi va inclosa: no t’has de donar d’alta a cap servei ni gestionar claus. Les eines d’IA del teu equip (ChatGPT, Claude, Copilot…) són una altra cosa: van a nom teu i les pagues tu',
@@ -819,7 +819,7 @@ export const dictionaries = {
       },
       v2: {
         title: 'Fet a mà',
-        desc: 'Els webs i els programes els faig a mida i de zero, sense vint plugins d’autors diferents que s’hagin d’entendre. Per això va ràpid i, si alguna cosa falla, saps a qui trucar. I si per al teu cas en tens prou amb WordPress, t’ho dic. La botiga online és l’excepció: va sobre Shopify, i a les preguntes t’explico per què.'
+        desc: 'Les webs i els programes els faig a mida i de zero, sense vint plugins d’autors diferents que s’hagin d’entendre. Per això va ràpid i, si alguna cosa falla, saps a qui trucar. I si per al teu cas en tens prou amb WordPress, t’ho dic. La botiga online és l’excepció: va sobre Shopify, i a les preguntes t’explico per què.'
       },
       v3: {
         title: 'A prop teu',
@@ -839,7 +839,7 @@ export const dictionaries = {
       },
       p2: {
         title: '02. Proposta per escrit',
-        desc: 'El preu, què hi entra, què no i els terminis, per escrit. Si el servei té preu tancat, és el del web; si va a mida, surt de l’auditoria. Pagues una paga i senyal i la resta contra lliurament.'
+        desc: 'El preu, què hi entra, què no i els terminis, per escrit. Si el servei té preu tancat, és el de la web; si va a mida, surt de l’auditoria. Pagues una paga i senyal i la resta contra lliurament.'
       },
       p3: {
         title: '03. Ho construeixo per parts',
@@ -855,7 +855,7 @@ export const dictionaries = {
       subtitle: 'El que més em pregunten abans de començar un projecte. Si tens un altre dubte, escriu-me.',
       q1: {
         q: 'Quant costa una pàgina web?',
-        a: 'El Web Essencial i el Web Completa tenen preu tancat: l’Essencial (una pàgina o fins a 4 seccions) costa 990€, i el Web Completa (blog, panell de gestió, portfoli i 3 idiomes) 2.490€. Tots dos inclouen 1 setmana d’ajustaments en viu després del llançament i 3 mesos de manteniment. El que hi entra es mira a la xerrada gratuïta i queda escrit a la proposta; el que en surti, com una integració o una zona privada, es pressuposta a part.'
+        a: 'La Web Essencial i la Web Completa tenen preu tancat: l’Essencial (una pàgina o fins a 4 seccions) costa 990€, i la Web Completa (blog, panell de gestió, portfoli i 3 idiomes) 2.490€. Totes dues inclouen 1 setmana d’ajustaments en viu després del llançament i 3 mesos de manteniment. El que hi entra es mira a la xerrada gratuïta i queda escrit a la proposta; el que en surti, com una integració o una zona privada, es pressuposta a part.'
       },
       q2: {
         q: 'Treballes només a Lloret de Mar o també fora?',
@@ -863,19 +863,19 @@ export const dictionaries = {
       },
       q3: {
         q: 'Fas pàgines web per a immobiliàries?',
-        a: 'Sí, és un dels meus nínxols. Si ja treballes amb un programa com Inmovilla, Witei o Mobilia, et faig el web connectat a ell: quan puges, canvies o vens un pis, el web s’actualitza sol, i els portals els continua portant el teu programa, sense pagar dues vegades. Cercador amb filtres, fitxes amb galeria i mapa, 3 idiomes per a compradors estrangers i SEO local, per 2.990€ amb 3 mesos de manteniment. Abans de la proposta comprovo que el teu programa deixa connectar el web.'
+        a: 'Sí, és un dels meus nínxols. Si ja treballes amb un programa com Inmovilla, Witei o Mobilia, et faig la web connectada a ell: quan puges, canvies o vens un pis, la web s’actualitza sola, i els portals els continua portant el teu programa, sense pagar dues vegades. Cercador amb filtres, fitxes amb galeria i mapa, 3 idiomes per a compradors estrangers i SEO local, per 2.990€ amb 3 mesos de manteniment. Abans de la proposta comprovo que el teu programa deixa connectar la web.'
       },
       q4: {
-        q: 'Puc tenir un assistent com la TesS al meu web?',
-        a: 'Sí, encara que el teu web no l’hagi fet jo: 990€ de posada en marxa i 49€/mes, amb la IA inclosa i sense donar-te d’alta enlloc. Respon amb la informació del teu negoci, recull el contacte, no s’inventa el que no sap i t’ho passa, i cada mes en reviso les converses i corregeixo el que hagi contestat malament. La TesS, amb qui pots parlar ara mateix a la cantonada d’aquest web, és un exemple del que tindries.'
+        q: 'Puc tenir un assistent com la TesS a la meva web?',
+        a: 'Sí, encara que la teva web no l’hagi feta jo: 990€ de posada en marxa i 49€/mes, amb la IA inclosa i sense donar-te d’alta enlloc. Respon amb la informació del teu negoci, recull el contacte, no s’inventa el que no sap i t’ho passa, i cada mes en reviso les converses i corregeixo el que hagi contestat malament. La TesS, amb qui pots parlar ara mateix a la cantonada d’aquesta web, és un exemple del que tindries.'
       },
       q5: {
         q: 'En quins idiomes fas les webs?',
-        a: 'Em comunico i treballo en español, català i anglès, però el teu projecte es pot lliurar en qualsevol idioma que necessitis gràcies a la traducció assistida per IA — no estic limitat a aquests tres. El Web Essencial i la botiga en línia inclouen castellà i català (cada idioma més, +90€ a l’Essencial i +150€ a la botiga, amb els seus primers 50 productes); el Web Completa i el Web Immobiliària, castellà, català i un més (+150€ cada idioma més). Castellà i català van sempre junts perquè a Catalunya el que ofereixes al teu web a particulars ha d’estar també en català. L’idioma de més no costa el mateix a tots els webs perquè el que es paga és traduir i revisar el text, i depèn de quant n’hi ha. La traducció inclou tot el que hi ha al web el dia que te’l lliuro; el que escriguis després al blog no hi va inclòs: o ho tradueixes tu, o m’ho passes i t’ho tradueixo dins de l’hora de canvis al mes del manteniment. La traducció amb IA revisada hi va inclosa; la traducció humana professional o jurada va a part.'
+        a: 'Em comunico i treballo en español, català i anglès, però el teu projecte es pot lliurar en qualsevol idioma que necessitis gràcies a la traducció assistida per IA — no estic limitat a aquests tres. La Web Essencial i la botiga en línia inclouen castellà i català (cada idioma més, +90€ a l’Essencial i +150€ a la botiga, amb els seus primers 50 productes); la Web Completa i la Web Immobiliària, castellà, català i un més (+150€ cada idioma més). Castellà i català van sempre junts perquè a Catalunya el que ofereixes a la teva web a particulars ha d’estar també en català. L’idioma de més no costa el mateix a totes les webs perquè el que es paga és traduir i revisar el text, i depèn de quant n’hi ha. La traducció inclou tot el que hi ha a la web el dia que te la lliuro; el que escriguis després al blog no hi va inclòs: o ho tradueixes tu, o m’ho passes i t’ho tradueixo dins de l’hora de canvis al mes del manteniment. La traducció amb IA revisada hi va inclosa; la traducció humana professional o jurada va a part.'
       },
       q6: {
         q: 'Què inclou el manteniment mensual?',
-        a: 'Dos plans sense permanència: el Bàsic (60€/mes) inclou monitorització 24/7, còpies de seguretat setmanals, actualitzacions, 1h/mes de canvis i informe trimestral. El Plus (150€/mes) afegeix còpies diàries, 5h/mes de desenvolupament, vigilància de passarel·les de pagament, resposta el mateix dia, també en caps de setmana, festius i vacances, i informe mensual. Les hores de canvis són teves, no d’un producte: valen per al teu web, les teves automatitzacions, la teva gestió o la teva IA. A part del manteniment hi ha dues quotes pròpies, perquè són serveis funcionant i no un web vigilat: els assistents d’IA (49€/mes el del teu web, amb la IA inclosa) i les Cites que es reserven soles (29-59€/mes). I si només tens IA amb mi, l’Acompanyament d’IA són 150€/mes amb 5 hores.'
+        a: 'Dos plans sense permanència: el Bàsic (60€/mes) inclou monitorització 24/7, còpies de seguretat setmanals, actualitzacions, 1h/mes de canvis i informe trimestral. El Plus (150€/mes) afegeix còpies diàries, 5h/mes de desenvolupament, vigilància de passarel·les de pagament, resposta el mateix dia, també en caps de setmana, festius i vacances, i informe mensual. Les hores de canvis són teves, no d’un producte: valen per a la teva web, les teves automatitzacions, la teva gestió o la teva IA. A part del manteniment hi ha dues quotes pròpies, perquè són serveis funcionant i no una web vigilada: els assistents d’IA (49€/mes el de la teva web, amb la IA inclosa) i les Cites que es reserven soles (29-59€/mes). I si només tens IA amb mi, l’Acompanyament d’IA són 150€/mes amb 5 hores.'
       },
       q7: {
         q: 'Com es paga un projecte?',
@@ -883,7 +883,7 @@ export const dictionaries = {
       },
       q8: {
         q: 'Què és l\'Auditoria de Processos i per a què serveix?',
-        a: 'És una sessió de 60-90 minuts revisant la teva operativa amb tu i amb les teves dades al davant —abans et dic què has de portar, que és poc i depèn del teu negoci—, i un informe escrit de 2-3 pàgines: quins processos et costen temps o diners, quant, i què es pot automatitzar i en quin ordre. Amb l\'informe t\'envio la proposta amb el preu del que en sortiria, i tu decideixes si l\'acceptes; si no veig res que et compensi, t\'ho dic i no hi ha proposta. Costa 150€ i es descompten del projecte si acceptes la proposta en els 30 dies següents. Inclou també un repàs del teu web i les teves xarxes. Abans de l\'auditoria hi ha la xerrada gratuïta de 30 minuts: si de moment només vols la conversa, no has de pagar res.'
+        a: 'És una sessió de 60-90 minuts revisant la teva operativa amb tu i amb les teves dades al davant —abans et dic què has de portar, que és poc i depèn del teu negoci—, i un informe escrit de 2-3 pàgines: quins processos et costen temps o diners, quant, i què es pot automatitzar i en quin ordre. Amb l\'informe t\'envio la proposta amb el preu del que en sortiria, i tu decideixes si l\'acceptes; si no veig res que et compensi, t\'ho dic i no hi ha proposta. Costa 150€ i es descompten del projecte si acceptes la proposta en els 30 dies següents. Inclou també un repàs de la teva web i les teves xarxes. Abans de l\'auditoria hi ha la xerrada gratuïta de 30 minuts: si de moment només vols la conversa, no has de pagar res.'
       },
       q9: {
         q: 'Què NO està inclòs en el preu d\'un projecte?',
@@ -895,15 +895,15 @@ export const dictionaries = {
       },
       q11: {
         q: 'Quina diferència hi ha entre un xatbot, un assistent d’IA i el sistema de cites?',
-        a: 'Per fora s’assemblen i per dins fan coses molt diferents; la manera fàcil de triar és quanta IA vols. Sense IA, el xatbot guiat: respostes fixes que escrius tu, amb botons i menús, i si li pregunten alguna cosa fora del guió ofereix el contacte; per al teu web o Telegram, 690€ i sense quota. Amb IA que respon, l’assistent: entén el que li escriuen amb paraules normals i contesta amb la informació del teu negoci, com la TesS en aquest web; 990€ + 49€/mes, amb la IA inclosa. I amb IA que a més reserva, el producte de cites: mira els teus forats lliures, reserva, confirma i envia el recordatori. Si el que perds són consultes sense respondre, l’assistent; si són cites sense agafar, el de cites.'
+        a: 'Per fora s’assemblen i per dins fan coses molt diferents; la manera fàcil de triar és quanta IA vols. Sense IA, el xatbot guiat: respostes fixes que escrius tu, amb botons i menús, i si li pregunten alguna cosa fora del guió ofereix el contacte; per a la teva web o Telegram, 690€ i sense quota. Amb IA que respon, l’assistent: entén el que li escriuen amb paraules normals i contesta amb la informació del teu negoci, com la TesS en aquesta web; 990€ + 49€/mes, amb la IA inclosa. I amb IA que a més reserva, el producte de cites: mira els teus forats lliures, reserva, confirma i envia el recordatori. Si el que perds són consultes sense respondre, l’assistent; si són cites sense agafar, el de cites.'
       },
       q12: {
-        q: 'Per què no em fas el web en WordPress, que surt més barat?',
-        a: 'Perquè no sempre et convé, i prefereixo dir-t\'ho abans de cobrar-te. Si el que necessites és un web de tres pàgines que miraràs poc, WordPress et serveix i hi haurà qui te\'l faci per menys que jo: no et vendré el contrari. On la cosa canvia és quan el web ha de fer alguna cosa a més d\'estar bonic — parlar amb la teva agenda, amb el teu programa de gestió o amb el teu WhatsApp, o treure\'t de sobre alguna cosa que avui fas a mà. Allà un web de plantilla es resol afegint plugins de tercers, i cada plugin és una actualització que pot trencar una altra cosa, de vegades una llicència anual, i sempre algú a qui trucar que no ets tu. Ho faig a mida i de zero, així que no hi ha vint peces de vint autors diferents que s\'hagin d\'entendre. I el manteniment el faig jo, que és la diferència que de debò es nota el segon any. Si tot i així WordPress és el que t\'encaixa, t\'ho dic a la xerrada i no et cobro per descobrir-ho.'
+        q: 'Per què no em fas la web en WordPress, que surt més barat?',
+        a: 'Perquè no sempre et convé, i prefereixo dir-t\'ho abans de cobrar-te. Si el que necessites és una web de tres pàgines que miraràs poc, WordPress et serveix i hi haurà qui te la faci per menys que jo: no et vendré el contrari. On la cosa canvia és quan la web ha de fer alguna cosa a més d\'estar bonica — parlar amb la teva agenda, amb el teu programa de gestió o amb el teu WhatsApp, o treure\'t de sobre alguna cosa que avui fas a mà. Allà una web de plantilla es resol afegint plugins de tercers, i cada plugin és una actualització que pot trencar una altra cosa, de vegades una llicència anual, i sempre algú a qui trucar que no ets tu. Ho faig a mida i de zero, així que no hi ha vint peces de vint autors diferents que s\'hagin d\'entendre. I el manteniment el faig jo, que és la diferència que de debò es nota el segon any. Si tot i així WordPress és el que t\'encaixa, t\'ho dic a la xerrada i no et cobro per descobrir-ho.'
       },
       q13: {
         q: 'I si no pago el manteniment, o no el renovo quan acabi l\'any inclòs?',
-        a: 'Res no es renova sol: on el manteniment hi va inclòs (els 3 primers mesos als webs i la botiga en línia, i el primer any als programes de gestió) t’aviso abans que s’acabi perquè decideixis tu, i no hi ha permanència en cap cas. A partir d\'aquí depèn de què sigui. El que és teu es queda: el que et vaig fer continua sent teu i, si és un web o un programa, continua funcionant, amb manteniment o sense; el que perds és la xarxa de seguretat — monitorització, còpies, actualitzacions, correcció d\'errors i l\'hora de canvis al mes —, així que si un dia es trenca alguna cosa te n\'assabentes tu i arreglar-ho es pressuposta a part. El mateix amb les automatitzacions: continuen funcionant als teus comptes, però sense ningú que les vigili. Les excepcions són els assistents d’IA i el producte de cites, perquè la IA va al meu compte: els assistents s’aturen si canceles la seva quota, avisant-te 15 dies abans, i si el vols recuperar, o tornes a pagar-la o et pressuposto passar-lo a una IA a nom teu. I el producte de cites: s’atura si canceles la quota, avisant-te 15 dies abans, perquè funciona als meus servidors i la intel·ligència artificial va al meu compte. I si més endavant vols reprendre-ho, es mira en quin estat va quedar i la posada al dia es pressuposta a part.'
+        a: 'Res no es renova sol: on el manteniment hi va inclòs (els 3 primers mesos a les webs i la botiga en línia, i el primer any als programes de gestió) t’aviso abans que s’acabi perquè decideixis tu, i no hi ha permanència en cap cas. A partir d\'aquí depèn de què sigui. El que és teu es queda: el que et vaig fer continua sent teu i, si és una web o un programa, continua funcionant, amb manteniment o sense; el que perds és la xarxa de seguretat — monitorització, còpies, actualitzacions, correcció d\'errors i l\'hora de canvis al mes —, així que si un dia es trenca alguna cosa te n\'assabentes tu i arreglar-ho es pressuposta a part. El mateix amb les automatitzacions: continuen funcionant als teus comptes, però sense ningú que les vigili. Les excepcions són els assistents d’IA i el producte de cites, perquè la IA va al meu compte: els assistents s’aturen si canceles la seva quota, avisant-te 15 dies abans, i si el vols recuperar, o tornes a pagar-la o et pressuposto passar-lo a una IA a nom teu. I el producte de cites: s’atura si canceles la quota, avisant-te 15 dies abans, perquè funciona als meus servidors i la intel·ligència artificial va al meu compte. I si més endavant vols reprendre-ho, es mira en quin estat va quedar i la posada al dia es pressuposta a part.'
       },
       q14: {
         q: 'On queden les dades dels meus clients o pacients?',
@@ -914,8 +914,8 @@ export const dictionaries = {
         a: 'Parles sempre amb qui ho ha fet, sense centraletes. El que munto funciona sol i ho vigilo a totes hores: si alguna cosa falla, me n’assabento abans que tu. I no et quedes lligat: tot va a nom teu i el que et faig a mida és teu, amb el seu codi, quan l’has pagat. I si et cal que t’atengui també els caps de setmana i en vacances, hi ha el Pla Plus.'
       },
       q16: {
-        q: 'Per què un web teu si el meu programa immobiliari ja me’n dona un?',
-        a: 'Si el que et dona el teu programa et basta, queda-te’l: no et vendré el contrari. La diferència és en tres coses. La primera, que sigui teu de debò: el del programa sol sortir del seu catàleg de plantilles, amb la mateixa base que fan servir altres agències, i aquest es fa per a tu, amb la teva marca, les teves zones i com vols que el comprador estranger vegi els teus pisos. La segona, que no depengui del programa: si un dia canvies de programa, el teu web es queda i només cal connectar-lo al nou; amb el del programa, si te’n vas, et quedes sense web. I la tercera, que et trobin per la teva zona i en cada idioma: el SEO i els idiomes es fan a mà per a la Costa Brava, perquè et busquin a tu i no només et vegin en un portal al costat de totes les altres. He mesurat al mòbil els webs que donen els programes a dues agències de Lloret: triguen entre 8 i 16 segons a ensenyar el principal, i Google considera bo menys de 2,5. El teu es fa perquè carregui ràpid, i t’ensenyo la mesura abans que paguis l’última part.'
+        q: 'Per què una web teva si el meu programa immobiliari ja me’n dona una?',
+        a: 'Si el que et dona el teu programa et basta, queda-te’l: no et vendré el contrari. La diferència és en tres coses. La primera, que sigui teva de debò: la del programa sol sortir del seu catàleg de plantilles, amb la mateixa base que fan servir altres agències, i aquesta es fa per a tu, amb la teva marca, les teves zones i com vols que el comprador estranger vegi els teus pisos. La segona, que no depengui del programa: si un dia canvies de programa, la teva web es queda i només cal connectar-la al nou; amb la del programa, si te’n vas, et quedes sense web. I la tercera, que et trobin per la teva zona i en cada idioma: el SEO i els idiomes es fan a mà per a la Costa Brava, perquè et busquin a tu i no només et vegin en un portal al costat de totes les altres. He mesurat al mòbil les webs que donen els programes a dues agències de Lloret: triguen entre 8 i 16 segons a ensenyar el principal, i Google considera bo menys de 2,5. La teva es fa perquè carregui ràpid, i t’ensenyo la mesura abans que paguis l’última part.'
       },
       q17: {
         q: 'Per què la botiga va sobre Shopify si els teus webs els fas a mà?',
@@ -923,7 +923,7 @@ export const dictionaries = {
       },
       q18: {
         q: 'Per què amb tu i no me la munto jo a Shopify?',
-        a: 'Si tens temps i et ve de gust, munta-te-la: Shopify està pensat per a això i no et diré el contrari. El que jo t’estalvio és el que sol sortir malament o quedar-se a mitges. La configuració que té conseqüències: els impostos, els enviaments, Bizum, els textos legals de venda i, sobretot, les factures amb Verifactu, que si fallen són un problema amb Hisenda. Una botiga amb la teva marca, i no la plantilla tal qual. I algú d’aquí que vigila que els pagaments i les factures continuïn entrant. Si ho necessites, també la connecto amb el que ja fas servir (l’estoc de la teva botiga física, la teva facturació o el teu TPV); això es pressuposta a part, perquè depèn de què facis servir. Si encara no tens TPV o et plantejes canviar-lo, hi ha una manera sense connexió: cobrar també al taulell amb Shopify, que ve inclòs a la seva quota, i així l’estoc de la botiga i el del web és el mateix. El compte continua sent teu: si un dia la vols portar tu sol, pots.'
+        a: 'Si tens temps i et ve de gust, munta-te-la: Shopify està pensat per a això i no et diré el contrari. El que jo t’estalvio és el que sol sortir malament o quedar-se a mitges. La configuració que té conseqüències: els impostos, els enviaments, Bizum, els textos legals de venda i, sobretot, les factures amb Verifactu, que si fallen són un problema amb Hisenda. Una botiga amb la teva marca, i no la plantilla tal qual. I algú d’aquí que vigila que els pagaments i les factures continuïn entrant. Si ho necessites, també la connecto amb el que ja fas servir (l’estoc de la teva botiga física, la teva facturació o el teu TPV); això es pressuposta a part, perquè depèn de què facis servir. Si encara no tens TPV o et plantejes canviar-lo, hi ha una manera sense connexió: cobrar també al taulell amb Shopify, que ve inclòs a la seva quota, i així l’estoc de la botiga i el de la web és el mateix. El compte continua sent teu: si un dia la vols portar tu sol, pots.'
       },
       q19: {
         q: 'Com calcules el preu del que va a mida?',
@@ -1001,10 +1001,10 @@ export const dictionaries = {
       inline_btn: 'Explica\'m el teu cas',
       cta_whatsapp: 'Escriu-me per WhatsApp',
       cta_form: 'Explica\'m el teu cas',
-      wa_generico: 'Hola Rubén, vinc del teu web i volia preguntar-te una cosa.',
-      wa_servicios: 'Hola Rubén, vinc del teu web. He estat mirant els serveis i volia preguntar-te per un.',
-      wa_roi: 'Hola Rubén, vinc del teu web. M\'ha cridat l\'atenció això del temps que es perd i volia explicar-te el meu cas.',
-      wa_precios: 'Hola Rubén, vinc de la secció de preus del teu web i volia preguntar-te per un pressupost.',
+      wa_generico: 'Hola Rubén, vinc de la teva web i volia preguntar-te una cosa.',
+      wa_servicios: 'Hola Rubén, vinc de la teva web. He estat mirant els serveis i volia preguntar-te per un.',
+      wa_roi: 'Hola Rubén, vinc de la teva web. M\'ha cridat l\'atenció això del temps que es perd i volia explicar-te el meu cas.',
+      wa_precios: 'Hola Rubén, vinc de la secció de preus de la teva web i volia preguntar-te per un pressupost.',
       post_services: 'Agafo pocs projectes alhora, per fer bé cadascun, i a la proposta et dic per escrit quan començo.',
       post_services_btn: 'Reserva la teva plaça',
       post_roi: 'El teu projecte mereix atenció personalitzada. Reserva la teva consulta i t\'explico com puc ajudar-te.',

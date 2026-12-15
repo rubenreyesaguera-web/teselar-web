@@ -21,7 +21,7 @@ const TEXTOS: Record<string, { titulo: string; badge: string; saludo: string; pl
   ca: {
     titulo: 'TesS · IA de Teselar',
     badge: 'IA en viu — això és el que construeixo',
-    saludo: 'Hola! Sóc TesS, la IA de Teselar Software 🤖 I sí, sóc una demo en viu del que fa en Rubén: un assistent com jo al teu web, 990€ + 49€/mes. Què necessita el teu negoci? Una web, una automatització, un sistema a mida?',
+    saludo: 'Hola! Sóc TesS, la IA de Teselar Software 🤖 I sí, sóc una demo en viu del que fa en Rubén: un assistent com jo a la teva web, 990€ + 49€/mes. Què necessita el teu negoci? Una web, una automatització, un sistema a mida?',
     placeholder: 'Escriu el teu missatge...',
     error: 'Alguna cosa ha fallat. Torna-ho a provar o escriu-me per WhatsApp: +34 653 232 735.',
     teaser: 'No vols esperar? Sóc la TesS, l’assistent d’en Rubén 🤖 i un exemple en viu del que et pot muntar. T’oriento al moment, a qualsevol hora, sobre quin servei encaixa amb el teu negoci, i el teu cas li passo a ell, que et contesta en persona.',

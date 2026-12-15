@@ -79,7 +79,7 @@ export const SERVICIOS: Servicio[] = [
     slug: { es: 'pagina-web', ca: 'pagina-web', en: 'website' },
     cierre: {
       es: '¿Qué le pide tu web a quien entra?',
-      ca: 'Què li demana el teu web a qui hi entra?',
+      ca: 'Què li demana la teva web a qui hi entra?',
       en: 'What does your website ask visitors to do?',
     },
   },
@@ -93,11 +93,17 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'web-completa', clave: 's5', numero: '06', faqs: ['q1', 'q5', 'q12'], escena: null,
+    // Escena (Ruben, 15/12): el mismo fin que la Web Esencial (que el visitante haga algo), desde quien ya tiene una web grande.
+    id: 'web-completa', clave: 's5', numero: '06', faqs: ['q1', 'q5', 'q12'],
+    escena: {
+      es: 'Tu web tiene de todo: galería, varias secciones, hasta un blog que escribiste una temporada. Y aun así, quien entra mira y se va sin escribirte, porque nada le dice qué hacer.',
+      ca: 'La teva web té de tot: galeria, diverses seccions, fins i tot un blog que vas escriure una temporada. I tot i així, qui hi entra mira i se’n va sense escriure’t, perquè res no li diu què ha de fer.',
+      en: 'Your website has it all: a gallery, several sections, even a blog you kept up for a while. And still, people look around and leave without getting in touch, because nothing tells them what to do.',
+    },
     slug: { es: 'web-completa', ca: 'web-completa', en: 'full-website' },
     cierre: {
       es: '¿Tu web de ahora te trae clientes o solo está ahí?',
-      ca: 'El teu web d’ara et porta clients o només hi és?',
+      ca: 'La teva web d’ara et porta clients o només hi és?',
       en: 'Does your current website bring you customers, or is it just there?',
     },
   },
@@ -106,7 +112,7 @@ export const SERVICIOS: Servicio[] = [
     slug: { es: 'web-inmobiliaria', ca: 'web-immobiliaria', en: 'real-estate-website' },
     cierre: {
       es: '¿Tus pisos se ven en tu web tan bien como en los portales?',
-      ca: 'Els teus pisos es veuen al teu web tan bé com als portals?',
+      ca: 'Els teus pisos es veuen a la teva web tan bé com als portals?',
       en: 'Do your properties look as good on your own website as on the portals?',
     },
   },
@@ -140,7 +146,7 @@ export const SERVICIOS: Servicio[] = [
     slug: { es: 'mantenimiento-web', ca: 'manteniment-web', en: 'website-maintenance' },
     cierre: {
       es: '¿Quién se entera primero si tu web deja de funcionar un domingo?',
-      ca: 'Qui se n’assabenta primer si el teu web deixa de funcionar un diumenge?',
+      ca: 'Qui se n’assabenta primer si la teva web deixa de funcionar un diumenge?',
       en: 'Who finds out first if your website stops working on a Sunday?',
     },
   },
