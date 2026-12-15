@@ -170,12 +170,19 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'mantenimiento', clave: 'mantenimiento', numero: '', faqs: ['q6', 'q13', 'q15'], escena: null,
+    // Escena y pregunta de cierre (Ruben, 15/12): el mantenimiento cubre casi todo (web, automatizaciones, gestion, IA), no
+    // solo la web. Lo del dominio caducado es real (Instalaciones AG, doc 29). La direccion se queda en `mantenimiento-web`.
+    id: 'mantenimiento', clave: 'mantenimiento', numero: '', faqs: ['q6', 'q13', 'q15'],
+    escena: {
+      es: 'Un día, lo que te montaron deja de funcionar sin avisar: caduca el dominio de la web, la automatización deja de mandar las facturas, el programa no abre. Y quien te lo hizo ya no contesta al teléfono.',
+      ca: 'Un dia, el que et van muntar deixa de funcionar sense avisar: caduca el domini de la web, l’automatització deixa d’enviar les factures, el programa no s’obre. I qui t’ho va fer ja no contesta el telèfon.',
+      en: 'One day, what was set up for you stops working without warning: the website’s domain expires, the automation stops sending the invoices, the program won’t open. And whoever built it no longer answers the phone.',
+    },
     slug: { es: 'mantenimiento-web', ca: 'manteniment-web', en: 'website-maintenance' },
     cierre: {
-      es: '¿Quién se entera primero si tu web deja de funcionar un domingo?',
-      ca: 'Qui se n’assabenta primer si la teva web deixa de funcionar un diumenge?',
-      en: 'Who finds out first if your website stops working on a Sunday?',
+      es: '¿Quién se entera primero si algo de lo que usas deja de funcionar un domingo?',
+      ca: 'Qui se n’assabenta primer si alguna cosa del que fas servir deixa de funcionar un diumenge?',
+      en: 'Who finds out first if something you rely on stops working on a Sunday?',
     },
   },
 ];
