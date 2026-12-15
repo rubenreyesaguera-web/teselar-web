@@ -37,12 +37,19 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'citas', clave: 's9', numero: '02', faqs: ['q10', 'q11', 'q14'], trabajo: 'reservas', escena: null,
+    // Escena y pregunta de cierre (Ruben, 15/12): el dolor no son las citas perdidas, que lo tienen asumido, sino el dia de
+    // descanso con el movil. Sale de Betty (Estetica Kapriz, 1/10, doc 13; banco de frases, doc 39, resumida).
+    id: 'citas', clave: 's9', numero: '02', faqs: ['q10', 'q11', 'q14'], trabajo: 'reservas',
+    escena: {
+      es: 'El lunes cierras para descansar. Y te lo pasas con el móvil: los recordatorios de la semana, uno a uno, y de paso contestando a quien quiere hora para el martes.',
+      ca: 'El dilluns tanques per descansar. I te’l passes amb el mòbil: els recordatoris de la setmana, un per un, i de passada contestant qui vol hora per a dimarts.',
+      en: 'Monday is your day off. And you spend it on your phone: this week’s reminders, one by one, and replying to whoever wants a slot on Tuesday.',
+    },
     slug: { es: 'programa-de-citas', ca: 'programa-de-cites', en: 'appointment-booking' },
     cierre: {
-      es: '¿Cuántas citas se te escapan cuando tienes las manos ocupadas o el negocio cerrado?',
-      ca: 'Quantes cites se t’escapen quan tens les mans ocupades o el negoci tancat?',
-      en: 'How many bookings slip away while your hands are busy or you’re closed?',
+      es: '¿Cuánto rato de tu día libre se te va mandando recordatorios?',
+      ca: 'Quanta estona del teu dia lliure se te’n va enviant recordatoris?',
+      en: 'How much of your day off goes on sending reminders?',
     },
   },
   {
