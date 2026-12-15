@@ -189,9 +189,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: `${t.services.title} · Teselar Software`,
-          itemListElement: serviceIds.map((id, idx) => ({
+          itemListElement: serviceIds.map((id) => ({
             '@type': 'Offer',
-            position: idx + 1,
             itemOffered: {
               '@type': 'Service',
               name: t.services[id].title.replace(/^\d+\.\s*/, ''),
