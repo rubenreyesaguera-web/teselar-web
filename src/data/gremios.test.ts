@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dictionaries } from '../i18n/dictionaries';
 import { generateStaticParams } from '../app/[lng]/[familia]/[slug]/page';
 import { alternativasGremio } from '../app/[lng]/[familia]/[slug]/PaginaGremio';
-import { FAMILIA_GREMIOS, GREMIOS, gremioPorSlug, gremiosDeServicio, rutaGremio } from './gremios';
+import { FAMILIA_GREMIOS, GREMIOS, precioExplicado, gremioPorSlug, gremiosDeServicio, rutaGremio } from './gremios';
 import { SERVICIOS } from './servicios';
 import { TRABAJOS } from './trabajos';
 
@@ -94,4 +94,20 @@ describe('paginas de gremio', () => {
 test('sin un segundo FAQPage: el layout ya pone uno en todas las paginas y Google no admite dos', () => {
   const fuente = readFileSync(new URL('../app/[lng]/[familia]/[slug]/PaginaGremio.tsx', import.meta.url), 'utf8');
   expect(fuente).not.toContain("'@type': 'FAQPage'");
+});
+
+test('el precio explicado sale del catalogo: las mismas cifras que el diccionario (Ruben, 15/12)', () => {
+  for (const lng of ['es', 'ca', 'en'] as const) {
+    const s9 = dictionaries[lng].services.s9;
+    expect(precioExplicado('citas', lng)).toContain(s9.planes_corto);
+    const s8 = dictionaries[lng].services.s8 as Record<string, string>;
+    for (const cifra of s8.paso.match(/\d[\d.,]*€/g)!) expect(precioExplicado('gestion', lng)).toContain(cifra);
+    expect(s8.f9).toContain('60€/m');
+  }
+});
+
+test('el enlace a la web de instaladores no promete que el aviso entre solo en el programa (Ruben, 15/12)', () => {
+  const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
+  expect(inst.textos.es!.enlaces[2]).toBe('Página web con un formulario para pedir avisos');
+  expect(JSON.stringify(inst.textos)).not.toMatch(/para que tus clientes pidan|perquè els teus clients demanin/);
 });

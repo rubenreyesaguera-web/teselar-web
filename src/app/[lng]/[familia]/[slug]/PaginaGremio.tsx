@@ -5,7 +5,7 @@ import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
 import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
-import { ETIQUETAS_GREMIO, type Gremio, rutaGremio } from '../../../../data/gremios';
+import { ETIQUETAS_GREMIO, type Gremio, precioExplicado, rutaGremio } from '../../../../data/gremios';
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
 import { ALTO_CAPTURA, ANCHO_CAPTURA, TRABAJOS } from '../../../../data/trabajos';
 import { PieFamilias } from './PieFamilias';
@@ -120,7 +120,9 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
                   {tx.enlaces[n]}
                 </a>
                 {/* El precio del catalogo, sin esconderlo (ensayo de la fase 2; Ruben, 15/12: la A) */}
-                <p className="mt-1 text-base text-claridad/75">{contenidoServicio(s, idioma).precio} {es.iva}</p>
+                <p className="mt-1 text-base text-claridad/75 max-w-[60ch] text-pretty">
+                  {precioExplicado(s.id, idioma) ?? `${contenidoServicio(s, idioma).precio} ${es.iva}`}
+                </p>
               </li>
             ))}
           </ul>

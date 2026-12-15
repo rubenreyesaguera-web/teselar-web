@@ -7,7 +7,7 @@
 // ejemplo (un dia sin y con la pieza), su pregunta frecuente, los servicios que le sirven (con un texto que es una busqueda
 // real), su trabajo real y la pregunta de su bloque de cierre. Los hechos salen de la boveda (docs 13, 26 y 29; banco de
 // frases, doc 39): nada inventado (ADR-025).
-import type { Locale } from '../i18n/dictionaries';
+import { dictionaries, type Locale } from '../i18n/dictionaries';
 import type { Servicio } from './servicios';
 import type { Trabajo } from './trabajos';
 
@@ -158,7 +158,7 @@ export const GREMIOS: Gremio[] = [
           sin: 'Lunes a primera hora. En el grupo hay sesenta mensajes del fin de semana: fotos de una caldera, alguien que pide un codo de 20, las horas del viernes de uno de tus técnicos y, en medio, el aviso de una comunidad que se ha quedado sin agua caliente. A fin de mes cuadras las horas a mano, porque nadie empieza ni acaba la jornada en el taller. Y la factura la haces copiando lo que encuentras en el grupo.',
           con: 'El aviso entra con su dirección y se lo asignas a un técnico, que lo ve en el móvil. Allí apunta las horas, el material y las fotos, y el cliente firma el parte en la pantalla; si en el sótano no hay cobertura, se guarda y se envía al salir. Ficha desde la obra, no desde el taller. Y la factura sale del parte, sin volver a escribir nada.',
         },
-        enlaces: ['Programa para gestionar avisos, técnicos y partes', 'Auditoría: cuántas horas se te van en papeles', 'Página web para que tus clientes pidan un aviso'],
+        enlaces: ['Programa para gestionar avisos, técnicos y partes', 'Auditoría: cuántas horas se te van en papeles', 'Página web con un formulario para pedir avisos'],
         preguntas: [
           {
             q: '¿Sirve también para los mantenimientos, no solo para los avisos?',
@@ -181,7 +181,7 @@ export const GREMIOS: Gremio[] = [
           sin: 'Dilluns a primera hora. Al grup hi ha seixanta missatges del cap de setmana: fotos d’una caldera, algú que demana un colze de 20, les hores del divendres d’un dels teus tècnics i, enmig, l’avís d’una comunitat que s’ha quedat sense aigua calenta. A final de mes quadres les hores a mà, perquè ningú no comença ni acaba la jornada al taller. I la factura la fas copiant el que trobes al grup.',
           con: 'L’avís entra amb la seva adreça i l’assignes a un tècnic, que el veu al mòbil. Allà apunta les hores, el material i les fotos, i el client signa el part a la pantalla; si al soterrani no hi ha cobertura, es desa i s’envia en sortir. Fitxa des de l’obra, no des del taller. I la factura surt del part, sense tornar a escriure res.',
         },
-        enlaces: ['Programa per gestionar avisos, tècnics i parts', 'Auditoria: quantes hores se te’n van en papers', 'Pàgina web perquè els teus clients demanin un avís'],
+        enlaces: ['Programa per gestionar avisos, tècnics i parts', 'Auditoria: quantes hores se te’n van en papers', 'Pàgina web amb un formulari per demanar avisos'],
         preguntas: [
           {
             q: 'També serveix per als manteniments, no només per als avisos?',
@@ -197,6 +197,27 @@ export const GREMIOS: Gremio[] = [
     },
   },
 ];
+
+// El precio bajo cada enlace (Ruben, 15/12: la A, tras la segunda pasada del ensayo). Donde el precio corto del catalogo
+// confundia («150€ — 450€ + desde 29€/mes», «5.900€ por pieza»: «¿que es una pieza?, ¿hay cuota despues?»), la frase del
+// catalogo que lo explica; las cifras, las del diccionario (s9.planes_corto; s8.paso y s8.f9). Los demas, su precio + IVA.
+const PRECIO_EXPLICADO: Record<string, Record<Locale, string>> = {
+  citas: {
+    es: `${dictionaries.es.services.s9.planes_corto} Todo, + IVA.`,
+    ca: `${dictionaries.ca.services.s9.planes_corto} Tot, + IVA.`,
+    en: `${dictionaries.en.services.s9.planes_corto} All + VAT.`,
+  },
+  gestion: {
+    es: 'Tres piezas: clientes, técnicos y facturas. 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, 60€/mes.',
+    ca: 'Tres peces: clients, tècnics i factures. 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, 60€/mes.',
+    en: 'Three modules: customers, technicians and invoices. 5,900€ each; two together, 10,915€; all three, 15,930€, + VAT. The first year of maintenance included; after that, 60€/month.',
+  },
+};
+
+/** La frase de precio que explica un servicio en la pagina de gremio, o `undefined` si basta su precio corto. */
+export function precioExplicado(servicioId: string, lng: Locale): string | undefined {
+  return PRECIO_EXPLICADO[servicioId]?.[lng];
+}
 
 export function rutaGremio(g: Gremio, lng: Locale): string | undefined {
   return g.idiomas.includes(lng) && g.slug[lng] ? `/${lng}/${FAMILIA_GREMIOS[lng]}/${g.slug[lng]}` : undefined;
