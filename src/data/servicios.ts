@@ -115,7 +115,14 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'web-inmobiliaria', clave: 's7', numero: '07', faqs: ['q3', 'q16', 'q5'], escena: null,
+    // Escena (Ruben, 15/12): dos hechos reales en un mismo momento: los 7 idiomas que pidio una agencia de Lloret (doc 32) y
+    // los 8-16 s que tardaban en el movil las webs de los programas de dos agencias de Lloret (medida de Teselar, q16).
+    id: 'web-inmobiliaria', clave: 's7', numero: '07', faqs: ['q3', 'q16', 'q5'],
+    escena: {
+      es: 'Un comprador holandés te encuentra en Google y abre tu web en el móvil: tarda dieciséis segundos, y está en castellano. Antes de ver tu primer piso, ya está en un portal, leyéndolos en su idioma junto a los de otras agencias.',
+      ca: 'Un comprador holandès et troba a Google i obre la teva web al mòbil: triga setze segons, i està en castellà. Abans de veure el teu primer pis, ja és en un portal, llegint-los en el seu idioma al costat dels d’altres agències.',
+      en: 'A Dutch buyer finds you on Google and opens your website on their phone: it takes sixteen seconds, and it’s in Spanish. Before they’ve seen your first property, they’re on a portal, reading listings in their own language next to other agencies’.',
+    },
     slug: { es: 'web-inmobiliaria', ca: 'web-immobiliaria', en: 'real-estate-website' },
     cierre: {
       es: '¿Tus pisos se ven en tu web tan bien como en los portales?',
