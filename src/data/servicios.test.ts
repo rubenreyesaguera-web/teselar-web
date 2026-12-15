@@ -26,6 +26,11 @@ describe('paginas de servicio', () => {
       }
   });
 
+  test('cada una con su escena en los tres idiomas: sin ella no se publica (Ruben, 15/12)', () => {
+    for (const s of SERVICIOS)
+      for (const lng of LNGS) expect(s.escena?.[lng]?.length ?? 0).toBeGreaterThan(60);
+  });
+
   test('direcciones unicas en cada idioma y que se resuelven a su servicio', () => {
     for (const lng of LNGS) {
       const slugs = SERVICIOS.map((s) => s.slug[lng]);
