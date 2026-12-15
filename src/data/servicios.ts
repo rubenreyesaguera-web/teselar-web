@@ -22,6 +22,8 @@ export interface Servicio {
   faqs: ClaveFaq[];
   trabajo?: Trabajo['id'];
   escena: Record<Locale, string> | null;
+  /** Enlace corto debajo de la escena que lleva a una de sus preguntas (la de IKEA en IA; Ruben, 15/12). */
+  enlaceEscena?: { faq: ClaveFaq; texto: Record<Locale, string> };
 }
 
 export const FAMILIA_SERVICIOS: Record<Locale, string> = { es: 'servicios', ca: 'serveis', en: 'services' };
@@ -156,7 +158,11 @@ export const SERVICIOS: Servicio[] = [
   {
     // Escena (Ruben, 15/12): para quien ya quiere hacer mas con la misma gente (la idea del caso de IKEA: liberar a la gente
     // buena de lo repetitivo), con una tarea que tiene cualquier empresa y no solo la parte comercial.
-    id: 'ia', clave: 's4', numero: '09', faqs: ['q4', 'q11', 'q14'], trabajo: 'asistente',
+    id: 'ia', clave: 's4', numero: '09', faqs: ['q21', 'q4', 'q11', 'q14'], trabajo: 'asistente',
+    enlaceEscena: {
+      faq: 'q21',
+      texto: { es: 'Mira un caso real, a lo grande', ca: 'Mira un cas real, a gran escala', en: 'See a real example, on a big scale' },
+    },
     escena: {
       es: 'Cada lunes, alguien de tu equipo se pasa la mañana montando el mismo informe: copiar cifras, pegarlas, cuadrarlas. Es de los que más saben de tu negocio, y lo tienes haciendo de fotocopiadora.',
       ca: 'Cada dilluns, algú del teu equip es passa el matí muntant el mateix informe: copiar xifres, enganxar-les, quadrar-les. És dels qui més en saben, del teu negoci, i el tens fent de fotocopiadora.',

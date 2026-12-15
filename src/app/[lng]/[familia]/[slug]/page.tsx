@@ -96,6 +96,12 @@ export default async function PaginaServicio({ params }: { params: Params }) {
   return (
     <div className="min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "(function(){function abrir(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;}}addEventListener('hashchange',abrir);addEventListener('DOMContentLoaded',abrir);})();",
+        }}
+      />
       <header className="mx-auto max-w-5xl px-5 md:px-8 pt-6 md:pt-8 flex items-center justify-between gap-4">
         <a href={`/${idioma}`} className="text-sm font-bold tracking-wide text-claridad/85 hover:text-innovacion transition-colors">
           Teselar Software
@@ -130,6 +136,14 @@ export default async function PaginaServicio({ params }: { params: Params }) {
           </h1>
           {servicio.escena && (
             <p className="mt-6 text-xl md:text-2xl leading-relaxed text-claridad/90 max-w-[60ch] text-pretty">{servicio.escena[idioma]}</p>
+          )}
+          {servicio.enlaceEscena && (
+            <a
+              href={`#${servicio.enlaceEscena.faq}`}
+              className="mt-4 inline-block text-base font-semibold text-innovacion underline underline-offset-4 decoration-innovacion/40 hover:decoration-innovacion transition-colors"
+            >
+              {servicio.enlaceEscena.texto[idioma]} ↓
+            </a>
           )}
           <div className="mt-10 grid gap-8 md:grid-cols-[1.6fr_1fr] md:items-start">
             <div>
@@ -210,7 +224,7 @@ export default async function PaginaServicio({ params }: { params: Params }) {
           <h2 id="preguntas" className="text-3xl md:text-4xl font-bold tracking-tight mb-8">{e.preguntas}</h2>
           <div className="flex flex-col divide-y divide-claridad/10 border-y border-claridad/10">
             {servicio.faqs.map((q) => (
-              <details key={q} className="group py-5">
+              <details key={q} id={q} className="group py-5 scroll-mt-6">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold leading-snug text-claridad [&::-webkit-details-marker]:hidden">
                   {t.faq[q].q}
                   <span aria-hidden="true" className="text-innovacion text-2xl leading-none transition-transform duration-200 ease-out group-open:rotate-45">+</span>

@@ -384,6 +384,11 @@ export const dictionaries = {
       q20: {
         q: 'Mi forma de trabajar ya funciona, ¿para qué voy a cambiarla?',
         a: 'Si funciona, no te voy a pedir que la cambies. En la charla miramos cuánto te cuesta que funcione: las horas, las llamadas, lo que depende de que estés tú. Si no veo nada que te compense, te lo digo y no hay propuesta.'
+      },
+      // Caso de IKEA (Ruben, 15/12), como lo cuenta Jon Hernandez, con las cifras de la prensa de 2023.
+      q21: {
+        q: '¿La IA le va a quitar el trabajo a mi equipo?',
+        a: 'No tiene por qué. Mira lo que hizo IKEA: su asistente empezó a atender casi la mitad de las consultas, y de pronto le sobraba gente en atención al cliente. En vez de despedir, miraron qué preguntaban los clientes que la IA no sabía contestar: cómo decorar su casa. Formaron a unas 8.500 personas como asesores de decoración, y ese servicio vendió 1.300 millones de euros en un año. En tu empresa será a otra escala, pero la idea es la misma: la IA se queda lo que se repite, y tu gente, lo que solo sabe hacer ella.'
       }
     },
     // Bloque de cierre y pie, comunes a todas las paginas publicas (ADR-126, addenda del 15/12).
@@ -932,6 +937,11 @@ export const dictionaries = {
       q20: {
         q: 'La meva manera de treballar ja funciona, per què l’hauria de canviar?',
         a: 'Si funciona, no et demanaré que la canviïs. A la xerrada mirem quant et costa que funcioni: les hores, les trucades, el que depèn que hi siguis tu. Si no hi veig res que et compensi, t’ho dic i no hi ha proposta.'
+      },
+      // Caso de IKEA (Ruben, 15/12), como lo cuenta Jon Hernandez, con las cifras de la prensa de 2023.
+      q21: {
+        q: 'La IA li treurà la feina al meu equip?',
+        a: 'No té per què. Mira què va fer IKEA: el seu assistent va començar a atendre gairebé la meitat de les consultes, i de cop li sobrava gent a atenció al client. En lloc d’acomiadar, van mirar què preguntaven els clients que la IA no sabia contestar: com decorar casa seva. Van formar unes 8.500 persones com a assessors de decoració, i aquest servei va vendre 1.300 milions d’euros en un any. A la teva empresa serà a una altra escala, però la idea és la mateixa: la IA es queda el que es repeteix, i la teva gent, el que només sap fer ella.'
       }
     },
     cierre: {
@@ -1463,6 +1473,11 @@ export const dictionaries = {
       q20: {
         q: 'The way I work already works. Why would I change it?',
         a: 'If it works, I won’t ask you to change it. In the call we look at what it costs you to keep it working: the hours, the phone calls, what depends on you being there. If I don’t see anything worth it for you, I’ll tell you and there’s no proposal.'
+      },
+      // Caso de IKEA (Ruben, 15/12), como lo cuenta Jon Hernandez, con las cifras de la prensa de 2023.
+      q21: {
+        q: 'Will AI take my team’s jobs?',
+        a: 'It doesn’t have to. Look at what IKEA did: its assistant started handling almost half of all customer queries, and suddenly it had too many people in customer service. Instead of laying them off, they looked at what customers were asking that the AI couldn’t answer: how to decorate their homes. They trained around 8,500 people as interior design advisers, and that service brought in 1.3 billion euros in a year. In your business it’ll be on a different scale, but the idea is the same: AI takes what repeats, and your people keep what only they can do.'
       }
     },
     cierre: {
