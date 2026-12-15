@@ -53,7 +53,13 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'automatizaciones', clave: 's2', numero: '03', faqs: ['q19', 'q9', 'q13'], escena: null,
+    // Escena (Ruben, 15/12): las facturas para la gestoria, la tarea repetida que vive casi cualquier negocio.
+    id: 'automatizaciones', clave: 's2', numero: '03', faqs: ['q19', 'q9', 'q13'],
+    escena: {
+      es: 'Cada factura que te llega por correo la descargas, le cambias el nombre y la subes a la carpeta de la gestoría. Una a una, todos los meses.',
+      ca: 'Cada factura que t’arriba per correu la descarregues, li canvies el nom i la puges a la carpeta de la gestoria. Una per una, cada mes.',
+      en: 'Every invoice that lands in your inbox, you download, rename and upload to your accountant’s folder. One by one, every month.',
+    },
     slug: { es: 'automatizaciones', ca: 'automatitzacions', en: 'automations' },
     cierre: {
       es: '¿Qué tarea repites cada semana copiando datos de un sitio a otro?',
