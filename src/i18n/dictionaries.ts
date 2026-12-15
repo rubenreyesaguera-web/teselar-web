@@ -364,9 +364,14 @@ export const dictionaries = {
         a: 'En la auditoría veo contigo cuánto trabajo lleva lo que necesitas y te doy un precio cerrado por escrito, con lo que entra y lo que no. Si no veo nada que te compense, te lo digo y no hay propuesta. Y lo pagas por partes, contra lo que ves funcionando.'
       }
     },
+    // Bloque de cierre y pie, comunes a todas las paginas publicas (ADR-126, addenda del 15/12).
+    cierre: {
+      escribir: '¿Prefieres escribir?',
+      derechos: 'Todos los derechos reservados.'
+    },
     contact: {
-      title: '¿Hacemos encajar las piezas?',
-      subtitle: 'Escríbeme sobre tu proyecto para agendar una cita o pedir información técnica, sin compromiso.',
+      title: '¿Qué es lo que más tiempo te quita cada semana?',
+      subtitle: 'Cuéntamelo en media hora y te digo qué haría yo. Si no tiene arreglo conmigo, también te lo digo.',
       calendly_title: 'Reserva la charla gratuita de 30 minutos',
       calendly_desc: 'Es la forma más rápida: eliges hueco y hablamos. Sin coste, sin compromiso y con tu negocio ya mirado por delante. Si prefieres escribir primero, tienes el formulario aquí mismo.',
       calendly_btn: 'Elegir hueco en el calendario',
@@ -891,9 +896,13 @@ export const dictionaries = {
         a: 'A l’auditoria miro amb tu quanta feina porta el que necessites i et dono un preu tancat per escrit, amb el que hi entra i el que no. Si no veig res que et compensi, t’ho dic i no hi ha proposta. I el pagues per parts, contra el que veus funcionant.'
       }
     },
+    cierre: {
+      escribir: 'Prefereixes escriure?',
+      derechos: 'Tots els drets reservats.'
+    },
     contact: {
-      title: 'Fem encaixar les peces?',
-      subtitle: 'Escriu-me sobre el teu projecte per agendar una cita o demanar informació tècnica, sense compromís.',
+      title: 'Què és el que més temps et treu cada setmana?',
+      subtitle: "Explica-m'ho en mitja hora i et dic què faria jo. Si no et puc ajudar, també t'ho dic.",
       calendly_title: 'Reserva la xerrada gratuïta de 30 minuts',
       calendly_desc: 'És la manera més ràpida: tries forat i parlem. Sense cost, sense compromís i amb el teu negoci ja mirat per endavant. Si prefereixes escriure primer, tens el formulari aquí mateix.',
       calendly_btn: 'Triar forat al calendari',
@@ -1402,9 +1411,13 @@ export const dictionaries = {
         a: 'In the audit I look with you at how much work what you need takes, and I give you a closed price in writing, with what is in and what is not. If I see nothing worth it for you, I tell you and there is no proposal. And you pay in stages, against what you see working.'
       }
     },
+    cierre: {
+      escribir: 'Prefer to write?',
+      derechos: 'All rights reserved.'
+    },
     contact: {
-      title: 'Shall we fit the pieces?',
-      subtitle: 'Tell me about your project to book a meeting or ask for technical details, with no strings attached.',
+      title: 'What takes up most of your time each week?',
+      subtitle: "Tell me in half an hour and I'll tell you what I would do. If I'm not the right fit, I'll tell you that too.",
       calendly_title: 'Book the free 30-minute intro call',
       calendly_desc: 'It is the fastest way: pick a slot and we talk. No cost, no strings attached, and with your business already looked at beforehand. If you would rather write first, the form is right here.',
       calendly_btn: 'Pick a slot in the calendar',

@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, use, useRef } from 'react';
+import React, { useState, useEffect, use } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ChatWidget } from '../../components/ChatWidget';
+import { BarraContactoMovil } from '../../components/BarraContactoMovil';
 import { dictionaries } from '../../i18n/dictionaries';
 import { RUBEN } from '../../lib/colaboradores/enlaces';
 import { RESERVA_DIAGNOSTICO } from '../../lib/reserva';
@@ -106,8 +107,6 @@ export default function Page({ params }: PageProps) {
   const [exitPopupShown, setExitPopupShown] = useState(false);
   const [showScrollToast, setShowScrollToast] = useState(false);
   const [scrollToastShown, setScrollToastShown] = useState(false);
-  const [showStickyBar, setShowStickyBar] = useState(false);
-  const contactSectionRef = useRef<HTMLElement>(null);
 
   // La cabecera se ve desde el principio (20/10). Antes esperaba a que el rotulo central
   // saliera de pantalla, y en la portada no habia navegacion.
@@ -146,13 +145,6 @@ export default function Page({ params }: PageProps) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercent = (scrollTop / docHeight) * 100;
 
-      // Show sticky bar after scrolling past hero (> 500px)
-      if (scrollTop > 500) {
-        setShowStickyBar(true);
-      } else {
-        setShowStickyBar(false);
-      }
-
       // Show scroll toast at 60% scroll depth (once per session)
       if (scrollPercent > 60 && !scrollToastShown && sessionStorage.getItem('teselar_toast_shown') !== 'true') {
         setShowScrollToast(true);
@@ -167,21 +159,6 @@ export default function Page({ params }: PageProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [scrollToastShown]);
 
-  // Lead Capture: Hide sticky bar when contact section is visible
-  useEffect(() => {
-    const el = contactSectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShowStickyBar(false);
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   // Exit-intent mini form handler
 
@@ -1310,7 +1287,7 @@ export default function Page({ params }: PageProps) {
       </section>
 
       {/* 7. FORMULARIO DE CONVERSION: SOPORTE, AGENDA & CONTACTO */}
-      <section id="contact" ref={contactSectionRef} className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
+      <section id="contact" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
 
           <div className="max-w-3xl flex flex-col gap-4">
@@ -1593,7 +1570,7 @@ export default function Page({ params }: PageProps) {
 
         {/* Legal notice & subpath links */}
         <div className="max-w-7xl mx-auto border-t border-claridad/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-light text-claridad/70 text-center">
-          <span suppressHydrationWarning>&copy; {new Date().getFullYear()} Teselar Software. All rights reserved.</span>
+          <span suppressHydrationWarning>&copy; {new Date().getFullYear()} Teselar Software. {t.cierre.derechos}</span>
           <div className="flex flex-wrap gap-4 justify-center">
             <a 
               href={`/${currentLng}/legal/aviso-legal`} 
@@ -1687,30 +1664,8 @@ export default function Page({ params }: PageProps) {
 
 
 
-      {/* LEAD CAPTURE: Sticky Bottom CTA Bar (Mobile only) */}
-      <AnimatePresence>
-        {showStickyBar && isMobile && (
-          <motion.div
-            initial={{ opacity: 0, y: 100 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 100 }}
-            transition={{ duration: 0.4, type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed bottom-6 left-0 right-0 z-50 pl-4 pr-24 pointer-events-none"
-          >
-            <div className="max-w-sm mx-auto pointer-events-auto">
-              <a
-                href={RESERVA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-innovacion text-teselar-dark font-bold text-base py-4 rounded-xl sticky-cta-bar flex items-center justify-center gap-2 active:scale-[0.97] transition-transform duration-150"
-              >
-                <Calendar size={18} />
-                <span>{t.leads.sticky_cta_long}</span>
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Barra fija del movil: comun a las paginas publicas desde la fase 1 del plan de paginas (ADR-126). */}
+      <BarraContactoMovil href={RESERVA_URL} texto={t.leads.sticky_cta_long} idCierre="contact" huecoChat />
 
       {/* LEAD CAPTURE: Exit-Intent Popup (Desktop only) */}
       <AnimatePresence>

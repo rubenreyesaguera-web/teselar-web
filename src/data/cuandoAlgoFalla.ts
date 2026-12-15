@@ -60,6 +60,8 @@ export interface TextosRecurso {
   salida: { titulo: string; texto: string; boton: string; cerrar: string };
   articulo: { titulo: string; texto: string }[];
   articuloTitulo: string;
+  /** La pregunta del bloque de cierre, debajo del articulo (Ruben, 15/12, ADR-126). */
+  cierrePregunta: string;
   y: string;
 }
 
@@ -151,6 +153,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       cerrar: 'No, gracias',
     },
     articuloTitulo: 'Lo que hay detrás de cada pregunta',
+    cierrePregunta: 'Si mañana falla una de las cinco, ¿quién se entera primero: tú o tu cliente?',
     articulo: [
       {
         titulo: 'Copia de seguridad: tenerla no es lo mismo que haberla probado',
@@ -262,6 +265,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       cerrar: 'No, gràcies',
     },
     articuloTitulo: 'El que hi ha darrere de cada pregunta',
+    cierrePregunta: "Si demà falla una de les cinc, qui se n'assabenta primer: tu o el teu client?",
     articulo: [
       {
         titulo: 'Còpia de seguretat: tenir-la no és el mateix que haver-la provat',
@@ -372,6 +376,7 @@ export const TEXTOS: Record<Idioma, TextosRecurso> = {
       cerrar: 'No, thanks',
     },
     articuloTitulo: 'What’s behind each question',
+    cierrePregunta: 'If one of the five fails tomorrow, who finds out first: you or your customer?',
     articulo: [
       {
         titulo: 'Backups: having one isn’t the same as having tested it',
