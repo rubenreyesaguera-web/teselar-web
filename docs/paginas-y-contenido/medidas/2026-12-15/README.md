@@ -60,8 +60,21 @@ Viven en la base de teselar-citas, que es otro proyecto; se leen en una sesión 
 
 ## 5 · Search Console
 
-Pendiente de Rubén: exportar el informe de rendimiento (páginas y consultas, desde el 13/11). Se guardará aquí como
-`search-console-*.csv` o `.zip`.
+`search-console-6-meses.zip`: el informe de rendimiento exportado por Rubén hoy (resultados web, **últimos 6 meses**, hasta el
+13/12: los dos últimos días aún no están). Trae páginas, consultas, países, dispositivos y la serie diaria. Para comparar, la
+próxima exportación con la misma ventana o con fechas personalizadas sobre la serie diaria.
+
+- **Totales:** 17 clics y 723 impresiones en 6 meses; **desde el 13/11, 6 clics y 190 impresiones** (sumados de la serie diaria).
+- **Consultas:** solo la marca trae clics («teselar», 4 clics, 357 impresiones, posición 9,9). La única consulta de negocio con
+  impresiones es «automatizaciones en lloret» (44 impresiones, posición 7,5, ningún clic). El resto son la marca mal escrita
+  («teslar software», «tesellar»…) o consultas ajenas.
+- **Páginas:** la raíz (12 clics, 506 impresiones) y `/es` (4, 195); `/es/demo` 37 impresiones sin clics; la página de
+  reservas aparece con 29.
+- **Dispositivos:** móvil 9 clics / 275 impresiones; ordenador 8 / 447.
+- **Países:** España 16 clics / 445 impresiones; el resto, impresiones sueltas sin clics.
+
+Las páginas de servicio, gremio y pueblo de las fases 1 a 5 tienen que traer consultas de negocio que hoy no salen: es lo
+que se compara a las 4 y a las 8 semanas de la fase 2 (`09_Operacion.md`).
 
 ## 6 · Skills del ADR-111
 
