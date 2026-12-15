@@ -456,7 +456,10 @@ export default function Page({ params }: PageProps) {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 lg:min-h-[620px]">
           <div className="lg:col-span-7 bg-teselar rounded-lg px-6 py-10 sm:px-10 md:px-14 md:py-14 flex flex-col justify-between gap-10">
             <h1 className="text-[2rem] min-[420px]:text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02] text-claridad [text-wrap:balance]">
-              {heroTitulo}
+              {/* Cada frase en su linea (Ruben, 15/12): la pausa cae donde esta el golpe. */}
+              {heroTitulo.split(/(?<=\.)\s+/).map((frase) => (
+                <span key={frase} className="block">{frase}</span>
+              ))}
             </h1>
             {/* Subtitulo y franja de pruebas (W6) juntos: la franja va pegada a lo que resume, no a los botones. */}
             <div className="flex flex-col gap-5">
