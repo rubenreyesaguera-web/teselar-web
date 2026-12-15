@@ -68,12 +68,19 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'web-esencial', clave: 's3', numero: '04', faqs: ['q1', 'q5', 'q12', 'q6'], escena: null,
+    // Escena y pregunta de cierre (Ruben, 15/12): el dolor no es no tener web, sino creer que con tenerla ya esta; tiene que
+    // invitar a hacer algo. Sin prometer visitas ni medirlas: la Web Esencial no lleva analitica (sin cookies).
+    id: 'web-esencial', clave: 's3', numero: '04', faqs: ['q1', 'q5', 'q12', 'q6'],
+    escena: {
+      es: 'Tienes web y quedó bonita. Entra gente, mira las fotos y se va sin escribirte, porque nada le dice qué hacer.',
+      ca: 'Tens web i va quedar bonica. Hi entra gent, mira les fotos i se’n va sense escriure’t, perquè res no li diu què ha de fer.',
+      en: 'You have a website, and it looks nice. People come in, look at the photos and leave without getting in touch, because nothing tells them what to do.',
+    },
     slug: { es: 'pagina-web', ca: 'pagina-web', en: 'website' },
     cierre: {
-      es: '¿Qué encuentra hoy quien te busca en Google?',
-      ca: 'Què troba avui qui et busca a Google?',
-      en: 'What do people find today when they look you up on Google?',
+      es: '¿Qué le pide tu web a quien entra?',
+      ca: 'Què li demana el teu web a qui hi entra?',
+      en: 'What does your website ask visitors to do?',
     },
   },
   {
