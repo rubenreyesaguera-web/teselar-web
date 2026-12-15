@@ -25,7 +25,7 @@ export interface TextosGremio {
   ejemplo: { sin: string; con: string; etiquetaCon: string };
   /** Un texto por servicio de `servicios`, en el mismo orden: una busqueda real, no «haz clic aqui». */
   enlaces: string[];
-  /** Sus preguntas propias (dos), antes de las del catalogo. */
+  /** Sus preguntas propias (dos o tres), antes de las del catalogo. */
   preguntas: { q: string; a: string }[];
   cierre: string;
 }
@@ -49,7 +49,7 @@ export const GREMIOS: Gremio[] = [
     // Hechos: Betty (Estetica Kapriz, doc 13, 1/10): contesta los WhatsApp buscando huecos durante el dia y lo de fuera de
     // horario al dia siguiente; no deja un servicio para coger el telefono; vende bonos. La barberia de Lloret (doc 13,
     // 24/09): las citas le llegan por WhatsApp y por Google. Remei (doc 13): telefono y papel. Las poses solapadas, los bonos
-    // y el correo opcional existen en el programa de citas (teselar-citas, D6, D91 y D98). El asistente de WhatsApp no se
+    // el correo opcional y los tres idiomas de la reserva existen en el programa de citas (teselar-citas, D6, D10, D91 y D98). El asistente de WhatsApp no se
     // promete aqui: lo contesta la q10 del catalogo. Textos decididos con Ruben el 15/12 (titular, ejemplo y preguntas: C, ok, C).
     id: 'peluqueria', idiomas: ['es', 'ca', 'en'],
     slug: { es: 'peluqueria-y-estetica', ca: 'perruqueria-i-estetica', en: 'hair-and-beauty-salons' },
@@ -75,6 +75,10 @@ export const GREMIOS: Gremio[] = [
             q: '¿Y la clienta de toda la vida que prefiere llamarme?',
             a: 'La apuntas tú en el mismo programa: la cita ocupa su hueco y nadie puede reservar encima. Si te deja su correo, el recordatorio le llega igual.',
           },
+          {
+            q: '¿Y mis clientas de fuera?',
+            a: 'La página de reserva y los correos salen en castellano, catalán o inglés. En francés o en holandés, de momento no.',
+          },
         ],
         cierre: '¿Cuántas citas contestas al día en el hueco entre una clienta y otra?',
       },
@@ -98,6 +102,10 @@ export const GREMIOS: Gremio[] = [
             q: 'I la clienta de tota la vida que prefereix trucar-me?',
             a: 'L’apuntes tu al mateix programa: la cita ocupa el seu forat i ningú no hi pot reservar al damunt. Si et deixa el correu, el recordatori li arriba igual.',
           },
+          {
+            q: 'I les meves clientes de fora?',
+            a: 'La pàgina de reserva i els correus surten en castellà, català o anglès. En francès o en neerlandès, de moment no.',
+          },
         ],
         cierre: 'Quantes cites contestes al dia en el forat entre una clienta i una altra?',
       },
@@ -120,6 +128,10 @@ export const GREMIOS: Gremio[] = [
           {
             q: 'And the long-standing client who’d rather phone me?',
             a: 'You add her yourself in the same system: the appointment takes its slot and nobody can book over it. If she gives you her email, she gets the reminder too.',
+          },
+          {
+            q: 'What about my clients from abroad?',
+            a: 'The booking page and the emails come in Spanish, Catalan or English. Not in French or Dutch, for now.',
           },
         ],
         cierre: 'How many booking messages do you answer each day in the gaps between clients?',

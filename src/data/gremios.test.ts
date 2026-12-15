@@ -34,7 +34,7 @@ describe('paginas de gremio', () => {
         expect(tx.ejemplo.con.length).toBeGreaterThan(120);
         expect(tx.ejemplo.etiquetaCon.length).toBeGreaterThan(5);
         expect(tx.enlaces).toHaveLength(g.servicios.length);
-        expect(tx.preguntas).toHaveLength(2);
+        expect(tx.preguntas.length).toBeGreaterThanOrEqual(2);
         for (const p of tx.preguntas) {
           expect(p.q.endsWith('?')).toBe(true);
           expect(p.a.length).toBeGreaterThan(50);

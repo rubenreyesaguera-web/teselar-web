@@ -6,7 +6,7 @@ import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCie
 import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
 import { ETIQUETAS_GREMIO, type Gremio, rutaGremio } from '../../../../data/gremios';
-import { ETIQUETAS_SERVICIO, SERVICIOS, rutaServicio } from '../../../../data/servicios';
+import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
 import { ALTO_CAPTURA, ANCHO_CAPTURA, TRABAJOS } from '../../../../data/trabajos';
 import { PieFamilias } from './PieFamilias';
 
@@ -119,6 +119,8 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
                 <a href={rutaServicio(s, idioma)} className="text-lg md:text-xl font-semibold text-claridad underline underline-offset-[6px] decoration-innovacion/50 hover:decoration-innovacion">
                   {tx.enlaces[n]}
                 </a>
+                {/* El precio del catalogo, sin esconderlo (ensayo de la fase 2; Ruben, 15/12: la A) */}
+                <p className="mt-1 text-base text-claridad/75">{contenidoServicio(s, idioma).precio} {es.iva}</p>
               </li>
             ))}
           </ul>

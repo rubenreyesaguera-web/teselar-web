@@ -394,6 +394,8 @@ export const dictionaries = {
     // Bloque de cierre y pie, comunes a todas las paginas publicas (ADR-126, addenda del 15/12).
     cierre: {
       escribir: '¿Prefieres escribir?',
+      // Quien esta detras, en las paginas que no son la portada (ensayo de la fase 2; Ruben, 15/12: la A).
+      quien: 'Soy Rubén Reyes. Lo monto yo, en persona, aquí en Lloret de Mar.',
       derechos: 'Todos los derechos reservados.'
     },
     contact: {
@@ -583,7 +585,7 @@ export const dictionaries = {
       cta: 'Sol·licitar informació',
       cta_alt: 'Xerrada gratis · 30 min',
       cta_note: 'Gratis i sense compromís. Abans de parlar miro la teva web, la teva fitxa de Google i com et contacten els teus clients, per no començar de zero.',
-      quien: 'Sóc Rubén Reyes, de Teselar Software. T’atenc jo.',
+      quien: 'Soc Rubén Reyes, de Teselar Software. T’atenc jo.',
       franja: ['Preu tancat abans de començar', 'Sense permanència', "T'atenc en castellano, català o English", "La teva web i els teus programes, en l'idioma que vulguis"],
       piezas: ['Clients', 'Factures', 'Agenda', 'Web', 'WhatsApp', 'Equip'],
       pieza_texto: 'El que et falta, encaixat en el que ja fas servir',
@@ -946,6 +948,7 @@ export const dictionaries = {
     },
     cierre: {
       escribir: 'Prefereixes escriure?',
+      quien: 'Soc Rubén Reyes. Ho munto jo, en persona, aquí a Lloret de Mar.',
       derechos: 'Tots els drets reservats.'
     },
     contact: {
@@ -1482,6 +1485,7 @@ export const dictionaries = {
     },
     cierre: {
       escribir: 'Prefer to write?',
+      quien: 'I’m Rubén Reyes. I set it up myself, in person, here in Lloret de Mar.',
       derechos: 'All rights reserved.'
     },
     contact: {
