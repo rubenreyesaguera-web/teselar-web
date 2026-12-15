@@ -84,12 +84,19 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'tienda', clave: 's6', numero: '05', faqs: ['q17', 'q18', 'q9'], escena: null,
+    // Escena y pregunta de cierre (Ruben, 15/12): vender a mano por Instagram cuando ya has cerrado (el mismo dolor que el de
+    // Citas: el rato que deberia ser tuyo). Propuesta de Claude; Ruben no tenia el dolor detectado en un caso real.
+    id: 'tienda', clave: 's6', numero: '05', faqs: ['q17', 'q18', 'q9'],
+    escena: {
+      es: 'Cierras la tienda y empieza la otra: contestar por Instagram si queda la talla M, mandar fotos, esperar el Bizum y apuntar direcciones. Y mañana, antes de abrir, a Correos.',
+      ca: 'Tanques la botiga i comença l’altra: contestar per Instagram si queda la talla M, enviar fotos, esperar el Bizum i apuntar adreces. I demà, abans d’obrir, a Correus.',
+      en: 'You close the shop and the other one opens: answering on Instagram whether there’s still a size M, sending photos, waiting for the Bizum payment and writing down addresses. And tomorrow, before opening, off to the post office.',
+    },
     slug: { es: 'tienda-online', ca: 'botiga-online', en: 'online-store' },
     cierre: {
-      es: '¿Cuántas veces te han preguntado si se te puede comprar sin venir a la tienda?',
-      ca: 'Quantes vegades t’han preguntat si et poden comprar sense venir a la botiga?',
-      en: 'How many times have you been asked if people can buy from you without coming to the shop?',
+      es: '¿Cuánto rato después de cerrar se te va en pedidos por Instagram?',
+      ca: 'Quanta estona després de tancar se te’n va en comandes per Instagram?',
+      en: 'How much time after closing goes on Instagram orders?',
     },
   },
   {
