@@ -30,10 +30,10 @@ export default function CookiesPolicyPage({ params }: Props) {
       title: 'Política de Cookies',
       sec1_title: '1. Què són les Cookies?',
       sec1_text: 'Una cookie és un fitxer que es descarrega al seu ordinador en accedir a determinades pàgines web. Les cookies permeten a una pàgina web, entre altres coses, emmagatzemar i recuperar informació sobre els hàbits de navegació d\'un usuari o del seu equip i, depenent de la informació que continguin i de la forma en què utilitzi el seu equip, es poden utilitzar per reconèixer l\'usuari.',
-      sec2_title: '2. Quins tipus de Cookies utilitza aquest web?',
+      sec2_title: '2. Quins tipus de Cookies utilitza aquesta web?',
       sec2_text: 'Aquest lloc web només utilitza cookies tècniques i de personalització essencials per al seu correcte funcionament:\n\n• Cookies Tècniques: Són aquelles que permeten a l\'usuari la navegació a través d\'una pàgina web, plataforma o aplicació i la utilització de les diferents opcions o serveis que hi hagi (com el control del trànsit, identificar la sessió o accedir a parts d\'accés restringit).\n• Cookies de Personalització: Permeten emmagatzemar la preferència de l\'idioma de l\'usuari (espanyol, català, anglès) de forma temporal per oferir una navegació coherent i fluida.',
       sec3_title: '3. Desactivació o Eliminació de Cookies',
-      sec3_text: 'L\'usuari pot permetre, bloquejar o eliminar les cookies instal·lades al seu equip mitjançant la configuració de les opcions del navegador instal·lat al seu ordinador. No obstant això, si bloqueja les cookies essencials, és possible que certes funcionalitats del web (com la memorització de l\'idioma) deixin de funcionar correctament.'
+      sec3_text: 'L\'usuari pot permetre, bloquejar o eliminar les cookies instal·lades al seu equip mitjançant la configuració de les opcions del navegador instal·lat al seu ordinador. No obstant això, si bloqueja les cookies essencials, és possible que certes funcionalitats de la web (com la memorització de l\'idioma) deixin de funcionar correctament.'
     },
     en: {
       title: 'Cookies Policy',

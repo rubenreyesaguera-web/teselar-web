@@ -1,10 +1,14 @@
 'use client';
 
-import React, { useState, useEffect, use, useRef } from 'react';
+import React, { useState, useEffect, use } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ChatWidget } from '../../components/ChatWidget';
+import { BarraContactoMovil } from '../../components/BarraContactoMovil';
+import { FranjaPruebas } from '../../components/FranjaPruebas';
+import { TrabajosReales } from '../../components/TrabajosReales';
+import { rutaServicio, servicioDeClave, type ClaveCatalogo } from '../../data/servicios';
 import { dictionaries } from '../../i18n/dictionaries';
 import { RUBEN } from '../../lib/colaboradores/enlaces';
 import { RESERVA_DIAGNOSTICO } from '../../lib/reserva';
@@ -12,7 +16,7 @@ import { recursoDestacado } from '../../lib/recursoDestacado';
 import {
   Search, Zap, Laptop, Brain, Briefcase, ShoppingCart, Languages, Monitor, Building2,
   ArrowRight, CheckCircle2, AlertCircle, Info, Menu, X, Mail, Phone, MapPin,
-  CreditCard, ChevronRight, ChevronDown, Calendar, Sparkles,
+  CreditCard, ChevronDown, Calendar, Sparkles,
   Gift, MessageCircle, Linkedin, Instagram, CalendarCheck
 } from 'lucide-react';
 
@@ -51,9 +55,11 @@ export default function Page({ params }: PageProps) {
   // la pagina (ADR-084). Antes se construia palabra a palabra con el scroll; desde el 20/10
   // se sirve entero.
   const TITULARES: Record<string, string> = {
-    es: 'IA, automatizaciones y software a medida',
-    ca: 'IA, automatitzacions i programari a mida',
-    en: 'AI, automations and custom software',
+    // Titular desde el problema comun (Ruben, 15/12; ADR-123): elegido antes del ensayo y del 26/12, que pueden cambiarlo.
+    // Antes: «IA, automatizaciones y software a medida».
+    es: 'Tu negocio ya funciona. A costa de tus tardes.',
+    ca: 'El teu negoci ja funciona. A costa de les teves tardes.',
+    en: 'Your business already works. At the cost of your evenings.',
   };
   const heroTitulo = TITULARES[currentLng] ?? TITULARES.en;
 
@@ -77,12 +83,10 @@ export default function Page({ params }: PageProps) {
   }, []);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [, setSelectedService] = useState<string | null>(null);
   const [contactMessage, setContactMessage] = useState('');
   const [contactReason, setContactReason] = useState('info'); // default to requesting info
   const [activeCategory, setActiveCategory] = useState<'all' | 'web' | 'automation' | 'systems'>('all');
   // El servicio del catalogo que tiene desplegado "lo que incluye" (uno a la vez).
-  const [servicioAbierto, setServicioAbierto] = useState<string | null>(null);
   // Lo mismo para los planes de mantenimiento y las cuotas, y para las preguntas y el simulador.
   const [planAbierto, setPlanAbierto] = useState<string | null>(null);
   const [todasLasPreguntas, setTodasLasPreguntas] = useState(false);
@@ -106,8 +110,6 @@ export default function Page({ params }: PageProps) {
   const [exitPopupShown, setExitPopupShown] = useState(false);
   const [showScrollToast, setShowScrollToast] = useState(false);
   const [scrollToastShown, setScrollToastShown] = useState(false);
-  const [showStickyBar, setShowStickyBar] = useState(false);
-  const contactSectionRef = useRef<HTMLElement>(null);
 
   // La cabecera se ve desde el principio (20/10). Antes esperaba a que el rotulo central
   // saliera de pantalla, y en la portada no habia navegacion.
@@ -146,13 +148,6 @@ export default function Page({ params }: PageProps) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercent = (scrollTop / docHeight) * 100;
 
-      // Show sticky bar after scrolling past hero (> 500px)
-      if (scrollTop > 500) {
-        setShowStickyBar(true);
-      } else {
-        setShowStickyBar(false);
-      }
-
       // Show scroll toast at 60% scroll depth (once per session)
       if (scrollPercent > 60 && !scrollToastShown && sessionStorage.getItem('teselar_toast_shown') !== 'true') {
         setShowScrollToast(true);
@@ -167,21 +162,6 @@ export default function Page({ params }: PageProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [scrollToastShown]);
 
-  // Lead Capture: Hide sticky bar when contact section is visible
-  useEffect(() => {
-    const el = contactSectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShowStickyBar(false);
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   // Exit-intent mini form handler
 
@@ -199,25 +179,6 @@ export default function Page({ params }: PageProps) {
     }
     
     setIsMenuOpen(false);
-  };
-
-  const handleInterest = (serviceTitle: string) => {
-    setSelectedService(serviceTitle);
-    setContactReason('quote'); // Preselect quote request/meeting option
-    
-    const text = currentLng === 'es' 
-      ? `Hola Teselar Software, estoy interesado en recibir más información sobre el servicio: "${serviceTitle}".`
-      : currentLng === 'ca'
-        ? `Hola Teselar Software, estic interessat a rebre més informació sobre el servei: "${serviceTitle}".`
-        : `Hello Teselar Software, I am interested in receiving more information about the service: "${serviceTitle}".`;
-    
-    setContactMessage(text);
-    
-    // Smooth scroll to contact form
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   const handleScrollToContact = (reasonType: string) => {
@@ -376,7 +337,7 @@ export default function Page({ params }: PageProps) {
   // Build the list of FAQ entries mapping to dictionary entries (used for the visible
   // accordion AND to feed the FAQPage JSON-LD generated in the layout)
   const faqList = [
-    t.faq.q1, t.faq.q2, t.faq.q3, t.faq.q16, t.faq.q17, t.faq.q18, t.faq.q19, t.faq.q4, t.faq.q5, t.faq.q6, t.faq.q7, t.faq.q8, t.faq.q9, t.faq.q10, t.faq.q11, t.faq.q12, t.faq.q13, t.faq.q14, t.faq.q15
+    t.faq.q1, t.faq.q20, t.faq.q2, t.faq.q3, t.faq.q16, t.faq.q17, t.faq.q18, t.faq.q19, t.faq.q4, t.faq.q21, t.faq.q5, t.faq.q6, t.faq.q7, t.faq.q8, t.faq.q9, t.faq.q10, t.faq.q11, t.faq.q12, t.faq.q13, t.faq.q14, t.faq.q15
   ];
 
   return (
@@ -495,11 +456,18 @@ export default function Page({ params }: PageProps) {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 lg:min-h-[620px]">
           <div className="lg:col-span-7 bg-teselar rounded-lg px-6 py-10 sm:px-10 md:px-14 md:py-14 flex flex-col justify-between gap-10">
             <h1 className="text-[2rem] min-[420px]:text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02] text-claridad [text-wrap:balance]">
-              {heroTitulo}
+              {/* Cada frase en su linea (Ruben, 15/12): la pausa cae donde esta el golpe. */}
+              {heroTitulo.split(/(?<=\.)\s+/).map((frase) => (
+                <span key={frase} className="block">{frase}</span>
+              ))}
             </h1>
-            <p className="text-lg md:text-xl text-claridad/90 leading-relaxed max-w-2xl [text-wrap:pretty]">
-              {t.hero.subtitle}
-            </p>
+            {/* Subtitulo y franja de pruebas (W6) juntos: la franja va pegada a lo que resume, no a los botones. */}
+            <div className="flex flex-col gap-5">
+              <p className="text-lg md:text-xl text-claridad/90 leading-relaxed max-w-2xl [text-wrap:pretty]">
+                {t.hero.subtitle}
+              </p>
+              <FranjaPruebas datos={t.hero.franja} />
+            </div>
             <div className="flex flex-col gap-5">
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
                 <a
@@ -560,8 +528,9 @@ export default function Page({ params }: PageProps) {
               { i: 4, clase: 'bg-teselar-light' },
               { i: 5, clase: 'col-span-3 bg-[#0a3147]' },
             ].map(({ i, clase }, orden) => i === -1 ? (
-              <div key="teselar" className="pieza-teselar col-span-2 row-span-2 bg-innovacion rounded-md p-5 text-teselar-dark flex flex-col justify-between">
-                <span className="text-sm sm:text-base font-semibold">{t.concept.title}</span>
+              <div key="teselar" className="pieza-teselar col-span-2 row-span-2 bg-innovacion rounded-md p-5 text-teselar-dark flex flex-col justify-start">
+                {/* Sin «La Pieza que Encaja» (Ruben, 15/12, tras el ensayo del titular): la frase habla del cliente, y va arriba para
+                    que se vea sin bajar en una pantalla de 1280x800. */}
                 <span className="text-xl sm:text-2xl font-bold leading-tight [text-wrap:balance]">{t.hero.pieza_texto}</span>
               </div>
             ) : (
@@ -575,21 +544,8 @@ export default function Page({ params }: PageProps) {
         </div>
       </section>
 
-      {/* 2. EL CONCEPTO: LA PIEZA QUE ENCAJA. Titulo a un lado y texto al otro (20/10); sin las
-          tarjetas que entraban girando con destello. */}
-      <section className="relative py-24 md:py-32 px-4 md:px-8 z-10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6">
-          {/* Titular de manifiesto (20/10): el salto de escala hace que no todas las secciones
-              pesen igual al bajar. */}
-          <h2 className="lg:col-span-6 text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] text-claridad [text-wrap:balance]">
-            {t.concept.title}
-          </h2>
-          <div className="lg:col-start-8 lg:col-span-5 flex flex-col gap-6 text-lg md:text-xl text-claridad/85 leading-relaxed lg:self-end">
-            <p className="[text-wrap:pretty]">{t.concept.text1}</p>
-            <p className="[text-wrap:pretty]">{t.concept.text2}</p>
-          </div>
-        </div>
-      </section>
+      {/* «La Pieza que Encaja» se quito (Ruben, 15/12, ADR-126): explicaba la metafora antes que al cliente, y la pieza
+          verde del titular ya lleva la marca. */}
 
       {/* 3. SECCION DE VALORES: ¿POR QUE ELEGIRNOS? Sin iconos en cuadrados, sin lineas que se
           dibujan y sin la etiqueta encima del titulo (Impeccable, 20/10). Al pasar el raton la
@@ -669,20 +625,16 @@ export default function Page({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Catalogo en lista (20/10, Taste + Impeccable + Emil Kowalski): una fila por servicio con
-              lo que decide (para quien, precio y la accion); lo que incluye se despliega. Antes eran
-              tarjetas de 1.400-1.800 px de alto y el catalogo era el 36 % de la pagina en escritorio
-              y el 44 % en movil. Lo plegado sigue en el HTML, asi que buscadores e IA lo leen igual. */}
+          {/* Catalogo en lista (20/10, Taste + Impeccable + Emil Kowalski): una fila por servicio con lo que decide (para
+              quien, precio y la accion). Desde la fase 1 del plan de paginas (ADR-126, W9), «Ver qué incluye» lleva a la pagina
+              del servicio, que tiene el detalle entero; antes se desplegaba aqui y la portada cargaba con todo. */}
           <ul className="border-t border-claridad/10">
-            {filteredServices.map((service) => {
-              const abierto = servicioAbierto === service.id;
-              const idLista = `incluye-${service.id}`;
-              return (
+            {filteredServices.map((service) => (
                 <li key={service.id} className="fila-servicio border-b border-claridad/10">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-4 py-7 md:py-8">
                     <div className="lg:col-span-6 flex flex-col gap-2">
                       <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad [text-wrap:balance]">{service.title}</h3>
-                      <p className={`text-base text-claridad/80 leading-relaxed max-w-[62ch] [text-wrap:pretty] ${abierto ? '' : 'line-clamp-2'}`}>{service.ideal}</p>
+                      <p className="text-base text-claridad/80 leading-relaxed max-w-[62ch] [text-wrap:pretty]">{t.services[service.id as ClaveCatalogo].corta}</p>
                       {service.id === 's8' && (
                         <a
                           href={`/${currentLng}/demo`}
@@ -694,69 +646,29 @@ export default function Page({ params }: PageProps) {
                       )}
                       {service.id === 's8' && <span className="text-sm text-claridad/70">{t.demo.portada_nota}</span>}
                       {/* La auditoria antes del 09 (ADR-086), dicha aqui y no descubierta en la reunion (25/10). */}
-                      {service.id === 's8' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s8.paso}</span>}
+                      {service.id === 's8' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s8.paso_corto}</span>}
                       {/* Las dos versiones de citas (ADR-120): una horquilla sola se leia como un solo producto (25/10). */}
-                      {service.id === 's9' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s9.planes}</span>}
+                      {service.id === 's9' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s9.planes_corto}</span>}
                     </div>
-                    <div className="lg:col-span-3 flex lg:flex-col lg:items-end justify-between lg:justify-start gap-1">
+                    {/* Precio y «+ IVA» en la misma linea en el movil: antes el IVA se partia en dos al lado de un precio largo. */}
+                    <div className="lg:col-span-3 flex flex-wrap items-baseline gap-x-2 lg:flex-col lg:items-end lg:gap-1">
                       <span className="text-xl md:text-2xl font-bold text-innovacion lg:text-right">{service.price}</span>
-                      <span className="text-sm text-claridad/70">{t.services.vat}</span>
+                      <span className="text-sm text-claridad/70 whitespace-nowrap">{t.services.vat}</span>
                     </div>
+                    {/* Sin «Me interesa este servicio» (Ruben, 15/12, opcion B): llevaba al mismo formulario que el contacto final,
+                        y en un mes no entro ningun contacto por el; en la pagina de cada servicio esta su boton de reserva. */}
                     <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col gap-2 lg:items-stretch">
-                      <button
-                        type="button"
-                        onClick={() => setServicioAbierto(abierto ? null : service.id)}
-                        aria-expanded={abierto}
-                        aria-controls={idLista}
-                        className="flex-1 lg:flex-none py-3 px-4 rounded-md border border-claridad/15 text-base font-semibold text-claridad hover:border-claridad/40 active:scale-[0.97] transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center justify-center gap-2"
+                      <a
+                        href={rutaServicio(servicioDeClave(service.id as ClaveCatalogo), currentLng as 'es' | 'ca' | 'en')}
+                        className="flex-1 lg:flex-none py-3 px-4 rounded-md border border-claridad/15 text-base font-semibold text-claridad hover:border-claridad/40 active:scale-[0.97] transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center justify-center gap-2"
                       >
                         {lng === 'es' ? 'Ver qué incluye' : lng === 'ca' ? 'Veure què inclou' : 'See what\'s included'}
-                        <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${abierto ? 'rotate-180' : ''}`} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleInterest(service.title.replace(/^\d+\.\s*/, ''))}
-                        className="flex-1 lg:flex-none py-3 px-4 rounded-md bg-innovacion text-teselar-dark text-base font-bold hover:bg-[#2fd4bc] active:scale-[0.97] transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center justify-center gap-2"
-                      >
-                        {t.services.interest}
-                        <ChevronRight size={18} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                  <div
-                    id={idLista}
-                    className={`grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${abierto ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-                  >
-                    <div className="overflow-hidden" inert={!abierto}>
-                      <div className="pb-8 flex flex-col gap-4">
-                        {/* Las tres piezas de la gestión (ADR-121): juntas y con su nombre en cian, encima del resto (Rubén, 12/11). */}
-                        {service.id === 's8' && (
-                          <ul className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-3 pb-4 border-b border-claridad/10">
-                            {service.features.slice(0, 3).map((pieza, pIndex) => {
-                              const corte = pieza.indexOf(': ');
-                              return (
-                                <li key={pIndex} className="text-base text-claridad/85 leading-relaxed [text-wrap:pretty]">
-                                  <span className="block font-semibold text-innovacion">{corte > 0 ? pieza.slice(0, corte) : pieza}</span>
-                                  {corte > 0 && <span>{pieza.charAt(corte + 2).toUpperCase() + pieza.slice(corte + 3)}</span>}
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        )}
-                        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3">
-                          {(service.id === 's8' ? service.features.slice(3) : service.features).map((feature, fIndex) => (
-                            <li key={fIndex} className="flex items-start gap-3 text-base text-claridad/85 leading-relaxed">
-                              <CheckCircle2 size={17} aria-hidden="true" className="text-innovacion flex-shrink-0 mt-1" />
-                              <span>{feature}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                        <ArrowRight size={18} aria-hidden="true" />
+                      </a>
                     </div>
                   </div>
                 </li>
-              );
-            })}
+            ))}
           </ul>
 
           {/* Los tres servicios que hablan por WhatsApp y se confunden entre si. Despues de las tarjetas (25/10): delante,
@@ -841,6 +753,9 @@ export default function Page({ params }: PageProps) {
           </a>
         </div>
       </div>
+
+      {/* «Trabajos reales» (ADR-126, W5): entre el catalogo y los precios; el sitio exacto, a decidir con las pantallas delante. */}
+      <TrabajosReales idioma={currentLng as 'es' | 'ca' | 'en'} />
 
       {/* 5. PRECIOS: MANTENIMIENTO, SOPORTE Y METODOS DE PAGO */}
       <section id="pricing" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
@@ -1061,10 +976,10 @@ export default function Page({ params }: PageProps) {
               <div className="bg-claridad/5 border border-claridad/10 p-5 rounded-2xl text-xs font-light text-claridad/75 leading-relaxed mt-6">
                 <strong>{lng === 'es' ? '¿Cómo se calcula?' : lng === 'ca' ? 'Com es calcula?' : 'How is it calculated?'}</strong>{' '}
                 {lng === 'es'
-                  ? 'Multiplico las horas por el número de personas, el coste por hora y las 52 semanas del año; el mes es esa cifra entre 12. Son recursos invisibles que podrías estar reinvirtiendo en el crecimiento real de tu negocio.'
+                  ? 'Multiplico las horas por el número de personas, el coste por hora y las 52 semanas del año; el mes es esa cifra entre 12. Es lo que te cuesta hoy hacerlo a mano.'
                   : lng === 'ca'
-                    ? 'Multiplico les hores pel nombre de persones, el cost per hora i les 52 setmanes de l’any; el mes és aquesta xifra entre 12. Són recursos invisibles que podries estar reinvertint en el creixement real del teu negoci.'
-                    : 'I multiply the hours by the number of people, the hourly cost and the 52 weeks of the year; the month is that figure divided by 12. These are invisible resources that you could be reinvesting in the actual growth of your business.'}
+                    ? 'Multiplico les hores pel nombre de persones, el cost per hora i les 52 setmanes de l’any; el mes és aquesta xifra entre 12. És el que et costa avui fer-ho a mà.'
+                    : 'I multiply the hours by the number of people, the hourly cost and the 52 weeks of the year; the month is that figure divided by 12. That is what doing it by hand costs you today.'}
               </div>
             </motion.div>
 
@@ -1138,7 +1053,7 @@ export default function Page({ params }: PageProps) {
                   const customizedText = lng === 'es'
                     ? `Hola, Rubén: he usado el simulador de tu web y me salen unos ${fmt(yearlyVal)}€ al año en tareas que se repiten (${fmt(yearlyHours)} h al año). Me gustaría ver en la charla qué parte se puede recuperar.`
                     : lng === 'ca'
-                      ? `Hola, Rubén: he fet servir el simulador del teu web i em surten uns ${fmt(yearlyVal)}€ l’any en tasques que es repeteixen (${fmt(yearlyHours)} h l’any). M’agradaria veure a la xerrada quina part es pot recuperar.`
+                      ? `Hola, Rubén: he fet servir el simulador de la teva web i em surten uns ${fmt(yearlyVal)}€ l’any en tasques que es repeteixen (${fmt(yearlyHours)} h l’any). M’agradaria veure a la xerrada quina part es pot recuperar.`
                       : `Hi Rubén, I used the simulator on your website and it comes to about ${fmt(yearlyVal)}€ a year on tasks that repeat (${fmt(yearlyHours)} h a year). I would like to see in the intro call which part can be recovered.`;
                   
                   setContactMessage(customizedText);
@@ -1221,7 +1136,7 @@ export default function Page({ params }: PageProps) {
               { paso: t.process.p1, extra: null, primero: true },
               { paso: t.process.p2, extra: null, primero: false },
               { paso: t.process.p3, extra: null, primero: false },
-              { paso: t.process.p4, extra: lng === 'es' ? '¡Semana de ajustes gratis!' : lng === 'ca' ? 'Setmana d\'ajustaments gratis!' : 'Free adjustments week!', primero: false },
+              { paso: t.process.p4, extra: lng === 'es' ? 'Semana de ajustes incluida' : lng === 'ca' ? 'Setmana d\'ajustaments inclosa' : 'Adjustment week included', primero: false },
             ].map(({ paso, extra, primero }) => {
               const [numero, ...resto] = paso.title.split('. ');
               return (
@@ -1310,7 +1225,7 @@ export default function Page({ params }: PageProps) {
       </section>
 
       {/* 7. FORMULARIO DE CONVERSION: SOPORTE, AGENDA & CONTACTO */}
-      <section id="contact" ref={contactSectionRef} className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
+      <section id="contact" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
 
           <div className="max-w-3xl flex flex-col gap-4">
@@ -1593,7 +1508,7 @@ export default function Page({ params }: PageProps) {
 
         {/* Legal notice & subpath links */}
         <div className="max-w-7xl mx-auto border-t border-claridad/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-light text-claridad/70 text-center">
-          <span suppressHydrationWarning>&copy; {new Date().getFullYear()} Teselar Software. All rights reserved.</span>
+          <span suppressHydrationWarning>&copy; {new Date().getFullYear()} Teselar Software. {t.cierre.derechos}</span>
           <div className="flex flex-wrap gap-4 justify-center">
             <a 
               href={`/${currentLng}/legal/aviso-legal`} 
@@ -1687,30 +1602,8 @@ export default function Page({ params }: PageProps) {
 
 
 
-      {/* LEAD CAPTURE: Sticky Bottom CTA Bar (Mobile only) */}
-      <AnimatePresence>
-        {showStickyBar && isMobile && (
-          <motion.div
-            initial={{ opacity: 0, y: 100 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 100 }}
-            transition={{ duration: 0.4, type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed bottom-6 left-0 right-0 z-50 pl-4 pr-24 pointer-events-none"
-          >
-            <div className="max-w-sm mx-auto pointer-events-auto">
-              <a
-                href={RESERVA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-innovacion text-teselar-dark font-bold text-base py-4 rounded-xl sticky-cta-bar flex items-center justify-center gap-2 active:scale-[0.97] transition-transform duration-150"
-              >
-                <Calendar size={18} />
-                <span>{t.leads.sticky_cta_long}</span>
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Barra fija del movil: comun a las paginas publicas desde la fase 1 del plan de paginas (ADR-126). */}
+      <BarraContactoMovil href={RESERVA_URL} texto={t.leads.sticky_cta_long} idCierre="contact" huecoChat />
 
       {/* LEAD CAPTURE: Exit-Intent Popup (Desktop only) */}
       <AnimatePresence>
@@ -1915,7 +1808,7 @@ const legalTexts = {
         },
         {
           title: '3. Legitimació del Tractament',
-          text: 'La base jurídica que legitima el tractament de les dades és el CONSENTIMENT de l\'usuari. Per poder enviar una sol·licitud a través del formulari de contacte del web, és obligatori acceptar manualment la política de privacitat mitjançant la marcació explícita i inequívoca del checkbox habilitat a aquest efecte (Reglamento General de Protección de Datos - RGPD).'
+          text: 'La base jurídica que legitima el tractament de les dades és el CONSENTIMENT de l\'usuari. Per poder enviar una sol·licitud a través del formulari de contacte de la web, és obligatori acceptar manualment la política de privacitat mitjançant la marcació explícita i inequívoca del checkbox habilitat a aquest efecte (Reglamento General de Protección de Datos - RGPD).'
         },
         {
           title: '4. Conservació de les Dades',
@@ -1939,12 +1832,12 @@ const legalTexts = {
           text: 'Una cookie és un fitxer que es descarrega al seu ordinador en accedir a determinades pàgines web. Les cookies permeten a una pàgina web, entre altres coses, emmagatzemar i recuperar informació sobre els hàbits de navegació d\'un usuari o del seu equip i, depenent de la informació que continguin i de la forma en què utilitzi el seu equip, es poden utilitzar per reconèixer l\'usuari.'
         },
         {
-          title: '2. Quins tipus de Cookies utilitza aquest web?',
+          title: '2. Quins tipus de Cookies utilitza aquesta web?',
           text: 'Aquest lloc web només utilitza cookies tècniques i de personalització essencials per al seu correcte funcionament:\n\n• Cookies Tècniques: Són aquelles que permeten a l\'usuari la navegació a través d\'una pàgina web, plataforma o aplicació i la utilització de les diferents opcions o serveis que hi hagi.\n• Cookies de Personalització: Permeten emmagatzemar la preferència de l\'idioma de l\'usuari (espanyol, català, anglès) de forma temporals per oferir una navegació coherent i fluida.'
         },
         {
           title: '3. Desactivació o Eliminació de Cookies',
-          text: 'L\'usuari pot permetre, bloquejar o eliminar les cookies instal·lades al seu equip mitjançant la configuració de les opcions del navegador instal·lat al seu ordinador. No obstant això, si bloqueja les cookies essencials, és possible que certes funcionalitats del web (com la memorització de l\'idioma) deixin de funcionar correctament.'
+          text: 'L\'usuari pot permetre, bloquejar o eliminar les cookies instal·lades al seu equip mitjançant la configuració de les opcions del navegador instal·lat al seu ordinador. No obstant això, si bloqueja les cookies essencials, és possible que certes funcionalitats de la web (com la memorització de l\'idioma) deixin de funcionar correctament.'
         }
       ]
     }

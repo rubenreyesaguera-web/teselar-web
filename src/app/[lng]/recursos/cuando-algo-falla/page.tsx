@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 import { Comprobacion } from './Comprobacion';
+import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
+import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
+import { dictionaries } from '../../../../i18n/dictionaries';
+import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { TEXTOS, SLUG, idiomaValido } from '../../../../data/cuandoAlgoFalla';
 
 const BASE_URL = 'https://www.teselarsoftware.com';
@@ -81,6 +85,8 @@ export default async function CuandoAlgoFallaPage({ params }: { params: Promise<
             ))}
           </div>
         </section>
+
+        <BloqueCierre idioma={idioma} pregunta={t.cierrePregunta} />
       </main>
 
       <footer className="border-t border-claridad/10">
@@ -91,6 +97,8 @@ export default async function CuandoAlgoFallaPage({ params }: { params: Promise<
           </a>
         </div>
       </footer>
+
+      <BarraContactoMovil href={RESERVA_DIAGNOSTICO} texto={dictionaries[idioma].leads.sticky_cta_long} idCierre={ID_BLOQUE_CIERRE} />
     </div>
   );
 }

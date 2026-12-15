@@ -12,7 +12,7 @@ const TEXTOS: Record<string, { titulo: string; badge: string; saludo: string; pl
   es: {
     titulo: 'TesS · IA de Teselar',
     badge: 'IA en vivo — esto es lo que construyo',
-    saludo: '¡Hola! Soy TesS, la IA de Teselar Software 🤖 Y sí, soy una demo en vivo de lo que hace Rubén: asistentes como yo desde 1.600€. ¿Qué necesita tu negocio? ¿Una web, una automatización, un sistema a medida?',
+    saludo: '¡Hola! Soy TesS, la IA de Teselar Software 🤖 Y sí, soy una demo en vivo de lo que hace Rubén: un asistente como yo en tu web, 990€ + 49€/mes. ¿Qué necesita tu negocio? ¿Una web, una automatización, un sistema a medida?',
     placeholder: 'Escribe tu mensaje...',
     error: 'Algo ha fallado. Prueba de nuevo o escríbeme por WhatsApp: +34 653 232 735.',
     teaser: '¿No quieres esperar? Soy TesS, la asistente de Rubén 🤖 y un ejemplo en vivo de lo que puede montarte. Te oriento al momento, a cualquier hora, sobre qué servicio encaja con tu negocio, y tu caso se lo paso a él, que te contesta en persona.',
@@ -21,7 +21,7 @@ const TEXTOS: Record<string, { titulo: string; badge: string; saludo: string; pl
   ca: {
     titulo: 'TesS · IA de Teselar',
     badge: 'IA en viu — això és el que construeixo',
-    saludo: 'Hola! Sóc TesS, la IA de Teselar Software 🤖 I sí, sóc una demo en viu del que fa en Rubén: assistents com jo des de 1.600€. Què necessita el teu negoci? Una web, una automatització, un sistema a mida?',
+    saludo: 'Hola! Sóc TesS, la IA de Teselar Software 🤖 I sí, sóc una demo en viu del que fa en Rubén: un assistent com jo a la teva web, 990€ + 49€/mes. Què necessita el teu negoci? Una web, una automatització, un sistema a mida?',
     placeholder: 'Escriu el teu missatge...',
     error: 'Alguna cosa ha fallat. Torna-ho a provar o escriu-me per WhatsApp: +34 653 232 735.',
     teaser: 'No vols esperar? Sóc la TesS, l’assistent d’en Rubén 🤖 i un exemple en viu del que et pot muntar. T’oriento al moment, a qualsevol hora, sobre quin servei encaixa amb el teu negoci, i el teu cas li passo a ell, que et contesta en persona.',
@@ -30,7 +30,7 @@ const TEXTOS: Record<string, { titulo: string; badge: string; saludo: string; pl
   en: {
     titulo: 'TesS · Teselar\'s AI',
     badge: 'Live AI — this is what I build',
-    saludo: 'Hi! I\'m TesS, the Teselar Software AI 🤖 And yes, I\'m a live demo of what Rubén builds: assistants like me from 1,600€. What does your business need? A website, an automation, a custom system?',
+    saludo: 'Hi! I\'m TesS, the Teselar Software AI 🤖 And yes, I\'m a live demo of what Rubén builds: an assistant like me on your website, 990€ + 49€/month. What does your business need? A website, an automation, a custom system?',
     placeholder: 'Type your message...',
     error: 'Something went wrong. Try again or message me on WhatsApp: +34 653 232 735.',
     teaser: 'Don’t want to wait? I’m TesS, Rubén’s assistant 🤖 and a live example of what he can build for you. I’ll point you right away, at any hour, to the service that fits your business, and pass your case on to him so he answers you in person.',

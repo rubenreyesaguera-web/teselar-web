@@ -1,24 +1,22 @@
-# Teselar Software
+// Las partes de `llms.txt` escritas a mano (plan de paginas, fase 1, tramo 6; SAD, «`llms.txt`»). Son el texto del antiguo
+// `public/llms.txt`, sin «La pieza que encaja» (fuera de la portada desde el tramo 5; Rubén, 15/12): lo que explica (como se empieza, el catalogo con precios, condiciones) se queda
+// como estaba. Lo que va entre las dos, la lista de paginas, se genera en `llms.ts` desde los mismos datos que el sitemap.
+
+export const CABECERA_LLMS = `# Teselar Software
 
 > Inteligencia artificial, automatizaciones y software a medida para negocios, en Lloret de Mar
-> (Girona, España). Lo hace una sola persona, Rubén Reyes, bajo el concepto
-> "La pieza que encaja": la pieza exacta de tecnología que necesita cada negocio, sin sobrecoste ni
-> componentes que no se usan. Sitio web: https://www.teselarsoftware.com (español, català, English).
+> (Girona, España). Lo hace una sola persona, Rubén Reyes.
+> Sitio web: https://www.teselarsoftware.com (español, català, English).
 
 Contacto: info@teselarsoftware.com · WhatsApp/Tel: +34 653 232 735
 Zona servida: Lloret de Mar, Blanes, Tossa de Mar, Girona, Costa Brava (proyectos remotos en toda España).
 Idiomas de comunicación y de la web: español, català, English. Los proyectos entregados pueden ser en
-cualquier idioma mediante traducción asistida por IA (revisada, incluida en el precio); la traducción
-humana profesional o jurada se presupuesta aparte.
+cualquier idioma mediante traducción asistida por IA (revisada, incluida en el precio). Castellano y catalán van siempre
+juntos, como un solo idioma: en Cataluña lo que un negocio ofrece a particulares en su web tiene que estar también en
+catalán (Código de consumo de Cataluña, art. 128-1). La traducción
+humana profesional o jurada se presupuesta aparte.`;
 
-## Páginas
-
-- [Inicio](https://www.teselarsoftware.com/es): qué hace Teselar, los servicios con sus precios y cómo se empieza. También en [català](https://www.teselarsoftware.com/ca) y en [English](https://www.teselarsoftware.com/en).
-- [Demo](https://www.teselarsoftware.com/es/demo): un programa de gestión de ejemplo para verlo funcionando.
-- [Reservar la charla gratuita](https://reservas.teselarsoftware.com/teselarsoftware): 30 minutos, sin coste ni compromiso.
-- [Aviso legal](https://www.teselarsoftware.com/es/legal/aviso-legal), [privacidad](https://www.teselarsoftware.com/es/legal/privacidad), [cookies](https://www.teselarsoftware.com/es/legal/cookies) y [condiciones](https://www.teselarsoftware.com/es/legal/condiciones).
-
-## Cómo se empieza
+export const CUERPO_LLMS = `## Cómo se empieza
 
 Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida:
 
@@ -66,20 +64,20 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   respuestas fijas). Varias juntas, con descuento. **A medida, tras la auditoría**: leer documentos, conectar un programa
   que no se conecta, que dos programas se pasen los datos en los dos sentidos o un chatbot en WhatsApp. 3 meses de
   mantenimiento incluidos; después, un solo Plan Básico por cliente cubre todo lo que tenga con Teselar.
-- **Web Esencial** — 990€, precio cerrado. Página única o hasta 4 secciones, 1 idioma incluido (+90€/idioma
-  adicional), formulario y WhatsApp, SEO técnico básico, enlazada con su ficha de Google y su Instagram, textos
+- **Web Esencial** — 990€, precio cerrado. Página única o hasta 4 secciones, castellano y catalán incluidos
+  (+90€ cada idioma más), formulario y WhatsApp, SEO técnico básico, enlazada con su ficha de Google y su Instagram, textos
   legales, sin cookies de seguimiento (sin banner), 1 semana de ajustes y 3 meses de mantenimiento incluidos (aviso al
   acabar el segundo, sin permanencia). Sin auditoría: se cierra en la charla gratis.
 - **Tienda Online** — 1.490€ sobre **Shopify**, en una cuenta a nombre del comercio: diseño a su marca, hasta 50
   productos cargados (cada 50 más, +90€ si los carga Teselar; gratis si los carga el comercio desde la plantilla), tarjeta
-  y Bizum, envíos, impuestos, textos legales de venta y facturas con Verifactu mediante una app de Shopify, 1 idioma
-  (+150€ cada uno con los 50 productos; +90€ por idioma cada 50 productos más), 1 semana de ajustes y 3 meses de
+  y Bizum, envíos, impuestos, textos legales de venta y facturas con Verifactu mediante una app de Shopify, castellano y catalán
+  (+150€ cada idioma más con los 50 productos; +90€ por idioma cada 50 productos más), 1 semana de ajustes y 3 meses de
   mantenimiento. Shopify se encarga de que esté en línea, la seguridad, el cobro y las actualizaciones; la app emite y
   envía las facturas; Teselar elige y configura la app, el diseño, el catálogo y la configuración, y vigila. La cuota de
   Shopify (desde 24€/mes), la de la app de facturas (unos 10€/mes) y las comisiones las paga el comercio directamente.
   La conexión con lo que ya usa (stock de la tienda física, facturación, TPV) se presupuesta aparte; cobrar también en el
   mostrador con Shopify viene incluido en su cuota y comparte el stock.
-- **Web Completa** — 2.490€, precio cerrado, 2 idiomas incluidos (+150€/idioma adicional). Hasta 8 secciones
+- **Web Completa** — 2.490€, precio cerrado, castellano, catalán y un idioma más incluidos (+150€ cada idioma más). Hasta 8 secciones
   cerradas por escrito en la propuesta, blog con panel de gestión de contenidos, portfolio, SEO técnico completo,
   formación, 1 semana de ajustes y 3 meses de mantenimiento. Sin auditoría; lo que se salga del alcance (una
   integración, una zona privada) se presupuesta aparte. El idioma de más cuesta distinto en cada web porque se paga
@@ -87,7 +85,7 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
 - **Web Inmobiliaria** — 2.990€, precio cerrado, para inmobiliarias que ya usan un programa de gestión
   (Inmovilla, Witei, Mobilia…): la web se conecta a su programa y se actualiza sola; los portales (Idealista,
   Fotocasa, Habitaclia) los sigue llevando su programa, sin pagar dos veces. Buscador con filtros, fichas con galería
-  y mapa, 2 idiomas (+150€ cada adicional), SEO local, textos legales, sin cookies de seguimiento, 1 semana de
+  y mapa, castellano, catalán y un idioma más (+150€ cada idioma más), SEO local, textos legales, sin cookies de seguimiento, 1 semana de
   ajustes y 3 meses de mantenimiento; después recomendado, porque vigila la conexión. Antes de la propuesta se
   comprueba que su programa deja conectar la web. Por qué una web propia y no la del programa: se hace para su agencia
   y no sale de un catálogo de plantillas, es suya y no depende del programa, y lleva SEO e idiomas hechos a mano para la
@@ -242,4 +240,4 @@ websites (2,490€), online shops on Shopify (1,490€), real-estate websites co
 stock) at 5,900€ each (two 10,915€, three 15,930€), always starting with the audit, and AI in your business (custom, after the
 audit; a website assistant like TesS, 990€ + 49€/mo with AI included; AI support 150€/mo for 5 hours). No-lock-in maintenance plans
 from 60€/mo. Contact:
-info@teselarsoftware.com, WhatsApp +34 653 232 735.
+info@teselarsoftware.com, WhatsApp +34 653 232 735.`;
