@@ -28,7 +28,14 @@ export const FAMILIA_SERVICIOS: Record<Locale, string> = { es: 'servicios', ca: 
 
 export const SERVICIOS: Servicio[] = [
   {
-    id: 'auditoria', clave: 's1', numero: '01', faqs: ['q8', 'q19', 'q7'], escena: null,
+    // Escena (Ruben, 15/12): los papeles que le pesan a un taller real (amigo de Ruben, doc 32) y lo que contesta la auditoria:
+    // cuantas horas y por donde empezar.
+    id: 'auditoria', clave: 's1', numero: '01', faqs: ['q8', 'q19', 'q7'],
+    escena: {
+      es: 'Llegas al viernes con la sensación de que la semana se te ha ido en papeles: presupuestos, facturas, pedidos. Sabes que algo se come las horas, pero no cuántas ni por dónde empezar.',
+      ca: 'Arribes al divendres amb la sensació que la setmana se t’ha anat en papers: pressupostos, factures, comandes. Saps que alguna cosa et menja les hores, però no quantes ni per on començar.',
+      en: 'You get to Friday feeling the week has gone on paperwork: quotes, invoices, orders. You know something is eating your hours, but not how many, or where to start.',
+    },
     slug: { es: 'auditoria-de-procesos', ca: 'auditoria-de-processos', en: 'process-audit' },
     cierre: {
       es: '¿Sabes en qué se te van las horas cada semana?',
