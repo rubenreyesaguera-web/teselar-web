@@ -1,0 +1,127 @@
+import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { dictionaries } from '../i18n/dictionaries';
+import { generateStaticParams } from '../app/[lng]/[familia]/[slug]/page';
+import { alternativasGremio } from '../app/[lng]/[familia]/[slug]/PaginaGremio';
+import { FAMILIA_GREMIOS, GREMIOS, precioExplicado, gremioPorSlug, gremiosDeServicio, rutaGremio } from './gremios';
+import { SERVICIOS } from './servicios';
+import { TRABAJOS } from './trabajos';
+
+// Fase 2 del plan de paginas (ADR-126, W2 y W4): peluqueria y estetica (es, ca, en) e instaladores (es, ca).
+const LNGS = ['es', 'ca', 'en'] as const;
+const rutas = generateStaticParams().map((p) => `/${p.lng}/${p.familia}/${p.slug}`);
+
+describe('paginas de gremio', () => {
+  test('los dos de la fase 2, con los idiomas de W4', () => {
+    const idiomas = Object.fromEntries(GREMIOS.map((g) => [g.id, g.idiomas]));
+    expect(idiomas.peluqueria).toEqual(['es', 'ca', 'en']);
+    expect(idiomas.instaladores).toEqual(['es', 'ca']);
+  });
+
+  test('datos completos en cada idioma declarado, y ninguno en los que no', () => {
+    for (const g of GREMIOS) {
+      expect(Object.keys(g.textos).sort()).toEqual([...g.idiomas].sort());
+      expect(Object.keys(g.slug).sort()).toEqual([...g.idiomas].sort());
+      for (const lng of g.idiomas) {
+        const tx = g.textos[lng]!;
+        expect(g.slug[lng]).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+        expect(tx.nombre.length).toBeGreaterThan(3);
+        expect(tx.titulo.length).toBeGreaterThan(30);
+        expect(tx.entradilla.length).toBeGreaterThan(60);
+        expect(tx.descripcion.length).toBeGreaterThan(80);
+        expect(tx.descripcion.length).toBeLessThanOrEqual(158);
+        expect(tx.ejemplo.sin.length).toBeGreaterThan(120);
+        expect(tx.ejemplo.con.length).toBeGreaterThan(120);
+        expect(tx.ejemplo.etiquetaCon.length).toBeGreaterThan(5);
+        expect(tx.enlaces).toHaveLength(g.servicios.length);
+        expect(tx.preguntas.length).toBeGreaterThanOrEqual(2);
+        for (const p of tx.preguntas) {
+          expect(p.q.endsWith('?')).toBe(true);
+          expect(p.a.length).toBeGreaterThan(50);
+        }
+        expect(tx.cierre.length).toBeGreaterThan(20);
+        for (const q of g.faqs) expect(dictionaries[lng].faq[q].a.length).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  test('contenido propio: ningun texto se repite entre gremios', () => {
+    for (const lng of LNGS) {
+      const piezas = GREMIOS.flatMap((g) => {
+        const tx = g.textos[lng];
+        return tx ? [tx.titulo, tx.entradilla, tx.ejemplo.sin, tx.ejemplo.con, ...tx.preguntas.map((p) => p.q), tx.cierre] : [];
+      });
+      expect(new Set(piezas).size).toBe(piezas.length);
+    }
+  });
+
+  test('cada gremio enlaza a dos servicios o mas, y cada uno de esos servicios le enlaza a el', () => {
+    for (const g of GREMIOS) {
+      expect(g.servicios.length).toBeGreaterThanOrEqual(2);
+      for (const id of g.servicios) {
+        expect(SERVICIOS.some((s) => s.id === id)).toBe(true);
+        for (const lng of g.idiomas) expect(gremiosDeServicio(id, lng)).toContain(g);
+      }
+      if (g.trabajo) expect(TRABAJOS.some((t) => t.id === g.trabajo)).toBe(true);
+    }
+  });
+
+  test('`hreflang` solo con sus idiomas, y todas a una ruta que se genera', () => {
+    for (const g of GREMIOS) {
+      const alt = alternativasGremio(g);
+      expect(Object.keys(alt).sort()).toEqual([...g.idiomas].sort());
+      for (const url of Object.values(alt)) expect(rutas).toContain(url.replace('https://www.teselarsoftware.com', ''));
+    }
+  });
+
+  test('un gremio sin ingles no tiene pagina en ingles: /en/sectors/instaladores da 404', () => {
+    const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
+    expect(rutaGremio(inst, 'en')).toBeUndefined();
+    expect(rutas.some((r) => r.startsWith('/en/sectors/inst'))).toBe(false);
+    expect(gremioPorSlug('en', FAMILIA_GREMIOS.en, 'instaladores')).toBeUndefined();
+    expect(gremioPorSlug('en', FAMILIA_GREMIOS.en, inst.slug.es!)).toBeUndefined();
+    // Ni el servicio le manda alli.
+    expect(gremiosDeServicio('gestion', 'en')).not.toContain(inst);
+  });
+
+  test('las direcciones no chocan con las de servicio y se resuelven a su gremio', () => {
+    expect(new Set(rutas).size).toBe(rutas.length);
+    for (const g of GREMIOS)
+      for (const lng of g.idiomas) expect(gremioPorSlug(lng, FAMILIA_GREMIOS[lng], g.slug[lng]!)).toBe(g);
+  });
+});
+
+test('sin un segundo FAQPage: el layout ya pone uno en todas las paginas y Google no admite dos', () => {
+  const fuente = readFileSync(new URL('../app/[lng]/[familia]/[slug]/PaginaGremio.tsx', import.meta.url), 'utf8');
+  expect(fuente).not.toContain("'@type': 'FAQPage'");
+});
+
+test('el precio explicado sale del catalogo: las mismas cifras que el diccionario (Ruben, 15/12)', () => {
+  for (const lng of ['es', 'ca', 'en'] as const) {
+    const s9 = dictionaries[lng].services.s9;
+    expect(precioExplicado('citas', lng)).toContain(s9.planes_corto);
+    const s8 = dictionaries[lng].services.s8 as Record<string, string>;
+    for (const cifra of s8.paso.match(/\d[\d.,]*€/g)!) expect(precioExplicado('gestion', lng)).toContain(cifra);
+    expect(s8.f9).toContain('60€/m');
+  }
+});
+
+test('el enlace a la web de instaladores no promete que el aviso entre solo en el programa (Ruben, 15/12)', () => {
+  const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
+  expect(inst.textos.es!.enlaces[2]).toBe('Página web con un formulario para pedir avisos');
+  expect(JSON.stringify(inst.textos)).not.toMatch(/para que tus clientes pidan|perquè els teus clients demanin/);
+});
+
+test('instaladores: un solo mantenimiento y la conexion de la web incluida si tiene el programa (ADR-121; Ruben, 16/12)', () => {
+  expect(precioExplicado('gestion', 'es')).toContain('uno solo de 60€/mes para todo');
+  expect(precioExplicado('gestion', 'es')).toContain('técnicos y avisos');
+  const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
+  for (const lng of inst.idiomas) expect(inst.textos[lng]!.precios?.['web-esencial']).toMatch(/^990€ \+ IVA\. /);
+  expect(GREMIOS.find((g) => g.id === 'peluqueria')!.textos.es!.precios).toBeUndefined();
+});
+
+test('instaladores: la factura sale del parte con la pieza de facturacion, no con la de tecnicos sola (Ruben, 16/12)', () => {
+  const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
+  expect(inst.textos.es!.ejemplo.con).toContain('con la pieza de facturación');
+  expect(inst.textos.ca!.ejemplo.con).toContain('amb la peça de facturació');
+});

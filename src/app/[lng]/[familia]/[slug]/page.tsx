@@ -10,6 +10,9 @@ import {
   ETIQUETAS_SERVICIO, FAMILIA_SERVICIOS, SERVICIOS, contenidoServicio, rutaServicio, servicioPorSlug,
 } from '../../../../data/servicios';
 import { ALTO_CAPTURA, ANCHO_CAPTURA, TRABAJOS } from '../../../../data/trabajos';
+import { GREMIOS, gremioPorSlug, gremiosDeServicio, rutaGremio } from '../../../../data/gremios';
+import { PaginaGremio, metadatosGremio } from './PaginaGremio';
+import { PieFamilias } from './PieFamilias';
 
 // Las paginas de servicio (ADR-126, W9, fase 1, tramo 4): una ruta para las familias de paginas (servicios ahora; gremios
 // y pueblos en las fases 2 a 5), con el segmento de la familia traducido (`/es/servicios`, `/ca/serveis`,
@@ -20,7 +23,17 @@ const IDIOMAS: Locale[] = ['es', 'ca', 'en'];
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return IDIOMAS.flatMap((lng) => SERVICIOS.map((s) => ({ lng, familia: FAMILIA_SERVICIOS[lng], slug: s.slug[lng] })));
+  const servicios = IDIOMAS.flatMap((lng) => SERVICIOS.map((s) => ({ lng, familia: FAMILIA_SERVICIOS[lng], slug: s.slug[lng] })));
+  // Gremios: solo en sus idiomas (W4). `/en/sectors/instaladores` no se genera y, con `dynamicParams = false`, da 404.
+  const gremios = IDIOMAS.flatMap((lng) =>
+    GREMIOS.flatMap((g) => {
+      const ruta = rutaGremio(g, lng);
+      if (!ruta) return [];
+      const [, , familia, slug] = ruta.split('/');
+      return [{ lng, familia, slug }];
+    }),
+  );
+  return [...servicios, ...gremios];
 }
 
 type Params = Promise<{ lng: string; familia: string; slug: string }>;
@@ -30,12 +43,15 @@ async function resolver(params: Params) {
   if (!IDIOMAS.includes(lng as Locale)) notFound();
   const idioma = lng as Locale;
   const servicio = servicioPorSlug(idioma, familia, slug);
-  if (!servicio) notFound();
-  return { idioma, servicio };
+  const gremio = servicio ? undefined : gremioPorSlug(idioma, familia, slug);
+  if (!servicio && !gremio) notFound();
+  return { idioma, servicio, gremio };
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { idioma, servicio } = await resolver(params);
+  const { idioma, servicio, gremio } = await resolver(params);
+  if (gremio) return metadatosGremio(gremio, idioma);
+  if (!servicio) notFound();
   const c = contenidoServicio(servicio, idioma);
   const url = `${BASE_URL}${rutaServicio(servicio, idioma)}`;
   const descripcion = c.ideal.length > 158 ? `${c.ideal.slice(0, 155).replace(/\s+\S*$/, '')}…` : c.ideal;
@@ -54,8 +70,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default async function PaginaServicio({ params }: { params: Params }) {
-  const { idioma, servicio } = await resolver(params);
+export default async function PaginaFamilia({ params }: { params: Params }) {
+  const { idioma, servicio, gremio } = await resolver(params);
+  if (gremio) return <PaginaGremio gremio={gremio} idioma={idioma} />;
+  if (!servicio) notFound();
   const t = dictionaries[idioma];
   const e = ETIQUETAS_SERVICIO[idioma];
   const c = contenidoServicio(servicio, idioma);
@@ -220,6 +238,21 @@ export default async function PaginaServicio({ params }: { params: Params }) {
           </section>
         )}
 
+        {gremiosDeServicio(servicio.id, idioma).length > 0 && (
+          <nav aria-labelledby="sectores" className="py-12 md:py-16 border-t border-claridad/10">
+            <h2 id="sectores" className="text-sm font-bold text-innovacion mb-4">{e.sectores}</h2>
+            <ul className="flex flex-col sm:flex-row gap-3 sm:gap-8">
+              {gremiosDeServicio(servicio.id, idioma).map((g) => (
+                <li key={g.id}>
+                  <a href={rutaGremio(g, idioma)} className="font-semibold text-claridad underline underline-offset-[6px] decoration-claridad/40 hover:decoration-innovacion">
+                    {g.textos[idioma]!.nombre}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         <section aria-labelledby="preguntas" className="py-12 md:py-16 border-t border-claridad/10">
           <h2 id="preguntas" className="text-3xl md:text-4xl font-bold tracking-tight mb-8">{e.preguntas}</h2>
           <div className="flex flex-col divide-y divide-claridad/10 border-y border-claridad/10">
@@ -251,14 +284,7 @@ export default async function PaginaServicio({ params }: { params: Params }) {
         <BloqueCierre idioma={idioma} pregunta={servicio.cierre[idioma]} />
       </main>
 
-      <footer className="border-t border-claridad/10">
-        <div className="mx-auto max-w-5xl px-5 md:px-8 py-8 flex flex-col md:flex-row gap-3 justify-between text-sm text-claridad/70">
-          <span suppressHydrationWarning>&copy; {new Date().getFullYear()} Teselar Software. {t.cierre.derechos}</span>
-          <a href={`/${idioma}/legal/privacidad`} className="hover:text-innovacion transition-colors">
-            {idioma === 'es' ? 'Política de privacidad' : idioma === 'ca' ? 'Política de privacitat' : 'Privacy policy'}
-          </a>
-        </div>
-      </footer>
+      <PieFamilias idioma={idioma} derechos={t.cierre.derechos} />
 
       {/* TesS tambien aqui: el catalogo dice «Pruébala: es TesS, la tienes en la esquina de la pantalla». */}
       <ChatWidget lng={idioma} />

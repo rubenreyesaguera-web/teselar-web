@@ -1,5 +1,5 @@
 // El bloque de cierre de las paginas publicas (ADR-126, W8 y su addenda del 15/12): la pregunta propia de la pagina, el
-// boton de la charla y, debajo y pequeno, la salida por WhatsApp y la nota de siempre. Sin estado ni JavaScript: se pinta
+// boton de la charla (con quien esta detras justo encima: ensayo de la fase 2, 15/12) y, debajo y pequeno, la salida por WhatsApp y la nota de siempre. Sin estado ni JavaScript: se pinta
 // en el servidor. En la portada no se usa: alli el cierre es el apartado de contacto, con su pregunta. En la demo
 // tampoco: ya cierra con su boton, que lleva a la reserva lo que conto el visitante (decidido por Ruben el 15/12).
 import { dictionaries, type Locale } from '../i18n/dictionaries';
@@ -18,6 +18,7 @@ export function BloqueCierre({ idioma, pregunta, subtitulo }: { idioma: Locale; 
           {pregunta}
         </h2>
         {subtitulo && <p className="mt-5 text-lg md:text-xl leading-relaxed text-claridad/85 max-w-[60ch] text-pretty">{subtitulo}</p>}
+        <p className="mt-5 text-base md:text-lg leading-relaxed text-claridad/85 max-w-[60ch] text-pretty">{t.cierre.quien}</p>
         <a
           href={RESERVA_DIAGNOSTICO}
           target="_blank"

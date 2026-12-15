@@ -239,21 +239,21 @@ export function contenidoServicio(s: Servicio, lng: Locale) {
 
 export const ETIQUETAS_SERVICIO: Record<Locale, {
   inicio: string; servicios: string; paraQuien: string; precio: string; incluye: string; noEntra: string;
-  funcionando: string; preguntas: string; iva: string; otros: string;
+  funcionando: string; preguntas: string; iva: string; otros: string; sectores: string;
 }> = {
   es: {
     inicio: 'Inicio', servicios: 'Servicios', paraQuien: 'Para quién es', precio: 'Precio', incluye: 'Qué incluye',
     noEntra: 'Lo que no entra', funcionando: 'Míralo funcionando', preguntas: 'Preguntas', iva: '+ IVA',
-    otros: 'Otros servicios',
+    otros: 'Otros servicios', sectores: 'Para tu sector',
   },
   ca: {
     inicio: 'Inici', servicios: 'Serveis', paraQuien: 'Per a qui és', precio: 'Preu', incluye: 'Què inclou',
     noEntra: 'El que no hi entra', funcionando: 'Mira-ho funcionant', preguntas: 'Preguntes', iva: '+ IVA',
-    otros: 'Altres serveis',
+    otros: 'Altres serveis', sectores: 'Per al teu sector',
   },
   en: {
     inicio: 'Home', servicios: 'Services', paraQuien: 'Who it’s for', precio: 'Price', incluye: 'What’s included',
     noEntra: 'What’s not included', funcionando: 'See it working', preguntas: 'Questions', iva: '+ VAT',
-    otros: 'Other services',
+    otros: 'Other services', sectores: 'For your trade',
   },
 };
