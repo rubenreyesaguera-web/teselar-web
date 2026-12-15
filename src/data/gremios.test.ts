@@ -119,3 +119,9 @@ test('instaladores: un solo mantenimiento y la conexion de la web incluida si ti
   for (const lng of inst.idiomas) expect(inst.textos[lng]!.precios?.['web-esencial']).toMatch(/^990€ \+ IVA\. /);
   expect(GREMIOS.find((g) => g.id === 'peluqueria')!.textos.es!.precios).toBeUndefined();
 });
+
+test('instaladores: la factura sale del parte con la pieza de facturacion, no con la de tecnicos sola (Ruben, 16/12)', () => {
+  const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
+  expect(inst.textos.es!.ejemplo.con).toContain('con la pieza de facturación');
+  expect(inst.textos.ca!.ejemplo.con).toContain('amb la peça de facturació');
+});

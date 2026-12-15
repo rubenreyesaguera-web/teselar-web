@@ -153,12 +153,12 @@ export const GREMIOS: Gremio[] = [
       es: {
         nombre: 'Instaladores',
         titulo: 'Fotos, horas, material y el aviso urgente, todo mezclado en el mismo grupo de WhatsApp.',
-        entradilla: 'Cada aviso y cada obra con su ficha: quién va, qué se ha hecho, cuántas horas y qué material, con las fotos dentro. Lo ves desde la oficina o desde el móvil, y la factura sale de lo que se ha hecho.',
+        entradilla: 'Cada aviso y cada obra con su ficha: quién va, qué se ha hecho, cuántas horas y qué material, con las fotos dentro. Lo ves desde la oficina o desde el móvil, y si añades la facturación, la factura sale de lo que se ha hecho.',
         descripcion: 'Programa para fontaneros, electricistas e instaladores de clima: avisos, partes con fotos y firma, fichajes desde la obra y facturas que salen del parte.',
         ejemplo: {
           etiquetaCon: 'Con tu programa',
           sin: 'Lunes a primera hora. En el grupo hay sesenta mensajes del fin de semana: fotos de una caldera, alguien que pide un codo de 20, las horas del viernes de uno de tus técnicos y, en medio, el aviso de una comunidad que se ha quedado sin agua caliente. A fin de mes cuadras las horas a mano, porque nadie empieza ni acaba la jornada en el taller. Y la factura la haces copiando lo que encuentras en el grupo.',
-          con: 'El aviso entra con su dirección y se lo asignas a un técnico, que lo ve en el móvil. Allí apunta las horas, el material y las fotos, y el cliente firma el parte en la pantalla; si en el sótano no hay cobertura, se guarda y se envía al salir. Ficha desde la obra, no desde el taller. Y la factura sale del parte, sin volver a escribir nada.',
+          con: 'El aviso entra con su dirección y se lo asignas a un técnico, que lo ve en el móvil. Allí apunta las horas, el material y las fotos, y el cliente firma el parte en la pantalla; si en el sótano no hay cobertura, se guarda y se envía al salir. Ficha desde la obra, no desde el taller. Y con la pieza de facturación, la factura sale del parte, sin volver a escribir nada.',
         },
         enlaces: ['Programa para gestionar avisos, técnicos y partes', 'Auditoría: cuántas horas se te van en papeles', 'Página web con un formulario para pedir avisos'],
         preguntas: [
@@ -178,12 +178,12 @@ export const GREMIOS: Gremio[] = [
       ca: {
         nombre: 'Instal·ladors',
         titulo: 'Fotos, hores, material i l’avís urgent, tot barrejat al mateix grup de WhatsApp.',
-        entradilla: 'Cada avís i cada obra amb la seva fitxa: qui hi va, què s’ha fet, quantes hores i quin material, amb les fotos a dins. Ho veus des de l’oficina o des del mòbil, i la factura surt del que s’ha fet.',
+        entradilla: 'Cada avís i cada obra amb la seva fitxa: qui hi va, què s’ha fet, quantes hores i quin material, amb les fotos a dins. Ho veus des de l’oficina o des del mòbil, i si hi afegeixes la facturació, la factura surt del que s’ha fet.',
         descripcion: 'Programa per a lampistes, electricistes i instal·ladors de clima: avisos, parts amb fotos i signatura, fitxatges des de l’obra i factures que surten del part.',
         ejemplo: {
           etiquetaCon: 'Amb el teu programa',
           sin: 'Dilluns a primera hora. Al grup hi ha seixanta missatges del cap de setmana: fotos d’una caldera, algú que demana un colze de 20, les hores del divendres d’un dels teus tècnics i, enmig, l’avís d’una comunitat que s’ha quedat sense aigua calenta. A final de mes quadres les hores a mà, perquè ningú no comença ni acaba la jornada al taller. I la factura la fas copiant el que trobes al grup.',
-          con: 'L’avís entra amb la seva adreça i l’assignes a un tècnic, que el veu al mòbil. Allà apunta les hores, el material i les fotos, i el client signa el part a la pantalla; si al soterrani no hi ha cobertura, es desa i s’envia en sortir. Fitxa des de l’obra, no des del taller. I la factura surt del part, sense tornar a escriure res.',
+          con: 'L’avís entra amb la seva adreça i l’assignes a un tècnic, que el veu al mòbil. Allà apunta les hores, el material i les fotos, i el client signa el part a la pantalla; si al soterrani no hi ha cobertura, es desa i s’envia en sortir. Fitxa des de l’obra, no des del taller. I amb la peça de facturació, la factura surt del part, sense tornar a escriure res.',
         },
         enlaces: ['Programa per gestionar avisos, tècnics i parts', 'Auditoria: quantes hores se te’n van en papers', 'Pàgina web amb un formulari per demanar avisos'],
         preguntas: [
