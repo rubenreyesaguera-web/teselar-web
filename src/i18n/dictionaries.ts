@@ -29,7 +29,7 @@ export const dictionaries = {
       // los que atiende Ruben, cada uno en su lengua (solo el ingles los traduce), y que lo entregado va en cualquier idioma.
       franja: ['Precio cerrado antes de empezar', 'Sin permanencia', 'Te atiendo en castellano, català o English', 'Tu web y tus programas, en el idioma que quieras'],
       piezas: ['Clientes', 'Facturas', 'Agenda', 'Web', 'WhatsApp', 'Equipo'],
-      pieza_texto: 'Lo que te falta, hecho a la medida del hueco',
+      pieza_texto: 'Lo que te falta, encajado en lo que ya usas',
       piezas_desc: ['Tus clientes y su historial, en un solo sitio', 'Presupuestos y facturas que salen solos', 'Citas que se reservan sin llamar', 'Una web hecha a mano, rápida', 'Respuestas y recordatorios automáticos', 'Avisos, técnicos y partes desde el móvil'],
       piezas_alt: 'Las piezas de un negocio encajadas, con la de Teselar en el hueco que faltaba'
     },
@@ -586,7 +586,7 @@ export const dictionaries = {
       quien: 'Sóc Rubén Reyes, de Teselar Software. T’atenc jo.',
       franja: ['Preu tancat abans de començar', 'Sense permanència', "T'atenc en castellano, català o English", "La teva web i els teus programes, en l'idioma que vulguis"],
       piezas: ['Clients', 'Factures', 'Agenda', 'Web', 'WhatsApp', 'Equip'],
-      pieza_texto: 'El que et falta, fet a la mida del forat',
+      pieza_texto: 'El que et falta, encaixat en el que ja fas servir',
       piezas_desc: ['Els teus clients i el seu historial, en un sol lloc', 'Pressupostos i factures que surten sols', 'Cites que es reserven sense trucar', 'Una web feta a mà, ràpida', 'Respostes i recordatoris automàtics', 'Avisos, tècnics i parts de treball des del mòbil'],
       piezas_alt: 'Les peces d\'un negoci encaixades, amb la de Teselar al forat que faltava'
     },
@@ -1122,7 +1122,7 @@ export const dictionaries = {
       quien: 'I am Rubén Reyes, from Teselar Software. You deal with me.',
       franja: ['Fixed price before we start', 'No lock-in contract', "I'll talk to you in Spanish, Catalan or English", 'Your website and software, in any language you need'],
       piezas: ['Clients', 'Invoices', 'Schedule', 'Website', 'WhatsApp', 'Team'],
-      pieza_texto: 'What you\'re missing, made to fit the gap',
+      pieza_texto: 'What you\'re missing, fitted into what you already use',
       piezas_desc: ['Your clients and their history, in one place', 'Quotes and invoices that go out on their own', 'Bookings made without a phone call', 'A hand-built, fast website', 'Automatic replies and reminders', 'Call-outs, technicians and job reports from your phone'],
       piezas_alt: 'The pieces of a business fitted together, with Teselar\'s in the gap that was missing'
     },

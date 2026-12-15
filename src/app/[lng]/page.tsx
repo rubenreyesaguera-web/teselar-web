@@ -528,8 +528,9 @@ export default function Page({ params }: PageProps) {
               { i: 4, clase: 'bg-teselar-light' },
               { i: 5, clase: 'col-span-3 bg-[#0a3147]' },
             ].map(({ i, clase }, orden) => i === -1 ? (
-              <div key="teselar" className="pieza-teselar col-span-2 row-span-2 bg-innovacion rounded-md p-5 text-teselar-dark flex flex-col justify-between">
-                <span className="text-sm sm:text-base font-semibold">{t.concept.title}</span>
+              <div key="teselar" className="pieza-teselar col-span-2 row-span-2 bg-innovacion rounded-md p-5 text-teselar-dark flex flex-col justify-start">
+                {/* Sin «La Pieza que Encaja» (Ruben, 15/12, tras el ensayo del titular): la frase habla del cliente, y va arriba para
+                    que se vea sin bajar en una pantalla de 1280x800. */}
                 <span className="text-xl sm:text-2xl font-bold leading-tight [text-wrap:balance]">{t.hero.pieza_texto}</span>
               </div>
             ) : (
