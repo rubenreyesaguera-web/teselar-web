@@ -45,20 +45,10 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
   const servicios = gremio.servicios.map((id) => SERVICIOS.find((s) => s.id === id)!);
   const trabajo = TRABAJOS.find((tr) => tr.id === gremio.trabajo);
 
+  // Sin `FAQPage` propio: el layout ya pone uno en todas las paginas y Google no admite dos (15/12).
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'FAQPage',
-        '@id': `${url}#preguntas`,
-        inLanguage: idioma,
-        mainEntity: [
-          ...tx.preguntas.map((p) => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })),
-          ...gremio.faqs.map((q) => ({
-            '@type': 'Question', name: t.faq[q].q, acceptedAnswer: { '@type': 'Answer', text: t.faq[q].a },
-          })),
-        ],
-      },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

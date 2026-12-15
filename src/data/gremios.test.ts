@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { dictionaries } from '../i18n/dictionaries';
 import { generateStaticParams } from '../app/[lng]/[familia]/[slug]/page';
 import { alternativasGremio } from '../app/[lng]/[familia]/[slug]/PaginaGremio';
@@ -88,4 +89,9 @@ describe('paginas de gremio', () => {
     for (const g of GREMIOS)
       for (const lng of g.idiomas) expect(gremioPorSlug(lng, FAMILIA_GREMIOS[lng], g.slug[lng]!)).toBe(g);
   });
+});
+
+test('sin un segundo FAQPage: el layout ya pone uno en todas las paginas y Google no admite dos', () => {
+  const fuente = readFileSync(new URL('../app/[lng]/[familia]/[slug]/PaginaGremio.tsx', import.meta.url), 'utf8');
+  expect(fuente).not.toContain("'@type': 'FAQPage'");
 });
