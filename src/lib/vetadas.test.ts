@@ -17,6 +17,7 @@ describe('palabras vetadas', () => {
     const es_ca = JSON.stringify([dictionaries.es, dictionaries.ca]);
     expect(es_ca).not.toMatch(/agendar|ves rangos|veus rangs|alto impacto|alt impacte|optimizaci[oó] extrema|soluciones modulares|solucions modulars|recursos invisibles|filtros din[aá]micos|filtres din[aà]mics|administraci[oó] intuitiv|Freelancers|qu[eé] deseas/i);
     expect(JSON.stringify(dictionaries.en)).not.toMatch(/shows ranges|high-impact|extreme loading|modular solutions|dynamic filters|intuitive admin/i);
+    expect(textoLlms()).not.toMatch(/pieza que encaja/i); // fuera de la portada (tramo 5) y de llms.txt (15/12)
     expect(PORTADA).not.toMatch(/All rights reserved|Semana de ajustes gratis|recursos invisibles|invisible resources/);
   });
 

@@ -1,13 +1,12 @@
 // Las partes de `llms.txt` escritas a mano (plan de paginas, fase 1, tramo 6; SAD, «`llms.txt`»). Son el texto del antiguo
-// `public/llms.txt` sin cambiar una coma: lo que explica (como se empieza, el catalogo con precios, condiciones) se queda
+// `public/llms.txt`, sin «La pieza que encaja» (fuera de la portada desde el tramo 5; Rubén, 15/12): lo que explica (como se empieza, el catalogo con precios, condiciones) se queda
 // como estaba. Lo que va entre las dos, la lista de paginas, se genera en `llms.ts` desde los mismos datos que el sitemap.
 
 export const CABECERA_LLMS = `# Teselar Software
 
 > Inteligencia artificial, automatizaciones y software a medida para negocios, en Lloret de Mar
-> (Girona, España). Lo hace una sola persona, Rubén Reyes, bajo el concepto
-> "La pieza que encaja": la pieza exacta de tecnología que necesita cada negocio, sin sobrecoste ni
-> componentes que no se usan. Sitio web: https://www.teselarsoftware.com (español, català, English).
+> (Girona, España). Lo hace una sola persona, Rubén Reyes.
+> Sitio web: https://www.teselarsoftware.com (español, català, English).
 
 Contacto: info@teselarsoftware.com · WhatsApp/Tel: +34 653 232 735
 Zona servida: Lloret de Mar, Blanes, Tossa de Mar, Girona, Costa Brava (proyectos remotos en toda España).
