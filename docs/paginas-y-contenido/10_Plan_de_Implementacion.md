@@ -133,6 +133,18 @@ texto → la prueba falla.
 
 **Lo que hace Rubén:** aprobar los textos de los dos gremios.
 
+### Lo que llevó la fase 2 (medido el 15/12 con `medir-fase.py`)
+
+**22 min de trabajo mío y 11 min de esperas a Rubén** (23:19-23:51), sin descuentos: por debajo de lo estimado (~40-50 min y
+~1 h). El código fue poco, porque la ruta de familias de la F1 ya lo preveía, y los textos se decidieron en diez preguntas
+cortas. Seis antes del ensayo: titulares, ejemplos y preguntas propias, más la lista de detalles. Tres después: el precio bajo
+cada enlace, la pregunta de los idiomas en peluquería y quién está detrás en el bloque de cierre. Decisiones en la addenda del
+15/12 del ADR-126; ensayo en `ensayo/respuestas/Gremios_2026-12-15_respuestas.md` del repo raíz; medidas en
+`medidas/2026-12-15-fase-2/`.
+
+**Para estimar las páginas de la F3:** ~10 min míos y ~5 min de Rubén por gremio, con el material ya reunido. Sin contar su
+investigación, que sigue sin medir.
+
 ## Fase 3 · El resto de gremios
 
 **Entrega:** por cada uno (reformas, talleres, clínicas, inmobiliarias, gestorías), primero **una investigación en fuentes
