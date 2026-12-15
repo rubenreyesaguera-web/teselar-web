@@ -8,6 +8,7 @@ import { ChatWidget } from '../../components/ChatWidget';
 import { BarraContactoMovil } from '../../components/BarraContactoMovil';
 import { FranjaPruebas } from '../../components/FranjaPruebas';
 import { TrabajosReales } from '../../components/TrabajosReales';
+import { rutaServicio, servicioDeClave, type ClaveCatalogo } from '../../data/servicios';
 import { dictionaries } from '../../i18n/dictionaries';
 import { RUBEN } from '../../lib/colaboradores/enlaces';
 import { RESERVA_DIAGNOSTICO } from '../../lib/reserva';
@@ -15,7 +16,7 @@ import { recursoDestacado } from '../../lib/recursoDestacado';
 import {
   Search, Zap, Laptop, Brain, Briefcase, ShoppingCart, Languages, Monitor, Building2,
   ArrowRight, CheckCircle2, AlertCircle, Info, Menu, X, Mail, Phone, MapPin,
-  CreditCard, ChevronRight, ChevronDown, Calendar, Sparkles,
+  CreditCard, ChevronDown, Calendar, Sparkles,
   Gift, MessageCircle, Linkedin, Instagram, CalendarCheck
 } from 'lucide-react';
 
@@ -80,12 +81,10 @@ export default function Page({ params }: PageProps) {
   }, []);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [, setSelectedService] = useState<string | null>(null);
   const [contactMessage, setContactMessage] = useState('');
   const [contactReason, setContactReason] = useState('info'); // default to requesting info
   const [activeCategory, setActiveCategory] = useState<'all' | 'web' | 'automation' | 'systems'>('all');
   // El servicio del catalogo que tiene desplegado "lo que incluye" (uno a la vez).
-  const [servicioAbierto, setServicioAbierto] = useState<string | null>(null);
   // Lo mismo para los planes de mantenimiento y las cuotas, y para las preguntas y el simulador.
   const [planAbierto, setPlanAbierto] = useState<string | null>(null);
   const [todasLasPreguntas, setTodasLasPreguntas] = useState(false);
@@ -178,25 +177,6 @@ export default function Page({ params }: PageProps) {
     }
     
     setIsMenuOpen(false);
-  };
-
-  const handleInterest = (serviceTitle: string) => {
-    setSelectedService(serviceTitle);
-    setContactReason('quote'); // Preselect quote request/meeting option
-    
-    const text = currentLng === 'es' 
-      ? `Hola Teselar Software, estoy interesado en recibir más información sobre el servicio: "${serviceTitle}".`
-      : currentLng === 'ca'
-        ? `Hola Teselar Software, estic interessat a rebre més informació sobre el servei: "${serviceTitle}".`
-        : `Hello Teselar Software, I am interested in receiving more information about the service: "${serviceTitle}".`;
-    
-    setContactMessage(text);
-    
-    // Smooth scroll to contact form
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   const handleScrollToContact = (reasonType: string) => {
@@ -355,7 +335,7 @@ export default function Page({ params }: PageProps) {
   // Build the list of FAQ entries mapping to dictionary entries (used for the visible
   // accordion AND to feed the FAQPage JSON-LD generated in the layout)
   const faqList = [
-    t.faq.q1, t.faq.q2, t.faq.q3, t.faq.q16, t.faq.q17, t.faq.q18, t.faq.q19, t.faq.q4, t.faq.q5, t.faq.q6, t.faq.q7, t.faq.q8, t.faq.q9, t.faq.q10, t.faq.q11, t.faq.q12, t.faq.q13, t.faq.q14, t.faq.q15
+    t.faq.q1, t.faq.q20, t.faq.q2, t.faq.q3, t.faq.q16, t.faq.q17, t.faq.q18, t.faq.q19, t.faq.q4, t.faq.q5, t.faq.q6, t.faq.q7, t.faq.q8, t.faq.q9, t.faq.q10, t.faq.q11, t.faq.q12, t.faq.q13, t.faq.q14, t.faq.q15
   ];
 
   return (
@@ -558,21 +538,8 @@ export default function Page({ params }: PageProps) {
         </div>
       </section>
 
-      {/* 2. EL CONCEPTO: LA PIEZA QUE ENCAJA. Titulo a un lado y texto al otro (20/10); sin las
-          tarjetas que entraban girando con destello. */}
-      <section className="relative py-24 md:py-32 px-4 md:px-8 z-10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6">
-          {/* Titular de manifiesto (20/10): el salto de escala hace que no todas las secciones
-              pesen igual al bajar. */}
-          <h2 className="lg:col-span-6 text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] text-claridad [text-wrap:balance]">
-            {t.concept.title}
-          </h2>
-          <div className="lg:col-start-8 lg:col-span-5 flex flex-col gap-6 text-lg md:text-xl text-claridad/85 leading-relaxed lg:self-end">
-            <p className="[text-wrap:pretty]">{t.concept.text1}</p>
-            <p className="[text-wrap:pretty]">{t.concept.text2}</p>
-          </div>
-        </div>
-      </section>
+      {/* «La Pieza que Encaja» se quito (Ruben, 15/12, ADR-126): explicaba la metafora antes que al cliente, y la pieza
+          verde del titular ya lleva la marca. */}
 
       {/* 3. SECCION DE VALORES: ¿POR QUE ELEGIRNOS? Sin iconos en cuadrados, sin lineas que se
           dibujan y sin la etiqueta encima del titulo (Impeccable, 20/10). Al pasar el raton la
@@ -652,20 +619,16 @@ export default function Page({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Catalogo en lista (20/10, Taste + Impeccable + Emil Kowalski): una fila por servicio con
-              lo que decide (para quien, precio y la accion); lo que incluye se despliega. Antes eran
-              tarjetas de 1.400-1.800 px de alto y el catalogo era el 36 % de la pagina en escritorio
-              y el 44 % en movil. Lo plegado sigue en el HTML, asi que buscadores e IA lo leen igual. */}
+          {/* Catalogo en lista (20/10, Taste + Impeccable + Emil Kowalski): una fila por servicio con lo que decide (para
+              quien, precio y la accion). Desde la fase 1 del plan de paginas (ADR-126, W9), «Ver qué incluye» lleva a la pagina
+              del servicio, que tiene el detalle entero; antes se desplegaba aqui y la portada cargaba con todo. */}
           <ul className="border-t border-claridad/10">
-            {filteredServices.map((service) => {
-              const abierto = servicioAbierto === service.id;
-              const idLista = `incluye-${service.id}`;
-              return (
+            {filteredServices.map((service) => (
                 <li key={service.id} className="fila-servicio border-b border-claridad/10">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-4 py-7 md:py-8">
                     <div className="lg:col-span-6 flex flex-col gap-2">
                       <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad [text-wrap:balance]">{service.title}</h3>
-                      <p className={`text-base text-claridad/80 leading-relaxed max-w-[62ch] [text-wrap:pretty] ${abierto ? '' : 'line-clamp-2'}`}>{service.ideal}</p>
+                      <p className="text-base text-claridad/80 leading-relaxed max-w-[62ch] [text-wrap:pretty]">{t.services[service.id as ClaveCatalogo].corta}</p>
                       {service.id === 's8' && (
                         <a
                           href={`/${currentLng}/demo`}
@@ -677,69 +640,29 @@ export default function Page({ params }: PageProps) {
                       )}
                       {service.id === 's8' && <span className="text-sm text-claridad/70">{t.demo.portada_nota}</span>}
                       {/* La auditoria antes del 09 (ADR-086), dicha aqui y no descubierta en la reunion (25/10). */}
-                      {service.id === 's8' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s8.paso}</span>}
+                      {service.id === 's8' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s8.paso_corto}</span>}
                       {/* Las dos versiones de citas (ADR-120): una horquilla sola se leia como un solo producto (25/10). */}
-                      {service.id === 's9' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s9.planes}</span>}
+                      {service.id === 's9' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s9.planes_corto}</span>}
                     </div>
-                    <div className="lg:col-span-3 flex lg:flex-col lg:items-end justify-between lg:justify-start gap-1">
+                    {/* Precio y «+ IVA» en la misma linea en el movil: antes el IVA se partia en dos al lado de un precio largo. */}
+                    <div className="lg:col-span-3 flex flex-wrap items-baseline gap-x-2 lg:flex-col lg:items-end lg:gap-1">
                       <span className="text-xl md:text-2xl font-bold text-innovacion lg:text-right">{service.price}</span>
-                      <span className="text-sm text-claridad/70">{t.services.vat}</span>
+                      <span className="text-sm text-claridad/70 whitespace-nowrap">{t.services.vat}</span>
                     </div>
+                    {/* Sin «Me interesa este servicio» (Ruben, 15/12, opcion B): llevaba al mismo formulario que el contacto final,
+                        y en un mes no entro ningun contacto por el; en la pagina de cada servicio esta su boton de reserva. */}
                     <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col gap-2 lg:items-stretch">
-                      <button
-                        type="button"
-                        onClick={() => setServicioAbierto(abierto ? null : service.id)}
-                        aria-expanded={abierto}
-                        aria-controls={idLista}
-                        className="flex-1 lg:flex-none py-3 px-4 rounded-md border border-claridad/15 text-base font-semibold text-claridad hover:border-claridad/40 active:scale-[0.97] transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center justify-center gap-2"
+                      <a
+                        href={rutaServicio(servicioDeClave(service.id as ClaveCatalogo), currentLng as 'es' | 'ca' | 'en')}
+                        className="flex-1 lg:flex-none py-3 px-4 rounded-md border border-claridad/15 text-base font-semibold text-claridad hover:border-claridad/40 active:scale-[0.97] transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center justify-center gap-2"
                       >
                         {lng === 'es' ? 'Ver qué incluye' : lng === 'ca' ? 'Veure què inclou' : 'See what\'s included'}
-                        <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${abierto ? 'rotate-180' : ''}`} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleInterest(service.title.replace(/^\d+\.\s*/, ''))}
-                        className="flex-1 lg:flex-none py-3 px-4 rounded-md bg-innovacion text-teselar-dark text-base font-bold hover:bg-[#2fd4bc] active:scale-[0.97] transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center justify-center gap-2"
-                      >
-                        {t.services.interest}
-                        <ChevronRight size={18} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                  <div
-                    id={idLista}
-                    className={`grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${abierto ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-                  >
-                    <div className="overflow-hidden" inert={!abierto}>
-                      <div className="pb-8 flex flex-col gap-4">
-                        {/* Las tres piezas de la gestión (ADR-121): juntas y con su nombre en cian, encima del resto (Rubén, 12/11). */}
-                        {service.id === 's8' && (
-                          <ul className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-3 pb-4 border-b border-claridad/10">
-                            {service.features.slice(0, 3).map((pieza, pIndex) => {
-                              const corte = pieza.indexOf(': ');
-                              return (
-                                <li key={pIndex} className="text-base text-claridad/85 leading-relaxed [text-wrap:pretty]">
-                                  <span className="block font-semibold text-innovacion">{corte > 0 ? pieza.slice(0, corte) : pieza}</span>
-                                  {corte > 0 && <span>{pieza.charAt(corte + 2).toUpperCase() + pieza.slice(corte + 3)}</span>}
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        )}
-                        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3">
-                          {(service.id === 's8' ? service.features.slice(3) : service.features).map((feature, fIndex) => (
-                            <li key={fIndex} className="flex items-start gap-3 text-base text-claridad/85 leading-relaxed">
-                              <CheckCircle2 size={17} aria-hidden="true" className="text-innovacion flex-shrink-0 mt-1" />
-                              <span>{feature}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                        <ArrowRight size={18} aria-hidden="true" />
+                      </a>
                     </div>
                   </div>
                 </li>
-              );
-            })}
+            ))}
           </ul>
 
           {/* Los tres servicios que hablan por WhatsApp y se confunden entre si. Despues de las tarjetas (25/10): delante,
@@ -1047,10 +970,10 @@ export default function Page({ params }: PageProps) {
               <div className="bg-claridad/5 border border-claridad/10 p-5 rounded-2xl text-xs font-light text-claridad/75 leading-relaxed mt-6">
                 <strong>{lng === 'es' ? '¿Cómo se calcula?' : lng === 'ca' ? 'Com es calcula?' : 'How is it calculated?'}</strong>{' '}
                 {lng === 'es'
-                  ? 'Multiplico las horas por el número de personas, el coste por hora y las 52 semanas del año; el mes es esa cifra entre 12. Son recursos invisibles que podrías estar reinvirtiendo en el crecimiento real de tu negocio.'
+                  ? 'Multiplico las horas por el número de personas, el coste por hora y las 52 semanas del año; el mes es esa cifra entre 12. Es lo que te cuesta hoy hacerlo a mano.'
                   : lng === 'ca'
-                    ? 'Multiplico les hores pel nombre de persones, el cost per hora i les 52 setmanes de l’any; el mes és aquesta xifra entre 12. Són recursos invisibles que podries estar reinvertint en el creixement real del teu negoci.'
-                    : 'I multiply the hours by the number of people, the hourly cost and the 52 weeks of the year; the month is that figure divided by 12. These are invisible resources that you could be reinvesting in the actual growth of your business.'}
+                    ? 'Multiplico les hores pel nombre de persones, el cost per hora i les 52 setmanes de l’any; el mes és aquesta xifra entre 12. És el que et costa avui fer-ho a mà.'
+                    : 'I multiply the hours by the number of people, the hourly cost and the 52 weeks of the year; the month is that figure divided by 12. That is what doing it by hand costs you today.'}
               </div>
             </motion.div>
 
@@ -1207,7 +1130,7 @@ export default function Page({ params }: PageProps) {
               { paso: t.process.p1, extra: null, primero: true },
               { paso: t.process.p2, extra: null, primero: false },
               { paso: t.process.p3, extra: null, primero: false },
-              { paso: t.process.p4, extra: lng === 'es' ? '¡Semana de ajustes gratis!' : lng === 'ca' ? 'Setmana d\'ajustaments gratis!' : 'Free adjustments week!', primero: false },
+              { paso: t.process.p4, extra: lng === 'es' ? 'Semana de ajustes incluida' : lng === 'ca' ? 'Setmana d\'ajustaments inclosa' : 'Adjustment week included', primero: false },
             ].map(({ paso, extra, primero }) => {
               const [numero, ...resto] = paso.title.split('. ');
               return (
