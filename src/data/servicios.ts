@@ -125,9 +125,9 @@ export const SERVICIOS: Servicio[] = [
     },
     slug: { es: 'web-inmobiliaria', ca: 'web-immobiliaria', en: 'real-estate-website' },
     cierre: {
-      es: '¿Tus pisos se ven en tu web tan bien como en los portales?',
-      ca: 'Els teus pisos es veuen a la teva web tan bé com als portals?',
-      en: 'Do your properties look as good on your own website as on the portals?',
+      es: 'Si un comprador de fuera abre tu web en el móvil, ¿la puede leer en su idioma sin esperar?',
+      ca: 'Si un comprador de fora obre la teva web al mòbil, la pot llegir en el seu idioma sense esperar?',
+      en: 'If a buyer from abroad opens your website on their phone, can they read it in their own language without waiting?',
     },
   },
   {
