@@ -55,9 +55,11 @@ export default function Page({ params }: PageProps) {
   // la pagina (ADR-084). Antes se construia palabra a palabra con el scroll; desde el 20/10
   // se sirve entero.
   const TITULARES: Record<string, string> = {
-    es: 'IA, automatizaciones y software a medida',
-    ca: 'IA, automatitzacions i programari a mida',
-    en: 'AI, automations and custom software',
+    // Titular desde el problema comun (Ruben, 15/12; ADR-123): elegido antes del ensayo y del 26/12, que pueden cambiarlo.
+    // Antes: «IA, automatizaciones y software a medida».
+    es: 'Tu negocio ya funciona. A costa de tus tardes.',
+    ca: 'El teu negoci ja funciona. A costa de les teves tardes.',
+    en: 'Your business already works. At the cost of your evenings.',
   };
   const heroTitulo = TITULARES[currentLng] ?? TITULARES.en;
 
