@@ -147,7 +147,14 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'ia', clave: 's4', numero: '09', faqs: ['q4', 'q11', 'q14'], trabajo: 'asistente', escena: null,
+    // Escena (Ruben, 15/12): para quien ya quiere hacer mas con la misma gente (la idea del caso de IKEA: liberar a la gente
+    // buena de lo repetitivo), con una tarea que tiene cualquier empresa y no solo la parte comercial.
+    id: 'ia', clave: 's4', numero: '09', faqs: ['q4', 'q11', 'q14'], trabajo: 'asistente',
+    escena: {
+      es: 'Cada lunes, alguien de tu equipo se pasa la mañana montando el mismo informe: copiar cifras, pegarlas, cuadrarlas. Es de los que más saben de tu negocio, y lo tienes haciendo de fotocopiadora.',
+      ca: 'Cada dilluns, algú del teu equip es passa el matí muntant el mateix informe: copiar xifres, enganxar-les, quadrar-les. És dels qui més en saben, del teu negoci, i el tens fent de fotocopiadora.',
+      en: 'Every Monday, someone on your team spends the morning putting together the same report: copying figures, pasting them, making them add up. They’re one of the people who know your business best, and you’ve got them working as a photocopier.',
+    },
     slug: { es: 'ia-para-empresas', ca: 'ia-per-a-empreses', en: 'ai-for-business' },
     cierre: {
       es: '¿Qué tarea de cada día te gustaría encontrarte hecha y solo revisarla?',
