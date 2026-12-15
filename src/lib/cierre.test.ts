@@ -50,3 +50,12 @@ describe('barra fija del movil', () => {
     expect(RECURSO).toContain('<BarraContactoMovil');
   });
 });
+
+describe('franja de pruebas (W6)', () => {
+  test('cuatro datos en cada idioma, en la portada, y los idiomas en ingles traducidos', () => {
+    expect(PORTADA).toContain('<FranjaPruebas');
+    for (const lng of LNGS) expect(dictionaries[lng].hero.franja).toHaveLength(4);
+    expect(dictionaries.es.hero.franja.join(' · ')).toBe('Precio cerrado antes de empezar · Sin permanencia · Te atiendo en castellano, català o English · Tu web y tus programas, en el idioma que quieras');
+    expect(dictionaries.en.hero.franja[2]).toContain('Spanish, Catalan or English');
+  });
+});

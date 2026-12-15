@@ -25,6 +25,9 @@ export const dictionaries = {
       cta_alt: 'Charla gratis · 30 min',
       cta_note: 'Gratis y sin compromiso. Antes de hablar miro tu web, tu ficha de Google y cómo te contactan tus clientes, para no empezar de cero.',
       quien: 'Soy Rubén Reyes, de Teselar Software. Te atiendo yo.',
+      // Franja de pruebas (W6, cambiada por Ruben el 15/12): sin «En Lloret de Mar», que ya dice el subtitulo; los idiomas en
+      // los que atiende Ruben, cada uno en su lengua (solo el ingles los traduce), y que lo entregado va en cualquier idioma.
+      franja: ['Precio cerrado antes de empezar', 'Sin permanencia', 'Te atiendo en castellano, català o English', 'Tu web y tus programas, en el idioma que quieras'],
       piezas: ['Clientes', 'Facturas', 'Agenda', 'Web', 'WhatsApp', 'Equipo'],
       pieza_texto: 'Lo que te falta, hecho a la medida del hueco',
       piezas_desc: ['Tus clientes y su historial, en un solo sitio', 'Presupuestos y facturas que salen solos', 'Citas que se reservan sin llamar', 'Una web hecha a mano, rápida', 'Respuestas y recordatorios automáticos', 'Avisos, técnicos y partes desde el móvil'],
@@ -557,6 +560,7 @@ export const dictionaries = {
       cta_alt: 'Xerrada gratis · 30 min',
       cta_note: 'Gratis i sense compromís. Abans de parlar miro el teu web, la teva fitxa de Google i com et contacten els teus clients, per no començar de zero.',
       quien: 'Sóc Rubén Reyes, de Teselar Software. T’atenc jo.',
+      franja: ['Preu tancat abans de començar', 'Sense permanència', "T'atenc en castellano, català o English", "El teu web i els teus programes, en l'idioma que vulguis"],
       piezas: ['Clients', 'Factures', 'Agenda', 'Web', 'WhatsApp', 'Equip'],
       pieza_texto: 'El que et falta, fet a la mida del forat',
       piezas_desc: ['Els teus clients i el seu historial, en un sol lloc', 'Pressupostos i factures que surten sols', 'Cites que es reserven sense trucar', 'Una web feta a mà, ràpida', 'Respostes i recordatoris automàtics', 'Avisos, tècnics i parts de treball des del mòbil'],
@@ -1072,6 +1076,7 @@ export const dictionaries = {
       cta_alt: 'Free 30-min intro call',
       cta_note: 'Free and with no strings attached. Before we talk I look at your website, your Google profile and how your customers reach you, so we do not start from scratch.',
       quien: 'I am Rubén Reyes, from Teselar Software. You deal with me.',
+      franja: ['Fixed price before we start', 'No lock-in contract', "I'll talk to you in Spanish, Catalan or English", 'Your website and software, in any language you need'],
       piezas: ['Clients', 'Invoices', 'Schedule', 'Website', 'WhatsApp', 'Team'],
       pieza_texto: 'What you\'re missing, made to fit the gap',
       piezas_desc: ['Your clients and their history, in one place', 'Quotes and invoices that go out on their own', 'Bookings made without a phone call', 'A hand-built, fast website', 'Automatic replies and reminders', 'Call-outs, technicians and job reports from your phone'],

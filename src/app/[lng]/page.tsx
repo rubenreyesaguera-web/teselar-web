@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ChatWidget } from '../../components/ChatWidget';
 import { BarraContactoMovil } from '../../components/BarraContactoMovil';
+import { FranjaPruebas } from '../../components/FranjaPruebas';
 import { dictionaries } from '../../i18n/dictionaries';
 import { RUBEN } from '../../lib/colaboradores/enlaces';
 import { RESERVA_DIAGNOSTICO } from '../../lib/reserva';
@@ -474,9 +475,13 @@ export default function Page({ params }: PageProps) {
             <h1 className="text-[2rem] min-[420px]:text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02] text-claridad [text-wrap:balance]">
               {heroTitulo}
             </h1>
-            <p className="text-lg md:text-xl text-claridad/90 leading-relaxed max-w-2xl [text-wrap:pretty]">
-              {t.hero.subtitle}
-            </p>
+            {/* Subtitulo y franja de pruebas (W6) juntos: la franja va pegada a lo que resume, no a los botones. */}
+            <div className="flex flex-col gap-5">
+              <p className="text-lg md:text-xl text-claridad/90 leading-relaxed max-w-2xl [text-wrap:pretty]">
+                {t.hero.subtitle}
+              </p>
+              <FranjaPruebas datos={t.hero.franja} />
+            </div>
             <div className="flex flex-col gap-5">
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
                 <a
