@@ -3,8 +3,11 @@
 // linea de cada uno aprobada por Ruben ese dia. El resumen del correo se quito (lo que ya hacen Muse o ChatGPT le quitaba
 // valor al 09) y el hueco de Argen no se pinta hasta tener su caso con permiso de su duena.
 //
-// `enlace` apunta de momento al catalogo de la portada; en el tramo 4 pasa a la pagina de cada servicio.
+// `href` lleva a la pagina de su servicio (tramo 4); la demo, a la demo.
 import type { Locale } from '../i18n/dictionaries';
+import { SERVICIOS, rutaServicio } from './servicios';
+
+const aServicio = (id: string) => (lng: Locale) => rutaServicio(SERVICIOS.find((s) => s.id === id)!, lng);
 
 export interface Trabajo {
   id: 'reservas' | 'demo' | 'asistente';
@@ -29,7 +32,7 @@ export const TRABAJOS: Trabajo[] = [
     id: 'reservas',
     servicio: 's9',
     imagen: (lng) => `/trabajos/reservas-${lng}.webp`,
-    href: () => '#services',
+    href: aServicio('citas'),
     textos: {
       es: {
         linea: 'Es mi propia agenda. La charla conmigo se reserva aquí, a cualquier hora, sin llamarme.',
@@ -75,7 +78,7 @@ export const TRABAJOS: Trabajo[] = [
     id: 'asistente',
     servicio: 's4',
     imagen: (lng) => `/trabajos/asistente-${lng}.webp`,
-    href: () => '#services',
+    href: aServicio('ia'),
     textos: {
       es: {
         linea: 'Contesta a quien entra en esta web a cualquier hora, con mis precios. Lo que no sabe, te dice que me lo preguntes a mí.',

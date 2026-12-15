@@ -1,0 +1,185 @@
+// Las diez paginas de servicio (ADR-126, W9; direcciones y preguntas de cierre aprobadas por Ruben el 15/12). El texto del
+// catalogo NO se copia aqui: se lee de `dictionaries.ts`, la misma fuente que la portada y el schema (una sola verdad,
+// PRD 4). Aqui va solo lo propio de cada pagina: su direccion en cada idioma, la pregunta de su bloque de cierre, sus
+// preguntas frecuentes y su trabajo real.
+//
+// `escena` es la escena de lo que vive el cliente que pidio la revision del 15/12 («el martes del instalador»). Sale de
+// Ruben o del banco de frases (doc 39); mientras no la haya, es `null` y la pagina no pinta nada en su sitio.
+import { dictionaries, type Locale } from '../i18n/dictionaries';
+import type { Trabajo } from './trabajos';
+
+type Dic = (typeof dictionaries)['es'];
+export type ClaveCatalogo = 's1' | 's2' | 's3' | 's4' | 's5' | 's6' | 's7' | 's8' | 's9';
+type ClaveFaq = Extract<keyof Dic['faq'], `q${number}`>;
+
+export interface Servicio {
+  id: string;
+  /** Su entrada en `dictionaries[lng].services`; el mantenimiento sale de `pricing`. */
+  clave: ClaveCatalogo | 'mantenimiento';
+  numero: string;
+  slug: Record<Locale, string>;
+  cierre: Record<Locale, string>;
+  faqs: ClaveFaq[];
+  trabajo?: Trabajo['id'];
+  escena: Record<Locale, string> | null;
+}
+
+export const FAMILIA_SERVICIOS: Record<Locale, string> = { es: 'servicios', ca: 'serveis', en: 'services' };
+
+export const SERVICIOS: Servicio[] = [
+  {
+    id: 'auditoria', clave: 's1', numero: '01', faqs: ['q8', 'q19', 'q7'], escena: null,
+    slug: { es: 'auditoria-de-procesos', ca: 'auditoria-de-processos', en: 'process-audit' },
+    cierre: {
+      es: '¿Sabes en qué se te van las horas cada semana?',
+      ca: 'Saps en què se te’n van les hores cada setmana?',
+      en: 'Do you know where your hours go each week?',
+    },
+  },
+  {
+    id: 'citas', clave: 's9', numero: '02', faqs: ['q10', 'q11', 'q14'], trabajo: 'reservas', escena: null,
+    slug: { es: 'programa-de-citas', ca: 'programa-de-cites', en: 'appointment-booking' },
+    cierre: {
+      es: '¿Cuántas citas se te escapan cuando tienes las manos ocupadas o el negocio cerrado?',
+      ca: 'Quantes cites se t’escapen quan tens les mans ocupades o el negoci tancat?',
+      en: 'How many bookings slip away while your hands are busy or you’re closed?',
+    },
+  },
+  {
+    id: 'automatizaciones', clave: 's2', numero: '03', faqs: ['q19', 'q9', 'q13'], escena: null,
+    slug: { es: 'automatizaciones', ca: 'automatitzacions', en: 'automations' },
+    cierre: {
+      es: '¿Qué tarea repites cada semana copiando datos de un sitio a otro?',
+      ca: 'Quina tasca repeteixes cada setmana copiant dades d’un lloc a un altre?',
+      en: 'Which task do you repeat every week, copying data from one place to another?',
+    },
+  },
+  {
+    id: 'web-esencial', clave: 's3', numero: '04', faqs: ['q1', 'q5', 'q12', 'q6'], escena: null,
+    slug: { es: 'pagina-web', ca: 'pagina-web', en: 'website' },
+    cierre: {
+      es: '¿Qué encuentra hoy quien te busca en Google?',
+      ca: 'Què troba avui qui et busca a Google?',
+      en: 'What do people find today when they look you up on Google?',
+    },
+  },
+  {
+    id: 'tienda', clave: 's6', numero: '05', faqs: ['q17', 'q18', 'q9'], escena: null,
+    slug: { es: 'tienda-online', ca: 'botiga-online', en: 'online-store' },
+    cierre: {
+      es: '¿Cuántas veces te han preguntado si se te puede comprar sin venir a la tienda?',
+      ca: 'Quantes vegades t’han preguntat si et poden comprar sense venir a la botiga?',
+      en: 'How many times have you been asked if people can buy from you without coming to the shop?',
+    },
+  },
+  {
+    id: 'web-completa', clave: 's5', numero: '06', faqs: ['q1', 'q5', 'q12'], escena: null,
+    slug: { es: 'web-completa', ca: 'web-completa', en: 'full-website' },
+    cierre: {
+      es: '¿Tu web de ahora te trae clientes o solo está ahí?',
+      ca: 'El teu web d’ara et porta clients o només hi és?',
+      en: 'Does your current website bring you customers, or is it just there?',
+    },
+  },
+  {
+    id: 'web-inmobiliaria', clave: 's7', numero: '07', faqs: ['q3', 'q16', 'q5'], escena: null,
+    slug: { es: 'web-inmobiliaria', ca: 'web-immobiliaria', en: 'real-estate-website' },
+    cierre: {
+      es: '¿Tus pisos se ven en tu web tan bien como en los portales?',
+      ca: 'Els teus pisos es veuen al teu web tan bé com als portals?',
+      en: 'Do your properties look as good on your own website as on the portals?',
+    },
+  },
+  {
+    id: 'gestion', clave: 's8', numero: '08', faqs: ['q7', 'q19', 'q14', 'q15'], trabajo: 'demo', escena: null,
+    slug: { es: 'programa-de-gestion', ca: 'programa-de-gestio', en: 'management-software' },
+    cierre: {
+      es: '¿Cuántas cosas de tu negocio están hoy en una libreta, un Excel o un grupo de WhatsApp?',
+      ca: 'Quantes coses del teu negoci són avui en una llibreta, un Excel o un grup de WhatsApp?',
+      en: 'How much of your business lives today in a notebook, a spreadsheet or a WhatsApp group?',
+    },
+  },
+  {
+    id: 'ia', clave: 's4', numero: '09', faqs: ['q4', 'q11', 'q14'], trabajo: 'asistente', escena: null,
+    slug: { es: 'ia-para-empresas', ca: 'ia-per-a-empreses', en: 'ai-for-business' },
+    cierre: {
+      es: '¿Qué tarea de cada día te gustaría encontrarte hecha y solo revisarla?',
+      ca: 'Quina tasca de cada dia t’agradaria trobar-te feta i només revisar-la?',
+      en: 'Which daily task would you like to find already done, so you only have to check it?',
+    },
+  },
+  {
+    id: 'mantenimiento', clave: 'mantenimiento', numero: '', faqs: ['q6', 'q13', 'q15'], escena: null,
+    slug: { es: 'mantenimiento-web', ca: 'manteniment-web', en: 'website-maintenance' },
+    cierre: {
+      es: '¿Quién se entera primero si tu web deja de funcionar un domingo?',
+      ca: 'Qui se n’assabenta primer si el teu web deixa de funcionar un diumenge?',
+      en: 'Who finds out first if your website stops working on a Sunday?',
+    },
+  },
+];
+
+export const rutaServicio = (s: Servicio, lng: Locale) => `/${lng}/${FAMILIA_SERVICIOS[lng]}/${s.slug[lng]}`;
+
+export function servicioPorSlug(lng: Locale, familia: string, slug: string): Servicio | undefined {
+  if (FAMILIA_SERVICIOS[lng] !== familia) return undefined;
+  return SERVICIOS.find((s) => s.slug[lng] === slug);
+}
+
+export function servicioDeClave(clave: ClaveCatalogo): Servicio {
+  const s = SERVICIOS.find((x) => x.clave === clave);
+  if (!s) throw new Error(`Servicio sin pagina: ${clave}`);
+  return s;
+}
+
+export interface Bloque {
+  titulo?: string;
+  precio?: string;
+  items: string[];
+}
+
+/** El contenido de la pagina, leido del diccionario del idioma (la misma copia que ve la portada). */
+export function contenidoServicio(s: Servicio, lng: Locale) {
+  const t = dictionaries[lng];
+  if (s.clave === 'mantenimiento') {
+    const p = t.pricing;
+    return {
+      titulo: p.title,
+      ideal: p.subtitle,
+      precio: `${p.basic.price} — ${p.plus.price} ${p.basic.period}`,
+      notas: [p.basic.desc],
+      bloques: [
+        { titulo: p.basic.title, precio: `${p.basic.price} ${p.basic.period}`, items: [p.basic.f1, p.basic.f2, p.basic.f3, p.basic.f4] },
+        { titulo: p.plus.title, precio: `${p.plus.price} ${p.plus.period}`, items: [p.plus.desc, p.plus.f1, p.plus.f2, p.plus.f3, p.plus.f4] },
+      ] as Bloque[],
+    };
+  }
+  const d = t.services[s.clave] as Record<string, string>;
+  const notas = ['paso', 'planes', 'hereda'].map((k) => d[k]).filter(Boolean);
+  const items = Object.keys(d)
+    .filter((k) => /^f\d+$/.test(k))
+    .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
+    .map((k) => d[k]);
+  return { titulo: d.title.replace(/^\d+\.\s*/, ''), ideal: d.ideal, precio: d.price, notas, bloques: [{ items }] as Bloque[] };
+}
+
+export const ETIQUETAS_SERVICIO: Record<Locale, {
+  inicio: string; servicios: string; paraQuien: string; precio: string; incluye: string; noEntra: string;
+  funcionando: string; preguntas: string; iva: string; otros: string;
+}> = {
+  es: {
+    inicio: 'Inicio', servicios: 'Servicios', paraQuien: 'Para quién es', precio: 'Precio', incluye: 'Qué incluye',
+    noEntra: 'Lo que no entra', funcionando: 'Míralo funcionando', preguntas: 'Preguntas', iva: '+ IVA',
+    otros: 'Otros servicios',
+  },
+  ca: {
+    inicio: 'Inici', servicios: 'Serveis', paraQuien: 'Per a qui és', precio: 'Preu', incluye: 'Què inclou',
+    noEntra: 'El que no hi entra', funcionando: 'Mira-ho funcionant', preguntas: 'Preguntes', iva: '+ IVA',
+    otros: 'Altres serveis',
+  },
+  en: {
+    inicio: 'Home', servicios: 'Services', paraQuien: 'Who it’s for', precio: 'Price', incluye: 'What’s included',
+    noEntra: 'What’s not included', funcionando: 'See it working', preguntas: 'Questions', iva: '+ VAT',
+    otros: 'Other services',
+  },
+};

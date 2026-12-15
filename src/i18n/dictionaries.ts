@@ -63,7 +63,7 @@ export const dictionaries = {
       },
       vat: '+ IVA',
       s1: {
-        title: '01. Auditoría de Procesos',
+        title: '01. Auditoría de procesos',
         ideal: 'Negocios que sospechan que pierden tiempo o dinero en su operativa y quieren saber dónde, por escrito, antes de invertir. Es el segundo paso cuando lo que necesitas va a medida: la puerta de entrada es la charla gratuita de 30 minutos, y si de ahí sale algo cerrado —las citas, una web, una tienda online o una automatización pequeña— pasas directamente a la propuesta, sin auditoría. Estos 150€ se descuentan del proyecto si aceptas la propuesta en los 30 días siguientes: cuentan como parte de la señal.',
         price: '150€ (Descontable de tu proyecto)',
         tag: 'Procesos y costes',
@@ -76,7 +76,7 @@ export const dictionaries = {
         f7: 'Un repaso de tu web y tus redes, incluido'
       },
       s2: {
-        title: '03. Automatizaciones Específicas',
+        title: '03. Automatizaciones específicas',
         ideal: 'Una tarea repetitiva concreta que hoy alguien hace a mano. Sencilla si es un flujo entre herramientas que ya se conectan entre sí; a medida si hay que leer documentos, conectar un programa que no se conecta o que dos programas se pasen los datos en los dos sentidos.',
         price: '690€ · a medida, tras la auditoría',
         tag: 'Apps Script + APIs + Make',
@@ -133,7 +133,7 @@ export const dictionaries = {
         f8: 'Añádele un asistente como el de esta web: 990€ + 49€/mes, con la IA incluida. Pruébala: es TesS, la tienes en la esquina de la pantalla'
       },
       s6: {
-        title: '05. Tienda Online / E-commerce',
+        title: '05. Tienda online / e-commerce',
         ideal: 'Comercios locales o marcas que quieren vender en línea sin montar ni mantener una plataforma propia.',
         price: '1.490€',
         tag: 'Shopify',
@@ -194,7 +194,7 @@ export const dictionaries = {
       }
     },
     pricing: {
-      title: 'Mantenimiento y Soporte',
+      title: 'Mantenimiento y soporte',
       subtitle: 'Lo que te entrego sigue funcionando: lo vigilo, lo actualizo y, si algo falla, lo arreglo yo. Sin permanencia.',
       basic: {
         title: 'Plan Básico',
@@ -596,7 +596,7 @@ export const dictionaries = {
       },
       vat: '+ IVA',
       s1: {
-        title: '01. Auditoria de Processos',
+        title: '01. Auditoria de processos',
         ideal: 'Negocis que sospiten que perden temps o diners en la seva operativa i volen saber on, per escrit, abans d\'invertir. És el segon pas quan el que necessites va a mida: la porta d\'entrada és la xerrada gratuïta de 30 minuts, i si d\'allà en surt una cosa tancada —les cites, un web, una botiga en línia o una automatització petita— passes directament a la proposta, sense auditoria. Aquests 150€ es descompten del projecte si acceptes la proposta en els 30 dies següents: compten com a part del senyal.',
         price: '150€ (Descomptable del teu projecte)',
         tag: 'Processos i costos',
@@ -609,7 +609,7 @@ export const dictionaries = {
         f7: 'Un repàs del teu web i les teves xarxes, inclòs'
       },
       s2: {
-        title: '03. Automatitzacions Específiques',
+        title: '03. Automatitzacions específiques',
         ideal: 'Una tasca repetitiva concreta que avui algú fa a mà. Senzilla si és un flux entre eines que ja es connecten entre si; a mida si cal llegir documents, connectar un programa que no es connecta o que dos programes es passin les dades en tots dos sentits.',
         price: '690€ · a mida, després de l’auditoria',
         tag: 'Apps Script + APIs + Make',
@@ -666,7 +666,7 @@ export const dictionaries = {
         f8: 'Afegeix-hi un assistent com el d’aquest web: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
       },
       s6: {
-        title: '05. Botiga Online / E-commerce',
+        title: '05. Botiga online / e-commerce',
         ideal: 'Comerços locals o marques que volen vendre en línia sense muntar ni mantenir una plataforma pròpia.',
         price: '1.490€',
         tag: 'Shopify',
@@ -727,7 +727,7 @@ export const dictionaries = {
       }
     },
     pricing: {
-      title: 'Manteniment i Suport',
+      title: 'Manteniment i suport',
       subtitle: 'El que et lliuro continua funcionant: ho vigilo, ho actualitzo i, si alguna cosa falla, ho arreglo jo. Sense permanència.',
       basic: {
         title: 'Plan Bàsic',
