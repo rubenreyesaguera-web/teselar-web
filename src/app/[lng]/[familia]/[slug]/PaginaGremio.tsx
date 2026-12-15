@@ -121,7 +121,7 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
                 </a>
                 {/* El precio del catalogo, sin esconderlo (ensayo de la fase 2; Ruben, 15/12: la A) */}
                 <p className="mt-1 text-base text-claridad/75 max-w-[60ch] text-pretty">
-                  {precioExplicado(s.id, idioma) ?? `${contenidoServicio(s, idioma).precio} ${es.iva}`}
+                  {tx.precios?.[s.id] ?? precioExplicado(s.id, idioma) ?? `${contenidoServicio(s, idioma).precio} ${es.iva}`}
                 </p>
               </li>
             ))}

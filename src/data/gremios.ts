@@ -28,6 +28,8 @@ export interface TextosGremio {
   /** Sus preguntas propias (dos o tres), antes de las del catalogo. */
   preguntas: { q: string; a: string }[];
   cierre: string;
+  /** La linea de precio de un servicio solo en este gremio (id del servicio → texto), si dice algo propio de el. */
+  precios?: Record<string, string>;
 }
 
 export interface Gremio {
@@ -170,6 +172,8 @@ export const GREMIOS: Gremio[] = [
           },
         ],
         cierre: '¿Cuántos mensajes tienes ahora mismo sin leer en el grupo de la empresa?',
+        // Web y programa juntos: la conexion va incluida, porque la web no lleva el -15 % del proyecto combinado (Ruben, 16/12).
+        precios: { 'web-esencial': '990€ + IVA. Si tienes también el programa, el aviso entra solo en él, sin coste.' },
       },
       ca: {
         nombre: 'Instal·ladors',
@@ -193,6 +197,7 @@ export const GREMIOS: Gremio[] = [
           },
         ],
         cierre: 'Quants missatges tens ara mateix sense llegir al grup de l’empresa?',
+        precios: { 'web-esencial': '990€ + IVA. Si també tens el programa, l’avís hi entra sol, sense cost.' },
       },
     },
   },
@@ -208,9 +213,10 @@ const PRECIO_EXPLICADO: Record<string, Record<Locale, string>> = {
     en: `${dictionaries.en.services.s9.planes_corto} All + VAT.`,
   },
   gestion: {
-    es: 'Tres piezas: clientes, técnicos y facturas. 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, 60€/mes.',
-    ca: 'Tres peces: clients, tècnics i factures. 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, 60€/mes.',
-    en: 'Three modules: customers, technicians and invoices. 5,900€ each; two together, 10,915€; all three, 15,930€, + VAT. The first year of maintenance included; after that, 60€/month.',
+    // Las piezas con su nombre del catalogo y un solo mantenimiento por cliente (ADR-121, 12/11; Ruben, 16/12: la A).
+    es: 'Tres piezas: clientes y contratos; técnicos y avisos (con partes y fichajes); facturación y stock. 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
+    ca: 'Tres peces: clients i contractes; tècnics i avisos (amb parts i fitxatges); facturació i estoc. 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
+    en: 'Three modules: customers and contracts; technicians and call-outs (with job sheets and clocking in); invoicing and stock. 5,900€ each; two together, 10,915€; all three, 15,930€, + VAT. The first year of maintenance included; after that, a single 60€/month plan for everything I set up.',
   },
 };
 

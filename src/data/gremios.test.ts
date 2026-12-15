@@ -111,3 +111,11 @@ test('el enlace a la web de instaladores no promete que el aviso entre solo en e
   expect(inst.textos.es!.enlaces[2]).toBe('Página web con un formulario para pedir avisos');
   expect(JSON.stringify(inst.textos)).not.toMatch(/para que tus clientes pidan|perquè els teus clients demanin/);
 });
+
+test('instaladores: un solo mantenimiento y la conexion de la web incluida si tiene el programa (ADR-121; Ruben, 16/12)', () => {
+  expect(precioExplicado('gestion', 'es')).toContain('uno solo de 60€/mes para todo');
+  expect(precioExplicado('gestion', 'es')).toContain('técnicos y avisos');
+  const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
+  for (const lng of inst.idiomas) expect(inst.textos[lng]!.precios?.['web-esencial']).toMatch(/^990€ \+ IVA\. /);
+  expect(GREMIOS.find((g) => g.id === 'peluqueria')!.textos.es!.precios).toBeUndefined();
+});
