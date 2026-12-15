@@ -98,12 +98,19 @@ export const SERVICIOS: Servicio[] = [
     },
   },
   {
-    id: 'gestion', clave: 's8', numero: '08', faqs: ['q7', 'q19', 'q14', 'q15'], trabajo: 'demo', escena: null,
+    // Escena y pregunta de cierre (Ruben, 15/12): dos lectores, quien lo lleva a mano y quien paga un programa generico por
+    // usuario que no le encaja. Sin partes ni tecnicos: tambien es para una gestoria, un despacho o una fabrica.
+    id: 'gestion', clave: 's8', numero: '08', faqs: ['q7', 'q19', 'q14', 'q15'], trabajo: 'demo',
+    escena: {
+      es: 'O lo llevas entre el WhatsApp, un par de Excel y la libreta, y cuando un cliente pregunta cómo va lo suyo, te toca buscarlo en todos. O pagas cada mes un programa por usuario, con la mitad de cosas que no usas, y lo que no hace a tu manera lo sigues apuntando en un Excel aparte.',
+      ca: 'O ho portes entre el WhatsApp, un parell d’Excels i la llibreta, i quan un client et pregunta com va el que t’ha encarregat, ho has de buscar a tot arreu. O pagues cada mes un programa per usuari, amb la meitat de coses que no fas servir, i el que no fa a la teva manera ho continues apuntant en un Excel a part.',
+      en: 'Either you keep it all between WhatsApp, a couple of spreadsheets and a notebook, and when a customer asks for an update, you have to dig through all of them. Or you pay a monthly per-user fee for software you only use half of, and whatever it can’t do your way, you still track in a separate spreadsheet.',
+    },
     slug: { es: 'programa-de-gestion', ca: 'programa-de-gestio', en: 'management-software' },
     cierre: {
-      es: '¿Cuántas cosas de tu negocio están hoy en una libreta, un Excel o un grupo de WhatsApp?',
-      ca: 'Quantes coses del teu negoci són avui en una llibreta, un Excel o un grup de WhatsApp?',
-      en: 'How much of your business lives today in a notebook, a spreadsheet or a WhatsApp group?',
+      es: '¿En cuántos sitios tienes que mirar hoy cuando un cliente te pregunta cómo va lo suyo?',
+      ca: 'En quants llocs has de mirar avui quan un client et pregunta com va el que t’ha encarregat?',
+      en: 'How many places do you have to check today when a customer asks for an update?',
     },
   },
   {
