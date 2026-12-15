@@ -9,7 +9,9 @@
 - **Una fase, una rama y su PR** en `teselar-web`; Rubén mira la vista previa y **fusionar lo aprueba él** (ADR-111, punto 4).
 - **Skills (ADR-111):** Taste para la dirección, Impeccable para la limpieza y Emil para el movimiento; **detector de
   Impeccable antes y después**, a 1280 y a 390, y Lighthouse móvil (tres pasadas).
-- **Textos:** se escriben pasados por las skills que toquen (`marketing-psychology`, `offers`, `customer-research` para las
+- **Textos:** se escriben con la skill **`textos-teselar`** (ADR-127 de la bóveda: el método de Isra Bravo con las normas de
+  Teselar por encima) y las palabras de clientes salen solo del **banco de frases reales** (doc 39 de la bóveda) o de
+  Rubén, nunca del ensayo; además, las skills que toquen (`marketing-psychology`, `offers`, `customer-research` para las
   investigaciones) desde el primer borrador; **se le enseñan a Rubén marcados como de Claude**; pasan por el **ensayo**
   (doc 32) antes de publicarse; el catalán, por el corrector de Softcatalà.
 - **Cierre:** las cinco puertas del DoD (`dod-5-puertas.md`) más la prueba de la fase **rota sobre una copia** del fichero.
@@ -39,7 +41,44 @@ idiomas con su `Service` (W9), la portada acortada con «Ver qué incluye» a ca
 Tramos, en orden: (1) componentes comunes y bloque de cierre; (2) franja; (3) capturas y «Trabajos reales»; (4) datos de
 servicios y su página; (5) portada acortada; (6) sitemap, `llms.txt` y schema.
 
-**Prueba:** la suite (datos completos por idioma, sin enlaces rotos, sitemap = rutas, `llms.txt` ⊇ sitemap, palabras vetadas);
+**Revisión con `textos-teselar` (15/12; Rubén: «como es poquita cosa y son detalles, vamos a meterlo todo en el plan»).**
+Se pasó la skill por los textos en castellano de producción (portada, demo, «Cuando algo falla» y `/c/gis`). Nada grave; entra
+todo en esta fase, en el tramo que toca:
+
+- **Errores de hecho**
+  - **Tramo 5:** el paso 02 del proceso dice «En la web ves rangos; en la propuesta, la cifra exacta» (de antes de ADR-120,
+    commit `3d63f07`, 25/10): casi todo tiene precio cerrado. Se reescribe en los tres idiomas.
+  - **Tramo 1:** el pie dice «All rights reserved.» en todos los idiomas (`page.tsx` y `gracias/page.tsx`): va al diccionario
+    y se traduce.
+- **Lo que más mueve (tramos 4 y 5)**
+  - **La portada y las páginas de servicio cuentan lo que vive el cliente, no lo que hace Teselar:** una escena por servicio
+    (el martes del instalador, no «avisos, técnicos y partes desde el móvil»). Las frases, de Rubén y del banco; lo que falte,
+    `[FALTA: …]` y se le pregunta.
+  - **El titular** («IA, automatizaciones y software a medida») no pasa la prueba del logo y empieza por la objeción real «¿Me
+    vas a meter IA?»: se decide con el pendiente del 26/12 (titulares desde el problema, ADR-123), que manda sobre este tramo.
+  - **«Mi forma de trabajar ya funciona»**, la otra objeción real, se contesta en la portada o en las preguntas frecuentes
+    (línea de la web en `07_Pendientes`).
+  - **Punto de partida para la portada:** la frase de `/c/gis`, la mejor de la web: «Ordeno los clientes, los avisos y los
+    técnicos de empresas de la zona. Lo monto yo, en persona.»
+  - **«La Pieza que Encaja»** explica la metáfora antes que al cliente: se queda solo si se reescribe desde su última frase
+    («dejes de pasar datos de una a otra a mano»), o se quita.
+- **Detalles (en el tramo de la página donde estén)**
+  - **Calcos:** «Agendar Cita» y «Agendar una cita / reunión» → «Pedir cita» o «Reservar». Títulos en mayúsculas a la inglesa
+    («Catálogo de Servicios», «Métodos de Pago & Condiciones», «Mi Proceso de Trabajo», «Simulador de Retorno de Inversión
+    (ROI)»…) → solo la primera en mayúscula.
+  - **Lenguaje de folleto:** «Soluciones modulares adaptadas a tu tamaño y presupuesto», «Página única de alto impacto»,
+    «Optimización extrema», «Diseño web moderno, responsive», «Panel de administración intuitivo», «filtros dinámicos» y, en el
+    simulador, «recursos invisibles que podrías estar reinvirtiendo en el crecimiento real de tu negocio».
+  - **Tics:** listas de negaciones («sin intermediarios, sin plantillas y cerca de ti», «Sin coste, sin compromiso y…»), la
+    exclamación de «¡Semana de ajustes gratis!» y el rango falso de la Web Esencial («Freelancers, pequeñas empresas,
+    profesionales independientes y nuevos emprendedores»).
+  - **Contradicción:** «sin plantillas» en «¿Por qué elegirme?» frente a la tienda «sobre una plantilla de Shopify».
+  - **Formulario:** «¿Qué deseas hacer?», «Solicitar información general», «pedir información técnica» → como se habla.
+  - **Pregunta frecuente «¿Cuánto cuesta una página web?»:** empieza por «Las dos tienen precio cerrado» sin decir cuáles.
+- **No se toca:** «Vengo de la empresa», las respuestas honestas de las preguntas frecuentes («si te basta WordPress, te lo
+  digo»), lo que no entra dicho por escrito, la demo y el recurso.
+
+**Prueba:** la suite (datos completos por idioma, sin enlaces rotos, sitemap = rutas, `llms.txt` ⊇ sitemap, palabras vetadas, que suman «ves rangos», «All rights reserved» y «Agendar»);
 schema validado en las 10 de servicio; `en-produccion.sh` en una ruta por idioma; Impeccable y Lighthouse sin empeorar (Acc.,
 BP y SEO a 100; peso de la portada ≤ ~450 KB). **Rota sobre una copia:** un servicio sin su texto en catalán en la copia de
 `servicios.ts` → la prueba de datos falla.
@@ -127,4 +166,5 @@ A las 4 y a las 8 semanas de la F2, Search Console por página: partir gremios (
 | ADR-111 · skills y detector antes y después | Todas |
 | ADR-123 · sin decir que el código lo escribe una IA | Todas (prueba de palabras vetadas) |
 | Doc 32 · ensayo de los textos | Todas |
+| ADR-127 · `textos-teselar` y banco de frases (doc 39) | Todas; revisión del 15/12 en F1 |
 | ADR-025 · nada inventado | F3, F5 (investigación antes de la página) |
