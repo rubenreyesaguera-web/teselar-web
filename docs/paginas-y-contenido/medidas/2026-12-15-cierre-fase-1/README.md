@@ -12,6 +12,8 @@ Las mismas herramientas que las de antes (`../2026-12-15/`), sobre la **vista pr
 | Local, `main` | 63-75 | 100 | 100 | 100 | 2,2-3,7 s | 1,1-1,6 s | 376 KB | 19 |
 | Local, rama de la fase 1 | 67-78 | 100 | 100 | 100 | 2,2-3,5 s | 0,9-1,3 s | 382 KB | 19 |
 | Vista previa, página de Citas | 99 | 100 | 100 | 61* | 1,8 s | 84 ms | 192 KB | 14 |
+| **Producción después de publicar** (PR #71, 15/12 23:40) | **94-98** | 100 | 100 | 100 | 1,6-2,6 s | 154-184 ms | 370 KB | 19 |
+| Producción después, página de Citas | 99 | 100 | 100 | 100 | 1,8 s | 102 ms | 192 KB | 13 |
 
 \* **Falso positivo de la vista previa, no de la web:** Vercel añade `x-robots-tag: noindex` a todas las vistas previas
 (comprobado con `curl -I`: producción no lo lleva) y Lighthouse pidió `robots.txt` sin la llave, así que recibió la pantalla de
@@ -19,7 +21,7 @@ entrada. La web no tiene ningún `noindex` (`grep` en el HTML generado: 0).
 
 **Lectura:** en la misma máquina, la rama sale igual o algo mejor que `main` (rendimiento +2 a +3 de media, TBT más bajo) con 6 KB
 más. La vista previa da 3-5 puntos menos que producción, pero no está en el dominio propio ni con su caché; **la medida que
-manda es la de producción después de publicar** (se repite entonces). El límite del plan (≤ ~450 KB, Acc., BP y SEO a 100) se
+manda es la de producción después de publicar**: 94-98, la misma que antes (95-97), con 6 KB más. El límite del plan (≤ ~450 KB, Acc., BP y SEO a 100) se
 cumple. Las páginas de servicio pesan la mitad que la portada.
 
 ## 2 · Detector de Impeccable (`DO_NOT_TRACK=1 npx -y impeccable detect --json`)
