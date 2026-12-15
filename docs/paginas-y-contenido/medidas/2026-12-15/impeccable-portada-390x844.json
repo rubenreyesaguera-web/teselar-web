@@ -1,0 +1,36 @@
+[
+  {
+    "antipattern": "unbalanced-heading",
+    "name": "Unbalanced heading",
+    "description": "This heading wraps with its last line far shorter than the line above, often one word alone. Set text-wrap: balance on headings so the lines come out near even, or rewrite it to fit. Keep it if the break carries weight on purpose.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "https://www.teselarsoftware.com/",
+    "line": 0,
+    "snippet": "last of 2 lines is 21% as wide as the line above",
+    "advisory": true,
+    "selector": "#pricing > div.max-w-7xl.mx-auto > ul.border-t.border-claridad\\/10 > li.fila-servicio.border-b:nth-of-type(3) > div.grid.grid-cols-1 > div.lg\\:col-span-6.flex > h3.text-xl.md\\:text-2xl"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "https://www.teselarsoftware.com/",
+    "line": 0,
+    "snippet": "Primary font: space grotesk (95% of text)",
+    "selector": "body"
+  },
+  {
+    "antipattern": "nested-cards",
+    "name": "Nested cards",
+    "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "https://www.teselarsoftware.com/",
+    "line": 0,
+    "snippet": "Card inside card",
+    "selector": "div.mt-2\\.5.bg-innovacion\\/10"
+  }
+]
