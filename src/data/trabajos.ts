@@ -86,7 +86,7 @@ export const TRABAJOS: Trabajo[] = [
         enlace: 'IA en tu empresa',
       },
       ca: {
-        linea: 'Contesta qui entra en aquesta web a qualsevol hora, amb els meus preus. El que no sap, et diu que m’ho preguntis a mi.',
+        linea: 'Contesta qui entra a aquesta web a qualsevol hora, amb els meus preus. El que no sap, et diu que m’ho preguntis a mi.',
         alt: 'Conversa amb TesS, l’assistent d’aquesta web: una empresa d’instal·lacions de Blanes pregunta què se li pot oferir',
         enlace: 'IA a la teva empresa',
       },

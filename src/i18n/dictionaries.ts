@@ -322,7 +322,7 @@ export const dictionaries = {
       },
       q5: {
         q: '¿En qué idiomas haces las webs?',
-        a: 'Me comunico y trabajo en español, català e inglés, pero tu proyecto puede entregarse en cualquier idioma que necesites gracias a traducción asistida por IA — no estoy limitado a esos tres. La Web Esencial y la tienda online incluyen castellano y catalán (cada idioma más, +90€ en la Esencial y +150€ en la tienda, con sus primeros 50 productos); la Web Completa y la Web Inmobiliaria, castellano, catalán y uno más (+150€ cada idioma más). Castellano y catalán van siempre juntos porque en Cataluña lo que ofreces en tu web a particulares tiene que estar también en catalán. El idioma de más no cuesta lo mismo en todas las webs porque lo que se paga es traducir y revisar el texto, y depende de cuánto hay. La traducción incluye todo lo que hay en la web el día que te la entrego; lo que escribas después en el blog no va incluido: o lo traduces tú, o me lo pasas y te lo traduzco dentro de la hora de cambios al mes del mantenimiento. La traducción con IA revisada va incluida; la traducción humana profesional o jurada corre aparte.'
+        a: 'Me comunico y trabajo en castellano, catalán e inglés, pero tu proyecto puede entregarse en cualquier idioma que necesites gracias a traducción asistida por IA — no estoy limitado a esos tres. La Web Esencial y la tienda online incluyen castellano y catalán (cada idioma más, +90€ en la Esencial y +150€ en la tienda, con sus primeros 50 productos); la Web Completa y la Web Inmobiliaria, castellano, catalán y uno más (+150€ cada idioma más). Castellano y catalán van siempre juntos porque en Cataluña lo que ofreces en tu web a particulares tiene que estar también en catalán. El idioma de más no cuesta lo mismo en todas las webs porque lo que se paga es traducir y revisar el texto, y depende de cuánto hay. La traducción incluye todo lo que hay en la web el día que te la entrego; lo que escribas después en el blog no va incluido: o lo traduces tú, o me lo pasas y te lo traduzco dentro de la hora de cambios al mes del mantenimiento. La traducción con IA revisada va incluida; la traducción humana profesional o jurada corre aparte.'
       },
       q6: {
         q: '¿Qué incluye el mantenimiento mensual?',
@@ -690,7 +690,7 @@ export const dictionaries = {
         f8: 'Afegeix-hi un assistent com el d’aquesta web: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
       },
       s6: {
-        title: '05. Botiga online / e-commerce',
+        title: '05. Botiga en línia / e-commerce',
         ideal: 'Comerços locals o marques que volen vendre en línia sense muntar ni mantenir una plataforma pròpia.',
         corta: 'Per vendre en línia sense muntar ni mantenir tu la plataforma.',
         price: '1.490€',
@@ -725,7 +725,7 @@ export const dictionaries = {
         paso_corto: 'Tres peces que es combinen: 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€. Comença per l’auditoria.',
         paso: 'Tres peces que es combinen: 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€. Sense pagar per usuari. Comença per l’auditoria (150 €, es descompten): hi confirmem que et serveix i veiem què cal afegir per al teu negoci, que es pressuposta a part. Si no veig res que et compensi, t’ho dic i no hi ha proposta.',
         ideal: 'Negocis que volen portar en un sol lloc el que avui tenen repartit entre Excel, paper i WhatsApp: els seus clients i el que té contractat cadascun, la feina dels seus tècnics o les seves factures i el seu estoc.',
-        corta: 'Clients, tècnics i factures en un sol lloc, en lloc d’Excel, paper i WhatsApp.',
+        corta: 'Clients, tècnics i factures en un sol lloc, i no en Excel, paper i WhatsApp.',
         price: '5.900€ per peça',
         tag: 'Clients · Tècnics · Facturació',
         f1: 'Clients i contractes: historial, documents i el que té contractat cadascun, amb venciments i avisos de renovació o revisió',
@@ -819,7 +819,7 @@ export const dictionaries = {
       },
       v2: {
         title: 'Fet a mà',
-        desc: 'Les webs i els programes els faig a mida i de zero, sense vint plugins d’autors diferents que s’hagin d’entendre. Per això va ràpid i, si alguna cosa falla, saps a qui trucar. I si per al teu cas en tens prou amb WordPress, t’ho dic. La botiga online és l’excepció: va sobre Shopify, i a les preguntes t’explico per què.'
+        desc: 'Les webs i els programes els faig a mida i de zero, sense vint plugins d’autors diferents que s’hagin d’entendre. Per això va ràpid i, si alguna cosa falla, saps a qui trucar. I si per al teu cas en tens prou amb WordPress, t’ho dic. La botiga en línia és l’excepció: va sobre Shopify, i a les preguntes t’explico per què.'
       },
       v3: {
         title: 'A prop teu',
@@ -871,7 +871,7 @@ export const dictionaries = {
       },
       q5: {
         q: 'En quins idiomes fas les webs?',
-        a: 'Em comunico i treballo en español, català i anglès, però el teu projecte es pot lliurar en qualsevol idioma que necessitis gràcies a la traducció assistida per IA — no estic limitat a aquests tres. La Web Essencial i la botiga en línia inclouen castellà i català (cada idioma més, +90€ a l’Essencial i +150€ a la botiga, amb els seus primers 50 productes); la Web Completa i la Web Immobiliària, castellà, català i un més (+150€ cada idioma més). Castellà i català van sempre junts perquè a Catalunya el que ofereixes a la teva web a particulars ha d’estar també en català. L’idioma de més no costa el mateix a totes les webs perquè el que es paga és traduir i revisar el text, i depèn de quant n’hi ha. La traducció inclou tot el que hi ha a la web el dia que te la lliuro; el que escriguis després al blog no hi va inclòs: o ho tradueixes tu, o m’ho passes i t’ho tradueixo dins de l’hora de canvis al mes del manteniment. La traducció amb IA revisada hi va inclosa; la traducció humana professional o jurada va a part.'
+        a: 'Em comunico i treballo en castellà, català i anglès, però el teu projecte es pot lliurar en qualsevol idioma que necessitis gràcies a la traducció assistida per IA — no estic limitat a aquests tres. La Web Essencial i la botiga en línia inclouen castellà i català (cada idioma més, +90€ a l’Essencial i +150€ a la botiga, amb els seus primers 50 productes); la Web Completa i la Web Immobiliària, castellà, català i un més (+150€ cada idioma més). Castellà i català van sempre junts perquè a Catalunya el que ofereixes a la teva web a particulars ha d’estar també en català. L’idioma de més no costa el mateix a totes les webs perquè el que es paga és traduir i revisar el text, i depèn de quant n’hi ha. La traducció inclou tot el que hi ha a la web el dia que te la lliuro; el que escriguis després al blog no hi va inclòs: o ho tradueixes tu, o m’ho passes i t’ho tradueixo dins de l’hora de canvis al mes del manteniment. La traducció amb IA revisada hi va inclosa; la traducció humana professional o jurada va a part.'
       },
       q6: {
         q: 'Què inclou el manteniment mensual?',
@@ -1122,7 +1122,7 @@ export const dictionaries = {
       text2: 'Your business already has its pieces: customers, invoices, calendar, WhatsApp, your team. What I build is the missing one, so they fit together and you stop copying data from one to another by hand.'
     },
     services: {
-      title: 'Services Catalog',
+      title: 'Services catalogue',
       subtitle: 'Each service, with its price. What is not included is written below and, again, in your proposal.',
       ideal: 'Ideal for:',
       pricing: 'Price',
@@ -1149,7 +1149,7 @@ export const dictionaries = {
         title: '01. Process Audit',
         ideal: 'Businesses that suspect they are losing time or money in their day-to-day operations and want to know where, in writing, before investing. It is the second step when what you need is custom-built: the way in is the free 30-minute intro call, and if what comes out of it is a closed product —appointments, a website, an online shop or a small automation— you go straight to the proposal, with no audit. These 150€ are deducted from the project if you accept the proposal within the following 30 days: they count as part of the deposit.',
         corta: 'To find out where you lose time or money before you spend anything.',
-        price: '150€ (Deducted from your first project)',
+        price: '150€ (deducted from your project)',
         tag: 'Processes and costs',
         f1: '60-90 minute session going through your operations with your own figures in front of us. Beforehand I tell you what to bring, which is not much and depends on your business',
         f2: 'Mapping of up to three processes: who does what, when, and with which tool',
@@ -1185,7 +1185,7 @@ export const dictionaries = {
         f3: 'Functional contact form and WhatsApp button with automated notification',
         f4: 'Spanish and Catalan included — each extra language +90€',
         f5: 'Basic technical SEO (meta tags, clean HTML structure) and linked to your Google profile and your Instagram',
-        f6: 'Loads fast, and no tracking cookies: you do not need a cookie banner',
+        f6: 'Loads fast, and no tracking cookies: you don’t need a cookie banner',
         f7: 'Legal texts (legal notice and privacy) and 1 week of live adjustments during deployment',
         f8: '3 months of maintenance (Basic Plan) included; at the end of the second I let you know and you decide whether to carry on, no lock-in',
         f9: 'Add an assistant like the one on this site: 990€ + 49€/month, AI included. Try her: she is TesS, in the corner of your screen'
@@ -1232,7 +1232,7 @@ export const dictionaries = {
         f3: 'Card and Bizum payments, set up and tested',
         f4: 'Verifactu invoices from the first order: a Shopify app issues them (its fee, about 10€/month, is paid by you) and I set it up and watch that it works',
         f5: 'Shipping, taxes and legal sales texts (terms and returns)',
-        f6: 'Spanish and Catalan included — each extra language, +150€',
+        f6: 'Spanish and Catalan included — each extra language +150€',
         f7: 'Connected to what you already use (your physical shop’s stock, your invoicing or your till), quoted separately',
         f8: '1 week of adjustments and 3 months of maintenance included: I watch that payments and invoices keep coming in. After that, 60€/month with no lock-in (or the Plus Plan if your order volume calls for it)'
       },
@@ -1253,8 +1253,8 @@ export const dictionaries = {
       },
       s8: {
         title: '08. Custom management software',
-        paso_corto: 'Three pieces that combine: 5,900€ each; two together, 10,915€; all three, 15,930€. It starts with the audit.',
-        paso: 'Three pieces that combine: 5,900€ each; two together, 10,915€; all three, 15,930€. No paying per user. It starts with the audit (150 €, deducted): there we confirm it suits you and see what needs adding for your business, which is quoted separately. If I see nothing worth it for you, I tell you and there is no proposal.',
+        paso_corto: 'Three modules you can combine: 5,900€ each; two together, 10,915€; all three, 15,930€. It starts with the audit.',
+        paso: 'Three modules you can combine: 5,900€ each; two together, 10,915€; all three, 15,930€. No paying per user. It starts with the audit (150 €, deducted): there we confirm it suits you and see what needs adding for your business, which is quoted separately. If I see nothing worth it for you, I tell you and there is no proposal.',
         ideal: 'Businesses that want to keep in one place what is now spread across Excel, paper and WhatsApp: their customers and what each one has contracted, the work of their technicians, or their invoices and stock.',
         corta: 'Customers, technicians and invoices in one place, instead of spreadsheets, paper and WhatsApp.',
         price: '5,900€ per piece',
@@ -1350,7 +1350,7 @@ export const dictionaries = {
       },
       v2: {
         title: 'Handmade',
-        desc: 'I build websites and software to measure and from scratch, with no twenty plugins from different authors that have to get along. That is why it is fast and, if something breaks, you know who to call. And if WordPress is enough for you, I will tell you. The online store is the exception: it runs on Shopify, and the questions below explain why.'
+        desc: 'I build websites and software to measure and from scratch, not twenty plugins from different authors that all have to get along. That’s why it’s fast and, if something breaks, you know who to call. And if WordPress is enough for you, I will tell you. The online store is the exception: it runs on Shopify, and the questions below explain why.'
       },
       v3: {
         title: 'Close to you',
@@ -1394,7 +1394,7 @@ export const dictionaries = {
       },
       q3: {
         q: 'Do you build websites for real estate agencies?',
-        a: 'Yes, it is one of my niches. If you already work with a program such as Inmovilla, Witei or Mobilia, I build your website connected to it: when you add, change or sell a property, the website updates itself, and the portals are still handled by your program, with no paying twice. Search with filters, listings with gallery and map, 3 languages for foreign buyers and local SEO, for 2,990€ with 3 months of maintenance. Before the proposal I check that your program allows the website to connect.'
+        a: 'Yes, it’s one of my specialities. If you already work with a program such as Inmovilla, Witei or Mobilia, I build your website connected to it: when you add, change or sell a property, the website updates itself, and the portals are still handled by your program, with no paying twice. Search with filters, listings with gallery and map, 3 languages for foreign buyers and local SEO, for 2,990€ with 3 months of maintenance. Before the proposal I check that your program allows the website to connect.'
       },
       q4: {
         q: 'Can I have an assistant like TesS on my website?',
@@ -1471,9 +1471,9 @@ export const dictionaries = {
     },
     contact: {
       title: 'What takes up most of your time each week?',
-      subtitle: "Tell me in half an hour and I'll tell you what I would do. If I'm not the right fit, I'll tell you that too.",
+      subtitle: "Tell me about it in a half-hour call and I’ll tell you what I’d do. If I'm not the right fit, I'll tell you that too.",
       calendly_title: 'Book the free 30-minute intro call',
-      calendly_desc: 'It is the fastest way: pick a slot and we talk. It’s free, and I come with your business already looked at. If you would rather write first, the form is right here.',
+      calendly_desc: 'It’s the fastest way: pick a slot and we’ll talk. It’s free, and I’ll have looked at your business beforehand. If you would rather write first, the form is right here.',
       calendly_btn: 'Pick a slot in the calendar',
       name: 'Name or company',
       email: 'Your email',
