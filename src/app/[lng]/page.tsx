@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { ChatWidget } from '../../components/ChatWidget';
 import { BarraContactoMovil } from '../../components/BarraContactoMovil';
 import { FranjaPruebas } from '../../components/FranjaPruebas';
+import { TrabajosReales } from '../../components/TrabajosReales';
 import { dictionaries } from '../../i18n/dictionaries';
 import { RUBEN } from '../../lib/colaboradores/enlaces';
 import { RESERVA_DIAGNOSTICO } from '../../lib/reserva';
@@ -823,6 +824,9 @@ export default function Page({ params }: PageProps) {
           </a>
         </div>
       </div>
+
+      {/* «Trabajos reales» (ADR-126, W5): entre el catalogo y los precios; el sitio exacto, a decidir con las pantallas delante. */}
+      <TrabajosReales idioma={currentLng as 'es' | 'ca' | 'en'} />
 
       {/* 5. PRECIOS: MANTENIMIENTO, SOPORTE Y METODOS DE PAGO */}
       <section id="pricing" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dictionaries } from '../i18n/dictionaries';
 import { TEXTOS } from '../data/cuandoAlgoFalla';
+import { TRABAJOS } from '../data/trabajos';
 
 // Fase 1 del plan de paginas, tramo 1 (ADR-126, addenda del 15/12): bloque de cierre, barra del movil comun y pie traducido.
 const LNGS = ['es', 'ca', 'en'] as const;
@@ -57,5 +58,30 @@ describe('franja de pruebas (W6)', () => {
     for (const lng of LNGS) expect(dictionaries[lng].hero.franja).toHaveLength(4);
     expect(dictionaries.es.hero.franja.join(' · ')).toBe('Precio cerrado antes de empezar · Sin permanencia · Te atiendo en castellano, català o English · Tu web y tus programas, en el idioma que quieras');
     expect(dictionaries.en.hero.franja[2]).toContain('Spanish, Catalan or English');
+  });
+});
+
+describe('trabajos reales (W5)', () => {
+  test('tres trabajos, con su captura en cada idioma y su texto', () => {
+    expect(TRABAJOS.map((t) => t.id)).toEqual(['reservas', 'demo', 'asistente']);
+    for (const tr of TRABAJOS)
+      for (const lng of LNGS) {
+        expect(existsSync(new URL(`../../public${tr.imagen(lng)}`, import.meta.url))).toBe(true);
+        const t = tr.textos[lng];
+        expect(t.linea.length).toBeGreaterThan(30);
+        expect(t.alt.length).toBeGreaterThan(30);
+        expect(t.enlace).toBeTruthy();
+      }
+  });
+
+  test('sin nombrar herramientas ni decir que el codigo lo escribe una IA (31/10, ADR-123)', () => {
+    const todo = JSON.stringify(TRABAJOS.map((t) => t.textos));
+    expect(todo).not.toMatch(/claude|anthropic|gemini|groq|openrouter|chatgpt|obsidian|c[oó]digo|codi |code/i);
+  });
+
+  test('en la portada, entre el catalogo y los precios', () => {
+    const i = PORTADA.indexOf('<TrabajosReales');
+    expect(i).toBeGreaterThan(PORTADA.indexOf('id="services"'));
+    expect(i).toBeLessThan(PORTADA.indexOf('id="pricing"'));
   });
 });
