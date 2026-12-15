@@ -19,6 +19,8 @@ export interface TextosGremio {
   /** El titular: el problema del gremio en sus palabras. */
   titulo: string;
   entradilla: string;
+  /** Un trozo de la entradilla que enlaza a otro gremio (aparece una vez, literal); el otro no enlaza de vuelta. */
+  enlaceGremio?: { id: string; texto: string };
   /** Para la etiqueta `description`: 150-158 caracteres como mucho. */
   descripcion: string;
   /** Un dia sin y con la pieza; `etiquetaCon` nombra la pieza («Con tu página de citas»). */
@@ -198,6 +200,70 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: 'Quants missatges tens ara mateix sense llegir al grup de l’empresa?',
         precios: { 'web-esencial': '990€ + IVA. Si també tens el programa, l’avís hi entra sol, sense cost.' },
+      },
+    },
+  },
+  {
+    // Fase 3 (16/12). Sin material propio: la investigacion del doc 41 de la boveda (aprobada por Ruben el 16/12). El
+    // presupuesto que se hace de noche y no sale: Paco (331 presupuestos en 2024, 230 sin «ni las gracias»; la visita, el
+    // desplazamiento, el parquimetro, la tienda y los numeros), Kamil (181, «no sale ni un tercio»; de noche, segun el
+    // periodista) y Gabriel («las horas dedicadas a presupuestar»). Lo que se promete esta en el catalogo: «Presupuesto en
+    // PDF desde un formulario» y los recordatorios (automatizaciones, 690€ cada una; dos, por la regla del proyecto
+    // combinado: 690 + 586,50, ADR-121), y la obra con la pieza de tecnicos de la gestion. La visita y la medicion no.
+    // Textos decididos con Ruben el 16/12 (titular C, ejemplo con el aviso, entradilla B, preguntas A, detalles en bloque).
+    id: 'reformas', idiomas: ['es', 'ca'],
+    slug: { es: 'reformas', ca: 'reformes' },
+    servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo',
+    textos: {
+      es: {
+        nombre: 'Reformas',
+        titulo: 'Haces el presupuesto de noche, al volver de la obra, y el cliente no te contesta ni para decirte que no.',
+        entradilla: 'El presupuesto, hecho en el móvil al acabar la visita y enviado en PDF esa misma tarde. Y un aviso cuando un cliente lleva días sin contestar, para que no se te quede ninguno olvidado. Cuando sale la obra, cada una con su ficha: quién va, cuántas horas, qué material y las fotos, como lo llevan los instaladores.',
+        enlaceGremio: { id: 'instaladores', texto: 'como lo llevan los instaladores' },
+        descripcion: 'Para reformistas y empresas de reformas: el presupuesto en PDF desde el móvil al acabar la visita, un aviso si no contesta y cada obra con su ficha.',
+        ejemplo: {
+          etiquetaCon: 'Con tus automatizaciones',
+          sin: 'Vas a ver la cocina: el desplazamiento, el parquímetro y dos horas con el cliente contándote lo que quiere. Por la tarde, a la tienda a mirar precios. Y por la noche, al volver de la obra, te sientas a pasarlo todo a limpio. Lo envías y no vuelves a saber nada.',
+          con: 'Al acabar la visita, rellenas en el móvil un formulario con las partidas, las medidas y los precios, y el presupuesto sale en PDF con tus datos, listo para enviarlo esa misma tarde. Si a los tres días no ha contestado, te llega un aviso para llamarle cuando aún lo tiene fresco. La visita y los números los sigues haciendo tú; lo que te ahorras es pasarlo a limpio de noche.',
+        },
+        enlaces: ['Presupuesto en PDF desde el móvil y aviso si el cliente no contesta', 'Programa para llevar cada obra: operarios, horas, material y fotos', 'Auditoría: cuántas horas se te van en presupuestos'],
+        preguntas: [
+          {
+            q: '¿El aviso le escribe al cliente?',
+            a: 'No. Te llega a ti, por correo: «Hace tres días que enviaste el presupuesto de la cocina y no ha contestado». Si le llamas o no, lo decides tú.',
+          },
+          {
+            q: 'Trabajo solo, sin operarios. ¿Me sirve?',
+            a: 'Sí. El presupuesto y el aviso son para ti. La ficha de cada obra es para quien tiene gente a la que repartir el trabajo; si no la tienes, no la necesitas.',
+          },
+        ],
+        cierre: '¿Cuántos presupuestos del último mes siguen sin respuesta?',
+        precios: { automatizaciones: '690€ + IVA cada una. Las dos del ejemplo (el presupuesto en PDF y el aviso), 1.276,50€ + IVA.' },
+      },
+      ca: {
+        nombre: 'Reformes',
+        titulo: 'Fas el pressupost de nit, en tornar de l’obra, i el client no et contesta ni per dir-te que no.',
+        entradilla: 'El pressupost, fet amb el mòbil en acabar la visita i enviat en PDF aquella mateixa tarda. I un avís quan un client fa dies que no contesta, perquè no se t’oblidi cap. Quan surt l’obra, cadascuna amb la seva fitxa: qui hi va, quantes hores, quin material i les fotos, com ho porten els instal·ladors.',
+        enlaceGremio: { id: 'instaladores', texto: 'com ho porten els instal·ladors' },
+        descripcion: 'Per a reformistes i empreses de reformes: el pressupost en PDF des del mòbil en acabar la visita, un avís si no contesta i cada obra amb la seva fitxa.',
+        ejemplo: {
+          etiquetaCon: 'Amb les teves automatitzacions',
+          sin: 'Vas a veure la cuina: el desplaçament, el parquímetre i dues hores amb el client explicant-te què vol. A la tarda, a la botiga a mirar preus. I a la nit, en tornar de l’obra, t’asseus a passar-ho tot en net. L’envies i no en tornes a saber res.',
+          con: 'En acabar la visita, omples al mòbil un formulari amb les partides, les mides i els preus, i el pressupost surt en PDF amb les teves dades, a punt per enviar-lo aquella mateixa tarda. Si als tres dies no ha contestat, t’arriba un avís per trucar-li quan encara ho té fresc. La visita i els números els continues fent tu; el que t’estalvies és passar-ho en net de nit.',
+        },
+        enlaces: ['Pressupost en PDF des del mòbil i avís si el client no contesta', 'Programa per portar cada obra: operaris, hores, material i fotos', 'Auditoria: quantes hores se te’n van en pressupostos'],
+        preguntas: [
+          {
+            q: 'L’avís li escriu al client?',
+            a: 'No. T’arriba a tu, per correu: «Fa tres dies que vas enviar el pressupost de la cuina i no ha contestat». Si li truques o no, ho decideixes tu.',
+          },
+          {
+            q: 'Treballo sol, sense operaris. Em serveix?',
+            a: 'Sí. El pressupost i l’avís són per a tu. La fitxa de cada obra és per a qui té gent a qui repartir la feina; si no en tens, no la necessites.',
+          },
+        ],
+        cierre: 'Quants pressupostos de l’últim mes encara no tenen resposta?',
+        precios: { automatizaciones: '690€ + IVA cadascuna. Les dues de l’exemple (el pressupost en PDF i l’avís), 1.276,50€ + IVA.' },
       },
     },
   },

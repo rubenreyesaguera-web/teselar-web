@@ -5,7 +5,7 @@ import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
 import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
-import { ETIQUETAS_GREMIO, type Gremio, precioExplicado, rutaGremio } from '../../../../data/gremios';
+import { ETIQUETAS_GREMIO, GREMIOS, type Gremio, precioExplicado, rutaGremio } from '../../../../data/gremios';
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
 import { ALTO_CAPTURA, ANCHO_CAPTURA, TRABAJOS } from '../../../../data/trabajos';
 import { PieFamilias } from './PieFamilias';
@@ -34,6 +34,23 @@ export function metadatosGremio(g: Gremio, idioma: Locale): Metadata {
     },
     twitter: { card: 'summary_large_image', title: titulo, description: tx.descripcion, images: ['/og-image.png'] },
   };
+}
+
+/** La entradilla, con el trozo de `enlaceGremio` como enlace al otro gremio (reformas → instaladores, 16/12). */
+export function Entradilla({ gremio, idioma }: { gremio: Gremio; idioma: Locale }) {
+  const tx = gremio.textos[idioma]!;
+  const enl = tx.enlaceGremio;
+  const destino = enl && GREMIOS.find((g) => g.id === enl.id);
+  const ruta = destino && rutaGremio(destino, idioma);
+  if (!enl || !ruta) return <>{tx.entradilla}</>;
+  const [antes, despues] = tx.entradilla.split(enl.texto);
+  return (
+    <>
+      {antes}
+      <a href={ruta} className="underline underline-offset-[6px] decoration-innovacion/50 hover:decoration-innovacion">{enl.texto}</a>
+      {despues}
+    </>
+  );
 }
 
 export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Locale }) {
@@ -97,7 +114,9 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
           <h1 className="text-[2.1rem] leading-[1.08] md:text-5xl md:leading-[1.05] font-bold tracking-tight text-balance max-w-[22ch]">
             {tx.titulo}
           </h1>
-          <p className="mt-6 text-xl md:text-2xl leading-relaxed text-claridad/90 max-w-[58ch] text-pretty">{tx.entradilla}</p>
+          <p className="mt-6 text-xl md:text-2xl leading-relaxed text-claridad/90 max-w-[58ch] text-pretty">
+            <Entradilla gremio={gremio} idioma={idioma} />
+          </p>
         </section>
 
         <section aria-label={tx.ejemplo.etiquetaCon} className="py-12 md:py-16 border-t border-claridad/10 grid gap-10 md:grid-cols-2">

@@ -16,6 +16,8 @@ describe('paginas de gremio', () => {
     const idiomas = Object.fromEntries(GREMIOS.map((g) => [g.id, g.idiomas]));
     expect(idiomas.peluqueria).toEqual(['es', 'ca', 'en']);
     expect(idiomas.instaladores).toEqual(['es', 'ca']);
+    // Fase 3 (16/12): reformas, sin ingles.
+    expect(idiomas.reformas).toEqual(['es', 'ca']);
   });
 
   test('datos completos en cada idioma declarado, y ninguno en los que no', () => {
@@ -124,4 +126,32 @@ test('instaladores: la factura sale del parte con la pieza de facturacion, no co
   const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
   expect(inst.textos.es!.ejemplo.con).toContain('con la pieza de facturación');
   expect(inst.textos.ca!.ejemplo.con).toContain('amb la peça de facturació');
+});
+
+test('el enlace de la entradilla a otro gremio: el trozo sale una vez, el destino existe en ese idioma y no enlaza de vuelta', () => {
+  const conEnlace = GREMIOS.flatMap((g) => g.idiomas.map((lng) => ({ g, lng, enl: g.textos[lng]!.enlaceGremio })))
+    .filter((x) => x.enl);
+  expect(conEnlace.length).toBeGreaterThanOrEqual(2);
+  for (const { g, lng, enl } of conEnlace) {
+    const tx = g.textos[lng]!;
+    expect(tx.entradilla.split(enl!.texto)).toHaveLength(2);
+    const destino = GREMIOS.find((d) => d.id === enl!.id)!;
+    expect(destino).toBeDefined();
+    expect(destino.id).not.toBe(g.id);
+    expect(rutaGremio(destino, lng)).toBeDefined();
+    expect(destino.textos[lng]!.enlaceGremio?.id).not.toBe(g.id);
+  }
+});
+
+test('reformas: las dos automatizaciones del ejemplo, por la regla del proyecto combinado (690 + 690 x 0,85; ADR-121)', () => {
+  const ref = GREMIOS.find((g) => g.id === 'reformas')!;
+  const dos = 690 + 690 * 0.85;
+  const cifra = dos.toFixed(2).replace('.', ',').replace(/^(\d)(\d{3})/, '$1.$2');
+  expect(cifra).toBe('1.276,50');
+  for (const lng of ref.idiomas) {
+    expect(ref.textos[lng]!.precios?.automatizaciones).toContain(`${cifra}€ + IVA`);
+    expect(dictionaries[lng].services.s2.price).toMatch(/^690€/);
+  }
+  // El aviso le llega al reformista, no al cliente (la duda de Ruben, 16/12).
+  expect(ref.textos.es!.preguntas[0].a).toMatch(/^No\. Te llega a ti/);
 });
