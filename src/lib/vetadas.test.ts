@@ -49,7 +49,49 @@ describe('idiomas y precio del asistente (Ruben, 15/12)', () => {
     const s = dictionaries.es.services;
     for (const f of [s.s3.f4, s.s6.f6, s.s5.f5, s.s7.f4]) expect(f).toMatch(/^Castellano(,| y) catalán/);
     expect(s.s5.price).toContain('3 idiomas');
-    expect(s.s7.price).toContain('3 idiomas');
+    // 17/12 (ADR-121): la Inmobiliaria, castellano y catalan y cuatro idiomas mas a elegir.
+    expect(s.s7.price).toContain('4 idiomas más');
     expect(JSON.stringify(dictionaries)).not.toMatch(/1 idioma incluido|1 idioma inclòs|1 language included/);
+  });
+});
+
+// Catalogo al dia con lo decidido el 16-17/12 (ADR-121, addendas de talleres e inmobiliarias; ADR-126, fase 3).
+describe('catalogo de la fase 3 (Ruben, 16-17/12)', () => {
+  const TESS = leer('../app/api/chat/route.ts');
+  const LLMS = textoLlms();
+  const LNG = ['es', 'ca', 'en'] as const;
+
+  test('la traduccion no se dice «revisada»: Ruben no revisa idiomas; va comprobada con un segundo traductor automatico', () => {
+    for (const t of [JSON.stringify(dictionaries), TESS, LLMS]) {
+      expect(t).not.toMatch(/traducci[oó]n? (con|amb) IA revisad|IA revisada|reviewed AI translation|\(revisada, incluida/i);
+    }
+    expect(dictionaries.es.faq.q5.a).toContain('comprobada con un segundo traductor automático');
+    expect(TESS).toContain('comprobada con un segundo traductor automático');
+  });
+
+  test('la Inmobiliaria: cuatro idiomas a elegir, su panel si no tiene programa y los portales con su condicion', () => {
+    for (const lng of LNG) {
+      const s7 = dictionaries[lng].services.s7;
+      expect(s7.price).toMatch(/4 (idiomas|idiomes|more languages)/);
+      expect(s7.f3).toMatch(/panel|panell/);
+      expect(JSON.stringify(dictionaries[lng].faq.q3)).not.toMatch(/3 idiomas|3 idiomes|3 languages|pagar dos veces|pagar dues vegades|paying twice/);
+    }
+    for (const t of [TESS, LLMS]) {
+      expect(t).toMatch(/portal por portal/);
+      expect(t).toContain('cuatro idiomas más');
+      expect(t).toContain('Hostinger');
+      expect(t).not.toContain('Sin programa de gestión, la Web Completa');
+    }
+  });
+
+  test('una pieza y un formulario en vez de la de tecnicos, la conexion incluida y un solo mantenimiento', () => {
+    for (const lng of LNG) {
+      const sv = dictionaries[lng].services;
+      expect(sv.s8.f2).toContain('690€');
+      expect(sv.s8.f2).toMatch(/15 ?%/);
+      expect(sv.s8.f9).toMatch(/un solo Plan Básico|un sol Pla Bàsic|a single 60€\/month Basic Plan/);
+      expect(sv.s3.f3).toMatch(/sin coste|sense cost|at no cost/);
+    }
+    expect(TESS).toContain('UNO SOLO por cliente');
   });
 });
