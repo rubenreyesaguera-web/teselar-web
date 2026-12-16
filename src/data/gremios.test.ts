@@ -235,5 +235,7 @@ test('inmobiliarias: los portales con su condicion, cuatro idiomas a elegir y en
   for (const g of GREMIOS) {
     const ca = JSON.stringify(g.textos.ca ?? {});
     expect(ca).not.toMatch(/\b(el|un|al|del) (teu )?web\b/);
+    // Y lo que concuerda con ella, en femenino (16/12: «s’alimenta sol» se habia colado).
+    expect(ca).not.toMatch(/web[^.]{0,40}s’alimenta sol\b/);
   }
 });

@@ -443,21 +443,23 @@ export const GREMIOS: Gremio[] = [
     // (Ruben: se mira si sale en el ensayo; la propuesta a la agencia de Lloret del 6/05 si lo llevaba). Tras la segunda (A):
     // «segundo traductor automatico», sin «sin auditoria», el dominio y el alojamiento a su nombre e Inmovilla como ejemplo.
     // Y que Google no castiga la traduccion por ser automatica (C; normas contra el spam y guia multilingue de Google, 17/12).
+    // Los pisos, de su programa o de su propio panel, al mismo precio (C, ADR-121, 17/12): fuera el enlace a la Web Completa y
+    // la pregunta «¿Y si no tengo programa de gestion?» (a Kyero si; a Idealista y Fotocasa, sin prometer).
     id: 'inmobiliarias', idiomas: ['es', 'ca', 'en'],
     slug: { es: 'inmobiliarias', ca: 'immobiliaries', en: 'real-estate-agencies' },
-    servicios: ['web-inmobiliaria', 'web-completa', 'ia'], faqs: ['q16'],
+    servicios: ['web-inmobiliaria', 'ia'], faqs: ['q16'],
     textos: {
       es: {
         nombre: 'Inmobiliarias',
         titulo: 'Un comprador holandés busca piso en Lloret, en su idioma, y Google le enseña la web de otra agencia.',
-        entradilla: 'Para que te encuentren a ti, y no solo te vean en un portal al lado de todas las demás: una web tuya, rápida y en los idiomas de tus compradores, que se alimenta sola del programa que ya usas. Subes el piso una vez y sale en tu web; y si tu programa ya publica en los portales, lo sigue haciendo, sin duplicar nada.',
+        entradilla: 'Para que te encuentren a ti, y no solo te vean en un portal al lado de todas las demás: una web tuya, rápida y en los idiomas de tus compradores, que se alimenta sola de tu programa o, si no tienes, de tu propio panel. Subes el piso una vez y sale en tu web; y si tu programa ya publica en los portales, lo sigue haciendo, sin duplicar nada.',
         descripcion: 'Web para inmobiliarias de la Costa Brava: rápida, en los idiomas de tus compradores y conectada al programa que ya usas, sin duplicar anuncios.',
         ejemplo: {
           etiquetaCon: 'Con tu web',
           sin: 'Un comprador holandés busca piso en Lloret desde el móvil, en holandés. Google le enseña los portales y la web de otra agencia. Si llega a la tuya, la ficha está en castellano y las fotos tardan ocho segundos en salir. No espera.',
           con: 'Tu web está en castellano, catalán y los cuatro idiomas que elijas, y cada piso tiene su página en cada uno: si tu programa no trae la traducción, la web la hace sola. Así Google puede enseñarla a quien busca en holandés. Los pisos salen del programa que ya usas: subes uno, cambias el precio o lo vendes, y la web se actualiza sola. Y antes de darla por terminada, te enseño cuánto tarda en cargar en el móvil.',
         },
-        enlaces: ['Web inmobiliaria conectada a tu programa, en los idiomas de tus compradores', 'Web para inmobiliarias sin programa de gestión', 'Asistente que contesta en su idioma a quien pregunta por un piso'],
+        enlaces: ['Web inmobiliaria conectada a tu programa, en los idiomas de tus compradores', 'Asistente que contesta en su idioma a quien pregunta por un piso'],
         preguntas: [
           {
             q: '¿Y mis anuncios en Idealista, Fotocasa, Habitaclia o Kyero?',
@@ -466,6 +468,10 @@ export const GREMIOS: Gremio[] = [
           {
             q: '¿En qué idiomas puede estar?',
             a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor automático; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Google no castiga que sea automática, sino las webs llenas de páginas que no aportan nada; aquí cada piso tiene su página entera en cada idioma, como pide Google. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
+          },
+          {
+            q: '¿Y si no tengo programa de gestión?',
+            a: 'Entonces los pisos los subes tú en tu propio panel, con fotos y su estado: disponible, reservado o vendido. Mismo precio. A Kyero los manda sola cada noche; a Idealista y Fotocasa, lo miramos con ellos, porque depende de que te den su clave.',
           },
           {
             q: '¿Y los contactos que me llegan por la web?',
@@ -485,14 +491,14 @@ export const GREMIOS: Gremio[] = [
       ca: {
         nombre: 'Immobiliàries',
         titulo: 'Un comprador holandès busca pis a Lloret, en el seu idioma, i Google li ensenya la web d’una altra agència.',
-        entradilla: 'Perquè et trobin a tu, i no només et vegin en un portal al costat de totes les altres: una web teva, ràpida i en els idiomes dels teus compradors, que s’alimenta sol del programa que ja fas servir. Puges el pis una vegada i surt a la teva web; i si el teu programa ja publica als portals, ho continua fent, sense duplicar res.',
+        entradilla: 'Perquè et trobin a tu, i no només et vegin en un portal al costat de totes les altres: una web teva, ràpida i en els idiomes dels teus compradors, que s’alimenta sola del teu programa o, si no en tens, del teu propi panell. Puges el pis una vegada i surt a la teva web; i si el teu programa ja publica als portals, ho continua fent, sense duplicar res.',
         descripcion: 'Web per a immobiliàries de la Costa Brava: ràpida, en els idiomes dels teus compradors i connectada al programa que ja fas servir, sense duplicar anuncis.',
         ejemplo: {
           etiquetaCon: 'Amb la teva web',
           sin: 'Un comprador holandès busca pis a Lloret des del mòbil, en neerlandès. Google li ensenya els portals i la web d’una altra agència. Si arriba a la teva, la fitxa és en castellà i les fotos triguen vuit segons a sortir. No s’espera.',
           con: 'La teva web és en castellà, català i els quatre idiomes que triïs, i cada pis té la seva pàgina en cadascun: si el teu programa no porta la traducció, la web la fa sola. Així Google la pot ensenyar a qui busca en neerlandès. Els pisos surten del programa que ja fas servir: en puges un, canvies el preu o el vens, i la web s’actualitza sola. I abans de donar-la per acabada, t’ensenyo quant triga a carregar al mòbil.',
         },
-        enlaces: ['Web immobiliària connectada al teu programa, en els idiomes dels teus compradors', 'Web per a immobiliàries sense programa de gestió', 'Assistent que respon en el seu idioma a qui pregunta per un pis'],
+        enlaces: ['Web immobiliària connectada al teu programa, en els idiomes dels teus compradors', 'Assistent que respon en el seu idioma a qui pregunta per un pis'],
         preguntas: [
           {
             q: 'I els meus anuncis a Idealista, Fotocasa, Habitaclia o Kyero?',
@@ -501,6 +507,10 @@ export const GREMIOS: Gremio[] = [
           {
             q: 'En quins idiomes pot estar?',
             a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor automàtic; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Google no castiga que sigui automàtica, sinó les webs plenes de pàgines que no aporten res; aquí cada pis té la seva pàgina sencera en cada idioma, com demana Google. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
+          },
+          {
+            q: 'I si no tinc programa de gestió?',
+            a: 'Aleshores els pisos els puges tu al teu propi panell, amb fotos i el seu estat: disponible, reservat o venut. Mateix preu. A Kyero els envia sola cada nit; a Idealista i Fotocasa, ho mirem amb ells, perquè depèn que et donin la seva clau.',
           },
           {
             q: 'I els contactes que m’arriben per la web?',
@@ -520,14 +530,14 @@ export const GREMIOS: Gremio[] = [
       en: {
         nombre: 'Real estate agencies',
         titulo: 'A Dutch buyer looks for a flat in Lloret, in their own language, and Google shows them another agency’s website.',
-        entradilla: 'So that buyers find you, and don’t just see you on a portal next to everyone else: a website of your own, fast and in your buyers’ languages, fed automatically by the program you already use. You upload a property once and it appears on your website; and if your program already publishes to the portals, it keeps doing so, with nothing duplicated.',
+        entradilla: 'So that buyers find you, and don’t just see you on a portal next to everyone else: a website of your own, fast and in your buyers’ languages, fed automatically by your program or, if you don’t have one, by your own panel. You upload a property once and it appears on your website; and if your program already publishes to the portals, it keeps doing so, with nothing duplicated.',
         descripcion: 'Website for Costa Brava real estate agencies: fast, in your buyers’ languages and connected to the program you already use, with no duplicate listings.',
         ejemplo: {
           etiquetaCon: 'With your website',
           sin: 'A Dutch buyer looks for a flat in Lloret on their phone, in Dutch. Google shows them the portals and another agency’s website. If they reach yours, the listing is in Spanish and the photos take eight seconds to appear. They don’t wait.',
           con: 'Your website is in Spanish, Catalan and the four languages you choose, and every property has its own page in each one: if your program doesn’t provide the translation, the website does it automatically. That way Google can show it to someone searching in Dutch. Properties come from the program you already use: add one, change the price or mark it sold, and the website updates itself. And before we call it finished, I show you how long it takes to load on a phone.',
         },
-        enlaces: ['Real estate website connected to your program, in your buyers’ languages', 'Website for agencies without management software', 'Assistant that answers in their language when someone asks about a property'],
+        enlaces: ['Real estate website connected to your program, in your buyers’ languages', 'Assistant that answers in their language when someone asks about a property'],
         preguntas: [
           {
             q: 'What about my listings on Idealista, Fotocasa, Habitaclia or Kyero?',
@@ -536,6 +546,10 @@ export const GREMIOS: Gremio[] = [
           {
             q: 'Which languages can it be in?',
             a: 'Spanish and Catalan, plus four more of your choice: English, French, German, Russian, Ukrainian, Dutch… Each extra language, €150. Translation is automatic and checked with a second automatic translator; the listings you want to take care of by hand, you translate in your program and the website uses yours. Google doesn’t penalise translation for being automatic, but websites full of pages that add nothing; here every property has its full page in each language, as Google asks. If you want a professional translation, either you provide it or, if I handle it, it’s charged separately.',
+          },
+          {
+            q: 'What if I don’t have management software?',
+            a: 'Then you upload the properties yourself in your own panel, with photos and their status: available, reserved or sold. Same price. It sends them to Kyero automatically every night; for Idealista and Fotocasa, we look into it with them, because it depends on them giving you their key.',
           },
           {
             q: 'What about the enquiries that come through the website?',
