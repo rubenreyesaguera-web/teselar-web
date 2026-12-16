@@ -174,6 +174,16 @@ addenda del 16/12 del ADR-126; ensayo en `ensayo/respuestas/Reformas_2026-12-16_
 va como en reformas; menos si el gremio no obliga a decidir producto (reformas lo hizo porque su pieza era una
 automatización nueva en la web).
 
+### Talleres mecánicos, hecha el 16/12
+
+**Investigación: ~5 min míos** (había material: el amigo de Rubén con taller, doc 32). **La página, con cinco pasadas del
+ensayo: ~27 min míos y ~40 min de Rubén**, sin una pausa suya de ~40 min. Menos que reformas porque la pieza ya estaba
+inventada (la automatización de 690 € y la demo con su sector); lo que añadió producto fue una idea de Rubén (una pieza más un
+formulario en vez de la de técnicos, para todo el catálogo: ADR-121). Medidas en `medidas/2026-12-16-fase-3/`: Impeccable, solo
+la tipografía de la marca (es y ca, móvil y escritorio); Lighthouse móvil 90-99 de rendimiento y 100 en lo demás, 212 KB.
+**Ojo al medir:** con la máquina haciendo otra cosa a la vez salió 75; sin carga, lo mismo que reformas. Se mide sin nada más
+corriendo.
+
 ## Fase 4 · Pueblos con contenido propio y glosario
 
 **Entrega:** **Lloret de Mar, Blanes y Tossa de Mar** (es, ca, en; W3b), con cifras agregadas y de la misma fecha; el
