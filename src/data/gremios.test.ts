@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { leerEnlace } from '../lib/demo/enlace';
+import { SECTORES } from './demo';
 import { dictionaries } from '../i18n/dictionaries';
 import { generateStaticParams } from '../app/[lng]/[familia]/[slug]/page';
 import { alternativasGremio } from '../app/[lng]/[familia]/[slug]/PaginaGremio';
-import { FAMILIA_GREMIOS, GREMIOS, precioExplicado, gremioPorSlug, gremiosDeServicio, rutaGremio } from './gremios';
+import { FAMILIA_GREMIOS, GREMIOS, demoDeGremio, precioExplicado, gremioPorSlug, gremiosDeServicio, rutaGremio } from './gremios';
 import { SERVICIOS } from './servicios';
 import { TRABAJOS } from './trabajos';
 
@@ -128,19 +130,27 @@ test('instaladores: la factura sale del parte con la pieza de facturacion, no co
   expect(inst.textos.ca!.ejemplo.con).toContain('amb la peça de facturació');
 });
 
-test('el enlace de la entradilla a otro gremio: el trozo sale una vez, el destino existe en ese idioma y no enlaza de vuelta', () => {
-  const conEnlace = GREMIOS.flatMap((g) => g.idiomas.map((lng) => ({ g, lng, enl: g.textos[lng]!.enlaceGremio })))
-    .filter((x) => x.enl);
-  expect(conEnlace.length).toBeGreaterThanOrEqual(2);
-  for (const { g, lng, enl } of conEnlace) {
-    const tx = g.textos[lng]!;
-    expect(tx.entradilla.split(enl!.texto)).toHaveLength(2);
-    const destino = GREMIOS.find((d) => d.id === enl!.id)!;
-    expect(destino).toBeDefined();
-    expect(destino.id).not.toBe(g.id);
-    expect(rutaGremio(destino, lng)).toBeDefined();
-    expect(destino.textos[lng]!.enlaceGremio?.id).not.toBe(g.id);
+test('la demo propia de un gremio: su captura existe, entra con su sector y no cuenta como enlace de Ruben (16/12)', () => {
+  const conDemo = GREMIOS.filter((g) => g.demo);
+  expect(conDemo.map((g) => g.id)).toEqual(['reformas']);
+  for (const g of conDemo) {
+    expect(SECTORES).toContain(g.demo!);
+    expect(g.trabajo).toBe('demo');
+    for (const lng of g.idiomas) {
+      const d = demoDeGremio(g, lng)!;
+      expect(existsSync(new URL(`../../public${d.imagen}`, import.meta.url))).toBe(true);
+      const e = leerEnlace(d.href.slice(d.href.indexOf('?')));
+      expect(e.sector).toBe(g.demo!);
+      expect(e.gremio).toBe(true);
+      expect(d.alt.length).toBeGreaterThan(40);
+    }
   }
+  expect(demoDeGremio(GREMIOS.find((g) => g.id === 'instaladores')!, 'es')).toBeUndefined();
+});
+
+test('reformas no se presenta como la pagina de instaladores (ensayo del 16/12: la B)', () => {
+  const ref = GREMIOS.find((g) => g.id === 'reformas')!;
+  for (const lng of ref.idiomas) expect(ref.textos[lng]!.entradilla).not.toMatch(/instal/i);
 });
 
 test('reformas: las dos automatizaciones del ejemplo, por la regla del proyecto combinado (690 + 690 x 0,85; ADR-121)', () => {
@@ -150,6 +160,8 @@ test('reformas: las dos automatizaciones del ejemplo, por la regla del proyecto 
   expect(cifra).toBe('1.276,50');
   for (const lng of ref.idiomas) {
     expect(ref.textos[lng]!.precios?.automatizaciones).toContain(`${cifra}€ + IVA`);
+    // Con el 15 % dicho, para que el centimo no parezca puesto a dedo (ensayo del 16/12: la A).
+    expect(ref.textos[lng]!.precios?.automatizaciones).toContain('15 %');
     expect(dictionaries[lng].services.s2.price).toMatch(/^690€/);
   }
   // El aviso le llega al reformista, no al cliente (la duda de Ruben, 16/12).

@@ -4,6 +4,8 @@
 //   &lleva=tec,cli               las partes que salieron en la reunion, ya marcadas
 //   &desde=doc2                  viene del documento 2: ya hizo el diagnostico, asi que el final cambia a «¿Lo
 //                                hablamos?» por WhatsApp, y no se cuenta (lo marcado lo puso Ruben, no el visitante)
+//   &desde=gremio                viene de una pagina de gremio con su sector ya puesto: se cuenta como una visita normal,
+//                                no como un enlace de Ruben a un lead (16/12, reformas: que no se mezclen en las estadisticas)
 import { PARTES, esParte, esSector, type Parte, type Sector } from '@/data/demo';
 
 export const MAXIMO_EMPRESA = 80;
@@ -13,6 +15,7 @@ export interface Enlace {
   sector: Sector | null;
   partes: Parte[];
   doc2: boolean;
+  gremio: boolean;
 }
 
 export function leerEnlace(search: string): Enlace {
@@ -25,6 +28,7 @@ export function leerEnlace(search: string): Enlace {
     // En el orden de PARTES, sin repetidas y sin lo que no exista.
     partes: PARTES.filter((p) => lleva.includes(p) && esParte(p)),
     doc2: q.get('desde') === 'doc2',
+    gremio: q.get('desde') === 'gremio',
   };
 }
 

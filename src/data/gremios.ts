@@ -10,6 +10,7 @@
 import { dictionaries, type Locale } from '../i18n/dictionaries';
 import type { Servicio } from './servicios';
 import type { Trabajo } from './trabajos';
+import type { Sector } from './demo';
 
 type ClaveFaq = Servicio['faqs'][number];
 
@@ -19,8 +20,8 @@ export interface TextosGremio {
   /** El titular: el problema del gremio en sus palabras. */
   titulo: string;
   entradilla: string;
-  /** Un trozo de la entradilla que enlaza a otro gremio (aparece una vez, literal); el otro no enlaza de vuelta. */
-  enlaceGremio?: { id: string; texto: string };
+  /** La linea y el texto alternativo de su captura de la demo, si el gremio tiene la suya (`Gremio.demo`). */
+  demo?: { linea: string; alt: string };
   /** Para la etiqueta `description`: 150-158 caracteres como mucho. */
   descripcion: string;
   /** Un dia sin y con la pieza; `etiquetaCon` nombra la pieza («Con tu página de citas»). */
@@ -43,6 +44,8 @@ export interface Gremio {
   /** Las del catalogo que le tocan, despues de las suyas (decidido con Ruben el 15/12: dos propias y una del catalogo). */
   faqs: ClaveFaq[];
   trabajo?: Trabajo['id'];
+  /** Si el trabajo es la demo, su sector ya elegido, con su captura propia (16/12, reformas: la general es de instalaciones). */
+  demo?: Sector;
   textos: Partial<Record<Locale, TextosGremio>>;
 }
 
@@ -211,20 +214,21 @@ export const GREMIOS: Gremio[] = [
     // PDF desde un formulario» y los recordatorios (automatizaciones, 690€ cada una; dos, por la regla del proyecto
     // combinado: 690 + 586,50, ADR-121), y la obra con la pieza de tecnicos de la gestion. La visita y la medicion no.
     // Textos decididos con Ruben el 16/12 (titular C, ejemplo con el aviso, entradilla B, preguntas A, detalles en bloque).
+    // Tras el ensayo (16/12): la demo con reformas ya elegido (B), fuera «como lo llevan los instaladores» (B), el 15 % dicho
+    // en el precio (A) y los precios de sus partidas desde una hoja, con el limite del programa (C; sencilla segun ADR-121).
     id: 'reformas', idiomas: ['es', 'ca'],
     slug: { es: 'reformas', ca: 'reformes' },
-    servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo',
+    servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo', demo: 'ref',
     textos: {
       es: {
         nombre: 'Reformas',
         titulo: 'Haces el presupuesto de noche, al volver de la obra, y el cliente no te contesta ni para decirte que no.',
-        entradilla: 'El presupuesto, hecho en el móvil al acabar la visita y enviado en PDF esa misma tarde. Y un aviso cuando un cliente lleva días sin contestar, para que no se te quede ninguno olvidado. Cuando sale la obra, cada una con su ficha: quién va, cuántas horas, qué material y las fotos, como lo llevan los instaladores.',
-        enlaceGremio: { id: 'instaladores', texto: 'como lo llevan los instaladores' },
+        entradilla: 'El presupuesto, hecho en el móvil al acabar la visita y enviado en PDF esa misma tarde. Y un aviso cuando un cliente lleva días sin contestar, para que no se te quede ninguno olvidado. Cuando sale la obra, cada una con su ficha: quién va, cuántas horas, qué material y las fotos.',
         descripcion: 'Para reformistas y empresas de reformas: el presupuesto en PDF desde el móvil al acabar la visita, un aviso si no contesta y cada obra con su ficha.',
         ejemplo: {
           etiquetaCon: 'Con tus automatizaciones',
           sin: 'Vas a ver la cocina: el desplazamiento, el parquímetro y dos horas con el cliente contándote lo que quiere. Por la tarde, a la tienda a mirar precios. Y por la noche, al volver de la obra, te sientas a pasarlo todo a limpio. Lo envías y no vuelves a saber nada.',
-          con: 'Al acabar la visita, rellenas en el móvil un formulario con las partidas, las medidas y los precios, y el presupuesto sale en PDF con tus datos, listo para enviarlo esa misma tarde. Si a los tres días no ha contestado, te llega un aviso para llamarle cuando aún lo tiene fresco. La visita y los números los sigues haciendo tú; lo que te ahorras es pasarlo a limpio de noche.',
+          con: 'Al acabar la visita, eliges en el móvil las partidas y pones las medidas; los precios salen de tu lista y el presupuesto, en PDF con tus datos, queda listo para enviarlo esa misma tarde. Si a los tres días no ha contestado, te llega un aviso para llamarle cuando aún lo tiene fresco. La visita y los números los sigues haciendo tú; lo que te ahorras es pasarlo a limpio de noche.',
         },
         enlaces: ['Presupuesto en PDF desde el móvil y aviso si el cliente no contesta', 'Programa para llevar cada obra: operarios, horas, material y fotos', 'Auditoría: cuántas horas se te van en presupuestos'],
         preguntas: [
@@ -236,20 +240,27 @@ export const GREMIOS: Gremio[] = [
             q: 'Trabajo solo, sin operarios. ¿Me sirve?',
             a: 'Sí. El presupuesto y el aviso son para ti. La ficha de cada obra es para quien tiene gente a la que repartir el trabajo; si no la tienes, no la necesitas.',
           },
+          {
+            q: '¿Puedo tener mis precios ya cargados?',
+            a: 'Sí. Tus partidas y tus precios van en una hoja que cambias tú cuando quieras. En el formulario eliges la partida y pones la cantidad, y el precio sale de la hoja. Si tus precios están dentro de un programa y no en un Excel o una hoja, lo miramos en la auditoría.',
+          },
         ],
         cierre: '¿Cuántos presupuestos del último mes siguen sin respuesta?',
-        precios: { automatizaciones: '690€ + IVA cada una. Las dos del ejemplo (el presupuesto en PDF y el aviso), 1.276,50€ + IVA.' },
+        demo: {
+          linea: 'Así se vería tu día con el programa: dónde está cada equipo, el presupuesto que lleva cinco días sin respuesta y qué falta por facturar.',
+          alt: 'Demo de un programa de gestión para una empresa de reformas: dónde trabaja hoy cada equipo, uno en una obra de Lloret y otro en Blanes, con lo que toca a cada hora',
+        },
+        precios: { automatizaciones: '690€ + IVA cada una; la segunda, un 15 % menos: las dos del ejemplo (el presupuesto en PDF y el aviso), 1.276,50€ + IVA.' },
       },
       ca: {
         nombre: 'Reformes',
         titulo: 'Fas el pressupost de nit, en tornar de l’obra, i el client no et contesta ni per dir-te que no.',
-        entradilla: 'El pressupost, fet amb el mòbil en acabar la visita i enviat en PDF aquella mateixa tarda. I un avís quan un client fa dies que no contesta, perquè no se t’oblidi cap. Quan surt l’obra, cadascuna amb la seva fitxa: qui hi va, quantes hores, quin material i les fotos, com ho porten els instal·ladors.',
-        enlaceGremio: { id: 'instaladores', texto: 'com ho porten els instal·ladors' },
+        entradilla: 'El pressupost, fet amb el mòbil en acabar la visita i enviat en PDF aquella mateixa tarda. I un avís quan un client fa dies que no contesta, perquè no se t’oblidi cap. Quan surt l’obra, cadascuna amb la seva fitxa: qui hi va, quantes hores, quin material i les fotos.',
         descripcion: 'Per a reformistes i empreses de reformes: el pressupost en PDF des del mòbil en acabar la visita, un avís si no contesta i cada obra amb la seva fitxa.',
         ejemplo: {
           etiquetaCon: 'Amb les teves automatitzacions',
           sin: 'Vas a veure la cuina: el desplaçament, el parquímetre i dues hores amb el client explicant-te què vol. A la tarda, a la botiga a mirar preus. I a la nit, en tornar de l’obra, t’asseus a passar-ho tot en net. L’envies i no en tornes a saber res.',
-          con: 'En acabar la visita, omples al mòbil un formulari amb les partides, les mides i els preus, i el pressupost surt en PDF amb les teves dades, a punt per enviar-lo aquella mateixa tarda. Si als tres dies no ha contestat, t’arriba un avís per trucar-li quan encara ho té fresc. La visita i els números els continues fent tu; el que t’estalvies és passar-ho en net de nit.',
+          con: 'En acabar la visita, tries al mòbil les partides i hi poses les mides; els preus surten de la teva llista i el pressupost, en PDF amb les teves dades, queda a punt per enviar-lo aquella mateixa tarda. Si als tres dies no ha contestat, t’arriba un avís per trucar-li quan encara ho té fresc. La visita i els números els continues fent tu; el que t’estalvies és passar-ho en net de nit.',
         },
         enlaces: ['Pressupost en PDF des del mòbil i avís si el client no contesta', 'Programa per portar cada obra: operaris, hores, material i fotos', 'Auditoria: quantes hores se te’n van en pressupostos'],
         preguntas: [
@@ -261,9 +272,17 @@ export const GREMIOS: Gremio[] = [
             q: 'Treballo sol, sense operaris. Em serveix?',
             a: 'Sí. El pressupost i l’avís són per a tu. La fitxa de cada obra és per a qui té gent a qui repartir la feina; si no en tens, no la necessites.',
           },
+          {
+            q: 'Puc tenir els meus preus ja carregats?',
+            a: 'Sí. Les teves partides i els teus preus van en un full que canvies tu quan vulguis. Al formulari tries la partida i hi poses la quantitat, i el preu surt del full. Si els teus preus són dins d’un programa i no en un Excel o un full de càlcul, ho mirem a l’auditoria.',
+          },
         ],
         cierre: 'Quants pressupostos de l’últim mes encara no tenen resposta?',
-        precios: { automatizaciones: '690€ + IVA cadascuna. Les dues de l’exemple (el pressupost en PDF i l’avís), 1.276,50€ + IVA.' },
+        demo: {
+          linea: 'Així es veuria el teu dia amb el programa: on és cada equip, el pressupost que fa cinc dies que no té resposta i què falta per facturar.',
+          alt: 'Demo d’un programa de gestió per a una empresa de reformes: on treballa avui cada equip, un en una obra de Lloret i l’altre a Blanes, amb el que toca a cada hora',
+        },
+        precios: { automatizaciones: '690€ + IVA cadascuna; la segona, un 15 % menys: les dues de l’exemple (el pressupost en PDF i l’avís), 1.276,50€ + IVA.' },
       },
     },
   },
@@ -285,6 +304,14 @@ const PRECIO_EXPLICADO: Record<string, Record<Locale, string>> = {
     en: 'Three modules: customers and contracts; technicians and call-outs (with job sheets and clocking in); invoicing and stock. 5,900€ each; two together, 10,915€; all three, 15,930€, + VAT. The first year of maintenance included; after that, a single 60€/month plan for everything I set up.',
   },
 };
+
+/** La demo de un gremio con su sector ya elegido: captura propia, su linea y un enlace que no cuenta como enlace de Ruben
+ *  (`desde=gremio`, src/lib/demo/enlace.ts). `undefined` si el gremio usa el trabajo general. */
+export function demoDeGremio(g: Gremio, lng: Locale) {
+  const tx = g.textos[lng]?.demo;
+  if (!g.demo || !tx) return undefined;
+  return { imagen: `/trabajos/demo-${g.demo}-${lng}.webp`, href: `/${lng}/demo?sector=${g.demo}&lleva=cli,tec,fac&desde=gremio`, ...tx };
+}
 
 /** La frase de precio que explica un servicio en la pagina de gremio, o `undefined` si basta su precio corto. */
 export function precioExplicado(servicioId: string, lng: Locale): string | undefined {

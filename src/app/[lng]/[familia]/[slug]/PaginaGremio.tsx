@@ -5,7 +5,7 @@ import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
 import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
-import { ETIQUETAS_GREMIO, GREMIOS, type Gremio, precioExplicado, rutaGremio } from '../../../../data/gremios';
+import { ETIQUETAS_GREMIO, type Gremio, demoDeGremio, precioExplicado, rutaGremio } from '../../../../data/gremios';
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
 import { ALTO_CAPTURA, ANCHO_CAPTURA, TRABAJOS } from '../../../../data/trabajos';
 import { PieFamilias } from './PieFamilias';
@@ -36,23 +36,6 @@ export function metadatosGremio(g: Gremio, idioma: Locale): Metadata {
   };
 }
 
-/** La entradilla, con el trozo de `enlaceGremio` como enlace al otro gremio (reformas → instaladores, 16/12). */
-export function Entradilla({ gremio, idioma }: { gremio: Gremio; idioma: Locale }) {
-  const tx = gremio.textos[idioma]!;
-  const enl = tx.enlaceGremio;
-  const destino = enl && GREMIOS.find((g) => g.id === enl.id);
-  const ruta = destino && rutaGremio(destino, idioma);
-  if (!enl || !ruta) return <>{tx.entradilla}</>;
-  const [antes, despues] = tx.entradilla.split(enl.texto);
-  return (
-    <>
-      {antes}
-      <a href={ruta} className="underline underline-offset-[6px] decoration-innovacion/50 hover:decoration-innovacion">{enl.texto}</a>
-      {despues}
-    </>
-  );
-}
-
 export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Locale }) {
   const t = dictionaries[idioma];
   const tx = gremio.textos[idioma]!;
@@ -60,7 +43,12 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
   const es = ETIQUETAS_SERVICIO[idioma];
   const url = `${BASE_URL}${rutaGremio(gremio, idioma)}`;
   const servicios = gremio.servicios.map((id) => SERVICIOS.find((s) => s.id === id)!);
-  const trabajo = TRABAJOS.find((tr) => tr.id === gremio.trabajo);
+  const general = TRABAJOS.find((tr) => tr.id === gremio.trabajo);
+  // La demo con su sector ya elegido y su captura, si el gremio la tiene (reformas, 16/12); si no, el trabajo de la portada.
+  const propia = demoDeGremio(gremio, idioma);
+  const trabajo = general && (propia
+    ? { ...propia, enlace: general.textos[idioma].enlace }
+    : { imagen: general.imagen(idioma), href: general.href(idioma), ...general.textos[idioma] });
 
   // Sin `FAQPage` propio: el layout ya pone uno en todas las paginas y Google no admite dos (15/12).
   const jsonLd = {
@@ -115,7 +103,7 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
             {tx.titulo}
           </h1>
           <p className="mt-6 text-xl md:text-2xl leading-relaxed text-claridad/90 max-w-[58ch] text-pretty">
-            <Entradilla gremio={gremio} idioma={idioma} />
+            {tx.entradilla}
           </p>
         </section>
 
@@ -150,8 +138,8 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
         {trabajo && (
           <section aria-labelledby="funcionando" className="py-12 md:py-16 border-t border-claridad/10 grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center">
             <Image
-              src={trabajo.imagen(idioma)}
-              alt={trabajo.textos[idioma].alt}
+              src={trabajo.imagen}
+              alt={trabajo.alt}
               width={ANCHO_CAPTURA}
               height={ALTO_CAPTURA}
               loading="lazy"
@@ -161,9 +149,9 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
             />
             <div>
               <h2 id="funcionando" className="text-2xl md:text-3xl font-bold tracking-tight mb-4">{es.funcionando}</h2>
-              <p className="text-lg leading-relaxed text-claridad/90 text-pretty">{trabajo.textos[idioma].linea}</p>
-              <a href={trabajo.href(idioma)} className="mt-5 inline-block font-semibold text-claridad underline underline-offset-[6px] decoration-innovacion hover:decoration-claridad">
-                {trabajo.textos[idioma].enlace}
+              <p className="text-lg leading-relaxed text-claridad/90 text-pretty">{trabajo.linea}</p>
+              <a href={trabajo.href} className="mt-5 inline-block font-semibold text-claridad underline underline-offset-[6px] decoration-innovacion hover:decoration-claridad">
+                {trabajo.enlace}
               </a>
             </div>
           </section>

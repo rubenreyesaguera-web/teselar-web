@@ -108,7 +108,8 @@ export function DemoGestion({ lng, t, ejemplos }: Props) {
     if (e.sector) setSector(e.sector);
     if (e.partes.length) setPartes(e.partes);
     setDoc2(e.doc2);
-    const enlace = !!e.empresa || !!e.sector;
+    // De una pagina de gremio no es un enlace de Ruben a un lead, aunque traiga el sector (16/12).
+    const enlace = (!!e.empresa || !!e.sector) && !e.gremio;
     setDesdeEnlace(enlace);
     if (!e.doc2 && !contado.current.has('abrir')) {
       contado.current.add('abrir');
