@@ -455,14 +455,14 @@ export const GREMIOS: Gremio[] = [
       es: {
         nombre: 'Inmobiliarias',
         titulo: 'Un comprador holandés busca casa en Lloret, en su idioma, y Google le enseña la web de otra agencia.',
-        entradilla: 'Para que te encuentren a ti, y no solo te vean en un portal al lado de todas las demás: una web tuya, rápida y en los idiomas de tus compradores, que se alimenta sola de tu programa o, si no tienes, de tu propio panel. Subes el piso una vez y sale en tu web; y si tu programa ya publica en los portales, lo sigue haciendo, sin duplicar nada.',
+        entradilla: 'Para que te encuentren a ti, y no solo te vean en un portal al lado de todas las demás: una web tuya, rápida y en los idiomas de tus compradores, que se alimenta sola de tu programa o, si no tienes, de tu propio panel. Subes cada inmueble una vez y sale en tu web; y si tu programa ya publica en los portales, lo sigue haciendo, sin duplicar nada.',
         descripcion: 'Web para inmobiliarias de la Costa Brava: rápida, en los idiomas de tus compradores y conectada al programa que ya usas, sin duplicar anuncios.',
         ejemplo: {
           etiquetaCon: 'Con tu web',
           sin: 'Un comprador holandés busca casa en Lloret desde el móvil, en holandés. Google le enseña los portales y la web de otra agencia. Si llega a la tuya, la ficha está en castellano y las fotos tardan ocho segundos en salir. No espera.',
-          con: 'Tu web está en castellano, catalán y los cuatro idiomas que elijas, y cada piso tiene su página en cada uno: si tu programa no trae la traducción, la web la hace sola. Así Google puede enseñarla a quien busca en holandés. Los pisos salen del programa que ya usas: subes uno, cambias el precio o lo vendes, y la web se actualiza sola. Y antes de darla por terminada, te enseño cuánto tarda en cargar en el móvil.',
+          con: 'Tu web está en castellano, catalán y los cuatro idiomas que elijas, y cada inmueble tiene su página en cada uno: si tu programa no trae la traducción, la web la hace sola. Así Google puede enseñarla a quien busca en holandés. Los inmuebles salen del programa que ya usas: subes uno, cambias el precio o lo vendes, y la web se actualiza sola. Y antes de darla por terminada, te enseño cuánto tarda en cargar en el móvil.',
         },
-        enlaces: ['Web inmobiliaria conectada a tu programa, en los idiomas de tus compradores', 'Asistente que contesta en su idioma a quien pregunta por un piso'],
+        enlaces: ['Web inmobiliaria conectada a tu programa, en los idiomas de tus compradores', 'Asistente que contesta en su idioma a quien pregunta por una casa'],
         preguntas: [
           {
             q: '¿Y mis anuncios en Idealista, Fotocasa, Habitaclia o Kyero?',
@@ -470,11 +470,11 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: '¿En qué idiomas puede estar?',
-            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor automático; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Google no castiga que sea automática, sino las webs llenas de páginas que no aportan nada; aquí cada piso tiene su página entera en cada idioma, como pide Google. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
+            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor automático; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Google no castiga que sea automática, sino las webs llenas de páginas que no aportan nada; aquí cada inmueble tiene su página entera en cada idioma, como pide Google. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
           },
           {
             q: '¿Y si no tengo programa de gestión?',
-            a: 'Entonces los pisos los subes tú en tu propio panel, con fotos y su estado: disponible, reservado o vendido. Mismo precio. A Kyero los manda sola cada noche; a Idealista, Fotocasa y Habitaclia, lo miramos con ellos, porque depende de que te den su clave.',
+            a: 'Entonces los inmuebles los subes tú en tu propio panel, con fotos y su estado: disponible, reservado o vendido. Mismo precio. A Kyero los manda sola cada noche; a Idealista, Fotocasa y Habitaclia, lo miramos con ellos, porque depende de que te den su clave.',
           },
           {
             q: '¿Y los contactos que me llegan por la web?',
@@ -482,26 +482,26 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: '¿Me vas a poner el primero en Google?',
-            a: 'No te lo puedo prometer, ni yo ni nadie que te diga la verdad. Lo que sí hago: cada piso con su página en cada idioma, una web que carga rápido en el móvil y textos hechos para tus zonas de la Costa Brava. Eso ayuda a que Google te enseñe; el resto depende de cuánto se mueva tu competencia.',
+            a: 'No te lo puedo prometer, ni yo ni nadie que te diga la verdad. Lo que sí hago: cada inmueble con su página en cada idioma, una web que carga rápido en el móvil y textos hechos para tus zonas de la Costa Brava. Eso ayuda a que Google te enseñe; el resto depende de cuánto se mueva tu competencia.',
           },
         ],
         cierre: '¿En cuántos idiomas puede leer hoy tu web un comprador de fuera?',
         precios: {
-          'web-inmobiliaria': '2.990€ + IVA, con castellano, catalán y cuatro idiomas más a tu elección; cada idioma más, 150€. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él sigue funcionando. El alojamiento y el dominio van a tu nombre. Te recomiendo Hostinger: unos 100€ al año con IVA el alojamiento (unos 22€ al año los cuatro primeros) y unos 12-21€ el dominio. Si prefieres otro proveedor, o ya tienes tu dominio, también vale.',
+          'web-inmobiliaria': '2.990€ + IVA, con castellano, catalán y cuatro idiomas más a tu elección; cada idioma más, 150€. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él sigue funcionando. El alojamiento y el dominio van a tu nombre. Te recomiendo Hostinger (no me llevo comisión): unos 100€ al año con IVA el alojamiento (unos 22€ al año los cuatro primeros años) y unos 12-21€ el dominio. Si prefieres otro proveedor, o ya tienes tu dominio, también vale.',
           ia: '990€ + IVA y 49€/mes, con la IA incluida. Pruébalo: es TesS, en la esquina de la pantalla.',
         },
       },
       ca: {
         nombre: 'Immobiliàries',
         titulo: 'Un comprador holandès busca casa a Lloret, en el seu idioma, i Google li ensenya la web d’una altra agència.',
-        entradilla: 'Perquè et trobin a tu, i no només et vegin en un portal al costat de totes les altres: una web teva, ràpida i en els idiomes dels teus compradors, que s’alimenta sola del teu programa o, si no en tens, del teu propi panell. Puges el pis una vegada i surt a la teva web; i si el teu programa ja publica als portals, ho continua fent, sense duplicar res.',
+        entradilla: 'Perquè et trobin a tu, i no només et vegin en un portal al costat de totes les altres: una web teva, ràpida i en els idiomes dels teus compradors, que s’alimenta sola del teu programa o, si no en tens, del teu propi panell. Puges cada immoble una vegada i surt a la teva web; i si el teu programa ja publica als portals, ho continua fent, sense duplicar res.',
         descripcion: 'Web per a immobiliàries de la Costa Brava: ràpida, en els idiomes dels teus compradors i connectada al programa que ja fas servir, sense duplicar anuncis.',
         ejemplo: {
           etiquetaCon: 'Amb la teva web',
           sin: 'Un comprador holandès busca casa a Lloret des del mòbil, en neerlandès. Google li ensenya els portals i la web d’una altra agència. Si arriba a la teva, la fitxa és en castellà i les fotos triguen vuit segons a sortir. No s’espera.',
-          con: 'La teva web és en castellà, català i els quatre idiomes que triïs, i cada pis té la seva pàgina en cadascun: si el teu programa no porta la traducció, la web la fa sola. Així Google la pot ensenyar a qui busca en neerlandès. Els pisos surten del programa que ja fas servir: en puges un, canvies el preu o el vens, i la web s’actualitza sola. I abans de donar-la per acabada, t’ensenyo quant triga a carregar al mòbil.',
+          con: 'La teva web és en castellà, català i els quatre idiomes que triïs, i cada immoble té la seva pàgina en cadascun: si el teu programa no porta la traducció, la web la fa sola. Així Google la pot ensenyar a qui busca en neerlandès. Els immobles surten del programa que ja fas servir: en puges un, canvies el preu o el vens, i la web s’actualitza sola. I abans de donar-la per acabada, t’ensenyo quant triga a carregar al mòbil.',
         },
-        enlaces: ['Web immobiliària connectada al teu programa, en els idiomes dels teus compradors', 'Assistent que respon en el seu idioma a qui pregunta per un pis'],
+        enlaces: ['Web immobiliària connectada al teu programa, en els idiomes dels teus compradors', 'Assistent que respon en el seu idioma a qui pregunta per una casa'],
         preguntas: [
           {
             q: 'I els meus anuncis a Idealista, Fotocasa, Habitaclia o Kyero?',
@@ -509,11 +509,11 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'En quins idiomes pot estar?',
-            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor automàtic; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Google no castiga que sigui automàtica, sinó les webs plenes de pàgines que no aporten res; aquí cada pis té la seva pàgina sencera en cada idioma, com demana Google. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
+            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor automàtic; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Google no castiga que sigui automàtica, sinó les webs plenes de pàgines que no aporten res; aquí cada immoble té la seva pàgina sencera en cada idioma, com demana Google. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
           },
           {
             q: 'I si no tinc programa de gestió?',
-            a: 'Aleshores els pisos els puges tu al teu propi panell, amb fotos i el seu estat: disponible, reservat o venut. Mateix preu. A Kyero els envia sola cada nit; a Idealista, Fotocasa i Habitaclia, ho mirem amb ells, perquè depèn que et donin la seva clau.',
+            a: 'Aleshores els immobles els puges tu al teu propi panell, amb fotos i el seu estat: disponible, reservat o venut. Mateix preu. A Kyero els envia sola cada nit; a Idealista, Fotocasa i Habitaclia, ho mirem amb ells, perquè depèn que et donin la seva clau.',
           },
           {
             q: 'I els contactes que m’arriben per la web?',
@@ -521,12 +521,12 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'Em posaràs el primer a Google?',
-            a: 'No t’ho puc prometre, ni jo ni ningú que et digui la veritat. El que sí que faig: cada pis amb la seva pàgina en cada idioma, una web que carrega ràpid al mòbil i textos fets per a les teves zones de la Costa Brava. Això ajuda que Google t’ensenyi; la resta depèn de quant es mogui la teva competència.',
+            a: 'No t’ho puc prometre, ni jo ni ningú que et digui la veritat. El que sí que faig: cada immoble amb la seva pàgina en cada idioma, una web que carrega ràpid al mòbil i textos fets per a les teves zones de la Costa Brava. Això ajuda que Google t’ensenyi; la resta depèn de quant es mogui la teva competència.',
           },
         ],
         cierre: 'En quants idiomes pot llegir avui la teva web un comprador de fora?',
         precios: {
-          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant. L’allotjament i el domini van al teu nom. Et recomano Hostinger: uns 100€ l’any amb IVA l’allotjament (uns 22€ l’any els quatre primers) i uns 12-21€ el domini. Si prefereixes un altre proveïdor, o ja tens el teu domini, també serveix.',
+          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant. L’allotjament i el domini van al teu nom. Et recomano Hostinger (no me'n porto comissió): uns 100€ l’any amb IVA l’allotjament (uns 22€ l’any els quatre primers anys) i uns 12-21€ el domini. Si prefereixes un altre proveïdor, o ja tens el teu domini, també serveix.',
           ia: '990€ + IVA i 49€/mes, amb la IA inclosa. Prova-ho: és TesS, a la cantonada de la pantalla.',
         },
       },
@@ -565,7 +565,7 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: 'In how many languages can a foreign buyer read your website today?',
         precios: {
-          'web-inmobiliaria': '2,990€ + VAT, with Spanish, Catalan and four more languages of your choice; each extra language, 150€. The first 3 months of maintenance included; after that, a single 60€/month Basic Plan for everything you have with me, if you want it. Without it, it keeps working. Hosting and domain are in your name. I recommend Hostinger: about 100€ a year including VAT for hosting (about 22€ a year for the first four) and about 12-21€ for the domain. If you prefer another provider, or already have your domain, that works too.',
+          'web-inmobiliaria': '2,990€ + VAT, with Spanish, Catalan and four more languages of your choice; each extra language, 150€. The first 3 months of maintenance included; after that, a single 60€/month Basic Plan for everything you have with me, if you want it. Without it, it keeps working. Hosting and domain are in your name. I recommend Hostinger (I don’t get a commission): about 100€ a year including VAT for hosting (about 22€ a year for the first four years) and about 12-21€ for the domain. If you prefer another provider, or already have your domain, that works too.',
           ia: '990€ + VAT and 49€/month, AI included. Try it: it’s TesS, in the corner of the screen.',
         },
       },
