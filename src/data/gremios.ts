@@ -526,7 +526,7 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: 'En quants idiomes pot llegir avui la teva web un comprador de fora?',
         precios: {
-          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant. L’allotjament i el domini van al teu nom. Et recomano Hostinger (no me'n porto comissió): uns 100€ l’any amb IVA l’allotjament (uns 22€ l’any els quatre primers anys) i uns 12-21€ el domini. Si prefereixes un altre proveïdor, o ja tens el teu domini, també serveix.',
+          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant. L’allotjament i el domini van al teu nom. Et recomano Hostinger (no me’n porto comissió): uns 100€ l’any amb IVA l’allotjament (uns 22€ l’any els quatre primers anys) i uns 12-21€ el domini. Si prefereixes un altre proveïdor, o ja tens el teu domini, també serveix.',
           ia: '990€ + IVA i 49€/mes, amb la IA inclosa. Prova-ho: és TesS, a la cantonada de la pantalla.',
         },
       },
