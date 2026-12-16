@@ -463,7 +463,7 @@ export const GREMIOS: Gremio[] = [
         preguntas: [
           {
             q: '¿Y mis anuncios en Idealista, Fotocasa, Habitaclia o Kyero?',
-            a: 'Si tu programa ya publica en un portal, sigue igual: no tocamos nada. Lo que miro antes de la propuesta es que tenga conexión con todos los que usas, porque no todos los programas la tienen con todos (cada portal da su clave: en Idealista, un código que te pasa tu comercial). Programas como Inmovilla dejan conectar la web, según su documentación; con el tuyo lo compruebo. Si con alguno no puede, te lo digo antes de empezar.',
+            a: 'Si tu programa ya publica en un portal, sigue igual: no tocamos nada. Lo que miro antes de la propuesta es que tenga conexión con todos los que usas, porque no todos los programas la tienen con todos (cada portal da su clave: en Idealista, un código que te pasa tu comercial). Programas como Inmovilla dejan conectar una web externa; con el tuyo lo compruebo. Si con alguno no puede, te lo digo antes de empezar.',
           },
           {
             q: '¿En qué idiomas puede estar?',
@@ -502,7 +502,7 @@ export const GREMIOS: Gremio[] = [
         preguntas: [
           {
             q: 'I els meus anuncis a Idealista, Fotocasa, Habitaclia o Kyero?',
-            a: 'Si el teu programa ja publica en un portal, continua igual: no toquem res. El que miro abans de la proposta és que tingui connexió amb tots els que fas servir, perquè no tots els programes la tenen amb tots (cada portal dona la seva clau: a Idealista, un codi que et passa el teu comercial). Programes com Inmovilla deixen connectar la web, segons la seva documentació; amb el teu ho comprovo. Si amb algun no pot, t’ho dic abans de començar.',
+            a: 'Si el teu programa ja publica en un portal, continua igual: no toquem res. El que miro abans de la proposta és que tingui connexió amb tots els que fas servir, perquè no tots els programes la tenen amb tots (cada portal dona la seva clau: a Idealista, un codi que et passa el teu comercial). Programes com Inmovilla deixen connectar una web externa; amb el teu ho comprovo. Si amb algun no pot, t’ho dic abans de començar.',
           },
           {
             q: 'En quins idiomes pot estar?',
@@ -541,7 +541,7 @@ export const GREMIOS: Gremio[] = [
         preguntas: [
           {
             q: 'What about my listings on Idealista, Fotocasa, Habitaclia or Kyero?',
-            a: 'If your program already publishes to a portal, nothing changes: we don’t touch it. What I check before the proposal is that it’s connected to all the ones you use, because not every program is connected to every portal (each portal gives its own key: on Idealista, a code your account manager sends you). Programs such as Inmovilla allow the website to connect, according to their documentation; I check it with yours. If it can’t connect to one, I tell you before we start.',
+            a: 'If your program already publishes to a portal, nothing changes: we don’t touch it. What I check before the proposal is that it’s connected to all the ones you use, because not every program is connected to every portal (each portal gives its own key: on Idealista, a code your account manager sends you). Programs such as Inmovilla allow an external website to connect; I check it with yours. If it can’t connect to one, I tell you before we start.',
           },
           {
             q: 'Which languages can it be in?',
