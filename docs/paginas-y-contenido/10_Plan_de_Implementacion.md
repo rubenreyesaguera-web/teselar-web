@@ -184,6 +184,15 @@ la tipografía de la marca (es y ca, móvil y escritorio); Lighthouse móvil 90-
 **Ojo al medir:** con la máquina haciendo otra cosa a la vez salió 75; sin carga, lo mismo que reformas. Se mide sin nada más
 corriendo.
 
+### Inmobiliarias, hecha el 16-17/12
+
+**Investigación: ~8 min míos**, y la comprobación de los portales y del alojamiento en las fuentes oficiales (docs 41 y 42 de la
+bóveda). **La página, con siete pasadas del ensayo: ~33 min míos y ~2 h 27 min de Rubén**, casi todo decisiones de producto que
+salieron al escribirla (portales con su condición, idiomas, el panel propio y el alojamiento; ADR-121). En es, ca y en. Medidas en
+`medidas/2026-12-16-fase-3/`: Impeccable, solo la tipografía de la marca (tres idiomas, móvil y escritorio); Lighthouse móvil 97-99
+de rendimiento y 100 en lo demás, 179 KB. **Antes de publicar, el catálogo de la Web Inmobiliaria** tiene que decir lo mismo que la
+página (pendiente en la bóveda).
+
 ## Fase 4 · Pueblos con contenido propio y glosario
 
 **Entrega:** **Lloret de Mar, Blanes y Tossa de Mar** (es, ca, en; W3b), con cifras agregadas y de la misma fecha; el
