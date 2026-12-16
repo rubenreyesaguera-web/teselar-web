@@ -159,6 +159,21 @@ inventado).
 
 **Lo que hace Rubén:** aprobar cada investigación (que el problema le suena) y cada texto.
 
+### Reformas, hecha el 16/12 (medida con `medir-fase.py`)
+
+**Investigación: ~6 min míos** (00:24-00:30; doc 41 de la bóveda). **La página entera, con nueve pasadas del ensayo: ~1 h
+13 min míos y ~1 h de esperas a Rubén**, descontados los 2 min de antes de empezar y la noche (01:23-11:20, fuera de la fase).
+Lo que la alargó no fue el código (la familia de rutas ya estaba), sino el ensayo: cada ronda de decisiones creaba dudas
+nuevas, y el texto acabó cambiando el producto (presupuesto y aviso, una sola automatización de 690 €; la línea a mano y el
+IVA; la hoja de Google) y sumando un PDF de ejemplo, la demo con su sector y cinco preguntas propias. Decisiones en la
+addenda del 16/12 del ADR-126; ensayo en `ensayo/respuestas/Reformas_2026-12-16_respuestas.md` del repo raíz; medidas en
+`medidas/2026-12-16-fase-3/` (Impeccable: solo la tipografía de la marca, en móvil y escritorio, es y ca; Lighthouse móvil:
+91-99 de rendimiento y 100 en lo demás, 213 KB).
+
+**Para estimar los otros cuatro gremios:** ~6 min de investigación y **~1 h mía y ~1 h de Rubén por gremio** si el ensayo
+va como en reformas; menos si el gremio no obliga a decidir producto (reformas lo hizo porque su pieza era una
+automatización nueva en la web).
+
 ## Fase 4 · Pueblos con contenido propio y glosario
 
 **Entrega:** **Lloret de Mar, Blanes y Tossa de Mar** (es, ca, en; W3b), con cifras agregadas y de la misma fecha; el

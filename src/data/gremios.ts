@@ -22,6 +22,8 @@ export interface TextosGremio {
   entradilla: string;
   /** La linea y el texto alternativo de su captura de la demo, si el gremio tiene la suya (`Gremio.demo`). */
   demo?: { linea: string; alt: string };
+  /** Un PDF de ejemplo bajo el recuadro «Con…» (reformas, 16/12): el texto del enlace y su archivo en `public/`. */
+  pdfEjemplo?: { texto: string; href: string };
   /** Para la etiqueta `description`: 150-158 caracteres como mucho. */
   descripcion: string;
   /** Un dia sin y con la pieza; `etiquetaCon` nombra la pieza («Con tu página de citas»). */
@@ -211,11 +213,22 @@ export const GREMIOS: Gremio[] = [
     // presupuesto que se hace de noche y no sale: Paco (331 presupuestos en 2024, 230 sin «ni las gracias»; la visita, el
     // desplazamiento, el parquimetro, la tienda y los numeros), Kamil (181, «no sale ni un tercio»; de noche, segun el
     // periodista) y Gabriel («las horas dedicadas a presupuestar»). Lo que se promete esta en el catalogo: «Presupuesto en
-    // PDF desde un formulario» y los recordatorios (automatizaciones, 690€ cada una; dos, por la regla del proyecto
-    // combinado: 690 + 586,50, ADR-121), y la obra con la pieza de tecnicos de la gestion. La visita y la medicion no.
+    // PDF desde un formulario» y los recordatorios (automatizaciones: los dos, una sola de 690€, porque trabajan
+    // sobre la misma hoja; Ruben, 16/12), y la obra con la pieza de tecnicos de la gestion. La visita y la medicion no.
     // Textos decididos con Ruben el 16/12 (titular C, ejemplo con el aviso, entradilla B, preguntas A, detalles en bloque).
     // Tras el ensayo (16/12): la demo con reformas ya elegido (B), fuera «como lo llevan los instaladores» (B), el 15 % dicho
     // en el precio (A) y los precios de sus partidas desde una hoja, con el limite del programa (C; sencilla segun ADR-121).
+    // Tras la segunda: hoja de Google y formulario desde un enlace, con el Excel volcado a la hoja (Ruben); el mantenimiento
+    // de las automatizaciones en su precio (A, y que sin el nadie las vigila); el aviso sigue por correo (A). Tras la tercera:
+    // lo que da el mantenimiento y sin permanencia (B); la partida a mano y el IVA del 10 o del 21 % a eleccion (A, Ruben).
+    // Tras la cuarta: «en cuanto tengas los numeros» y los dias del aviso a su gusto; «¿Y por que no una app?» (B); y el
+    // presupuesto y su aviso, una sola automatizacion de 690€ (B): la misma hoja, y lo contestado se marca a mano en ella.
+    // Las piezas de la gestion con su nombre del catalogo y, entre parentesis, lo que son en una obra (C). Y el envio por
+    // WhatsApp o correo desde el movil (B), «¿Y si el cliente pide cambios?» (B) y el PDF de ejemplo para descargar (B).
+    // Tras la quinta: la entradilla sin «al acabar la visita», el IVA «del presupuesto» y, frente a la app, que sin el
+    // mantenimiento sigue funcionando (B). Tras la sexta: fuera «los dos trabajan sobre la misma hoja» y «vale una cuenta
+    // gratuita» de Google. Tras la septima: «la visita, la tienda y los numeros» en el «Con» (salia en tres pasadas).
+    // Tras la octava: «Sin el, la automatizacion sigue funcionando» (el «la» no tenia a quien referirse).
     id: 'reformas', idiomas: ['es', 'ca'],
     slug: { es: 'reformas', ca: 'reformes' },
     servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo', demo: 'ref',
@@ -223,18 +236,19 @@ export const GREMIOS: Gremio[] = [
       es: {
         nombre: 'Reformas',
         titulo: 'Haces el presupuesto de noche, al volver de la obra, y el cliente no te contesta ni para decirte que no.',
-        entradilla: 'El presupuesto, hecho en el móvil al acabar la visita y enviado en PDF esa misma tarde. Y un aviso cuando un cliente lleva días sin contestar, para que no se te quede ninguno olvidado. Cuando sale la obra, cada una con su ficha: quién va, cuántas horas, qué material y las fotos.',
+        entradilla: 'El presupuesto, hecho en el móvil y enviado en PDF en cuanto tienes los números. Y un aviso cuando un cliente lleva días sin contestar, para que no se te quede ninguno olvidado. Cuando sale la obra, cada una con su ficha: quién va, cuántas horas, qué material y las fotos.',
         descripcion: 'Para reformistas y empresas de reformas: el presupuesto en PDF desde el móvil al acabar la visita, un aviso si no contesta y cada obra con su ficha.',
+        pdfEjemplo: { texto: 'Mira un presupuesto de ejemplo (PDF)', href: '/pdfs/presupuesto-ejemplo-es.pdf' },
         ejemplo: {
-          etiquetaCon: 'Con tus automatizaciones',
+          etiquetaCon: 'Con tu automatización',
           sin: 'Vas a ver la cocina: el desplazamiento, el parquímetro y dos horas con el cliente contándote lo que quiere. Por la tarde, a la tienda a mirar precios. Y por la noche, al volver de la obra, te sientas a pasarlo todo a limpio. Lo envías y no vuelves a saber nada.',
-          con: 'Al acabar la visita, eliges en el móvil las partidas y pones las medidas; los precios salen de tu lista y el presupuesto, en PDF con tus datos, queda listo para enviarlo esa misma tarde. Si a los tres días no ha contestado, te llega un aviso para llamarle cuando aún lo tiene fresco. La visita y los números los sigues haciendo tú; lo que te ahorras es pasarlo a limpio de noche.',
+          con: 'Al acabar la visita, eliges en el móvil las partidas y pones las medidas; los precios salen de tu lista y el presupuesto, en PDF con tus datos, queda listo en tu móvil en cuanto tengas los números: lo mandas por WhatsApp o por correo, como siempre. Si a los tres días, o los que tú digas, no ha contestado, te llega un aviso para llamarle cuando aún lo tiene fresco. La visita, la tienda y los números los sigues haciendo tú; lo que te ahorras es pasarlo a limpio de noche.',
         },
         enlaces: ['Presupuesto en PDF desde el móvil y aviso si el cliente no contesta', 'Programa para llevar cada obra: operarios, horas, material y fotos', 'Auditoría: cuántas horas se te van en presupuestos'],
         preguntas: [
           {
             q: '¿El aviso le escribe al cliente?',
-            a: 'No. Te llega a ti, por correo: «Hace tres días que enviaste el presupuesto de la cocina y no ha contestado». Si le llamas o no, lo decides tú.',
+            a: 'No. Te llega a ti, por correo: «Hace tres días que enviaste el presupuesto de la cocina y no ha contestado». Si le llamas o no, lo decides tú. Cuando el cliente contesta, lo marcas en la hoja y deja de avisarte.',
           },
           {
             q: 'Trabajo solo, sin operarios. ¿Me sirve?',
@@ -242,7 +256,15 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: '¿Puedo tener mis precios ya cargados?',
-            a: 'Sí. Tus partidas y tus precios van en una hoja que cambias tú cuando quieras. En el formulario eliges la partida y pones la cantidad, y el precio sale de la hoja. Si tus precios están dentro de un programa y no en un Excel o una hoja, lo miramos en la auditoría.',
+            a: 'Sí. Tus partidas y tus precios van en una hoja de Google, a tu nombre (vale una cuenta gratuita), que cambias tú cuando quieras. El formulario se abre en el móvil desde un enlace, sin instalar nada: eliges la partida, pones la cantidad y el precio sale de la hoja. Si algo no está en la lista, lo escribes a mano con su precio, y el IVA del presupuesto lo eliges tú: el 10 % o el 21 %. Si hoy los tienes en un Excel, te los paso yo a la hoja. A partir de ahí los cambias en ella, porque la automatización no ve el Excel. Si tus precios están dentro de un programa, lo miramos en la auditoría.',
+          },
+          {
+            q: '¿Y si el cliente pide cambios?',
+            a: 'Abres el presupuesto desde el enlace que te llega al enviarlo, cambias lo que haga falta y sale un PDF nuevo con su número de versión. No vuelves a empezar.',
+          },
+          {
+            q: '¿Y por qué no una app de presupuestos?',
+            a: 'Puedes, y las hay buenas. La diferencia es que una app se paga cada mes mientras la uses, y eres tú quien se adapta a cómo está hecha. Esto es tuyo: va en tu cuenta de Google, con tus partidas y tu forma de presupuestar, y no pagas por usarlo: si un día dejas el mantenimiento, sigue funcionando; si dejas de pagar una app, te quedas sin ella.',
           },
         ],
         cierre: '¿Cuántos presupuestos del último mes siguen sin respuesta?',
@@ -250,23 +272,26 @@ export const GREMIOS: Gremio[] = [
           linea: 'Así se vería tu día con el programa: dónde está cada equipo, el presupuesto que lleva cinco días sin respuesta y qué falta por facturar.',
           alt: 'Demo de un programa de gestión para una empresa de reformas: dónde trabaja hoy cada equipo, uno en una obra de Lloret y otro en Blanes, con lo que toca a cada hora',
         },
-        precios: { automatizaciones: '690€ + IVA cada una; la segunda, un 15 % menos: las dos del ejemplo (el presupuesto en PDF y el aviso), 1.276,50€ + IVA.' },
+        precios: { automatizaciones: '690€ + IVA, el presupuesto en PDF con su aviso. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él, la automatización sigue funcionando, pero nadie la vigila: si un día falla, te enteras cuando la necesitas. Con él, la vigilo yo y arreglo lo que falle, sin permanencia.',
+          gestion: 'Tres piezas: clientes y contratos (en tu caso, cada cliente con su obra y sus presupuestos); técnicos y avisos (los equipos de cada obra, con partes y fichajes); facturación y stock (las facturas de cada fase y el material de cada obra). 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
+        },
       },
       ca: {
         nombre: 'Reformes',
         titulo: 'Fas el pressupost de nit, en tornar de l’obra, i el client no et contesta ni per dir-te que no.',
-        entradilla: 'El pressupost, fet amb el mòbil en acabar la visita i enviat en PDF aquella mateixa tarda. I un avís quan un client fa dies que no contesta, perquè no se t’oblidi cap. Quan surt l’obra, cadascuna amb la seva fitxa: qui hi va, quantes hores, quin material i les fotos.',
+        entradilla: 'El pressupost, fet amb el mòbil i enviat en PDF tan bon punt tens els números. I un avís quan un client fa dies que no contesta, perquè no se t’oblidi cap. Quan surt l’obra, cadascuna amb la seva fitxa: qui hi va, quantes hores, quin material i les fotos.',
         descripcion: 'Per a reformistes i empreses de reformes: el pressupost en PDF des del mòbil en acabar la visita, un avís si no contesta i cada obra amb la seva fitxa.',
+        pdfEjemplo: { texto: 'Mira un pressupost d’exemple (PDF)', href: '/pdfs/presupuesto-ejemplo-ca.pdf' },
         ejemplo: {
-          etiquetaCon: 'Amb les teves automatitzacions',
+          etiquetaCon: 'Amb la teva automatització',
           sin: 'Vas a veure la cuina: el desplaçament, el parquímetre i dues hores amb el client explicant-te què vol. A la tarda, a la botiga a mirar preus. I a la nit, en tornar de l’obra, t’asseus a passar-ho tot en net. L’envies i no en tornes a saber res.',
-          con: 'En acabar la visita, tries al mòbil les partides i hi poses les mides; els preus surten de la teva llista i el pressupost, en PDF amb les teves dades, queda a punt per enviar-lo aquella mateixa tarda. Si als tres dies no ha contestat, t’arriba un avís per trucar-li quan encara ho té fresc. La visita i els números els continues fent tu; el que t’estalvies és passar-ho en net de nit.',
+          con: 'En acabar la visita, tries al mòbil les partides i hi poses les mides; els preus surten de la teva llista i el pressupost, en PDF amb les teves dades, queda a punt al teu mòbil tan bon punt tinguis els números: l’envies per WhatsApp o per correu, com sempre. Si als tres dies, o els que tu diguis, no ha contestat, t’arriba un avís per trucar-li quan encara ho té fresc. La visita, la botiga i els números els continues fent tu; el que t’estalvies és passar-ho en net de nit.',
         },
         enlaces: ['Pressupost en PDF des del mòbil i avís si el client no contesta', 'Programa per portar cada obra: operaris, hores, material i fotos', 'Auditoria: quantes hores se te’n van en pressupostos'],
         preguntas: [
           {
             q: 'L’avís li escriu al client?',
-            a: 'No. T’arriba a tu, per correu: «Fa tres dies que vas enviar el pressupost de la cuina i no ha contestat». Si li truques o no, ho decideixes tu.',
+            a: 'No. T’arriba a tu, per correu: «Fa tres dies que vas enviar el pressupost de la cuina i no ha contestat». Si li truques o no, ho decideixes tu. Quan el client contesta, ho marques al full i deixa d’avisar-te.',
           },
           {
             q: 'Treballo sol, sense operaris. Em serveix?',
@@ -274,7 +299,15 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'Puc tenir els meus preus ja carregats?',
-            a: 'Sí. Les teves partides i els teus preus van en un full que canvies tu quan vulguis. Al formulari tries la partida i hi poses la quantitat, i el preu surt del full. Si els teus preus són dins d’un programa i no en un Excel o un full de càlcul, ho mirem a l’auditoria.',
+            a: 'Sí. Les teves partides i els teus preus van en un full de Google, al teu nom (val un compte gratuït), que canvies tu quan vulguis. El formulari s’obre al mòbil des d’un enllaç, sense instal·lar res: tries la partida, hi poses la quantitat i el preu surt del full. Si alguna cosa no és a la llista, l’escrius a mà amb el seu preu, i l’IVA del pressupost el tries tu: el 10 % o el 21 %. Si avui els tens en un Excel, te’ls passo jo al full. A partir d’aquí els canvies en ell, perquè l’automatització no veu l’Excel. Si els teus preus són dins d’un programa, ho mirem a l’auditoria.',
+          },
+          {
+            q: 'I si el client demana canvis?',
+            a: 'Obres el pressupost des de l’enllaç que t’arriba en enviar-lo, canvies el que calgui i surt un PDF nou amb el seu número de versió. No tornes a començar.',
+          },
+          {
+            q: 'I per què no una app de pressupostos?',
+            a: 'Pots, i n’hi ha de bones. La diferència és que una app es paga cada mes mentre la facis servir, i ets tu qui s’adapta a com està feta. Això és teu: va al teu compte de Google, amb les teves partides i la teva manera de pressupostar, i no pagues per fer-ho servir: si un dia deixes el manteniment, continua funcionant; si deixes de pagar una app, et quedes sense.',
           },
         ],
         cierre: 'Quants pressupostos de l’últim mes encara no tenen resposta?',
@@ -282,7 +315,9 @@ export const GREMIOS: Gremio[] = [
           linea: 'Així es veuria el teu dia amb el programa: on és cada equip, el pressupost que fa cinc dies que no té resposta i què falta per facturar.',
           alt: 'Demo d’un programa de gestió per a una empresa de reformes: on treballa avui cada equip, un en una obra de Lloret i l’altre a Blanes, amb el que toca a cada hora',
         },
-        precios: { automatizaciones: '690€ + IVA cadascuna; la segona, un 15 % menys: les dues de l’exemple (el pressupost en PDF i l’avís), 1.276,50€ + IVA.' },
+        precios: { automatizaciones: '690€ + IVA, el pressupost en PDF amb el seu avís. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell, l’automatització continua funcionant, però ningú no la vigila: si un dia falla, te n’assabentes quan la necessites. Amb ell, la vigilo jo i arreglo el que falli, sense permanència.',
+          gestion: 'Tres peces: clients i contractes (en el teu cas, cada client amb la seva obra i els seus pressupostos); tècnics i avisos (els equips de cada obra, amb parts i fitxatges); facturació i estoc (les factures de cada fase i el material de cada obra). 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
+        },
       },
     },
   },

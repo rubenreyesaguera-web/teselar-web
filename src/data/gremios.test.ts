@@ -153,17 +153,43 @@ test('reformas no se presenta como la pagina de instaladores (ensayo del 16/12: 
   for (const lng of ref.idiomas) expect(ref.textos[lng]!.entradilla).not.toMatch(/instal/i);
 });
 
-test('reformas: las dos automatizaciones del ejemplo, por la regla del proyecto combinado (690 + 690 x 0,85; ADR-121)', () => {
+test('reformas: el presupuesto y su aviso, una sola automatizacion al precio del catalogo (Ruben, 16/12)', () => {
   const ref = GREMIOS.find((g) => g.id === 'reformas')!;
-  const dos = 690 + 690 * 0.85;
-  const cifra = dos.toFixed(2).replace('.', ',').replace(/^(\d)(\d{3})/, '$1.$2');
-  expect(cifra).toBe('1.276,50');
   for (const lng of ref.idiomas) {
-    expect(ref.textos[lng]!.precios?.automatizaciones).toContain(`${cifra}€ + IVA`);
-    // Con el 15 % dicho, para que el centimo no parezca puesto a dedo (ensayo del 16/12: la A).
-    expect(ref.textos[lng]!.precios?.automatizaciones).toContain('15 %');
+    const precio = ref.textos[lng]!.precios!.automatizaciones;
+    expect(precio).toMatch(/^690€ \+ IVA, /);
     expect(dictionaries[lng].services.s2.price).toMatch(/^690€/);
+    // Ni la segunda automatizacion ni su descuento: ya no hay dos.
+    expect(precio).not.toMatch(/1\.276|15 %/);
   }
-  // El aviso le llega al reformista, no al cliente (la duda de Ruben, 16/12).
+  // El aviso le llega al reformista, no al cliente (la duda de Ruben), y lo contestado lo marca el en la hoja.
   expect(ref.textos.es!.preguntas[0].a).toMatch(/^No\. Te llega a ti/);
+  expect(ref.textos.es!.preguntas[0].a).toContain('lo marcas en la hoja');
+  expect(ref.textos.ca!.preguntas[0].a).toContain('ho marques al full');
+});
+
+test('reformas: las piezas de la gestion con el nombre del catalogo y lo que son en una obra; las mismas cifras (Ruben, 16/12: la C)', () => {
+  const ref = GREMIOS.find((g) => g.id === 'reformas')!;
+  for (const lng of ref.idiomas) {
+    const propio = ref.textos[lng]!.precios!.gestion;
+    const comun = precioExplicado('gestion', lng)!;
+    // Lo que va despues de las piezas (cifras y mantenimiento), igual que la frase comun.
+    expect(propio.slice(propio.indexOf('5.900€'))).toBe(comun.slice(comun.indexOf('5.900€')));
+    for (const nombre of lng === 'es' ? ['clientes y contratos', 'técnicos y avisos', 'facturación y stock'] : ['clients i contractes', 'tècnics i avisos', 'facturació i estoc'])
+      expect(propio).toContain(nombre);
+  }
+});
+
+test('reformas: el PDF de ejemplo existe, dice en cada idioma que es inventado y no lleva rastro de con que se hizo (Ruben, 16/12: la B)', async () => {
+  const { PDFDocument } = await import('pdf-lib');
+  const ref = GREMIOS.find((g) => g.id === 'reformas')!;
+  for (const lng of ref.idiomas) {
+    const pdf = ref.textos[lng]!.pdfEjemplo!;
+    const bytes = readFileSync(new URL(`../../public${pdf.href}`, import.meta.url));
+    const doc = await PDFDocument.load(bytes, { updateMetadata: false });
+    expect(doc.getSubject()).toMatch(lng === 'es' ? /^EJEMPLO · .*inventados$/ : /^EXEMPLE · .*inventats$/);
+    expect(doc.getProducer()).toBe('Teselar Software');
+    expect(doc.getCreator()).toBe('Teselar Software');
+    expect(new TextDecoder('latin1').decode(bytes)).not.toMatch(/HeadlessChrome|Skia|Claude/);
+  }
 });

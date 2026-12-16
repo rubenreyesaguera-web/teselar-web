@@ -115,6 +115,11 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
           <div className="rounded-lg bg-teselar p-6">
             <h2 className="text-sm font-bold text-innovacion mb-3">{tx.ejemplo.etiquetaCon}</h2>
             <p className="text-lg leading-relaxed text-claridad/95 text-pretty">{tx.ejemplo.con}</p>
+            {tx.pdfEjemplo && (
+              <a href={tx.pdfEjemplo.href} className="mt-4 inline-block font-semibold text-claridad underline underline-offset-[6px] decoration-innovacion hover:decoration-claridad">
+                {tx.pdfEjemplo.texto}
+              </a>
+            )}
           </div>
         </section>
 
