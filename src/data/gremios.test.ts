@@ -213,8 +213,9 @@ test('talleres: la pieza mas un formulario, con el 15 % del proyecto combinado b
   const tal = GREMIOS.find((g) => g.id === 'talleres')!;
   const piezas = tal.textos.es!.preguntas.find((p) => p.q.includes('tres piezas'))!.a;
   expect((690 * 0.85).toFixed(2).replace('.', ',')).toBe('586,50');
-  expect(piezas).toContain('6.486,50 € (el formulario cuesta 690 €, y al ir con la pieza lleva un 15 % menos)');
-  expect(5900 + 690 * 0.85).toBe(6486.5);
+  // Sin total ni desglose: una cifra y el 15 % dicho (ensayo, pasada 3: «tengo que pararme a hacer cuentas»).
+  expect(piezas).toContain('690 €, con un 15 % menos por ir con la pieza');
+  expect(piezas).not.toContain('6.486,50');
   const cuota = tal.textos.es!.preguntas.find((p) => p.q.includes('cuota'))!.a;
   expect(dictionaries.es.services.s8.f4).toContain('22€/mes');
   expect(cuota).toContain('22 € al mes');
