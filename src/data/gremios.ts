@@ -440,7 +440,8 @@ export const GREMIOS: Gremio[] = [
     // Tras la primera pasada del ensayo (A, en bloque): los portales empezando por «si ya publica, sigue igual», Kyero, el
     // ucraniano, las fichas cuidadas a mano, «antes de darla por terminada», el mantenimiento despues y el precio del asistente.
     // Y los contactos de la web, a su programa si lo permite o por correo (C). Sin panel ni estado «Reservado» de momento
-    // (Ruben: se mira si sale en el ensayo; la propuesta a la agencia de Lloret del 6/05 si lo llevaba).
+    // (Ruben: se mira si sale en el ensayo; la propuesta a la agencia de Lloret del 6/05 si lo llevaba). Tras la segunda (A):
+    // «segundo traductor automatico», sin «sin auditoria», el dominio y el alojamiento a su nombre e Inmovilla como ejemplo.
     id: 'inmobiliarias', idiomas: ['es', 'ca', 'en'],
     slug: { es: 'inmobiliarias', ca: 'immobiliaries', en: 'real-estate-agencies' },
     servicios: ['web-inmobiliaria', 'web-completa', 'ia'], faqs: ['q16'],
@@ -459,11 +460,11 @@ export const GREMIOS: Gremio[] = [
         preguntas: [
           {
             q: '¿Y mis anuncios en Idealista, Fotocasa, Habitaclia o Kyero?',
-            a: 'Si tu programa ya publica en un portal, sigue igual: no tocamos nada. Lo que miro antes de la propuesta es que tenga conexión con todos los que usas, porque no todos los programas la tienen con todos (cada portal da su clave: en Idealista, un código que te pasa tu comercial). Si con alguno no puede, te lo digo antes de empezar.',
+            a: 'Si tu programa ya publica en un portal, sigue igual: no tocamos nada. Lo que miro antes de la propuesta es que tenga conexión con todos los que usas, porque no todos los programas la tienen con todos (cada portal da su clave: en Idealista, un código que te pasa tu comercial). Programas como Inmovilla dejan conectar la web, según su documentación; con el tuyo lo compruebo. Si con alguno no puede, te lo digo antes de empezar.',
           },
           {
             q: '¿En qué idiomas puede estar?',
-            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
+            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor automático; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
           },
           {
             q: '¿Y los contactos que me llegan por la web?',
@@ -476,8 +477,8 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: '¿En cuántos idiomas puede leer hoy tu web un comprador de fuera?',
         precios: {
-          'web-inmobiliaria': '2.990€ + IVA, con castellano, catalán y cuatro idiomas más a tu elección; cada idioma más, 150€. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres.',
-          ia: '990€ + IVA y 49€/mes, con la IA incluida, sin auditoría. Pruébalo: es TesS, en la esquina de la pantalla.',
+          'web-inmobiliaria': '2.990€ + IVA, con castellano, catalán y cuatro idiomas más a tu elección; cada idioma más, 150€. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él sigue funcionando; el dominio y el alojamiento van a tu nombre y los pagas tú.',
+          ia: '990€ + IVA y 49€/mes, con la IA incluida. Pruébalo: es TesS, en la esquina de la pantalla.',
         },
       },
       ca: {
@@ -494,11 +495,11 @@ export const GREMIOS: Gremio[] = [
         preguntas: [
           {
             q: 'I els meus anuncis a Idealista, Fotocasa, Habitaclia o Kyero?',
-            a: 'Si el teu programa ja publica en un portal, continua igual: no toquem res. El que miro abans de la proposta és que tingui connexió amb tots els que fas servir, perquè no tots els programes la tenen amb tots (cada portal dona la seva clau: a Idealista, un codi que et passa el teu comercial). Si amb algun no pot, t’ho dic abans de començar.',
+            a: 'Si el teu programa ja publica en un portal, continua igual: no toquem res. El que miro abans de la proposta és que tingui connexió amb tots els que fas servir, perquè no tots els programes la tenen amb tots (cada portal dona la seva clau: a Idealista, un codi que et passa el teu comercial). Programes com Inmovilla deixen connectar la web, segons la seva documentació; amb el teu ho comprovo. Si amb algun no pot, t’ho dic abans de començar.',
           },
           {
             q: 'En quins idiomes pot estar?',
-            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
+            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor automàtic; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
           },
           {
             q: 'I els contactes que m’arriben per la web?',
@@ -511,8 +512,8 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: 'En quants idiomes pot llegir avui la teva web un comprador de fora?',
         precios: {
-          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols.',
-          ia: '990€ + IVA i 49€/mes, amb la IA inclosa, sense auditoria. Prova-ho: és TesS, a la cantonada de la pantalla.',
+          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant; el domini i l’allotjament van al teu nom i els pagues tu.',
+          ia: '990€ + IVA i 49€/mes, amb la IA inclosa. Prova-ho: és TesS, a la cantonada de la pantalla.',
         },
       },
       en: {
@@ -529,11 +530,11 @@ export const GREMIOS: Gremio[] = [
         preguntas: [
           {
             q: 'What about my listings on Idealista, Fotocasa, Habitaclia or Kyero?',
-            a: 'If your program already publishes to a portal, nothing changes: we don’t touch it. What I check before the proposal is that it’s connected to all the ones you use, because not every program is connected to every portal (each portal gives its own key: on Idealista, a code your account manager sends you). If it can’t connect to one, I tell you before we start.',
+            a: 'If your program already publishes to a portal, nothing changes: we don’t touch it. What I check before the proposal is that it’s connected to all the ones you use, because not every program is connected to every portal (each portal gives its own key: on Idealista, a code your account manager sends you). Programs such as Inmovilla allow the website to connect, according to their documentation; I check it with yours. If it can’t connect to one, I tell you before we start.',
           },
           {
             q: 'Which languages can it be in?',
-            a: 'Spanish and Catalan, plus four more of your choice: English, French, German, Russian, Ukrainian, Dutch… Each extra language, €150. Translation is automatic and checked with a second translator; the listings you want to take care of by hand, you translate in your program and the website uses yours. If you want a professional translation, either you provide it or, if I handle it, it’s charged separately.',
+            a: 'Spanish and Catalan, plus four more of your choice: English, French, German, Russian, Ukrainian, Dutch… Each extra language, €150. Translation is automatic and checked with a second automatic translator; the listings you want to take care of by hand, you translate in your program and the website uses yours. If you want a professional translation, either you provide it or, if I handle it, it’s charged separately.',
           },
           {
             q: 'What about the enquiries that come through the website?',
@@ -546,8 +547,8 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: 'In how many languages can a foreign buyer read your website today?',
         precios: {
-          'web-inmobiliaria': '2,990€ + VAT, with Spanish, Catalan and four more languages of your choice; each extra language, 150€. The first 3 months of maintenance included; after that, a single 60€/month Basic Plan for everything you have with me, if you want it.',
-          ia: '990€ + VAT and 49€/month, AI included, no audit needed. Try it: it’s TesS, in the corner of the screen.',
+          'web-inmobiliaria': '2,990€ + VAT, with Spanish, Catalan and four more languages of your choice; each extra language, 150€. The first 3 months of maintenance included; after that, a single 60€/month Basic Plan for everything you have with me, if you want it. Without it, it keeps working; the domain and hosting are in your name and you pay for them.',
+          ia: '990€ + VAT and 49€/month, AI included. Try it: it’s TesS, in the corner of the screen.',
         },
       },
     },
