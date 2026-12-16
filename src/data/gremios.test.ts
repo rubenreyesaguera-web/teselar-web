@@ -227,7 +227,8 @@ test('inmobiliarias: los portales con su condicion, cuatro idiomas a elegir y en
   expect(inm.idiomas).toEqual(['es', 'ca', 'en']);
   const es = inm.textos.es!;
   // Nunca los portales sin su condicion: con Witei, Idealista ya no se conecta para agencias nuevas (ayuda oficial, 14/07/2026).
-  expect(es.preguntas[0].a).toContain('si tiene conexión con cada portal');
+  expect(es.preguntas[0].a).toMatch(/^Si tu programa ya publica en un portal, sigue igual/);
+  expect(es.preguntas[0].a).toContain('te lo digo antes de empezar');
   expect(es.entradilla).toContain('si tu programa ya publica en los portales');
   expect(es.precios!['web-inmobiliaria']).toContain('cuatro idiomas más a tu elección');
   expect(JSON.stringify(inm.textos)).not.toMatch(/revisad[ao]|3 idiomas/);
