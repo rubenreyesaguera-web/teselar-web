@@ -335,6 +335,7 @@ export const GREMIOS: Gremio[] = [
     // compensa (C); el ejemplo, igual (A). Tras la segunda: la pregunta de las piezas, un camino por frase con su total; las
     // revisiones «e ITV»; el listado de otro programa si deja exportarlo (Ruben: «es darle a un boton»); Verifactu en la pieza.
     // Tras la tercera: el formulario sin total, «690 €, con un 15 % menos» (B); «las ITV que se acercan» (la ITV no la hace el taller).
+    // Tras la cuarta: «las dos, 10.915 €» y la fecha de la ITV, «que ves en la pegatina cuando entra».
     id: 'talleres', idiomas: ['es', 'ca'],
     slug: { es: 'talleres-mecanicos', ca: 'tallers-mecanics' },
     servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo', demo: { sector: 'tal', lleva: ['cli', 'fac', 'mat'] },
@@ -347,7 +348,7 @@ export const GREMIOS: Gremio[] = [
         ejemplo: {
           etiquetaCon: 'Con tu automatización',
           sin: 'Lunes. Llama un cliente de toda la vida: tiene la ITV el jueves y necesita la revisión antes. Tienes el taller lleno hasta la semana que viene, le dices que no llegas y se la hace otro taller. En tu Excel ya ponía que le tocaba hace un mes, pero ese Excel no lo mira nadie.',
-          con: 'Cada coche tiene en tu hoja la fecha de su próxima revisión. Un mes antes, o los días que tú digas, te llega un correo con los que tocan esa semana, y llamas al cliente cuando aún tienes hueco para dárselo. Cuando viene, apuntas la fecha de la siguiente y ya está.',
+          con: 'Cada coche tiene en tu hoja la fecha de su próxima revisión y la de su ITV, que ves en la pegatina cuando entra. Un mes antes, o los días que tú digas, te llega un correo con los que tocan esa semana, y llamas al cliente cuando aún tienes hueco para dárselo. Cuando viene, apuntas la fecha de la siguiente y ya está.',
         },
         enlaces: ['Aviso de las revisiones que tocan y de las ITV que se acercan', 'Programa para talleres: órdenes de trabajo, presupuestos y facturas', 'Auditoría: cuántas horas se te van en la oficina'],
         preguntas: [
@@ -365,7 +366,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'Solo quiero quitarme los presupuestos y las facturas. ¿Tengo que coger las tres piezas?',
-            a: 'No. Para presupuestos y facturas con tus precios y tus recambios, la pieza de facturación: 5.900 €. Si quieres que salgan solos de las horas y piezas que apuntan tus mecánicos en el móvil, se añade un formulario en el móvil: 690 €, con un 15 % menos por ir con la pieza. Si además quieres repartir el trabajo, fichajes y la firma del cliente, la pieza de técnicos: 10.915 €. Todo, + IVA.',
+            a: 'No. Para presupuestos y facturas con tus precios y tus recambios, la pieza de facturación: 5.900 €. Si quieres que salgan solos de las horas y piezas que apuntan tus mecánicos en el móvil, se añade un formulario en el móvil: 690 €, con un 15 % menos por ir con la pieza. Si además quieres repartir el trabajo, fichajes y la firma del cliente, la pieza de técnicos: las dos, 10.915 €. Todo, + IVA.',
           },
           {
             q: '¿Y por qué no un programa de talleres de cuota?',
@@ -390,7 +391,7 @@ export const GREMIOS: Gremio[] = [
         ejemplo: {
           etiquetaCon: 'Amb la teva automatització',
           sin: 'Dilluns. Truca un client de tota la vida: té la ITV dijous i necessita la revisió abans. Tens el taller ple fins a la setmana que ve, li dius que no hi arribes i l’hi fa un altre taller. Al teu Excel ja posava que li tocava fa un mes, però aquell Excel no el mira ningú.',
-          con: 'Cada cotxe té al teu full la data de la seva propera revisió. Un mes abans, o els dies que tu diguis, t’arriba un correu amb els que toquen aquella setmana, i truques al client quan encara tens forat per donar-l’hi. Quan ve, apuntes la data de la següent i ja està.',
+          con: 'Cada cotxe té al teu full la data de la seva propera revisió i la de la seva ITV, que veus a l’adhesiu quan entra. Un mes abans, o els dies que tu diguis, t’arriba un correu amb els que toquen aquella setmana, i truques al client quan encara tens forat per donar-l’hi. Quan ve, apuntes la data de la següent i ja està.',
         },
         enlaces: ['Avís de les revisions que toquen i de les ITV que s’acosten', 'Programa per a tallers: ordres de treball, pressupostos i factures', 'Auditoria: quantes hores se te’n van a l’oficina'],
         preguntas: [
@@ -408,7 +409,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'Només vull treure’m de sobre els pressupostos i les factures. He d’agafar les tres peces?',
-            a: 'No. Per a pressupostos i factures amb els teus preus i els teus recanvis, la peça de facturació: 5.900 €. Si vols que surtin sols de les hores i peces que apunten els teus mecànics al mòbil, s’hi afegeix un formulari al mòbil: 690 €, amb un 15 % menys per anar amb la peça. Si a més vols repartir la feina, fitxatges i la signatura del client, la peça de tècnics: 10.915 €. Tot, + IVA.',
+            a: 'No. Per a pressupostos i factures amb els teus preus i els teus recanvis, la peça de facturació: 5.900 €. Si vols que surtin sols de les hores i peces que apunten els teus mecànics al mòbil, s’hi afegeix un formulari al mòbil: 690 €, amb un 15 % menys per anar amb la peça. Si a més vols repartir la feina, fitxatges i la signatura del client, la peça de tècnics: les dues, 10.915 €. Tot, + IVA.',
           },
           {
             q: 'I per què no un programa de tallers de quota?',
