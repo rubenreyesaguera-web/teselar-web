@@ -487,7 +487,7 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: '¿En cuántos idiomas puede leer hoy tu web un comprador de fuera?',
         precios: {
-          'web-inmobiliaria': '2.990€ + IVA, con castellano, catalán y cuatro idiomas más a tu elección; cada idioma más, 150€. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él sigue funcionando. El alojamiento y el dominio van a tu nombre. Te recomiendo Hostinger (no me llevo comisión): unos 100€ al año con IVA el alojamiento (unos 22€ al año los cuatro primeros años) y unos 12-21€ el dominio. Si prefieres otro proveedor, o ya tienes tu dominio, también vale.',
+          'web-inmobiliaria': '2.990€ + IVA, con castellano, catalán y cuatro idiomas más a tu elección; cada idioma más, 150€. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él sigue funcionando. El alojamiento y el dominio van a tu nombre. Te recomiendo Hostinger (no me llevo comisión): el alojamiento, unos 87€ con IVA por los cuatro primeros años y, después, unos 100€ al año; el dominio, unos 12-21€ al año. Si prefieres otro proveedor, o ya tienes tu dominio, también vale.',
           ia: '990€ + IVA y 49€/mes, con la IA incluida. Pruébalo: es TesS, en la esquina de la pantalla.',
         },
       },
@@ -526,7 +526,7 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: 'En quants idiomes pot llegir avui la teva web un comprador de fora?',
         precios: {
-          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant. L’allotjament i el domini van al teu nom. Et recomano Hostinger (no me’n porto comissió): uns 100€ l’any amb IVA l’allotjament (uns 22€ l’any els quatre primers anys) i uns 12-21€ el domini. Si prefereixes un altre proveïdor, o ja tens el teu domini, també serveix.',
+          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant. L’allotjament i el domini van al teu nom. Et recomano Hostinger (no me’n porto comissió): l’allotjament, uns 87€ amb IVA pels quatre primers anys i, després, uns 100€ l’any; el domini, uns 12-21€ l’any. Si prefereixes un altre proveïdor, o ja tens el teu domini, també serveix.',
           ia: '990€ + IVA i 49€/mes, amb la IA inclosa. Prova-ho: és TesS, a la cantonada de la pantalla.',
         },
       },
@@ -565,7 +565,7 @@ export const GREMIOS: Gremio[] = [
         ],
         cierre: 'In how many languages can a foreign buyer read your website today?',
         precios: {
-          'web-inmobiliaria': '2,990€ + VAT, with Spanish, Catalan and four more languages of your choice; each extra language, 150€. The first 3 months of maintenance included; after that, a single 60€/month Basic Plan for everything you have with me, if you want it. Without it, it keeps working. Hosting and domain are in your name. I recommend Hostinger (I don’t get a commission): about 100€ a year including VAT for hosting (about 22€ a year for the first four years) and about 12-21€ for the domain. If you prefer another provider, or already have your domain, that works too.',
+          'web-inmobiliaria': '2,990€ + VAT, with Spanish, Catalan and four more languages of your choice; each extra language, 150€. The first 3 months of maintenance included; after that, a single 60€/month Basic Plan for everything you have with me, if you want it. Without it, it keeps working. Hosting and domain are in your name. I recommend Hostinger (I don’t get a commission): hosting, about 87€ including VAT for the first four years and then about 100€ a year; the domain, about 12-21€ a year. If you prefer another provider, or already have your domain, that works too.',
           ia: '990€ + VAT and 49€/month, AI included. Try it: it’s TesS, in the corner of the screen.',
         },
       },
