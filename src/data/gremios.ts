@@ -442,6 +442,7 @@ export const GREMIOS: Gremio[] = [
     // Y los contactos de la web, a su programa si lo permite o por correo (C). Sin panel ni estado «Reservado» de momento
     // (Ruben: se mira si sale en el ensayo; la propuesta a la agencia de Lloret del 6/05 si lo llevaba). Tras la segunda (A):
     // «segundo traductor automatico», sin «sin auditoria», el dominio y el alojamiento a su nombre e Inmovilla como ejemplo.
+    // Y que Google no castiga la traduccion por ser automatica (C; normas contra el spam y guia multilingue de Google, 17/12).
     id: 'inmobiliarias', idiomas: ['es', 'ca', 'en'],
     slug: { es: 'inmobiliarias', ca: 'immobiliaries', en: 'real-estate-agencies' },
     servicios: ['web-inmobiliaria', 'web-completa', 'ia'], faqs: ['q16'],
@@ -464,7 +465,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: '¿En qué idiomas puede estar?',
-            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor automático; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
+            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor automático; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Google no castiga que sea automática, sino las webs llenas de páginas que no aportan nada; aquí cada piso tiene su página entera en cada idioma, como pide Google. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
           },
           {
             q: '¿Y los contactos que me llegan por la web?',
@@ -499,7 +500,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'En quins idiomes pot estar?',
-            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor automàtic; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
+            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor automàtic; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Google no castiga que sigui automàtica, sinó les webs plenes de pàgines que no aporten res; aquí cada pis té la seva pàgina sencera en cada idioma, com demana Google. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
           },
           {
             q: 'I els contactes que m’arriben per la web?',
@@ -534,7 +535,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'Which languages can it be in?',
-            a: 'Spanish and Catalan, plus four more of your choice: English, French, German, Russian, Ukrainian, Dutch… Each extra language, €150. Translation is automatic and checked with a second automatic translator; the listings you want to take care of by hand, you translate in your program and the website uses yours. If you want a professional translation, either you provide it or, if I handle it, it’s charged separately.',
+            a: 'Spanish and Catalan, plus four more of your choice: English, French, German, Russian, Ukrainian, Dutch… Each extra language, €150. Translation is automatic and checked with a second automatic translator; the listings you want to take care of by hand, you translate in your program and the website uses yours. Google doesn’t penalise translation for being automatic, but websites full of pages that add nothing; here every property has its full page in each language, as Google asks. If you want a professional translation, either you provide it or, if I handle it, it’s charged separately.',
           },
           {
             q: 'What about the enquiries that come through the website?',
