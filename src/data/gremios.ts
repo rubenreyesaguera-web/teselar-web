@@ -428,6 +428,105 @@ export const GREMIOS: Gremio[] = [
       },
     },
   },
+  {
+    // Fase 3 (16/12). La investigacion del doc 41 (aprobada por Ruben con sus tres prioridades: los portales sin duplicar
+    // trabajo, los idiomas y el posicionamiento). Hechos: las webs que dan sus programas a dos agencias de Lloret, 8-16 s en el
+    // movil y en seis lenguas (ADR-121, 11/11 y 16/12); una agencia de Lloret pidio siete idiomas (doc 32); y la ayuda oficial
+    // de cada programa y portal sobre como se publica (el codigo ILC de Idealista, la Apikey de Fotocasa; Witei sin pasarelas
+    // nuevas con Idealista desde 2022). Producto decidido ese dia (ADR-121): castellano y catalan y cuatro idiomas mas a elegir,
+    // la traduccion comprobada con un segundo traductor, las fichas traducidas por la web si el programa no las trae, y los
+    // portales «si tiene conexion con cada uno». Textos decididos con Ruben el 16/12 (titular C, ejemplo, entradilla C,
+    // preguntas: las tres, con la traduccion profesional «la aportas tu o, si me encargo yo, va aparte»; detalles en bloque).
+    id: 'inmobiliarias', idiomas: ['es', 'ca', 'en'],
+    slug: { es: 'inmobiliarias', ca: 'immobiliaries', en: 'real-estate-agencies' },
+    servicios: ['web-inmobiliaria', 'web-completa', 'ia'], faqs: ['q16'],
+    textos: {
+      es: {
+        nombre: 'Inmobiliarias',
+        titulo: 'Un comprador holandés busca piso en Lloret, en su idioma, y Google le enseña la web de otra agencia.',
+        entradilla: 'Para que te encuentren a ti, y no solo te vean en un portal al lado de todas las demás: una web tuya, rápida y en los idiomas de tus compradores, que se alimenta sola del programa que ya usas. Subes el piso una vez y sale en tu web; y si tu programa ya publica en los portales, lo sigue haciendo, sin duplicar nada.',
+        descripcion: 'Web para inmobiliarias de la Costa Brava: rápida, en los idiomas de tus compradores y conectada al programa que ya usas, sin duplicar anuncios.',
+        ejemplo: {
+          etiquetaCon: 'Con tu web',
+          sin: 'Un comprador holandés busca piso en Lloret desde el móvil, en holandés. Google le enseña los portales y la web de otra agencia. Si llega a la tuya, la ficha está en castellano y las fotos tardan ocho segundos en salir. No espera.',
+          con: 'Tu web está en castellano, catalán y los cuatro idiomas que elijas, y cada piso tiene su página en cada uno: si tu programa no trae la traducción, la web la hace sola. Así Google puede enseñarla a quien busca en holandés. Los pisos salen del programa que ya usas: subes uno, cambias el precio o lo vendes, y la web se actualiza sola. Y antes de que pagues la última parte, te enseño cuánto tarda en cargar en el móvil.',
+        },
+        enlaces: ['Web inmobiliaria conectada a tu programa, en los idiomas de tus compradores', 'Web para inmobiliarias sin programa de gestión', 'Asistente que contesta en su idioma a quien pregunta por un piso'],
+        preguntas: [
+          {
+            q: '¿Y mis anuncios en Idealista, Fotocasa y Habitaclia?',
+            a: 'Los sigue publicando tu programa, como hasta ahora, si tiene conexión con cada portal. Funciona así: cada portal te da una clave (en Idealista, un código que te pasa tu comercial) y tu programa publica con ella. No todos los programas la tienen con todos los portales: alguno ya no puede conectarse a Idealista si no lo estaba antes. Por eso, antes de la propuesta, lo compruebo con el tuyo, portal por portal, y si en alguno no puede, te lo digo.',
+          },
+          {
+            q: '¿En qué idiomas puede estar?',
+            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
+          },
+          {
+            q: '¿Me vas a poner el primero en Google?',
+            a: 'No te lo puedo prometer, ni yo ni nadie que te diga la verdad. Lo que sí hago: cada piso con su página en cada idioma, una web que carga rápido en el móvil y textos hechos para tus zonas de la Costa Brava. Eso ayuda a que Google te enseñe; el resto depende de cuánto se mueva tu competencia.',
+          },
+        ],
+        cierre: '¿En cuántos idiomas puede leer hoy tu web un comprador de fuera?',
+        precios: { 'web-inmobiliaria': '2.990€ + IVA, con castellano, catalán y cuatro idiomas más a tu elección; cada idioma más, 150€. Los 3 primeros meses de mantenimiento, incluidos.' },
+      },
+      ca: {
+        nombre: 'Immobiliàries',
+        titulo: 'Un comprador holandès busca pis a Lloret, en el seu idioma, i Google li ensenya la web d’una altra agència.',
+        entradilla: 'Perquè et trobin a tu, i no només et vegin en un portal al costat de totes les altres: una web teva, ràpida i en els idiomes dels teus compradors, que s’alimenta sol del programa que ja fas servir. Puges el pis una vegada i surt a la teva web; i si el teu programa ja publica als portals, ho continua fent, sense duplicar res.',
+        descripcion: 'Web per a immobiliàries de la Costa Brava: ràpida, en els idiomes dels teus compradors i connectada al programa que ja fas servir, sense duplicar anuncis.',
+        ejemplo: {
+          etiquetaCon: 'Amb la teva web',
+          sin: 'Un comprador holandès busca pis a Lloret des del mòbil, en neerlandès. Google li ensenya els portals i la web d’una altra agència. Si arriba a la teva, la fitxa és en castellà i les fotos triguen vuit segons a sortir. No s’espera.',
+          con: 'La teva web és en castellà, català i els quatre idiomes que triïs, i cada pis té la seva pàgina en cadascun: si el teu programa no porta la traducció, la web la fa sola. Així Google la pot ensenyar a qui busca en neerlandès. Els pisos surten del programa que ja fas servir: en puges un, canvies el preu o el vens, i la web s’actualitza sola. I abans que paguis l’última part, t’ensenyo quant triga a carregar al mòbil.',
+        },
+        enlaces: ['Web immobiliària connectada al teu programa, en els idiomes dels teus compradors', 'Web per a immobiliàries sense programa de gestió', 'Assistent que respon en el seu idioma a qui pregunta per un pis'],
+        preguntas: [
+          {
+            q: 'I els meus anuncis a Idealista, Fotocasa i Habitaclia?',
+            a: 'Els continua publicant el teu programa, com fins ara, si té connexió amb cada portal. Funciona així: cada portal et dona una clau (a Idealista, un codi que et passa el teu comercial) i el teu programa hi publica. No tots els programes la tenen amb tots els portals: algun ja no es pot connectar a Idealista si no ho estava abans. Per això, abans de la proposta, ho comprovo amb el teu, portal per portal, i si en algun no pot, t’ho dic.',
+          },
+          {
+            q: 'En quins idiomes pot estar?',
+            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
+          },
+          {
+            q: 'Em posaràs el primer a Google?',
+            a: 'No t’ho puc prometre, ni jo ni ningú que et digui la veritat. El que sí que faig: cada pis amb la seva pàgina en cada idioma, una web que carrega ràpid al mòbil i textos fets per a les teves zones de la Costa Brava. Això ajuda que Google t’ensenyi; la resta depèn de quant es mogui la teva competència.',
+          },
+        ],
+        cierre: 'En quants idiomes pot llegir avui la teva web un comprador de fora?',
+        precios: { 'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos.' },
+      },
+      en: {
+        nombre: 'Real estate agencies',
+        titulo: 'A Dutch buyer looks for a flat in Lloret, in their own language, and Google shows them another agency’s website.',
+        entradilla: 'So that buyers find you, and don’t just see you on a portal next to everyone else: a website of your own, fast and in your buyers’ languages, fed automatically by the program you already use. You upload a property once and it appears on your website; and if your program already publishes to the portals, it keeps doing so, with nothing duplicated.',
+        descripcion: 'Website for Costa Brava real estate agencies: fast, in your buyers’ languages and connected to the program you already use, with no duplicate listings.',
+        ejemplo: {
+          etiquetaCon: 'With your website',
+          sin: 'A Dutch buyer looks for a flat in Lloret on their phone, in Dutch. Google shows them the portals and another agency’s website. If they reach yours, the listing is in Spanish and the photos take eight seconds to appear. They don’t wait.',
+          con: 'Your website is in Spanish, Catalan and the four languages you choose, and every property has its own page in each one: if your program doesn’t provide the translation, the website does it automatically. That way Google can show it to someone searching in Dutch. Properties come from the program you already use: add one, change the price or mark it sold, and the website updates itself. And before you pay the last instalment, I show you how long it takes to load on a phone.',
+        },
+        enlaces: ['Real estate website connected to your program, in your buyers’ languages', 'Website for agencies without management software', 'Assistant that answers in their language when someone asks about a property'],
+        preguntas: [
+          {
+            q: 'What about my listings on Idealista, Fotocasa and Habitaclia?',
+            a: 'Your program keeps publishing them, as it does now, if it’s connected to each portal. It works like this: each portal gives you a key (on Idealista, a code your account manager sends you) and your program publishes with it. Not every program has it for every portal: some can no longer connect to Idealista if they weren’t connected before. That’s why, before the proposal, I check it with yours, portal by portal, and if one doesn’t work, I tell you.',
+          },
+          {
+            q: 'Which languages can it be in?',
+            a: 'Spanish and Catalan, plus four more of your choice: English, French, German, Russian, Dutch… Each extra language, €150. Translation is automatic and checked with a second translator. If you want a professional translation, either you provide it or, if I handle it, it’s charged separately.',
+          },
+          {
+            q: 'Will you put me first on Google?',
+            a: 'I can’t promise that, and neither can anyone who’s being honest with you. What I do: every property with its own page in each language, a website that loads fast on a phone, and copy written for your areas of the Costa Brava. That helps Google show you; the rest depends on how active your competition is.',
+          },
+        ],
+        cierre: 'In how many languages can a foreign buyer read your website today?',
+        precios: { 'web-inmobiliaria': '2,990€ + VAT, with Spanish, Catalan and four more languages of your choice; each extra language, 150€. The first 3 months of maintenance included.' },
+      },
+    },
+  },
 ];
 
 // El precio bajo cada enlace (Ruben, 15/12: la A, tras la segunda pasada del ensayo). Donde el precio corto del catalogo
