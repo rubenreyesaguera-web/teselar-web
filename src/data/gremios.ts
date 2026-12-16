@@ -329,7 +329,10 @@ export const GREMIOS: Gremio[] = [
     // los recordatorios (automatizaciones, 690€; solo por fecha, Ruben) y, como paso siguiente, la orden de trabajo y la
     // factura que sale de ella (tecnicos y avisos, y facturacion). Textos decididos con Ruben el 16/12 (titular A con
     // «los presupuestos y las facturas», ejemplo C de la automatizacion con «o los dias que tu digas», entradilla A, preguntas
-    // C, detalles en bloque).
+    // C, detalles en bloque). Tras la primera pasada del ensayo: los recambios con aviso (A); las fechas de revision sacadas
+    // del Excel cuando se puede (C); «¿Tengo que coger las tres piezas?», con la pieza mas un formulario (A, idea de Ruben,
+    // para todo el catalogo: addenda del 16/12 del ADR-121); «¿Y por que no un programa de cuota?», diciendo cuando no
+    // compensa (C); el ejemplo, igual (A).
     id: 'talleres', idiomas: ['es', 'ca'],
     slug: { es: 'talleres-mecanicos', ca: 'tallers-mecanics' },
     servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo', demo: { sector: 'tal', lleva: ['cli', 'fac', 'mat'] },
@@ -348,7 +351,7 @@ export const GREMIOS: Gremio[] = [
         preguntas: [
           {
             q: 'Lo llevo todo en un Excel. ¿Me sirve?',
-            a: 'Sí. Te paso los coches a una hoja de Google a tu nombre (vale una cuenta gratuita). A partir de ahí apuntas en ella, porque la automatización no ve el Excel.',
+            a: 'Sí. Te paso los coches a una hoja de Google a tu nombre (vale una cuenta gratuita). Si en tu Excel está la última vez que vino cada coche, te pongo yo la próxima revisión a un año, o a lo que tú digas; los que no la tengan, se la apuntas cuando entren. A partir de ahí apuntas en la hoja, porque la automatización no ve el Excel.',
           },
           {
             q: '¿El aviso le llega al cliente?',
@@ -358,6 +361,14 @@ export const GREMIOS: Gremio[] = [
             q: '¿Y si el coche llega antes a los kilómetros que a la fecha?',
             a: 'El aviso va por fecha. Los kilómetros no los sabes hasta que el coche entra; si el cliente te cuenta que hace muchos, adelantas tú la fecha en la hoja.',
           },
+          {
+            q: 'Solo quiero quitarme los presupuestos y las facturas. ¿Tengo que coger las tres piezas?',
+            a: 'No. La de facturación hace presupuestos y facturas con tus precios y tus recambios: 5.900 €. Si además quieres que salgan solos de lo que apuntan tus mecánicos, hay dos caminos. Si solo necesitas apuntar las horas y las piezas de cada coche, un formulario en el móvil que las pasa al programa: la pieza, 5.900 €, y el formulario, 690 €, que por ir con la pieza lleva un 15 % menos y se queda en 586,50 €. Si quieres también repartir el trabajo, fichajes y la firma del cliente, la pieza de técnicos y avisos: las dos, 10.915 €. Todo, + IVA.',
+          },
+          {
+            q: '¿Y por qué no un programa de talleres de cuota?',
+            a: 'Puedes, y los hay buenos. Se pagan cada mes, muchas veces por usuario, y te adaptas a cómo están hechos. Este es tuyo, con su código, cuando lo has pagado; sin pagar por usuario y hecho a tu forma de trabajar. Solo pagas la base de datos, unos 22 € al mes, directamente y a tu nombre. Si solo quieres facturar y te adaptas a uno de esos, igual te basta: en la charla te lo digo.',
+          },
         ],
         cierre: '¿Cuántas noches de este mes has acabado con presupuestos y facturas?',
         demo: {
@@ -366,7 +377,7 @@ export const GREMIOS: Gremio[] = [
         },
         precios: {
           automatizaciones: '690€ + IVA. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él, la automatización sigue funcionando, pero nadie la vigila: si un día falla, te enteras cuando la necesitas. Con él, la vigilo yo y arreglo lo que falle, sin permanencia.',
-          gestion: 'Tres piezas: clientes y contratos (en tu caso, cada cliente con sus coches y sus revisiones); técnicos y avisos (las órdenes de trabajo de cada coche, con horas y piezas); facturación y stock (presupuestos, facturas y los recambios que tienes). 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
+          gestion: 'Tres piezas: clientes y contratos (en tu caso, cada cliente con sus coches y sus revisiones); técnicos y avisos (las órdenes de trabajo de cada coche, con horas y piezas); facturación y stock (presupuestos, facturas y los recambios, con aviso antes de que se acaben). 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
         },
       },
       ca: {
@@ -383,7 +394,7 @@ export const GREMIOS: Gremio[] = [
         preguntas: [
           {
             q: 'Ho porto tot en un Excel. Em serveix?',
-            a: 'Sí. Et passo els cotxes a un full de Google al teu nom (val un compte gratuït). A partir d’aquí apuntes en ell, perquè l’automatització no veu l’Excel.',
+            a: 'Sí. Et passo els cotxes a un full de Google al teu nom (val un compte gratuït). Si al teu Excel hi ha l’última vegada que va venir cada cotxe, et poso jo la propera revisió a un any, o al que tu diguis; els que no la tinguin, l’hi apuntes quan entrin. A partir d’aquí apuntes al full, perquè l’automatització no veu l’Excel.',
           },
           {
             q: 'L’avís li arriba al client?',
@@ -393,6 +404,14 @@ export const GREMIOS: Gremio[] = [
             q: 'I si el cotxe arriba abans als quilòmetres que a la data?',
             a: 'L’avís va per data. Els quilòmetres no els saps fins que el cotxe entra; si el client t’explica que en fa molts, avances tu la data al full.',
           },
+          {
+            q: 'Només vull treure’m de sobre els pressupostos i les factures. He d’agafar les tres peces?',
+            a: 'No. La de facturació fa pressupostos i factures amb els teus preus i els teus recanvis: 5.900 €. Si a més vols que surtin sols del que apunten els teus mecànics, hi ha dos camins. Si només necessites apuntar les hores i les peces de cada cotxe, un formulari al mòbil que les passa al programa: la peça, 5.900 €, i el formulari, 690 €, que per anar amb la peça porta un 15 % menys i es queda en 586,50 €. Si vols també repartir la feina, fitxatges i la signatura del client, la peça de tècnics i avisos: les dues, 10.915 €. Tot, + IVA.',
+          },
+          {
+            q: 'I per què no un programa de tallers de quota?',
+            a: 'Pots, i n’hi ha de bons. Es paguen cada mes, sovint per usuari, i t’adaptes a com estan fets. Aquest és teu, amb el seu codi, quan l’has pagat; sense pagar per usuari i fet a la teva manera de treballar. Només pagues la base de dades, uns 22 € al mes, directament i al teu nom. Si només vols facturar i t’adaptes a un d’aquests, potser en tens prou: a la xerrada t’ho dic.',
+          },
         ],
         cierre: 'Quantes nits d’aquest mes has acabat amb pressupostos i factures?',
         demo: {
@@ -401,7 +420,7 @@ export const GREMIOS: Gremio[] = [
         },
         precios: {
           automatizaciones: '690€ + IVA. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell, l’automatització continua funcionant, però ningú no la vigila: si un dia falla, te n’assabentes quan la necessites. Amb ell, la vigilo jo i arreglo el que falli, sense permanència.',
-          gestion: 'Tres peces: clients i contractes (en el teu cas, cada client amb els seus cotxes i les seves revisions); tècnics i avisos (les ordres de treball de cada cotxe, amb hores i peces); facturació i estoc (pressupostos, factures i els recanvis que tens). 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
+          gestion: 'Tres peces: clients i contractes (en el teu cas, cada client amb els seus cotxes i les seves revisions); tècnics i avisos (les ordres de treball de cada cotxe, amb hores i peces); facturació i estoc (pressupostos, factures i els recanvis, amb avís abans que s’acabin). 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
         },
       },
     },

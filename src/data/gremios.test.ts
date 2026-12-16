@@ -208,3 +208,14 @@ test('talleres: el aviso de revision le llega al dueno, como en la demo y en lo 
     expect(tal.textos[lng]!.precios!.gestion.slice(tal.textos[lng]!.precios!.gestion.indexOf('5.900€'))).toBe(precioExplicado('gestion', lng)!.slice(precioExplicado('gestion', lng)!.indexOf('5.900€')));
   }
 });
+
+test('talleres: la pieza mas un formulario, con el 15 % del proyecto combinado bien calculado, y la base de datos del catalogo (Ruben, 16/12)', () => {
+  const tal = GREMIOS.find((g) => g.id === 'talleres')!;
+  const piezas = tal.textos.es!.preguntas.find((p) => p.q.includes('tres piezas'))!.a;
+  expect((690 * 0.85).toFixed(2).replace('.', ',')).toBe('586,50');
+  expect(piezas).toContain('690 €, que por ir con la pieza lleva un 15 % menos y se queda en 586,50 €');
+  const cuota = tal.textos.es!.preguntas.find((p) => p.q.includes('cuota'))!.a;
+  expect(dictionaries.es.services.s8.f4).toContain('22€/mes');
+  expect(cuota).toContain('22 € al mes');
+  expect(cuota).toContain('igual te basta');
+});
