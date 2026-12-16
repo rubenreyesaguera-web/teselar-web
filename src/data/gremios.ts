@@ -10,7 +10,7 @@
 import { dictionaries, type Locale } from '../i18n/dictionaries';
 import type { Servicio } from './servicios';
 import type { Trabajo } from './trabajos';
-import type { Sector } from './demo';
+import type { Parte, Sector } from './demo';
 
 type ClaveFaq = Servicio['faqs'][number];
 
@@ -47,7 +47,7 @@ export interface Gremio {
   faqs: ClaveFaq[];
   trabajo?: Trabajo['id'];
   /** Si el trabajo es la demo, su sector ya elegido, con su captura propia (16/12, reformas: la general es de instalaciones). */
-  demo?: Sector;
+  demo?: { sector: Sector; lleva: Parte[] };
   textos: Partial<Record<Locale, TextosGremio>>;
 }
 
@@ -231,7 +231,7 @@ export const GREMIOS: Gremio[] = [
     // Tras la octava: «Sin el, la automatizacion sigue funcionando» (el «la» no tenia a quien referirse).
     id: 'reformas', idiomas: ['es', 'ca'],
     slug: { es: 'reformas', ca: 'reformes' },
-    servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo', demo: 'ref',
+    servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo', demo: { sector: 'ref', lleva: ['cli', 'tec', 'fac'] },
     textos: {
       es: {
         nombre: 'Reformas',
@@ -321,6 +321,91 @@ export const GREMIOS: Gremio[] = [
       },
     },
   },
+  {
+    // Fase 3 (16/12). La investigacion del doc 41 (aprobada por Ruben el 16/12, con foco en sus temas 1 y 2): la oficina que
+    // quita tiempo de reparar (el amigo de Ruben con taller, doc 32: «el tiempo que se le va ahi no lo esta reparando»; un
+    // dueno de taller en Forocoches, 10-12 horas diarias) y las revisiones sin seguimiento (el amigo de Ruben; la lectura de
+    // Ruben: la revision antes de la ITV que se va a otro taller por no tener hueco). Lo que se promete esta en el catalogo:
+    // los recordatorios (automatizaciones, 690€; solo por fecha, Ruben) y, como paso siguiente, la orden de trabajo y la
+    // factura que sale de ella (tecnicos y avisos, y facturacion). Textos decididos con Ruben el 16/12 (titular A con
+    // «los presupuestos y las facturas», ejemplo C de la automatizacion con «o los dias que tu digas», entradilla A, preguntas
+    // C, detalles en bloque).
+    id: 'talleres', idiomas: ['es', 'ca'],
+    slug: { es: 'talleres-mecanicos', ca: 'tallers-mecanics' },
+    servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo', demo: { sector: 'tal', lleva: ['cli', 'fac', 'mat'] },
+    textos: {
+      es: {
+        nombre: 'Talleres mecánicos',
+        titulo: 'Abriste el taller para arreglar coches, y los presupuestos y las facturas te los acabas llevando a casa.',
+        entradilla: 'Empieza por lo que más clientes te hace perder: un aviso de las revisiones que tocan, para llamar tú antes de que busquen otro taller. Y cuando quieras quitarte la oficina de encima, el programa: cada coche con su orden de trabajo, y el presupuesto y la factura salen de ella, sin pasarlos a limpio por la noche.',
+        descripcion: 'Para talleres mecánicos: un aviso de las revisiones que tocan, para llamar al cliente antes que otro taller, y presupuestos y facturas que salen de la orden.',
+        ejemplo: {
+          etiquetaCon: 'Con tu automatización',
+          sin: 'Lunes. Llama un cliente de toda la vida: tiene la ITV el jueves y necesita la revisión antes. Tienes el taller lleno hasta la semana que viene, le dices que no llegas y se la hace otro taller. En tu Excel ya ponía que le tocaba hace un mes, pero ese Excel no lo mira nadie.',
+          con: 'Cada coche tiene en tu hoja la fecha de su próxima revisión. Un mes antes, o los días que tú digas, te llega un correo con los que tocan esa semana, y llamas al cliente cuando aún tienes hueco para dárselo. Cuando viene, apuntas la fecha de la siguiente y ya está.',
+        },
+        enlaces: ['Aviso de las revisiones que tocan, desde tu hoja de clientes', 'Programa para talleres: órdenes de trabajo, presupuestos y facturas', 'Auditoría: cuántas horas se te van en la oficina'],
+        preguntas: [
+          {
+            q: 'Lo llevo todo en un Excel. ¿Me sirve?',
+            a: 'Sí. Te paso los coches a una hoja de Google a tu nombre (vale una cuenta gratuita). A partir de ahí apuntas en ella, porque la automatización no ve el Excel.',
+          },
+          {
+            q: '¿El aviso le llega al cliente?',
+            a: 'No, te llega a ti, por correo. Llamas tú, que es lo que un cliente de toda la vida espera de su taller.',
+          },
+          {
+            q: '¿Y si el coche llega antes a los kilómetros que a la fecha?',
+            a: 'El aviso va por fecha. Los kilómetros no los sabes hasta que el coche entra; si el cliente te cuenta que hace muchos, adelantas tú la fecha en la hoja.',
+          },
+        ],
+        cierre: '¿Cuántas noches de este mes has acabado con presupuestos y facturas?',
+        demo: {
+          linea: 'Así se vería tu día con el programa: el presupuesto que espera respuesta, las revisiones que tocan y las facturas de los coches que entregaste ayer.',
+          alt: 'Demo de un programa de gestión para un taller mecánico: un presupuesto de embrague esperando respuesta y la revisión anual que le toca a un coche',
+        },
+        precios: {
+          automatizaciones: '690€ + IVA. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él, la automatización sigue funcionando, pero nadie la vigila: si un día falla, te enteras cuando la necesitas. Con él, la vigilo yo y arreglo lo que falle, sin permanencia.',
+          gestion: 'Tres piezas: clientes y contratos (en tu caso, cada cliente con sus coches y sus revisiones); técnicos y avisos (las órdenes de trabajo de cada coche, con horas y piezas); facturación y stock (presupuestos, facturas y los recambios que tienes). 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
+        },
+      },
+      ca: {
+        nombre: 'Tallers mecànics',
+        titulo: 'Vas obrir el taller per arreglar cotxes, i els pressupostos i les factures te’ls acabes emportant a casa.',
+        entradilla: 'Comença pel que més clients et fa perdre: un avís de les revisions que toquen, per trucar tu abans que busquin un altre taller. I quan et vulguis treure l’oficina de sobre, el programa: cada cotxe amb la seva ordre de treball, i el pressupost i la factura en surten, sense passar-los en net a la nit.',
+        descripcion: 'Per a tallers mecànics: un avís de les revisions que toquen, per trucar al client abans que un altre taller, i pressupostos i factures que surten de l’ordre.',
+        ejemplo: {
+          etiquetaCon: 'Amb la teva automatització',
+          sin: 'Dilluns. Truca un client de tota la vida: té la ITV dijous i necessita la revisió abans. Tens el taller ple fins a la setmana que ve, li dius que no hi arribes i l’hi fa un altre taller. Al teu Excel ja posava que li tocava fa un mes, però aquell Excel no el mira ningú.',
+          con: 'Cada cotxe té al teu full la data de la seva propera revisió. Un mes abans, o els dies que tu diguis, t’arriba un correu amb els que toquen aquella setmana, i truques al client quan encara tens forat per donar-l’hi. Quan ve, apuntes la data de la següent i ja està.',
+        },
+        enlaces: ['Avís de les revisions que toquen, des del teu full de clients', 'Programa per a tallers: ordres de treball, pressupostos i factures', 'Auditoria: quantes hores se te’n van a l’oficina'],
+        preguntas: [
+          {
+            q: 'Ho porto tot en un Excel. Em serveix?',
+            a: 'Sí. Et passo els cotxes a un full de Google al teu nom (val un compte gratuït). A partir d’aquí apuntes en ell, perquè l’automatització no veu l’Excel.',
+          },
+          {
+            q: 'L’avís li arriba al client?',
+            a: 'No, t’arriba a tu, per correu. Truques tu, que és el que un client de tota la vida espera del seu taller.',
+          },
+          {
+            q: 'I si el cotxe arriba abans als quilòmetres que a la data?',
+            a: 'L’avís va per data. Els quilòmetres no els saps fins que el cotxe entra; si el client t’explica que en fa molts, avances tu la data al full.',
+          },
+        ],
+        cierre: 'Quantes nits d’aquest mes has acabat amb pressupostos i factures?',
+        demo: {
+          linea: 'Així es veuria el teu dia amb el programa: el pressupost que espera resposta, les revisions que toquen i les factures dels cotxes que vas entregar ahir.',
+          alt: 'Demo d’un programa de gestió per a un taller mecànic: un pressupost d’embragatge esperant resposta i la revisió anual que li toca a un cotxe',
+        },
+        precios: {
+          automatizaciones: '690€ + IVA. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell, l’automatització continua funcionant, però ningú no la vigila: si un dia falla, te n’assabentes quan la necessites. Amb ell, la vigilo jo i arreglo el que falli, sense permanència.',
+          gestion: 'Tres peces: clients i contractes (en el teu cas, cada client amb els seus cotxes i les seves revisions); tècnics i avisos (les ordres de treball de cada cotxe, amb hores i peces); facturació i estoc (pressupostos, factures i els recanvis que tens). 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
+        },
+      },
+    },
+  },
 ];
 
 // El precio bajo cada enlace (Ruben, 15/12: la A, tras la segunda pasada del ensayo). Donde el precio corto del catalogo
@@ -345,7 +430,8 @@ const PRECIO_EXPLICADO: Record<string, Record<Locale, string>> = {
 export function demoDeGremio(g: Gremio, lng: Locale) {
   const tx = g.textos[lng]?.demo;
   if (!g.demo || !tx) return undefined;
-  return { imagen: `/trabajos/demo-${g.demo}-${lng}.webp`, href: `/${lng}/demo?sector=${g.demo}&lleva=cli,tec,fac&desde=gremio`, ...tx };
+  // Las partes que se ven: en el panel los tecnicos van siempre primero, y al taller no le preocupan (doc 32).
+  return { imagen: `/trabajos/demo-${g.demo.sector}-${lng}.webp`, href: `/${lng}/demo?sector=${g.demo.sector}&lleva=${g.demo.lleva.join(',')}&desde=gremio`, ...tx };
 }
 
 /** La frase de precio que explica un servicio en la pagina de gremio, o `undefined` si basta su precio corto. */

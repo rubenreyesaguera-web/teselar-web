@@ -20,6 +20,7 @@ describe('paginas de gremio', () => {
     expect(idiomas.instaladores).toEqual(['es', 'ca']);
     // Fase 3 (16/12): reformas, sin ingles.
     expect(idiomas.reformas).toEqual(['es', 'ca']);
+    expect(idiomas.talleres).toEqual(['es', 'ca']);
   });
 
   test('datos completos en cada idioma declarado, y ninguno en los que no', () => {
@@ -132,15 +133,16 @@ test('instaladores: la factura sale del parte con la pieza de facturacion, no co
 
 test('la demo propia de un gremio: su captura existe, entra con su sector y no cuenta como enlace de Ruben (16/12)', () => {
   const conDemo = GREMIOS.filter((g) => g.demo);
-  expect(conDemo.map((g) => g.id)).toEqual(['reformas']);
+  expect(conDemo.map((g) => g.id)).toEqual(['reformas', 'talleres']);
   for (const g of conDemo) {
-    expect(SECTORES).toContain(g.demo!);
+    expect(SECTORES).toContain(g.demo!.sector);
     expect(g.trabajo).toBe('demo');
     for (const lng of g.idiomas) {
       const d = demoDeGremio(g, lng)!;
       expect(existsSync(new URL(`../../public${d.imagen}`, import.meta.url))).toBe(true);
       const e = leerEnlace(d.href.slice(d.href.indexOf('?')));
-      expect(e.sector).toBe(g.demo!);
+      expect(e.sector).toBe(g.demo!.sector);
+      expect(e.partes.sort()).toEqual([...g.demo!.lleva].sort());
       expect(e.gremio).toBe(true);
       expect(d.alt.length).toBeGreaterThan(40);
     }
@@ -191,5 +193,18 @@ test('reformas: el PDF de ejemplo existe, dice en cada idioma que es inventado y
     expect(doc.getProducer()).toBe('Teselar Software');
     expect(doc.getCreator()).toBe('Teselar Software');
     expect(new TextDecoder('latin1').decode(bytes)).not.toMatch(/HeadlessChrome|Skia|Claude/);
+  }
+});
+
+test('talleres: el aviso de revision le llega al dueno, como en la demo y en lo unico decidido (Instalaciones AG); y el mantenimiento como en reformas (Ruben, 16/12)', () => {
+  const tal = GREMIOS.find((g) => g.id === 'talleres')!;
+  const ref = GREMIOS.find((g) => g.id === 'reformas')!;
+  expect(tal.textos.es!.preguntas[1].a).toMatch(/^No, te llega a ti/);
+  for (const lng of tal.idiomas) {
+    const t = tal.textos[lng]!.precios!.automatizaciones;
+    const r = ref.textos[lng]!.precios!.automatizaciones;
+    // Lo que va despues del precio (mantenimiento), la misma frase en los dos gremios.
+    expect(t.slice(t.indexOf('3 '))).toBe(r.slice(r.indexOf('3 ')));
+    expect(tal.textos[lng]!.precios!.gestion.slice(tal.textos[lng]!.precios!.gestion.indexOf('5.900€'))).toBe(precioExplicado('gestion', lng)!.slice(precioExplicado('gestion', lng)!.indexOf('5.900€')));
   }
 });

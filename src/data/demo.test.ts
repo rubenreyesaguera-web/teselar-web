@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'bun:test';
 import { EJEMPLOS, PARTES, SECTORES, esSector, type EjemploSector } from './demo';
 
@@ -102,4 +103,9 @@ describe('ejemplos de la demo', () => {
     expect(esSector('inm')).toBe(true);
     for (const malo of [null, undefined, '', 'INM', 'xyz', 'toString', '__proto__']) expect(esSector(malo)).toBe(false);
   });
+});
+
+test('la demo no promete que el aviso de revision le llegue solo al cliente: te avisa a ti (Ruben, 16/12; como en Instalaciones AG)', () => {
+  const fuente = readFileSync(new URL('./demo.ts', import.meta.url), 'utf8');
+  expect(fuente).not.toMatch(/le puede llegar el aviso de la revisión|li pot arribar l’avís de la revisió|can get a reminder for the service/);
 });
