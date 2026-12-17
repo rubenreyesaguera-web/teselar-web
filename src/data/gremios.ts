@@ -583,7 +583,8 @@ export const GREMIOS: Gremio[] = [
     // funcionando». Y «¿Se conecta con mi programa de contabilidad?» (C; doc 41: a3innuva y Holded por API, Contasol por ficheros;
     // con IA ya no son los 690 €; el MCP, solo si hay API y sin nombrarlo). Tras la segunda: los clientes los da de alta la
     // gestoria (sin tratar datos) o Ruben (con el anexo de encargado), a su eleccion (mezcla de Ruben); permiso solo para enviar;
-    // el idioma del recordatorio; la auditoria como «que haria la IA»; y el mismo precio con 40 clientes o 400.
+    // el idioma del recordatorio; la auditoria como «que haria la IA»; y el mismo precio con 40 clientes o 400. Tras la
+    // tercera: «el dia 1, y otra vez los dias que tu digas» y «los papeles y el formulario» en su cuenta.
     id: 'gestorias', idiomas: ['es', 'ca'],
     slug: { es: 'gestorias', ca: 'gestories' },
     servicios: ['automatizaciones', 'ia', 'auditoria'], faqs: ['q19'],
@@ -596,7 +597,7 @@ export const GREMIOS: Gremio[] = [
         ejemplo: {
           etiquetaCon: 'Con tu automatización',
           sin: 'Día 18. Quedan dos días para el 303 y te faltan los papeles de muchos de tus clientes. Llamas, escribes por WhatsApp, y lo que llega son fotos torcidas de tickets arrugados, mezcladas en el chat con todo lo demás. Esa noche las pasas a mano.',
-          con: 'Cada cliente tiene su enlace para subir las facturas y lo que le pidas desde el móvil, y van solas a su carpeta del trimestre, en tu Google Drive o tu OneDrive. Desde el día 1, los que no han mandado nada reciben un recordatorio con su enlace, desde tu correo y con tu texto; los que ya lo han hecho, ni se enteran. Tú miras una lista: quién falta. Las fotos malas siguen llegando, pero ya no las buscas en un chat.',
+          con: 'Cada cliente tiene su enlace para subir las facturas y lo que le pidas desde el móvil, y van solas a su carpeta del trimestre, en tu Google Drive o tu OneDrive. El día 1, y otra vez los días que tú digas, los que no han mandado nada reciben un recordatorio con su enlace, desde tu correo y con tu texto; los que ya lo han hecho, ni se enteran. Tú miras una lista: quién falta. Las fotos malas siguen llegando, pero ya no las buscas en un chat.',
         },
         enlaces: ['Enlace para que tus clientes suban sus facturas, con recordatorios', 'IA que lee las facturas y avisa de las fotos que no se leen', 'Auditoría: qué haría la IA en tu despacho y cuánto costaría'],
         preguntas: [
@@ -614,7 +615,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: '¿Y los datos de mis clientes?',
-            a: 'Los papeles van a tu cuenta, a tu nombre: yo no guardo ninguno ni me hace falta verlos. Si das de alta a tus clientes tú, yo no trato ningún dato suyo. Si prefieres que los cargue yo, lo hago como encargado del tratamiento, con su anexo firmado en el contrato.',
+            a: 'Los papeles y el formulario van a tu cuenta, a tu nombre: yo no guardo ninguno ni me hace falta verlos. Si das de alta a tus clientes tú, yo no trato ningún dato suyo. Si prefieres que los cargue yo, lo hago como encargado del tratamiento, con su anexo firmado en el contrato.',
           },
         ],
         cierre: '¿Cuántos clientes te faltan ahora mismo por mandar los papeles del trimestre?',
@@ -628,7 +629,7 @@ export const GREMIOS: Gremio[] = [
         ejemplo: {
           etiquetaCon: 'Amb la teva automatització',
           sin: 'Dia 18. Queden dos dies per al 303 i et falten els papers de molts dels teus clients. Truques, escrius per WhatsApp, i el que arriba són fotos tortes de tiquets arrugats, barrejades al xat amb tota la resta. Aquella nit les passes a mà.',
-          con: 'Cada client té el seu enllaç per pujar les factures i el que li demanis des del mòbil, i van soles a la seva carpeta del trimestre, al teu Google Drive o al teu OneDrive. Des del dia 1, els que no han enviat res reben un recordatori amb el seu enllaç, des del teu correu i amb el teu text; els que ja ho han fet, ni se n’assabenten. Tu mires una llista: qui falta. Les fotos dolentes continuen arribant, però ja no les busques en un xat.',
+          con: 'Cada client té el seu enllaç per pujar les factures i el que li demanis des del mòbil, i van soles a la seva carpeta del trimestre, al teu Google Drive o al teu OneDrive. El dia 1, i un altre cop els dies que tu diguis, els que no han enviat res reben un recordatori amb el seu enllaç, des del teu correu i amb el teu text; els que ja ho han fet, ni se n’assabenten. Tu mires una llista: qui falta. Les fotos dolentes continuen arribant, però ja no les busques en un xat.',
         },
         enlaces: ['Enllaç perquè els teus clients pugin les factures, amb recordatoris', 'IA que llegeix les factures i avisa de les fotos que no es llegeixen', 'Auditoria: què faria la IA al teu despatx i quant costaria'],
         preguntas: [
@@ -646,7 +647,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'I les dades dels meus clients?',
-            a: 'Els papers van al teu compte, al teu nom: jo no en guardo cap ni em cal veure’ls. Si dones d’alta els teus clients tu, jo no tracto cap dada seva. Si prefereixes que els carregui jo, ho faig com a encarregat del tractament, amb el seu annex signat al contracte.',
+            a: 'Els papers i el formulari van al teu compte, al teu nom: jo no en guardo cap ni em cal veure’ls. Si dones d’alta els teus clients tu, jo no tracto cap dada seva. Si prefereixes que els carregui jo, ho faig com a encarregat del tractament, amb el seu annex signat al contracte.',
           },
         ],
         cierre: 'Quants clients et falten ara mateix per enviar els papers del trimestre?',
