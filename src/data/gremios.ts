@@ -571,6 +571,76 @@ export const GREMIOS: Gremio[] = [
       },
     },
   },
+  {
+    // Fase 3 (17/12). La investigacion del doc 41 (sin ninguna voz de gestor: casi todo de quien vende programas a gestorias y un
+    // estudio de Legalitas), aprobada por Ruben con el cierre del trimestre y la «calidad» de los papeles en el centro («fotos
+    // porque los clientes no escanean, papeles y tickets arrugados»). El 303 trimestral, del 1 al 20 de abril, julio y octubre
+    // (instrucciones de la AEAT). Lo que se promete: una automatizacion de 690€ (subida y recordatorios al cliente, juntos), y la
+    // lectura de facturas con IA como paso siguiente, tras la auditoria y revisada por una persona. Los recordatorios salen del
+    // correo de la gestoria (Workspace, Microsoft 365 o Resend; doc 41). Textos decididos con Ruben el 17/12 (titular C, ejemplo,
+    // entradilla, preguntas C con la de los datos «aun mas hipotetica», detalles en bloque).
+    id: 'gestorias', idiomas: ['es', 'ca'],
+    slug: { es: 'gestorias', ca: 'gestories' },
+    servicios: ['automatizaciones', 'ia', 'auditoria'], faqs: ['q19'],
+    textos: {
+      es: {
+        nombre: 'Gestorías',
+        titulo: 'Quedan dos días para cerrar el trimestre, y las facturas que faltan te llegan en fotos por WhatsApp, torcidas y con el ticket arrugado.',
+        entradilla: 'Que los papeles te lleguen ordenados y no tengas que perseguir a nadie: cada cliente sube sus facturas desde su enlace, y al que no lo ha hecho le llega un recordatorio desde tu correo. Y si quieres que la IA lea las facturas, saque los datos y te avise de las fotos que no se leen, lo vemos en la auditoría; siempre lo revisa una persona de tu despacho antes de que cuente.',
+        descripcion: 'Para gestorías y asesorías: tus clientes suben sus facturas desde un enlace y les llega un recordatorio si no lo hacen. Sin perseguir a nadie en el cierre.',
+        ejemplo: {
+          etiquetaCon: 'Con tu automatización',
+          sin: 'Día 18. Quedan dos días para el 303 y te faltan los papeles de muchos de tus clientes. Llamas, escribes por WhatsApp, y lo que llega son fotos torcidas de tickets arrugados, mezcladas en el chat con todo lo demás. Esa noche las pasas a mano.',
+          con: 'Cada cliente tiene su enlace para subir las facturas desde el móvil, y van solas a su carpeta del trimestre. Desde el día 1, los que no han mandado nada reciben un recordatorio con su enlace, desde tu correo y con tu texto; los que ya lo han hecho, ni se enteran. Tú miras una lista: quién falta. Las fotos malas siguen llegando, pero ya no las buscas en un chat.',
+        },
+        enlaces: ['Enlace para que tus clientes suban sus facturas, con recordatorios', 'IA que lee las facturas y avisa de las fotos que no se leen', 'Auditoría: cuántas horas se te van persiguiendo papeles'],
+        preguntas: [
+          {
+            q: '¿Mis clientes tienen que instalar algo?',
+            a: 'No. Es un enlace que se abre en el móvil: hacen la foto o suben el PDF, y ya está.',
+          },
+          {
+            q: '¿El recordatorio sale desde mi correo?',
+            a: 'Sí, desde tu dirección y con tu texto, uses Google, el Outlook de empresa u otro correo. Tú eliges qué días sale.',
+          },
+          {
+            q: '¿Y los datos de mis clientes?',
+            a: 'Los papeles van a tu cuenta, a tu nombre: yo no guardo ninguno, ni me hace falta verlos para montarlo. Si en algún caso necesitara tratar algún dato de tus clientes, lo haría como encargado del tratamiento, con su anexo firmado en el contrato.',
+          },
+        ],
+        cierre: '¿Cuántos clientes te faltan ahora mismo por mandar los papeles del trimestre?',
+        precios: { automatizaciones: '690€ + IVA, la subida y los recordatorios juntos. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres.' },
+      },
+      ca: {
+        nombre: 'Gestories',
+        titulo: 'Queden dos dies per tancar el trimestre, i les factures que falten t’arriben en fotos per WhatsApp, tortes i amb el tiquet arrugat.',
+        entradilla: 'Que els papers t’arribin ordenats i no hagis de perseguir ningú: cada client puja les seves factures des del seu enllaç, i al que no ho ha fet li arriba un recordatori des del teu correu. I si vols que la IA llegeixi les factures, en tregui les dades i t’avisi de les fotos que no es llegeixen, ho mirem a l’auditoria; sempre ho revisa una persona del teu despatx abans que compti.',
+        descripcion: 'Per a gestories i assessories: els clients pugen les factures des d’un enllaç i els arriba un recordatori si no ho fan. Sense perseguir ningú al tancament.',
+        ejemplo: {
+          etiquetaCon: 'Amb la teva automatització',
+          sin: 'Dia 18. Queden dos dies per al 303 i et falten els papers de molts dels teus clients. Truques, escrius per WhatsApp, i el que arriba són fotos tortes de tiquets arrugats, barrejades al xat amb tota la resta. Aquella nit les passes a mà.',
+          con: 'Cada client té el seu enllaç per pujar les factures des del mòbil, i van soles a la seva carpeta del trimestre. Des del dia 1, els que no han enviat res reben un recordatori amb el seu enllaç, des del teu correu i amb el teu text; els que ja ho han fet, ni se n’assabenten. Tu mires una llista: qui falta. Les fotos dolentes continuen arribant, però ja no les busques en un xat.',
+        },
+        enlaces: ['Enllaç perquè els teus clients pugin les factures, amb recordatoris', 'IA que llegeix les factures i avisa de les fotos que no es llegeixen', 'Auditoria: quantes hores se te’n van perseguint papers'],
+        preguntas: [
+          {
+            q: 'Els meus clients han d’instal·lar res?',
+            a: 'No. És un enllaç que s’obre al mòbil: fan la foto o pugen el PDF, i ja està.',
+          },
+          {
+            q: 'El recordatori surt des del meu correu?',
+            a: 'Sí, des de la teva adreça i amb el teu text, facis servir Google, l’Outlook d’empresa o un altre correu. Tu tries quins dies surt.',
+          },
+          {
+            q: 'I les dades dels meus clients?',
+            a: 'Els papers van al teu compte, al teu nom: jo no en guardo cap, ni em cal veure’ls per muntar-ho. Si en algun cas necessités tractar alguna dada dels teus clients, ho faria com a encarregat del tractament, amb el seu annex signat al contracte.',
+          },
+        ],
+        cierre: 'Quants clients et falten ara mateix per enviar els papers del trimestre?',
+        precios: { automatizaciones: '690€ + IVA, la pujada i els recordatoris junts. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols.' },
+      },
+    },
+  },
 ];
 
 // El precio bajo cada enlace (Ruben, 15/12: la A, tras la segunda pasada del ensayo). Donde el precio corto del catalogo
