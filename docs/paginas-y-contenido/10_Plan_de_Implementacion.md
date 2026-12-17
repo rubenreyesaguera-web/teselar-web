@@ -151,8 +151,8 @@ investigación, que sigue sin medir.
 públicas** (foros del gremio, reseñas, asociaciones; con `customer-research`) guardada en la bóveda con sus enlaces y fecha; y
 después su página. Inmobiliarias en es, ca, en; el resto en es, ca.
 
-**Antes de clínicas:** que la sesión de FisioVAM diga si la página pisa algo suyo (se apunta en `07_Pendientes` como
-dependencia; no se decide desde aquí).
+**Clínicas:** sin dependencia de FisioVAM, que ya no existe como tal (Rubén, 17/12): el producto de citas es `teselar-citas`
+(ADR-120), en producción salvo la versión con WhatsApp.
 
 **Prueba:** la de la fase 2 para cada página; cada ejemplo y cada pregunta citan su fuente en la investigación (ninguno
 inventado).

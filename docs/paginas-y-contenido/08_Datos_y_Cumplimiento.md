@@ -44,5 +44,4 @@ y no se copian de la web actual ni de memoria. Lo contesta Claude primero con la
 ## Gremio de clínicas
 
 Si menciona citas de salud, se ajusta a lo decidido para citas (sin campo de texto libre, aviso de no escribir datos de
-salud; ADR-120, D7) y no promete nada de la versión con WhatsApp que no exista. Lo que toque a FisioVAM se nombra como
-dependencia y se mira en su sesión.
+salud; ADR-120, D7) y no promete nada de la versión con WhatsApp que no exista (aún no está en producción, Rubén, 17/12).
