@@ -193,6 +193,14 @@ salieron al escribirla (portales con su condición, idiomas, el panel propio y e
 de rendimiento y 100 en lo demás, 179 KB. **Antes de publicar, el catálogo de la Web Inmobiliaria** tiene que decir lo mismo que la
 página (pendiente en la bóveda).
 
+### Gestorías, hecha el 17/12
+
+**Investigación: ~6 min míos** (sin ninguna voz de gestor: casi todo de quien vende programas a gestorías), y después la
+comprobación de cómo se conectan los programas de contabilidad (a3innuva, Holded, Contasol, Sage, Cegid) y por dónde salen los
+correos (Workspace, Microsoft 365, Resend), en el doc 41 de la bóveda. **La página, con cuatro pasadas del ensayo** (la primera cazó
+«cerrar el trimestre» en vez de «presentar»). En es y ca. Medidas en `medidas/2026-12-16-fase-3/`: Impeccable, solo la tipografía
+de la marca; Lighthouse móvil 97-99 de rendimiento y 100 en lo demás, 179 KB.
+
 ## Fase 4 · Pueblos con contenido propio y glosario
 
 **Entrega:** **Lloret de Mar, Blanes y Tossa de Mar** (es, ca, en; W3b), con cifras agregadas y de la misma fecha; el

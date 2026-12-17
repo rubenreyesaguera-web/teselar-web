@@ -239,3 +239,16 @@ test('inmobiliarias: los portales con su condicion, cuatro idiomas a elegir y en
     expect(ca).not.toMatch(/web[^.]{0,40}s’alimenta sol\b/);
   }
 });
+
+test('gestorias: los recordatorios le llegan al cliente desde el correo de la gestoria, solo con permiso para enviar, y los datos segun quien de de alta a los clientes (Ruben, 17/12)', () => {
+  const g = GREMIOS.find((x) => x.id === 'gestorias')!;
+  const es = g.textos.es!;
+  expect(g.idiomas).toEqual(['es', 'ca']);
+  expect(es.titulo).toMatch(/^Quedan dos días para presentar el trimestre/);
+  const p = (q: string) => es.preguntas.find((x) => x.q.includes(q))!.a;
+  expect(p('desde mi correo')).toContain('con permiso solo para enviar, no para leer tu correo');
+  expect(p('datos')).toContain('Si das de alta a tus clientes tú, yo no trato ningún dato suyo');
+  expect(p('datos')).toContain('encargado del tratamiento');
+  expect(p('programa de contabilidad')).toContain('eso ya va a medida');
+  expect(es.precios!.automatizaciones).toMatch(/^690€ \+ IVA/);
+});
