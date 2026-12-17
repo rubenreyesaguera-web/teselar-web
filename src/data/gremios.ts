@@ -578,30 +578,37 @@ export const GREMIOS: Gremio[] = [
     // (instrucciones de la AEAT). Lo que se promete: una automatizacion de 690€ (subida y recordatorios al cliente, juntos), y la
     // lectura de facturas con IA como paso siguiente, tras la auditoria y revisada por una persona. Los recordatorios salen del
     // correo de la gestoria (Workspace, Microsoft 365 o Resend; doc 41). Textos decididos con Ruben el 17/12 (titular C, ejemplo,
-    // entradilla, preguntas C con la de los datos «aun mas hipotetica», detalles en bloque).
+    // entradilla, preguntas C con la de los datos «aun mas hipotetica», detalles en bloque). Tras la primera pasada (A):
+    // «presentar» el trimestre (no «cerrar»: ya esta cerrado), Google Drive u OneDrive, «y lo que le pidas» y «sin el sigue
+    // funcionando». Y «¿Se conecta con mi programa de contabilidad?» (C; doc 41: a3innuva y Holded por API, Contasol por ficheros;
+    // con IA ya no son los 690 €; el MCP, solo si hay API y sin nombrarlo). Y los clientes los carga Ruben desde su listado (A).
     id: 'gestorias', idiomas: ['es', 'ca'],
     slug: { es: 'gestorias', ca: 'gestories' },
     servicios: ['automatizaciones', 'ia', 'auditoria'], faqs: ['q19'],
     textos: {
       es: {
         nombre: 'Gestorías',
-        titulo: 'Quedan dos días para cerrar el trimestre, y las facturas que faltan te llegan en fotos por WhatsApp, torcidas y con el ticket arrugado.',
-        entradilla: 'Que los papeles te lleguen ordenados y no tengas que perseguir a nadie: cada cliente sube sus facturas desde su enlace, y al que no lo ha hecho le llega un recordatorio desde tu correo. Y si quieres que la IA lea las facturas, saque los datos y te avise de las fotos que no se leen, lo vemos en la auditoría; siempre lo revisa una persona de tu despacho antes de que cuente.',
+        titulo: 'Quedan dos días para presentar el trimestre, y las facturas que faltan te llegan en fotos por WhatsApp, torcidas y con el ticket arrugado.',
+        entradilla: 'Que los papeles te lleguen ordenados y no tengas que perseguir a nadie: cada cliente sube sus facturas y lo que le pidas desde su enlace, y al que no lo ha hecho le llega un recordatorio desde tu correo. Y si quieres que la IA lea las facturas, saque los datos y te avise de las fotos que no se leen, lo vemos en la auditoría; siempre lo revisa una persona de tu despacho antes de que cuente.',
         descripcion: 'Para gestorías y asesorías: tus clientes suben sus facturas desde un enlace y les llega un recordatorio si no lo hacen. Sin perseguir a nadie en el cierre.',
         ejemplo: {
           etiquetaCon: 'Con tu automatización',
           sin: 'Día 18. Quedan dos días para el 303 y te faltan los papeles de muchos de tus clientes. Llamas, escribes por WhatsApp, y lo que llega son fotos torcidas de tickets arrugados, mezcladas en el chat con todo lo demás. Esa noche las pasas a mano.',
-          con: 'Cada cliente tiene su enlace para subir las facturas desde el móvil, y van solas a su carpeta del trimestre. Desde el día 1, los que no han mandado nada reciben un recordatorio con su enlace, desde tu correo y con tu texto; los que ya lo han hecho, ni se enteran. Tú miras una lista: quién falta. Las fotos malas siguen llegando, pero ya no las buscas en un chat.',
+          con: 'Cada cliente tiene su enlace para subir las facturas y lo que le pidas desde el móvil, y van solas a su carpeta del trimestre, en tu Google Drive o tu OneDrive. Desde el día 1, los que no han mandado nada reciben un recordatorio con su enlace, desde tu correo y con tu texto; los que ya lo han hecho, ni se enteran. Tú miras una lista: quién falta. Las fotos malas siguen llegando, pero ya no las buscas en un chat.',
         },
         enlaces: ['Enlace para que tus clientes suban sus facturas, con recordatorios', 'IA que lee las facturas y avisa de las fotos que no se leen', 'Auditoría: cuántas horas se te van persiguiendo papeles'],
         preguntas: [
           {
             q: '¿Mis clientes tienen que instalar algo?',
-            a: 'No. Es un enlace que se abre en el móvil: hacen la foto o suben el PDF, y ya está.',
+            a: 'No. Es un enlace que se abre en el móvil: hacen la foto o suben el PDF, y ya está. Y a ellos los cargo yo: me pasas el listado de tus clientes (de un Excel o de tu programa) y cada uno recibe su enlace.',
           },
           {
             q: '¿El recordatorio sale desde mi correo?',
             a: 'Sí, desde tu dirección y con tu texto, uses Google, el Outlook de empresa u otro correo. Tú eliges qué días sale.',
+          },
+          {
+            q: '¿Se conecta con mi programa de contabilidad?',
+            a: 'Con la automatización de 690 €, los papeles quedan en tu carpeta, ordenados por cliente y trimestre. Para que entren solos en tu programa hace falta que la IA lea cada factura, y eso ya va a medida, tras la auditoría: con los programas que tienen conexión abierta (como a3innuva o Holded) se mandan directamente, y con los que importan ficheros (como Contasol), se prepara el fichero. Si tu programa ya trae un portal para tus clientes y te funciona, úsalo.',
           },
           {
             q: '¿Y los datos de mis clientes?',
@@ -609,27 +616,31 @@ export const GREMIOS: Gremio[] = [
           },
         ],
         cierre: '¿Cuántos clientes te faltan ahora mismo por mandar los papeles del trimestre?',
-        precios: { automatizaciones: '690€ + IVA, la subida y los recordatorios juntos. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres.' },
+        precios: { automatizaciones: '690€ + IVA, la subida y los recordatorios juntos. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él sigue funcionando.' },
       },
       ca: {
         nombre: 'Gestories',
-        titulo: 'Queden dos dies per tancar el trimestre, i les factures que falten t’arriben en fotos per WhatsApp, tortes i amb el tiquet arrugat.',
-        entradilla: 'Que els papers t’arribin ordenats i no hagis de perseguir ningú: cada client puja les seves factures des del seu enllaç, i al que no ho ha fet li arriba un recordatori des del teu correu. I si vols que la IA llegeixi les factures, en tregui les dades i t’avisi de les fotos que no es llegeixen, ho mirem a l’auditoria; sempre ho revisa una persona del teu despatx abans que compti.',
+        titulo: 'Queden dos dies per presentar el trimestre, i les factures que falten t’arriben en fotos per WhatsApp, tortes i amb el tiquet arrugat.',
+        entradilla: 'Que els papers t’arribin ordenats i no hagis de perseguir ningú: cada client puja les seves factures i el que li demanis des del seu enllaç, i al que no ho ha fet li arriba un recordatori des del teu correu. I si vols que la IA llegeixi les factures, en tregui les dades i t’avisi de les fotos que no es llegeixen, ho mirem a l’auditoria; sempre ho revisa una persona del teu despatx abans que compti.',
         descripcion: 'Per a gestories i assessories: els clients pugen les factures des d’un enllaç i els arriba un recordatori si no ho fan. Sense perseguir ningú al tancament.',
         ejemplo: {
           etiquetaCon: 'Amb la teva automatització',
           sin: 'Dia 18. Queden dos dies per al 303 i et falten els papers de molts dels teus clients. Truques, escrius per WhatsApp, i el que arriba són fotos tortes de tiquets arrugats, barrejades al xat amb tota la resta. Aquella nit les passes a mà.',
-          con: 'Cada client té el seu enllaç per pujar les factures des del mòbil, i van soles a la seva carpeta del trimestre. Des del dia 1, els que no han enviat res reben un recordatori amb el seu enllaç, des del teu correu i amb el teu text; els que ja ho han fet, ni se n’assabenten. Tu mires una llista: qui falta. Les fotos dolentes continuen arribant, però ja no les busques en un xat.',
+          con: 'Cada client té el seu enllaç per pujar les factures i el que li demanis des del mòbil, i van soles a la seva carpeta del trimestre, al teu Google Drive o al teu OneDrive. Des del dia 1, els que no han enviat res reben un recordatori amb el seu enllaç, des del teu correu i amb el teu text; els que ja ho han fet, ni se n’assabenten. Tu mires una llista: qui falta. Les fotos dolentes continuen arribant, però ja no les busques en un xat.',
         },
         enlaces: ['Enllaç perquè els teus clients pugin les factures, amb recordatoris', 'IA que llegeix les factures i avisa de les fotos que no es llegeixen', 'Auditoria: quantes hores se te’n van perseguint papers'],
         preguntas: [
           {
             q: 'Els meus clients han d’instal·lar res?',
-            a: 'No. És un enllaç que s’obre al mòbil: fan la foto o pugen el PDF, i ja està.',
+            a: 'No. És un enllaç que s’obre al mòbil: fan la foto o pugen el PDF, i ja està. I a ells els carrego jo: em passes el llistat dels teus clients (d’un Excel o del teu programa) i cadascun rep el seu enllaç.',
           },
           {
             q: 'El recordatori surt des del meu correu?',
             a: 'Sí, des de la teva adreça i amb el teu text, facis servir Google, l’Outlook d’empresa o un altre correu. Tu tries quins dies surt.',
+          },
+          {
+            q: 'Es connecta amb el meu programa de comptabilitat?',
+            a: 'Amb l’automatització de 690 €, els papers queden a la teva carpeta, ordenats per client i trimestre. Perquè entrin sols al teu programa cal que la IA llegeixi cada factura, i això ja va a mida, després de l’auditoria: amb els programes que tenen connexió oberta (com a3innuva o Holded) s’envien directament, i amb els que importen fitxers (com Contasol), es prepara el fitxer. Si el teu programa ja porta un portal per als teus clients i et funciona, fes-lo servir.',
           },
           {
             q: 'I les dades dels meus clients?',
@@ -637,7 +648,7 @@ export const GREMIOS: Gremio[] = [
           },
         ],
         cierre: 'Quants clients et falten ara mateix per enviar els papers del trimestre?',
-        precios: { automatizaciones: '690€ + IVA, la pujada i els recordatoris junts. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols.' },
+        precios: { automatizaciones: '690€ + IVA, la pujada i els recordatoris junts. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant.' },
       },
     },
   },
