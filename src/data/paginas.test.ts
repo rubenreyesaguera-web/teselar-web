@@ -30,9 +30,17 @@ describe('sitemap', () => {
     expect(delSitemap.length).toBeGreaterThanOrEqual(5);
   });
 
+  test('los pueblos son exactamente los que genera la misma ruta, en los tres idiomas (fase 4)', () => {
+    const esPueblo = (r: string) => /^\/(es|ca|en)\/(zona|area)\//.test(r);
+    const deLaRuta = rutasServicio().map((p) => `/${p.lng}/${p.familia}/${p.slug}`).filter(esPueblo).sort();
+    const delSitemap = urls.map(quitarBase).filter(esPueblo).sort();
+    expect(delSitemap).toEqual(deLaRuta);
+    expect(delSitemap).toHaveLength(9);
+  });
+
   test('el resto existe como pagina en `src/app/[lng]/`', () => {
     for (const r of urls.map(quitarBase)) {
-      if (/^\/(es|ca|en)\/(servicios|serveis|services|sectores|sectors)\//.test(r)) continue;
+      if (/^\/(es|ca|en)\/(servicios|serveis|services|sectores|sectors|zona|area)\//.test(r)) continue;
       const resto = r.replace(/^\/(es|ca|en)/, '');
       const fichero = new URL(`../app/[lng]${resto}/page.tsx`, import.meta.url);
       expect(existsSync(fichero)).toBe(true);

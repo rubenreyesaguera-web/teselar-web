@@ -8,6 +8,7 @@ const TITULOS: Record<Seccion, string> = {
   inicio: 'Páginas',
   servicios: 'Servicios (una página por servicio, con su precio, qué incluye y sus preguntas)',
   sectores: 'Para tu sector (un día del gremio sin y con la pieza, y lo que le sirve)',
+  zona: 'Zona (un pueblo por página, con cifras de sus negocios y su fuente)',
   recursos: 'Recursos',
 };
 
