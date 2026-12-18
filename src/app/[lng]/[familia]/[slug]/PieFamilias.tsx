@@ -1,6 +1,7 @@
 import type { Locale } from '../../../../i18n/dictionaries';
 import { ETIQUETAS_GREMIO, GREMIOS, rutaGremio } from '../../../../data/gremios';
 import { ETIQUETAS_PUEBLO, PUEBLOS, rutaPueblo } from '../../../../data/pueblos';
+import { ETIQUETAS_GLOSARIO, esIdiomaGlosario, rutaIndiceGlosario } from '../../../../data/glosario';
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
 
 // El pie de las paginas de servicio y de gremio (UX/UI, «Navegacion»: «Servicios» y «Para tu sector»; y «Zona», desde la F4).
@@ -46,6 +47,14 @@ export function PieFamilias({ idioma, derechos }: { idioma: Locale; derechos: st
                 </a>
               </li>
             ))}
+            {/* El glosario, solo en es y ca (W4) */}
+            {esIdiomaGlosario(idioma) && (
+              <li className="pt-2">
+                <a href={rutaIndiceGlosario(idioma)} className="text-claridad/75 hover:text-innovacion transition-colors">
+                  {ETIQUETAS_GLOSARIO[idioma].glosario}
+                </a>
+              </li>
+            )}
           </ul>
         </nav>
       </div>

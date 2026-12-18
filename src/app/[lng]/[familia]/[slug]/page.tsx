@@ -14,6 +14,8 @@ import { GREMIOS, gremioPorSlug, gremiosDeServicio, rutaGremio } from '../../../
 import { PaginaGremio, metadatosGremio } from './PaginaGremio';
 import { PaginaPueblo, metadatosPueblo } from './PaginaPueblo';
 import { PUEBLOS, puebloPorSlug, rutaPueblo } from '../../../../data/pueblos';
+import { GLOSARIO, IDIOMAS_GLOSARIO, rutaTermino, terminoPorSlug } from '../../../../data/glosario';
+import { PaginaTermino, metadatosTermino } from './PaginaTermino';
 import { PieFamilias } from './PieFamilias';
 
 // Las paginas de servicio (ADR-126, W9, fase 1, tramo 4): una ruta para las familias de paginas (servicios ahora; gremios
@@ -40,7 +42,12 @@ export function generateStaticParams() {
     const [, , familia, slug] = rutaPueblo(p, lng).split('/');
     return { lng, familia, slug };
   }));
-  return [...servicios, ...gremios, ...pueblos];
+  // Glosario (fase 4): en es y ca (W4). `/en/...` no se genera y da 404.
+  const glosario = IDIOMAS_GLOSARIO.flatMap((lng) => GLOSARIO.map((t) => {
+    const [, , familia, slug] = rutaTermino(t, lng).split('/');
+    return { lng, familia, slug };
+  }));
+  return [...servicios, ...gremios, ...pueblos, ...glosario];
 }
 
 type Params = Promise<{ lng: string; familia: string; slug: string }>;
@@ -52,14 +59,16 @@ async function resolver(params: Params) {
   const servicio = servicioPorSlug(idioma, familia, slug);
   const gremio = servicio ? undefined : gremioPorSlug(idioma, familia, slug);
   const pueblo = servicio || gremio ? undefined : puebloPorSlug(idioma, familia, slug);
-  if (!servicio && !gremio && !pueblo) notFound();
-  return { idioma, servicio, gremio, pueblo };
+  const termino = servicio || gremio || pueblo ? undefined : terminoPorSlug(idioma, familia, slug);
+  if (!servicio && !gremio && !pueblo && !termino) notFound();
+  return { idioma, servicio, gremio, pueblo, termino };
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { idioma, servicio, gremio, pueblo } = await resolver(params);
+  const { idioma, servicio, gremio, pueblo, termino } = await resolver(params);
   if (gremio) return metadatosGremio(gremio, idioma);
   if (pueblo) return metadatosPueblo(pueblo, idioma);
+  if (termino) return metadatosTermino(termino, idioma as 'es' | 'ca');
   if (!servicio) notFound();
   const c = contenidoServicio(servicio, idioma);
   const url = `${BASE_URL}${rutaServicio(servicio, idioma)}`;
@@ -80,9 +89,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function PaginaFamilia({ params }: { params: Params }) {
-  const { idioma, servicio, gremio, pueblo } = await resolver(params);
+  const { idioma, servicio, gremio, pueblo, termino } = await resolver(params);
   if (gremio) return <PaginaGremio gremio={gremio} idioma={idioma} />;
   if (pueblo) return <PaginaPueblo pueblo={pueblo} idioma={idioma} />;
+  if (termino) return <PaginaTermino termino={termino} idioma={idioma as 'es' | 'ca'} />;
   if (!servicio) notFound();
   const t = dictionaries[idioma];
   const e = ETIQUETAS_SERVICIO[idioma];

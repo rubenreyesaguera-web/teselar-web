@@ -40,7 +40,7 @@ describe('sitemap', () => {
 
   test('el resto existe como pagina en `src/app/[lng]/`', () => {
     for (const r of urls.map(quitarBase)) {
-      if (/^\/(es|ca|en)\/(servicios|serveis|services|sectores|sectors|zona|area)\//.test(r)) continue;
+      if (/^\/(es|ca|en)\/(servicios|serveis|services|sectores|sectors|zona|area|glosario|glossari)(\/|$)/.test(r)) continue;
       const resto = r.replace(/^\/(es|ca|en)/, '');
       const fichero = new URL(`../app/[lng]${resto}/page.tsx`, import.meta.url);
       expect(existsSync(fichero)).toBe(true);
