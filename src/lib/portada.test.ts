@@ -327,6 +327,16 @@ describe('precios del ADR-121', () => {
       expect(texto).not.toMatch(/sin publicar (todavía|aún) en el BOE|1 de julio de 2027 para autónomos/);
     }
   });
+
+  // AEAT, preguntas frecuentes de Verifactu y de la factura electronica (10 y 14/12/2026): Word o Excel solo para escribir e
+  // imprimir no estan sujetos a Verifactu, pero la factura entre empresas y autonomos sera electronica y un PDF no vale
+  // (RD 238/2026). Ruben, 18/12, la A; el programa de gestion aun no emite factura electronica.
+  test('TesS distingue Verifactu de la factura electrónica y no promete esta', () => {
+    expect(TESS).not.toMatch(/Word, Excel o a mano: eso no servirá/);
+    expect(TESS).toMatch(/un PDF de Word no cumple/);
+    expect(TESS).toMatch(/si solo factura a particulares, Verifactu no le afecta/);
+    expect(TESS).toMatch(/NO digas que el programa de Rubén emite factura electrónica/);
+  });
 });
 
 // ADR-121 (12/11): automatizaciones en dos escalones e IA en dos caminos.
