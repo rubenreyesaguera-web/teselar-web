@@ -7,12 +7,14 @@
 import type { Locale } from '../i18n/dictionaries';
 import { SLUG, TEXTOS } from './cuandoAlgoFalla';
 import { GREMIOS, rutaGremio } from './gremios';
+import { PUEBLOS, rutaPueblo } from './pueblos';
+import { ETIQUETAS_GLOSARIO, GLOSARIO, IDIOMAS_GLOSARIO, rutaIndiceGlosario, rutaTermino } from './glosario';
 import { SERVICIOS, contenidoServicio, rutaServicio } from './servicios';
 
 export const BASE_URL = 'https://www.teselarsoftware.com';
 export const IDIOMAS: Locale[] = ['es', 'ca', 'en'];
 
-export type Seccion = 'inicio' | 'servicios' | 'sectores' | 'recursos';
+export type Seccion = 'inicio' | 'servicios' | 'sectores' | 'zona' | 'glosario' | 'recursos';
 
 export interface PaginaPublica {
   seccion: Seccion;
@@ -50,6 +52,19 @@ export const PAGINAS: PaginaPublica[] = [
       frecuencia: 'monthly', nombre: tx.nombre, resumen: tx.descripcion.replace(/\.$/, '') + '.',
     };
   }),
+  ...PUEBLOS.map((p): PaginaPublica => ({
+    seccion: 'zona', rutas: enTodos((l) => rutaPueblo(p, l)), prioridad: 0.7, frecuencia: 'monthly',
+    nombre: p.textos.es.titulo,
+    resumen: `cómo se pide hora hoy en sus negocios (escaneo del ${p.escaneo.fecha.split('-').reverse().join('/')}) y lo que se hace para ellos.`,
+  })),
+  {
+    seccion: 'glosario', rutas: Object.fromEntries(IDIOMAS_GLOSARIO.map((l) => [l, rutaIndiceGlosario(l)])), prioridad: 0.6,
+    frecuencia: 'monthly', nombre: ETIQUETAS_GLOSARIO.es.glosario, resumen: 'las palabras de la tecnología, agrupadas por para qué sirven.',
+  },
+  ...GLOSARIO.map((t): PaginaPublica => ({
+    seccion: 'glosario', rutas: Object.fromEntries(IDIOMAS_GLOSARIO.map((l) => [l, rutaTermino(t, l)])), prioridad: 0.6,
+    frecuencia: 'monthly', nombre: t.textos.es.nombre, resumen: t.textos.es.entradilla.split('. ')[0].replace(/\.$/, '') + '.',
+  })),
   {
     seccion: 'recursos', rutas: enTodos((l) => `/${l}/recursos/${SLUG}`), prioridad: 0.7, frecuencia: 'monthly',
     nombre: TEXTOS.es.tituloCorto, resumen: TEXTOS.es.descripcion,
