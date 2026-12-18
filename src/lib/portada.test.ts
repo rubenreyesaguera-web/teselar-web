@@ -317,6 +317,16 @@ describe('precios del ADR-121', () => {
     expect(TESS).toMatch(/NUNCA des cifra ni horquilla de eso/);
     expect(TESS).toMatch(/NO digas que el programa ya cumple Verifactu/);
   });
+
+  // Real Decreto-ley 43/2026 (BOE del 25/11/2026) y nota de la AEAT del 10/12/2026: antes del 6/10/2028, para todos.
+  // Si no se convalida, se vuelve a las fechas de 2027 (pendiente del 8/1/2027 en la boveda) y esta prueba se cambia.
+  test('TesS y llms.txt dan el plazo de Verifactu de la norma de hoy', () => {
+    for (const texto of [TESS, LLMS]) {
+      expect(texto).toMatch(/6 de octubre de 2028/);
+      expect(texto).toMatch(/Real Decreto-ley 43\/2026/);
+      expect(texto).not.toMatch(/sin publicar (todavía|aún) en el BOE|1 de julio de 2027 para autónomos/);
+    }
+  });
 });
 
 // ADR-121 (12/11): automatizaciones en dos escalones e IA en dos caminos.
