@@ -9,6 +9,7 @@ import { ETIQUETAS_GREMIO, type Gremio, demoDeGremio, precioExplicado, rutaGremi
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
 import { ALTO_CAPTURA, ANCHO_CAPTURA, TRABAJOS } from '../../../../data/trabajos';
 import { PieFamilias } from './PieFamilias';
+import { CabeceraPaginas } from '../../../../components/CabeceraPaginas';
 
 // La pagina de gremio (UX/UI, «Pagina de gremio»): titular con el problema en sus palabras → entradilla → su ejemplo (un dia
 // sin y con la pieza) → los servicios que le sirven → trabajo real → sus dos preguntas y una del catalogo → bloque de cierre con su pregunta.
@@ -67,28 +68,29 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
   return (
     <div className="min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="mx-auto max-w-5xl px-5 md:px-8 pt-6 md:pt-8 flex items-center justify-between gap-4">
-        <a href={`/${idioma}`} className="text-sm font-bold tracking-wide text-claridad/85 hover:text-innovacion transition-colors">
-          Teselar Software
-        </a>
-        <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
-          {IDIOMAS.map((l) => {
-            // Donde el gremio no existe (W4), la opcion lleva a la portada de ese idioma, no a un 404 (UX/UI).
-            const ruta = rutaGremio(gremio, l);
-            return (
-              <a
-                key={l}
-                href={ruta ?? `/${l}`}
-                hrefLang={l}
-                aria-current={l === idioma ? 'page' : undefined}
-                className={l === idioma ? 'text-innovacion' : 'text-claridad/70 hover:text-claridad'}
-              >
-                {l.toUpperCase()}
-              </a>
-            );
-          })}
-        </nav>
-      </header>
+      {/* El menu de la web, como en la portada (ADR-126, addenda del 18/12, A) */}
+      <CabeceraPaginas
+        idioma={idioma}
+        idiomas={
+            <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
+              {IDIOMAS.map((l) => {
+                // Donde el gremio no existe (W4), la opcion lleva a la portada de ese idioma, no a un 404 (UX/UI).
+                const ruta = rutaGremio(gremio, l);
+                return (
+                  <a
+                    key={l}
+                    href={ruta ?? `/${l}`}
+                    hrefLang={l}
+                    aria-current={l === idioma ? 'page' : undefined}
+                    className={l === idioma ? 'text-innovacion' : 'text-claridad/70 hover:text-claridad'}
+                  >
+                    {l.toUpperCase()}
+                  </a>
+                );
+              })}
+            </nav>
+        }
+      />
 
       <main className="mx-auto max-w-5xl px-5 md:px-8">
         <nav aria-label={e.sectores} className="pt-10 md:pt-14 text-sm text-claridad/70">

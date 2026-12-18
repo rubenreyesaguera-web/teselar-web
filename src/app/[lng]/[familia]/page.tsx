@@ -11,6 +11,7 @@ import {
 } from '../../../data/glosario';
 import { ETIQUETAS_SERVICIO } from '../../../data/servicios';
 import { PieFamilias } from './[slug]/PieFamilias';
+import { CabeceraPaginas } from '../../../components/CabeceraPaginas';
 
 // El indice del glosario (UX/UI, «Glosario»): los terminos agrupados por para que sirven, cada uno con su entradilla. Es la
 // unica pagina de familia sin slug: cualquier otra combinacion da 404 (`dynamicParams = false`).
@@ -63,24 +64,25 @@ export default async function IndiceGlosario({ params }: { params: Params }) {
   return (
     <div className="min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="mx-auto max-w-5xl px-5 md:px-8 pt-6 md:pt-8 flex items-center justify-between gap-4">
-        <a href={`/${idioma}`} className="text-sm font-bold tracking-wide text-claridad/85 hover:text-innovacion transition-colors">
-          Teselar Software
-        </a>
-        <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
-          {(['es', 'ca', 'en'] as const).map((l) => (
-            <a
-              key={l}
-              href={l === 'en' ? '/en' : rutaIndiceGlosario(l)}
-              hrefLang={l}
-              aria-current={l === idioma ? 'page' : undefined}
-              className={l === idioma ? 'text-innovacion' : 'text-claridad/70 hover:text-claridad'}
-            >
-              {l.toUpperCase()}
-            </a>
-          ))}
-        </nav>
-      </header>
+      {/* El menu de la web, como en la portada (ADR-126, addenda del 18/12, A) */}
+      <CabeceraPaginas
+        idioma={idioma}
+        idiomas={
+            <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
+              {(['es', 'ca', 'en'] as const).map((l) => (
+                <a
+                  key={l}
+                  href={l === 'en' ? '/en' : rutaIndiceGlosario(l)}
+                  hrefLang={l}
+                  aria-current={l === idioma ? 'page' : undefined}
+                  className={l === idioma ? 'text-innovacion' : 'text-claridad/70 hover:text-claridad'}
+                >
+                  {l.toUpperCase()}
+                </a>
+              ))}
+            </nav>
+        }
+      />
 
       <main className="mx-auto max-w-5xl px-5 md:px-8">
         <nav aria-label={e.glosario} className="pt-10 md:pt-14 text-sm text-claridad/70">

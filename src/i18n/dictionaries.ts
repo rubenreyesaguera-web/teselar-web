@@ -2,13 +2,17 @@ export type Locale = 'es' | 'ca' | 'en';
 
 export const dictionaries = {
   es: {
+    // Menu de arriba = el recorrido de venta (ADR-126, addenda del 18/12); cada rotulo, igual al titulo de lo que abre.
+    // values, process y faq van al pie, con el titulo de su seccion.
     nav: {
-      services: 'Servicios',
-      pricing: 'Precios',
-      values: '¿Por qué TESELAR?',
-      process: 'Proceso',
-      faq: 'Preguntas Frecuentes',
-      contact: 'Pedir cita'
+      sectors: 'Para tu sector',
+      services: 'Servicios y precios',
+      work: 'Trabajos reales',
+      demo: 'Prueba la demo',
+      values: '¿Por qué elegirme?',
+      process: 'Cómo trabajo',
+      faq: 'Preguntas frecuentes',
+      contact: 'Charla gratis'
     },
     a11y: {
       abrir_menu: 'Abrir menú',
@@ -564,12 +568,14 @@ export const dictionaries = {
   },
   ca: {
     nav: {
-      services: 'Serveis',
-      pricing: 'Preus',
-      values: 'Per què TESELAR?',
-      process: 'Procés',
-      faq: 'Preguntes Freqüents',
-      contact: 'Demanar cita'
+      sectors: 'Per al teu sector',
+      services: 'Serveis i preus',
+      work: 'Treballs reals',
+      demo: 'Prova la demo',
+      values: 'Per què escollir-me?',
+      process: 'Com treballo',
+      faq: 'Preguntes freqüents',
+      contact: 'Xerrada gratis'
     },
     a11y: {
       abrir_menu: 'Obrir menú',
@@ -1101,12 +1107,14 @@ export const dictionaries = {
   },
   en: {
     nav: {
-      services: 'Services',
-      pricing: 'Pricing',
-      values: 'Why TESELAR?',
-      process: 'Process',
+      sectors: 'For your trade',
+      services: 'Services and pricing',
+      work: 'Real work',
+      demo: 'Try the demo',
+      values: 'Why work with me?',
+      process: 'How I work',
       faq: 'FAQ',
-      contact: 'Book a call'
+      contact: 'Free call'
     },
     a11y: {
       abrir_menu: 'Open menu',

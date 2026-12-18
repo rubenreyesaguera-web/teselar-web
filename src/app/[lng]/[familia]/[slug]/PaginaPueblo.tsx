@@ -8,6 +8,7 @@ import { GREMIOS, precioExplicado, rutaGremio } from '../../../../data/gremios';
 import { ETIQUETAS_PUEBLO, PRECIO_PUEBLO, PUEBLOS, type Pueblo, SERVICIOS_PUEBLO, rutaPueblo } from '../../../../data/pueblos';
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
 import { PieFamilias } from './PieFamilias';
+import { CabeceraPaginas } from '../../../../components/CabeceraPaginas';
 
 // La pagina de pueblo (UX/UI, «Pagina de pueblo»): «Teselar en X» con la cercania real → como estan sus negocios (cifras
 // agregadas, sin nombrar a nadie) → que se hace para ellos (gremios y servicios) → idiomas → bloque de cierre. Existe en los
@@ -65,24 +66,25 @@ export function PaginaPueblo({ pueblo, idioma }: { pueblo: Pueblo; idioma: Local
   return (
     <div className="min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="mx-auto max-w-5xl px-5 md:px-8 pt-6 md:pt-8 flex items-center justify-between gap-4">
-        <a href={`/${idioma}`} className="text-sm font-bold tracking-wide text-claridad/85 hover:text-innovacion transition-colors">
-          Teselar Software
-        </a>
-        <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
-          {IDIOMAS.map((l) => (
-            <a
-              key={l}
-              href={rutaPueblo(pueblo, l)}
-              hrefLang={l}
-              aria-current={l === idioma ? 'page' : undefined}
-              className={l === idioma ? 'text-innovacion' : 'text-claridad/70 hover:text-claridad'}
-            >
-              {l.toUpperCase()}
-            </a>
-          ))}
-        </nav>
-      </header>
+      {/* El menu de la web, como en la portada (ADR-126, addenda del 18/12, A) */}
+      <CabeceraPaginas
+        idioma={idioma}
+        idiomas={
+            <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
+              {IDIOMAS.map((l) => (
+                <a
+                  key={l}
+                  href={rutaPueblo(pueblo, l)}
+                  hrefLang={l}
+                  aria-current={l === idioma ? 'page' : undefined}
+                  className={l === idioma ? 'text-innovacion' : 'text-claridad/70 hover:text-claridad'}
+                >
+                  {l.toUpperCase()}
+                </a>
+              ))}
+            </nav>
+        }
+      />
 
       <main className="mx-auto max-w-5xl px-5 md:px-8">
         <nav aria-label={e.zona} className="pt-10 md:pt-14 text-sm text-claridad/70">

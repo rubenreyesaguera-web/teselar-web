@@ -92,7 +92,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lng: stri
     },
     icons: {
       icon: '/favicon.svg',
-      apple: '/logo_600x400.jpeg',
+      apple: '/apple-touch-icon.png',
     },
   };
 }
@@ -129,11 +129,11 @@ export default async function LocaleLayout({ children, params }: Props) {
         url: baseUrl,
         logo: {
           '@type': 'ImageObject',
-          url: `${baseUrl}/logo_1526x1224.jpeg`,
-          width: 1526,
-          height: 1224,
+          url: `${baseUrl}/isotipo-512.png`,
+          width: 512,
+          height: 512,
         },
-        image: `${baseUrl}/logo_1526x1224.jpeg`,
+        image: `${baseUrl}/isotipo-512.png`,
         email: 'info@teselarsoftware.com',
         telephone: '+34653232735',
         founder: { '@id': founderId },
