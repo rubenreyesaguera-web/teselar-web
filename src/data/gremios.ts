@@ -655,6 +655,68 @@ export const GREMIOS: Gremio[] = [
       },
     },
   },
+  {
+    // Hechos: la investigacion del doc 41 de la boveda («Clinicas», aprobada por Ruben el 17/12 con la opcion A: trabaja solo,
+    // no coge el telefono mientras trata y el que no viene deja la hora vacia; sin cifras, que solo dan quienes venden). Lo
+    // que hace el programa de citas (teselar-citas): recordatorio por correo 24 h antes con solo fecha y hora (E2, E4), el
+    // correo opcional (D42), anular desde el correo (C3), citas que se repiten (C6), «vino»/«no vino» (C5, K2), las normas
+    // antes de confirmar y en el correo (D88), sin texto libre (D7), «Dar de alta» en salud y «Perdidos» (D86, D110). Sin
+    // lista de espera ni cobro (D11): no se promete. Textos decididos con Ruben el 18/12 (titular A, entradilla A, ejemplo,
+    // preguntas A y detalles en bloque; tras la primera pasada del ensayo: los datos en la UE y el anexo, el alta en
+    // positivo, el paciente que llama o no mira el correo y varios fisios con bonos; tras la segunda: la hora sale libre en la pagina (no hay
+    // lista de espera), lo que hace Teselar queda a su nombre (D71), Google Calendar sin el servicio y la resena se apaga (P14); tras la tercera: el calendario de la
+    // clinica (D17), el anexo dice que empresas guardan los datos, el dia cerrado avisa (C6) y los idiomas, con el extra en la charla; tras la cuarta: la politica de
+    // privacidad nombra las empresas y el borrado a los 30 dias (Z2); tras la quinta: el frances «se puede
+    // anadir» y el Excel con las duraciones, como pregunta propia; tras la sexta: el
+    // Excel o el papel se pasan una vez firmado el anexo). FisioVAM ya no existe como tal (Ruben, 17/12): sin dependencia.
+    id: 'clinicas', idiomas: ['es', 'ca'],
+    slug: { es: 'fisioterapia-y-clinicas', ca: 'fisioterapia-i-cliniques' },
+    servicios: ['citas', 'web-esencial'], faqs: ['q10'], trabajo: 'reservas',
+    textos: {
+      es: {
+        nombre: 'Fisioterapia y clínicas',
+        titulo: 'Estás con un paciente en la camilla, el móvil vibra en el bolsillo, y a las cinco el siguiente no aparece.',
+        entradilla: 'Tu paciente reserva solo, cuando le va bien, en tu página de citas. El día antes le llega el recordatorio por correo, y si no puede venir, la anula desde ese mismo correo y la hora vuelve a salir libre en tu página. Tú sigues con el que tienes en la camilla.',
+        descripcion: 'Programa de citas para fisioterapeutas y clínicas de la Costa Brava: tus pacientes reservan solos y les llega el recordatorio. 150 € + 29 €/mes + IVA.',
+        ejemplo: {
+          etiquetaCon: 'Con tu página de citas',
+          sin: 'Tienes a un paciente en la camilla y el móvil vibra tres veces. No lo miras. Entre uno y otro contestas: uno quiere hora el jueves, otro pregunta si puede cambiar la suya. A las cinco tenías al que viene cada semana; no aparece ni avisa, y esa hora ya no se la puedes dar a nadie.',
+          con: 'Reservan desde tu web, tu ficha de Google o el enlace que mandas por WhatsApp, y solo ven las horas libres. Al que viene cada semana le apuntas tú las sesiones de una vez, cada siete días, y si alguna cae en un día que cierras, el programa te avisa. El día antes, si te ha dejado su correo, le llega el recordatorio, sin decir el motivo de la cita; si no puede venir, la anula desde ahí y la hora sale libre en tu página. Y si alguien falla una y otra vez, lo ves en su ficha.',
+        },
+        enlaces: ['Programa de citas para fisioterapeutas y clínicas', 'Página web para tu clínica, con el botón de reservar'],
+        preguntas: [
+          { q: '¿Y el paciente que deja de venir porque ya está bien?', a: 'Le das el alta en su ficha. El programa te enseña los pacientes que hace tiempo que no vienen, por si quieres escribirles; los que tienen el alta no salen ahí, y si vuelven, cuentan otra vez. Las sesiones que le quedaban las anulas de una vez y esas horas vuelven a quedar libres. El recordatorio sirve para quien se olvida, no para quien ya no necesita venir: para eso está el alta.' },
+          { q: '¿Puedo pedir que avisen con tiempo si no vienen?', a: 'Sí. Escribes tus normas (por ejemplo, avisar con 24 horas) y el paciente las ve antes de confirmar y otra vez en el correo. Hasta cuántas horas antes puede cambiar o anular desde el correo, lo decides tú. Cobrar la sesión perdida no lo hace el programa: si la cobras, la sigues cobrando como hoy.' },
+          { q: '¿Y el paciente mayor que prefiere llamar, o que no mira el correo?', a: 'Lo apuntas tú en el mismo programa: la cita ocupa su hueco y nadie puede reservar encima. Si no mira el correo, el recordatorio por correo no le sirve; con la versión con WhatsApp, le llega por WhatsApp.' },
+          { q: '¿Y si somos varios, o vendo bonos?', a: 'Cada fisio tiene su agenda y, si quieres, su propia cuenta, en la que ve solo sus citas; el paciente elige con quién o «me da igual», y cada agenda más son 8 €/mes. Los bonos los apuntas con sus sesiones, y cada vez que el paciente viene se descuenta una. Se apuntan, no se cobran: lo sigues cobrando como hoy. La página de reserva y los correos salen en castellano, catalán o inglés; si necesitas otro idioma, como el francés, se puede añadir: lo hablamos en la charla y te digo lo que cuesta.' },
+          { q: '¿Y si hoy lo llevo todo en un Excel o en papel?', a: 'La agenda que ya tienes la pasamos al programa al empezar, con tus pacientes, una vez firmado el anexo de encargado del tratamiento. Cada servicio lleva su duración: la primera visita puede ser más larga que el seguimiento, y el programa solo ofrece los huecos donde cabe.' },
+          { q: '¿Y los datos de salud de mis pacientes?', a: 'Para reservar no hay ningún campo donde escribir: piden nombre, teléfono y, si quieren, correo. El recordatorio dice solo la fecha y la hora, y el servicio no sale en el asunto de ningún correo. El historial clínico sigue donde lo tienes. Los datos de tus pacientes se guardan en la Unión Europea, bajo sus normas; yo los trato como encargado del tratamiento, con su anexo firmado en el contrato, que dice qué empresas los guardan (también están en la política de privacidad); solo entro para configurarlo o arreglar algo, y lo que hago queda a mi nombre. En el Google Calendar de la clínica sale el nombre del paciente, pero no el servicio, y la petición de reseña en Google se puede apagar. Si lo dejas, te llevas tus pacientes y tus citas en un Excel, y a los 30 días se borran.' },
+        ],
+        cierre: '¿Cuántas horas se te quedaron vacías el mes pasado porque alguien no vino ni avisó?',
+      },
+      ca: {
+        nombre: 'Fisioteràpia i clíniques',
+        titulo: 'Estàs amb un pacient a la llitera, el mòbil et vibra a la butxaca, i a les cinc el següent no apareix.',
+        entradilla: 'El teu pacient reserva sol, quan li va bé, a la teva pàgina de cites. El dia abans li arriba el recordatori per correu, i si no pot venir, l’anul·la des d’aquest mateix correu i l’hora torna a sortir lliure a la teva pàgina. Tu continues amb el que tens a la llitera.',
+        descripcion: 'Programa de cites per a fisioterapeutes i clíniques de la Costa Brava: els teus pacients reserven sols i els arriba el recordatori. 150 € + 29 €/mes + IVA.',
+        ejemplo: {
+          etiquetaCon: 'Amb la teva pàgina de cites',
+          sin: 'Tens un pacient a la llitera i el mòbil vibra tres vegades. No el mires. Entre l’un i l’altre contestes: un vol hora per dijous, un altre pregunta si pot canviar la seva. A les cinc tenies el que ve cada setmana; no apareix ni avisa, i aquesta hora ja no la pots donar a ningú.',
+          con: 'Reserven des de la teva web, la teva fitxa de Google o l’enllaç que envies per WhatsApp, i només veuen les hores lliures. Al que ve cada setmana li apuntes tu les sessions d’una vegada, cada set dies, i si alguna cau en un dia que tanques, el programa t’avisa. El dia abans, si t’ha deixat el seu correu, li arriba el recordatori, sense dir el motiu de la cita; si no pot venir, l’anul·la des d’allà i l’hora surt lliure a la teva pàgina. I si algú falla un cop i un altre, ho veus a la seva fitxa.',
+        },
+        enlaces: ['Programa de cites per a fisioterapeutes i clíniques', 'Pàgina web per a la teva clínica, amb el botó de reservar'],
+        preguntas: [
+          { q: 'I el pacient que deixa de venir perquè ja està bé?', a: 'Li dones l’alta a la seva fitxa. El programa t’ensenya els pacients que fa temps que no venen, per si els vols escriure; els que tenen l’alta no hi surten, i si tornen, tornen a comptar. Les sessions que li quedaven les anul·les d’una vegada i aquestes hores tornen a quedar lliures. El recordatori serveix per a qui s’oblida, no per a qui ja no necessita venir: per a això hi ha l’alta.' },
+          { q: 'Puc demanar que avisin amb temps si no venen?', a: 'Sí. Escrius les teves normes (per exemple, avisar amb 24 hores) i el pacient les veu abans de confirmar i un altre cop al correu. Fins quantes hores abans pot canviar o anul·lar des del correu, ho decideixes tu. Cobrar la sessió perduda no ho fa el programa: si la cobres, la continues cobrant com avui.' },
+          { q: 'I el pacient gran que prefereix trucar, o que no mira el correu?', a: 'L’apuntes tu al mateix programa: la cita ocupa el seu forat i ningú no hi pot reservar al damunt. Si no mira el correu, el recordatori per correu no li serveix; amb la versió amb WhatsApp, li arriba per WhatsApp.' },
+          { q: 'I si som diversos, o venc bons?', a: 'Cada fisio té la seva agenda i, si vols, el seu propi compte, en el qual veu només les seves cites; el pacient tria amb qui o «m’és igual», i cada agenda més són 8 €/mes. Els bons els apuntes amb les seves sessions, i cada vegada que el pacient ve se’n descompta una. S’apunten, no es cobren: el continues cobrant com avui. La pàgina de reserva i els correus surten en castellà, català o anglès; si necessites un altre idioma, com el francès, es pot afegir: ho parlem a la xerrada i et dic el que costa.' },
+          { q: 'I si avui ho porto tot en un Excel o en paper?', a: 'L’agenda que ja tens la passem al programa en començar, amb els teus pacients, un cop signat l’annex d’encarregat del tractament. Cada servei porta la seva durada: la primera visita pot ser més llarga que el seguiment, i el programa només ofereix els forats on cap.' },
+          { q: 'I les dades de salut dels meus pacients?', a: 'Per reservar no hi ha cap camp on escriure: es demana nom, telèfon i, si volen, correu. El recordatori diu només la data i l’hora, i el servei no surt a l’assumpte de cap correu. L’historial clínic continua on el tens. Les dades dels teus pacients es guarden a la Unió Europea, sota les seves normes; jo les tracto com a encarregat del tractament, amb el seu annex signat al contracte, que diu quines empreses les guarden (també són a la política de privacitat); només hi entro per configurar-lo o arreglar alguna cosa, i el que faig queda al meu nom. Al Google Calendar de la clínica hi surt el nom del pacient, però no el servei, i la petició de ressenya a Google es pot desactivar. Si ho deixes, t’emportes els teus pacients i les teves cites en un Excel, i al cap de 30 dies s’esborren.' },
+        ],
+        cierre: 'Quantes hores se’t van quedar buides el mes passat perquè algú no va venir ni va avisar?',
+      },
+    },
+  },
 ];
 
 // El precio bajo cada enlace (Ruben, 15/12: la A, tras la segunda pasada del ensayo). Donde el precio corto del catalogo

@@ -201,6 +201,16 @@ correos (Workspace, Microsoft 365, Resend), en el doc 41 de la bóveda. **La pá
 «cerrar el trimestre» en vez de «presentar»). En es y ca. Medidas en `medidas/2026-12-16-fase-3/`: Impeccable, solo la tipografía
 de la marca; Lighthouse móvil 97-99 de rendimiento y 100 en lo demás, 179 KB.
 
+### Clínicas, hecha el 18/12
+
+**Investigación: ~4 min míos** (terminada sobre la del 17/12: ninguna voz de fisio de la zona; las cifras de ausencias, todas de
+quien vende), aprobada por Rubén con dudas y la opción A en el centro: trabajas solo, no coges el teléfono mientras tratas y el que
+no viene te deja la hora vacía. **La página, con ocho pasadas del ensayo** (la séptima y la octava, sin dudas nuevas causadas por el
+texto); antes, repaso de las 141 decisiones de `teselar-citas` (salieron el alta de D110, las normas de D88, el correo opcional de
+D42 y las agendas de D5 y D9). En es y ca, con el producto de citas y la Web Esencial y el trabajo de reservas. Medidas en
+`medidas/2026-12-16-fase-3/`: Impeccable, solo la tipografía de la marca; Lighthouse móvil 98-100 de rendimiento y 100 en lo
+demás, 201 KB. Medida (`medir-fase.py`): ~19 min de Claude y ~42 min de Rubén, de 12:59 a 14:01.
+
 ## Fase 4 · Pueblos con contenido propio y glosario
 
 **Entrega:** **Lloret de Mar, Blanes y Tossa de Mar** (es, ca, en; W3b), con cifras agregadas y de la misma fecha; el

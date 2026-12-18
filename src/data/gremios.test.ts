@@ -252,3 +252,31 @@ test('gestorias: los recordatorios le llegan al cliente desde el correo de la ge
   expect(p('programa de contabilidad')).toContain('eso ya va a medida');
   expect(es.precios!.automatizaciones).toMatch(/^690€ \+ IVA/);
 });
+
+test('clinicas: trabajar solo y la hora vacia, el alta, las normas y los datos de salud, sin prometer lista de espera ni cobro (Ruben, 18/12)', () => {
+  const g = GREMIOS.find((x) => x.id === 'clinicas')!;
+  expect(g.idiomas).toEqual(['es', 'ca']);
+  expect(g.servicios).toEqual(['citas', 'web-esencial']);
+  expect(g.trabajo).toBe('reservas');
+  const es = g.textos.es!;
+  expect(es.titulo).toMatch(/^Estás con un paciente en la camilla/);
+  expect(es.ejemplo.con).toContain('si te ha dejado su correo');
+  const p = (q: string) => es.preguntas.find((x) => x.q.includes(q))!.a;
+  expect(p('ya está bien')).toContain('Le das el alta en su ficha');
+  expect(p('avisen con tiempo')).toContain('Cobrar la sesión perdida no lo hace el programa');
+  expect(p('datos de salud')).toContain('no hay ningún campo donde escribir');
+  expect(p('datos de salud')).toContain('en la Unión Europea, bajo sus normas');
+  expect(p('datos de salud')).not.toContain('Frankfurt');
+  expect(p('datos de salud')).toContain('lo que hago queda a mi nombre');
+  expect(es.entradilla).not.toContain('para otro');
+  expect(p('vendo bonos')).toContain('como el francés, se puede añadir');
+  expect(p('Excel')).toContain('la pasamos al programa al empezar');
+  expect(p('datos de salud')).toContain('Google Calendar de la clínica');
+  expect(p('no mira el correo')).toContain('con la versión con WhatsApp, le llega por WhatsApp');
+  expect(p('vendo bonos')).toContain('Se apuntan, no se cobran');
+  expect(p('ya está bien')).not.toContain('es lo normal');
+  for (const t of [g.textos.es!, g.textos.ca!]) {
+    expect(JSON.stringify(t)).not.toMatch(/lista de espera|llista d’espera|se llena sol|s’omple sol|cobra(mos)? la (sesión|cita)|FisioVAM/i);
+    expect(t.descripcion.length).toBeLessThanOrEqual(158);
+  }
+});
