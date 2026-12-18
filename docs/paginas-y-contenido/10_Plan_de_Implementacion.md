@@ -151,13 +151,65 @@ investigación, que sigue sin medir.
 públicas** (foros del gremio, reseñas, asociaciones; con `customer-research`) guardada en la bóveda con sus enlaces y fecha; y
 después su página. Inmobiliarias en es, ca, en; el resto en es, ca.
 
-**Antes de clínicas:** que la sesión de FisioVAM diga si la página pisa algo suyo (se apunta en `07_Pendientes` como
-dependencia; no se decide desde aquí).
+**Clínicas:** sin dependencia de FisioVAM, que ya no existe como tal (Rubén, 17/12): el producto de citas es `teselar-citas`
+(ADR-120), en producción salvo la versión con WhatsApp.
 
 **Prueba:** la de la fase 2 para cada página; cada ejemplo y cada pregunta citan su fuente en la investigación (ninguno
 inventado).
 
 **Lo que hace Rubén:** aprobar cada investigación (que el problema le suena) y cada texto.
+
+### Reformas, hecha el 16/12 (medida con `medir-fase.py`)
+
+**Investigación: ~6 min míos** (00:24-00:30; doc 41 de la bóveda). **La página entera, con nueve pasadas del ensayo: ~1 h
+13 min míos y ~1 h de esperas a Rubén**, descontados los 2 min de antes de empezar y la noche (01:23-11:20, fuera de la fase).
+Lo que la alargó no fue el código (la familia de rutas ya estaba), sino el ensayo: cada ronda de decisiones creaba dudas
+nuevas, y el texto acabó cambiando el producto (presupuesto y aviso, una sola automatización de 690 €; la línea a mano y el
+IVA; la hoja de Google) y sumando un PDF de ejemplo, la demo con su sector y cinco preguntas propias. Decisiones en la
+addenda del 16/12 del ADR-126; ensayo en `ensayo/respuestas/Reformas_2026-12-16_respuestas.md` del repo raíz; medidas en
+`medidas/2026-12-16-fase-3/` (Impeccable: solo la tipografía de la marca, en móvil y escritorio, es y ca; Lighthouse móvil:
+91-99 de rendimiento y 100 en lo demás, 213 KB).
+
+**Para estimar los otros cuatro gremios:** ~6 min de investigación y **~1 h mía y ~1 h de Rubén por gremio** si el ensayo
+va como en reformas; menos si el gremio no obliga a decidir producto (reformas lo hizo porque su pieza era una
+automatización nueva en la web).
+
+### Talleres mecánicos, hecha el 16/12
+
+**Investigación: ~5 min míos** (había material: el amigo de Rubén con taller, doc 32). **La página, con cinco pasadas del
+ensayo: ~27 min míos y ~40 min de Rubén**, sin una pausa suya de ~40 min. Menos que reformas porque la pieza ya estaba
+inventada (la automatización de 690 € y la demo con su sector); lo que añadió producto fue una idea de Rubén (una pieza más un
+formulario en vez de la de técnicos, para todo el catálogo: ADR-121). Medidas en `medidas/2026-12-16-fase-3/`: Impeccable, solo
+la tipografía de la marca (es y ca, móvil y escritorio); Lighthouse móvil 90-99 de rendimiento y 100 en lo demás, 212 KB.
+**Ojo al medir:** con la máquina haciendo otra cosa a la vez salió 75; sin carga, lo mismo que reformas. Se mide sin nada más
+corriendo.
+
+### Inmobiliarias, hecha el 16-17/12
+
+**Investigación: ~8 min míos**, y la comprobación de los portales y del alojamiento en las fuentes oficiales (docs 41 y 42 de la
+bóveda). **La página, con siete pasadas del ensayo: ~33 min míos y ~2 h 27 min de Rubén**, casi todo decisiones de producto que
+salieron al escribirla (portales con su condición, idiomas, el panel propio y el alojamiento; ADR-121). En es, ca y en. Medidas en
+`medidas/2026-12-16-fase-3/`: Impeccable, solo la tipografía de la marca (tres idiomas, móvil y escritorio); Lighthouse móvil 97-99
+de rendimiento y 100 en lo demás, 179 KB. **Antes de publicar, el catálogo de la Web Inmobiliaria** tiene que decir lo mismo que la
+página (pendiente en la bóveda).
+
+### Gestorías, hecha el 17/12
+
+**Investigación: ~6 min míos** (sin ninguna voz de gestor: casi todo de quien vende programas a gestorías), y después la
+comprobación de cómo se conectan los programas de contabilidad (a3innuva, Holded, Contasol, Sage, Cegid) y por dónde salen los
+correos (Workspace, Microsoft 365, Resend), en el doc 41 de la bóveda. **La página, con cuatro pasadas del ensayo** (la primera cazó
+«cerrar el trimestre» en vez de «presentar»). En es y ca. Medidas en `medidas/2026-12-16-fase-3/`: Impeccable, solo la tipografía
+de la marca; Lighthouse móvil 97-99 de rendimiento y 100 en lo demás, 179 KB.
+
+### Clínicas, hecha el 18/12
+
+**Investigación: ~4 min míos** (terminada sobre la del 17/12: ninguna voz de fisio de la zona; las cifras de ausencias, todas de
+quien vende), aprobada por Rubén con dudas y la opción A en el centro: trabajas solo, no coges el teléfono mientras tratas y el que
+no viene te deja la hora vacía. **La página, con ocho pasadas del ensayo** (la séptima y la octava, sin dudas nuevas causadas por el
+texto); antes, repaso de las 141 decisiones de `teselar-citas` (salieron el alta de D110, las normas de D88, el correo opcional de
+D42 y las agendas de D5 y D9). En es y ca, con el producto de citas y la Web Esencial y el trabajo de reservas. Medidas en
+`medidas/2026-12-16-fase-3/`: Impeccable, solo la tipografía de la marca; Lighthouse móvil 98-100 de rendimiento y 100 en lo
+demás, 201 KB. Medida (`medir-fase.py`): ~19 min de Claude y ~42 min de Rubén, de 12:59 a 14:01.
 
 ## Fase 4 · Pueblos con contenido propio y glosario
 

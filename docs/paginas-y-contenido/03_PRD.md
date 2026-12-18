@@ -73,7 +73,7 @@ Siete páginas, agrupadas:
 | Instaladores (fontaneros, electricistas, clima) | F2 | es, ca | Lead de Instalaciones AG (doc 29, **sin nombrarle ni enseñar nada suyo**), lampistas de los escaneos de Lloret y Blanes |
 | Reformas | F3 | es, ca | Investigación en fuentes públicas |
 | Talleres | F3 | es, ca | Investigación |
-| Clínicas | F3 | es, ca | Investigación; parte del material es de FisioVAM, que se mira en su sesión |
+| Clínicas | F3 | es, ca | Investigación; el producto de citas (`teselar-citas`, ADR-120; FisioVAM ya no existe como tal, Rubén, 17/12) |
 | Inmobiliarias | F3 | es, ca, en | Investigación |
 | Gestorías | F3 | es, ca | Investigación |
 

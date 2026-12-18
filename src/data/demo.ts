@@ -131,7 +131,7 @@ const es: Record<Sector, EjemploSector> = {
     explica: {
       tec: { como: 'Cada mecánico ve en su pantalla qué coche tiene en el elevador y qué le toca después.', ahorro: 'Ir preguntando quién está con qué coche y los trabajos que se quedan a medias sin que nadie lo sepa.' },
       parte: { como: 'La orden de trabajo recoge las horas y las piezas mientras se trabaja, y el cliente firma al recoger el coche.', ahorro: 'Rehacer a mano lo que se ha hecho en cada coche para poder facturarlo.' },
-      cli: { como: 'Cada coche por su matrícula, con su historial, sus presupuestos y lo que le toca después. Al cliente le puede llegar el aviso de la revisión o de la ITV.', ahorro: 'Los presupuestos que se enfrían y las revisiones e ITV que se pasan sin que nadie avise.' },
+      cli: { como: 'Cada coche por su matrícula, con su historial, sus presupuestos y lo que le toca después. Te avisa a ti de las revisiones e ITV que tocan, para que llames tú.', ahorro: 'Los presupuestos que se enfrían y las revisiones e ITV que se pasan sin que nadie avise.' },
       fac: { como: 'La factura sale de la orden de trabajo al entregar el coche, sin volver a escribirla, y ves qué falta por cobrar.', ahorro: 'Pasar las órdenes al Excel para facturar y los cobros que se olvidan.' },
       cit: { como: 'Las citas del taller en una agenda por elevador; las que te piden por WhatsApp pueden entrar solas.', ahorro: 'Coches que llegan sin cita a la vez y huecos que se quedan vacíos.' },
       mat: { como: 'Sabes qué piezas tienes y cuáles se acaban; te avisa a ti antes de que falten y te deja el pedido preparado para enviarlo.', ahorro: 'Quedarte sin la pieza con el coche en el elevador y los pedidos hechos a última hora.' },
@@ -386,7 +386,7 @@ const ca: Record<Sector, EjemploSector> = {
     explica: {
       tec: { como: 'Cada mecànic veu a la seva pantalla quin cotxe té a l’elevador i què li toca després.', ahorro: 'Anar preguntant qui és amb quin cotxe i les feines que es queden a mitges sense que ningú ho sàpiga.' },
       parte: { como: 'L’ordre de treball recull les hores i les peces mentre es treballa, i el client signa en recollir el cotxe.', ahorro: 'Refer a mà el que s’ha fet a cada cotxe per poder-ho facturar.' },
-      cli: { como: 'Cada cotxe per la seva matrícula, amb el seu historial, els seus pressupostos i el que li toca després. Al client li pot arribar l’avís de la revisió o de l’ITV.', ahorro: 'Els pressupostos que es refreden i les revisions i ITV que es passen sense que ningú avisi.' },
+      cli: { como: 'Cada cotxe per la seva matrícula, amb el seu historial, els seus pressupostos i el que li toca després. T’avisa a tu de les revisions i ITV que toquen, perquè truquis tu.', ahorro: 'Els pressupostos que es refreden i les revisions i ITV que es passen sense que ningú avisi.' },
       fac: { como: 'La factura surt de l’ordre de treball en lliurar el cotxe, sense tornar-la a escriure, i veus què falta cobrar.', ahorro: 'Passar les ordres a l’Excel per facturar i els cobraments que s’obliden.' },
       cit: { como: 'Les cites del taller en una agenda per elevador; les que et demanen per WhatsApp poden entrar soles.', ahorro: 'Cotxes que arriben sense cita alhora i forats que es queden buits.' },
       mat: { como: 'Saps quines peces tens i quines s’acaben; t’avisa a tu abans que faltin i et deixa la comanda preparada per enviar-la.', ahorro: 'Quedar-te sense la peça amb el cotxe a l’elevador i les comandes fetes a última hora.' },
@@ -641,7 +641,7 @@ const en: Record<Sector, EjemploSector> = {
     explica: {
       tec: { como: 'Each mechanic sees on their screen which car is on their lift and what comes next.', ahorro: 'Asking around who’s on which car, and jobs left half-done without anyone knowing.' },
       parte: { como: 'The work order collects hours and parts as the work is done, and the customer signs when collecting the car.', ahorro: 'Redoing by hand what was done to each car so you can invoice it.' },
-      cli: { como: 'Each car by its number plate, with its history, its quotes and what it needs next. The customer can get a reminder for the service or the MOT.', ahorro: 'Quotes that go cold, and services and MOTs that slip by without anyone saying anything.' },
+      cli: { como: 'Each car by its number plate, with its history, its quotes and what it needs next. It tells you which services and MOTs are due, so you can call the customer yourself.', ahorro: 'Quotes that go cold, and services and MOTs that slip by without anyone saying anything.' },
       fac: { como: 'The invoice comes from the work order when the car is handed back, without typing it again, and you see what’s still unpaid.', ahorro: 'Copying work orders into Excel to invoice them, and payments that get forgotten.' },
       cit: { como: 'Workshop bookings in a diary by lift; the ones you get on WhatsApp can go in on their own.', ahorro: 'Cars turning up without a booking at the same time, and slots left empty.' },
       mat: { como: 'You know which parts you have and which are running low; it warns you before they run out and leaves the order ready to send.', ahorro: 'Running out of a part with the car on the lift, and orders placed at the last minute.' },

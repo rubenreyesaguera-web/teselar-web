@@ -3,11 +3,11 @@ import { enlaceWhatsApp, leerEnlace } from './enlace';
 
 describe('lo que la demo lee del enlace', () => {
   test('sin nada: vacia y contando', () => {
-    expect(leerEnlace('')).toEqual({ empresa: '', sector: null, partes: [], doc2: false });
+    expect(leerEnlace('')).toEqual({ empresa: '', sector: null, partes: [], doc2: false, gremio: false });
   });
 
   test('el enlace de un lead: empresa y sector', () => {
-    expect(leerEnlace('?empresa=Prueba&sector=inm')).toEqual({ empresa: 'Prueba', sector: 'inm', partes: [], doc2: false });
+    expect(leerEnlace('?empresa=Prueba&sector=inm')).toEqual({ empresa: 'Prueba', sector: 'inm', partes: [], doc2: false, gremio: false });
   });
 
   test('el del documento 2: las partes de la reunion ya marcadas y sin contar', () => {
@@ -16,6 +16,13 @@ describe('lo que la demo lee del enlace', () => {
       sector: 'inst',
       partes: ['tec', 'cli'],
       doc2: true,
+      gremio: false,
+    });
+  });
+
+  test('desde una pagina de gremio: el sector puesto, pero marcado para no contarlo como enlace de Ruben (16/12)', () => {
+    expect(leerEnlace('?sector=ref&lleva=cli,tec&desde=gremio')).toEqual({
+      empresa: '', sector: 'ref', partes: ['tec', 'cli'], doc2: false, gremio: true,
     });
   });
 

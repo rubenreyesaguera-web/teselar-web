@@ -11,10 +11,10 @@ export const CABECERA_LLMS = `# Teselar Software
 Contacto: info@teselarsoftware.com · WhatsApp/Tel: +34 653 232 735
 Zona servida: Lloret de Mar, Blanes, Tossa de Mar, Girona, Costa Brava (proyectos remotos en toda España).
 Idiomas de comunicación y de la web: español, català, English. Los proyectos entregados pueden ser en
-cualquier idioma mediante traducción asistida por IA (revisada, incluida en el precio). Castellano y catalán van siempre
+cualquier idioma mediante traducción asistida por IA (comprobada con un segundo traductor automático, incluida en el precio). Castellano y catalán van siempre
 juntos, como un solo idioma: en Cataluña lo que un negocio ofrece a particulares en su web tiene que estar también en
 catalán (Código de consumo de Cataluña, art. 128-1). La traducción
-humana profesional o jurada se presupuesta aparte.`;
+humana profesional o jurada la aporta el cliente o, si la gestiona Teselar, se presupuesta aparte.`;
 
 export const CUERPO_LLMS = `## Cómo se empieza
 
@@ -67,7 +67,8 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
 - **Web Esencial** — 990€, precio cerrado. Página única o hasta 4 secciones, castellano y catalán incluidos
   (+90€ cada idioma más), formulario y WhatsApp, SEO técnico básico, enlazada con su ficha de Google y su Instagram, textos
   legales, sin cookies de seguimiento (sin banner), 1 semana de ajustes y 3 meses de mantenimiento incluidos (aviso al
-  acabar el segundo, sin permanencia). Sin auditoría: se cierra en la charla gratis.
+  acabar el segundo, sin permanencia). Si tiene también un programa de gestión de Teselar, el formulario de la web entra
+  solo en él, sin coste. Sin auditoría: se cierra en la charla gratis.
 - **Tienda Online** — 1.490€ sobre **Shopify**, en una cuenta a nombre del comercio: diseño a su marca, hasta 50
   productos cargados (cada 50 más, +90€ si los carga Teselar; gratis si los carga el comercio desde la plantilla), tarjeta
   y Bizum, envíos, impuestos, textos legales de venta y facturas con Verifactu mediante una app de Shopify, castellano y catalán
@@ -81,19 +82,25 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   cerradas por escrito en la propuesta, blog con panel de gestión de contenidos, portfolio, SEO técnico completo,
   formación, 1 semana de ajustes y 3 meses de mantenimiento. Sin auditoría; lo que se salga del alcance (una
   integración, una zona privada) se presupuesta aparte. El idioma de más cuesta distinto en cada web porque se paga
-  traducir y revisar el texto; lo que el cliente escriba después en el blog no va incluido.
-- **Web Inmobiliaria** — 2.990€, precio cerrado, para inmobiliarias que ya usan un programa de gestión
-  (Inmovilla, Witei, Mobilia…): la web se conecta a su programa y se actualiza sola; los portales (Idealista,
-  Fotocasa, Habitaclia) los sigue llevando su programa, sin pagar dos veces. Buscador con filtros, fichas con galería
-  y mapa, castellano, catalán y un idioma más (+150€ cada idioma más), SEO local, textos legales, sin cookies de seguimiento, 1 semana de
-  ajustes y 3 meses de mantenimiento; después recomendado, porque vigila la conexión. Antes de la propuesta se
-  comprueba que su programa deja conectar la web. Por qué una web propia y no la del programa: se hace para su agencia
-  y no sale de un catálogo de plantillas, es suya y no depende del programa, y lleva SEO e idiomas hechos a mano para la
-  Costa Brava.
+  traducir y comprobar el texto; lo que el cliente escriba después en el blog no va incluido.
+- **Web Inmobiliaria** — 2.990€, precio cerrado. Si la inmobiliaria usa un programa de gestión (Inmovilla, Witei,
+  Mobilia…), la web se conecta a él y se actualiza sola; si no tiene programa, sube los inmuebles en su propio panel, con
+  su estado (disponible, reservado, vendido), al mismo precio. Portales: si su programa ya publica en ellos, sigue igual;
+  cada portal da su clave al programa y no todos los programas la tienen con todos, así que antes de la propuesta se
+  comprueba portal por portal. Con el panel propio, a Kyero va sola cada noche; Idealista, Fotocasa y Habitaclia dependen
+  de que den su clave. Buscador con filtros, fichas con galería y mapa, castellano, catalán y cuatro idiomas más a elegir
+  (+150€ cada idioma más), cada inmueble con su página en cada idioma (si el programa no trae la traducción, la web la hace
+  sola, con IA; si el programa no deja conectar la web, el panel propio, aunque entonces sube cada inmueble en los dos
+  sitios), SEO local, textos legales, sin cookies de seguimiento, 1 semana de ajustes y 3 meses de mantenimiento; después
+  recomendado, porque vigila la conexión. Alojamiento y dominio a nombre del cliente: Teselar recomienda Hostinger (sin
+  comisión), unos 87€ con IVA los cuatro primeros años y después unos 100€ al año, y el dominio unos 12-21€ al año; el
+  cliente puede elegir otro proveedor. Por qué una web propia y no la del programa: se hace para su agencia y no sale de
+  un catálogo de plantillas, es suya y no depende del programa, y lleva SEO e idiomas hechos a mano para la Costa Brava.
 - **Programas de gestión a medida (ERP/CRM)** — tres piezas que se combinan, **5.900€ cada una** (dos juntas,
   10.915€; las tres, 15.930€), sin pagar por usuario: clientes y contratos (historial, documentos, lo contratado con
   vencimientos y avisos), técnicos y avisos (asignación, horas y materiales por obra, partes con fotos y firma,
-  fichajes) y facturación y stock (presupuestos y facturas desde lo hecho, cobros pendientes, stock con avisos). En el
+  fichajes; si solo hace falta apuntar horas y material, un formulario en el móvil la sustituye: 690€, con un 15% menos
+  al ir con otra pieza) y facturación y stock (presupuestos y facturas desde lo hecho, cobros pendientes, stock con avisos). En el
   móvil, la tablet y el ordenador, también sin cobertura; en cuentas a nombre del cliente (la base de datos, unos 25$/mes,
   la paga él); el código es suyo cuando lo ha pagado. Siempre empieza por la auditoría (150€, se descuentan); lo que se
   añada se presupuesta tras ella. Señal del 10% y 4 cuotas contra entregas. Formación, 1 semana de ajustes y el primer
@@ -199,7 +206,8 @@ vivo gratis tras el lanzamiento. Proyecto combinado (varios servicios a la vez):
 va al 100% y cada adicional lleva un 15% de descuento (la auditoría queda excluida de este descuento).
 No incluido (gestionado por Teselar pero a cargo del cliente): dominio, hosting, comisiones de pago,
 correo empresarial, licencias de herramientas de IA para su equipo (la IA de los asistentes que construye Teselar y la de citas sí va en su cuota), redacción de textos/fotos, traducción humana profesional o jurada
-(la traducción con IA revisada sí va incluida), publicidad de pago y redes sociales. En el producto
+(la traducción con IA, comprobada con un segundo traductor automático, sí va incluida; el traductor automático de
+las fichas de la Web Inmobiliaria, por encima de su cuota gratuita, lo paga el cliente), publicidad de pago y redes sociales. En el producto
 de citas, el coste del modelo de IA SÍ va incluido en la cuota mensual (uso normal: hasta 500
 conversaciones al mes con una agenda y 250 más por cada agenda más, para todo el negocio; si un mes se pasa, no se corta: se mira
 con el cliente y, si se repite, se ajusta la cuota), y el cliente no tiene que darse de

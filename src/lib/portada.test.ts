@@ -297,7 +297,10 @@ describe('precios del ADR-121', () => {
   test('la inmobiliaria ya no exporta a portales y la tienda va sobre Shopify', () => {
     for (const lng of LNGS) {
       const sv = dictionaries[lng].services;
-      expect(sv.s7.f5).not.toMatch(/Kyero|XML/);
+      // 17/12 (ADR-121, la C del panel): con su propio panel, a Kyero va sola; sin hablar de XML ni prometer los portales sin
+      // su condicion (Witei no abre pasarelas nuevas con Idealista desde 2022).
+      expect(sv.s7.f5).not.toMatch(/XML/);
+      expect(sv.s7.f5).toMatch(/portal por portal|portal per portal|portal by portal/);
       expect(sv.s6.hereda).toMatch(/Shopify/);
     }
   });
