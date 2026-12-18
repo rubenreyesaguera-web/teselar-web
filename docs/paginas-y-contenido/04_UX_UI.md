@@ -62,8 +62,10 @@ término con la plantilla de artículo del PRD.
 
 - **Pie de la web:** tres columnas nuevas, «Servicios», «Para tu sector» y «Zona», con todos los enlaces. Es donde los
   buscadores ven la estructura sin cargar el menú.
-- **Menú de arriba:** no crece. Hoy lleva a secciones de la portada; se añade solo «Servicios» si la portada se acorta (W9) y
-  las anclas dejan de tener contenido.
+- **Menú de arriba (cambiado el 18/12, ADR-126 de la bóveda):** ya no son anclas de la portada; es **el recorrido de venta**,
+  igual en la portada y en las páginas de servicio, sector, pueblo y glosario: «Para tu sector ▾» (los sectores que existen en
+  ese idioma), «Servicios y precios», «Trabajos reales», «Prueba la demo» y el botón «Charla gratis». Cada rótulo, igual al título
+  de lo que abre. «¿Por qué elegirme?», «Cómo trabajo» y «Preguntas frecuentes» pasan al pie, con la zona y el glosario.
 - **Enlaces de cuerpo:** cada página enlaza hacia arriba a sus servicios (con texto que es una búsqueda real, no «haz clic
   aquí») y de lado a dos páginas hermanas. Ninguna página nueva queda huérfana: se comprueba con un rastreo en la F1 y en cada
   fase.

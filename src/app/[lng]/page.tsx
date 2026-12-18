@@ -10,6 +10,9 @@ import { FranjaPruebas } from '../../components/FranjaPruebas';
 import { TrabajosReales } from '../../components/TrabajosReales';
 import { rutaServicio, servicioDeClave, type ClaveCatalogo } from '../../data/servicios';
 import { ETIQUETAS_GREMIO, GREMIOS, rutaGremio } from '../../data/gremios';
+import { ETIQUETAS_PUEBLO, PUEBLOS, rutaPueblo } from '../../data/pueblos';
+import { ETIQUETAS_GLOSARIO, esIdiomaGlosario, rutaIndiceGlosario } from '../../data/glosario';
+import { MenuSectores, SectoresMovil } from '../../components/MenuSectores';
 import type { Locale } from '../../i18n/dictionaries';
 import { dictionaries } from '../../i18n/dictionaries';
 import { RUBEN } from '../../lib/colaboradores/enlaces';
@@ -342,26 +345,34 @@ export default function Page({ params }: PageProps) {
     t.faq.q1, t.faq.q20, t.faq.q2, t.faq.q3, t.faq.q16, t.faq.q17, t.faq.q18, t.faq.q19, t.faq.q4, t.faq.q21, t.faq.q5, t.faq.q6, t.faq.q7, t.faq.q8, t.faq.q9, t.faq.q10, t.faq.q11, t.faq.q12, t.faq.q13, t.faq.q14, t.faq.q15
   ];
 
+  // Los sectores del menu (ADR-126, addenda del 18/12): solo los que existen en este idioma
+  const sectoresMenu = GREMIOS.flatMap((g) => {
+    const href = rutaGremio(g, currentLng as Locale);
+    return href ? [{ nombre: g.textos[currentLng as Locale]!.nombre, href }] : [];
+  });
+
   return (
     <div className="relative min-h-screen">
       {/* Floating Modern Header / Navbar — one-shot spring reveal, zero per-frame JS after trigger */}
       <header className="fixed top-0 inset-x-0 z-50 px-4 py-4 md:px-8">
         <nav className="max-w-7xl mx-auto glass-panel px-6 py-3.5 rounded-full flex justify-between items-center shadow-lg shadow-teselar-dark/20">
           {/* Logo & Brand name */}
-          <a href="#" className="flex items-center gap-3 hover:opacity-85 transition-opacity">
-            <img src="/logo.jpeg" alt="Teselar Logo" className="w-10 h-10 rounded-full border border-innovacion/35 object-cover" />
-            <span className="font-extrabold text-xl md:text-2xl tracking-tight hidden sm:inline-block">
+          <a href="#" aria-label="TESELAR Software" className="flex items-center gap-3 hover:opacity-85 transition-opacity">
+            {/* El isotipo, «la pieza que encaja» (13/11; en la web desde el 18/12, Rubén: «todo con isotipo») */}
+            <img src="/isotipo.svg" alt="" width={40} height={40} className="w-10 h-10" />
+            <span className="font-extrabold text-xl md:text-2xl tracking-tight whitespace-nowrap hidden sm:inline-block lg:hidden xl:inline-block">
               TESELAR <span className="text-innovacion font-black">Software</span>
             </span>
           </a>
 
           {/* Nav links (hidden on mobile) */}
-          <div className="hidden md:flex items-center gap-8 font-medium text-sm text-claridad/80">
-            <a href="#values" className="hover:text-innovacion transition-colors">{t.nav.values}</a>
+          {/* Las cuatro entradas caben en una linea desde lg; entre lg y xl el nombre de la marca se oculta y queda el logo */}
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap font-medium text-sm text-claridad/80">
+            {/* El recorrido de venta (ADR-126, addenda del 18/12): se reconoce, ve que haces y cuanto, se convence, lo toca */}
+            <MenuSectores sectores={sectoresMenu} rotulo={t.nav.sectors} />
             <a href="#services" className="hover:text-innovacion transition-colors">{t.nav.services}</a>
-            <a href="#pricing" className="hover:text-innovacion transition-colors">{t.nav.pricing}</a>
-            <a href="#process" className="hover:text-innovacion transition-colors">{t.nav.process}</a>
-            <a href="#faq" className="hover:text-innovacion transition-colors">{t.nav.faq}</a>
+            <a href="#trabajos" className="hover:text-innovacion transition-colors">{t.nav.work}</a>
+            <a href={`/${currentLng}/demo`} className="hover:text-innovacion transition-colors">{t.nav.demo}</a>
           </div>
 
           {/* Navigation right controls (CTAs and Selector) */}
@@ -381,10 +392,10 @@ export default function Page({ params }: PageProps) {
               </div>
             </div>
 
-            {/* Aggressive visible CTA Button */}
+            {/* La cita, el final del recorrido. Llevaba `xs:`, que no existe en tailwind.config: no se veia en ningun ancho (18/12) */}
             <button 
               onClick={() => handleScrollToContact('meeting')}
-              className="bg-innovacion text-teselar-dark font-extrabold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full hover:bg-claridad active:scale-[0.97] transition-all duration-300 cursor-pointer hidden xs:inline-block"
+              className="bg-innovacion text-teselar-dark font-extrabold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full hover:bg-claridad active:scale-[0.97] transition-all duration-300 cursor-pointer whitespace-nowrap hidden sm:inline-block"
             >
               {t.nav.contact}
             </button>
@@ -395,7 +406,7 @@ export default function Page({ params }: PageProps) {
               aria-label={isMenuOpen ? t.a11y.cerrar_menu : t.a11y.abrir_menu}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-nav-overlay"
-              className="md:hidden p-1 text-claridad hover:text-innovacion transition-colors cursor-pointer"
+              className="lg:hidden p-1 text-claridad hover:text-innovacion transition-colors cursor-pointer"
             >
               {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
@@ -412,14 +423,13 @@ export default function Page({ params }: PageProps) {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
             id="mobile-nav-overlay"
-            className="fixed inset-0 z-40 bg-teselar-dark/95 backdrop-blur-xl pt-28 px-8 flex flex-col gap-6 md:hidden"
+            className="fixed inset-0 z-40 bg-teselar-dark/95 backdrop-blur-xl pt-28 px-8 flex flex-col gap-6 overflow-y-auto pb-10 lg:hidden"
           >
             <div className="flex flex-col gap-5 text-xl font-bold text-claridad/90 border-b border-claridad/10 pb-8">
-              <a href="#values" onClick={() => setIsMenuOpen(false)} className="hover:text-innovacion transition-colors">{t.nav.values}</a>
+              <SectoresMovil sectores={sectoresMenu} rotulo={t.nav.sectors} alElegir={() => setIsMenuOpen(false)} />
               <a href="#services" onClick={() => setIsMenuOpen(false)} className="hover:text-innovacion transition-colors">{t.nav.services}</a>
-              <a href="#pricing" onClick={() => setIsMenuOpen(false)} className="hover:text-innovacion transition-colors">{t.nav.pricing}</a>
-              <a href="#process" onClick={() => setIsMenuOpen(false)} className="hover:text-innovacion transition-colors">{t.nav.process}</a>
-              <a href="#faq" onClick={() => setIsMenuOpen(false)} className="hover:text-innovacion transition-colors">{t.nav.faq}</a>
+              <a href="#trabajos" onClick={() => setIsMenuOpen(false)} className="hover:text-innovacion transition-colors">{t.nav.work}</a>
+              <a href={`/${currentLng}/demo`} onClick={() => setIsMenuOpen(false)} className="hover:text-innovacion transition-colors">{t.nav.demo}</a>
             </div>
             
             <div className="flex flex-col gap-4 mt-4">
@@ -1421,10 +1431,10 @@ export default function Page({ params }: PageProps) {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           
           {/* Column 1: Info and logo */}
-          <div className="md:col-span-4 flex flex-col items-start gap-4">
+          <div className="md:col-span-3 flex flex-col items-start gap-4">
             <div className="flex items-center gap-3">
-              <img src="/logo.jpeg" alt="Teselar Logo" className="w-12 h-12 rounded-full border border-innovacion/35 object-cover" />
-              <span className="font-extrabold text-2xl tracking-tight">TESELAR <span className="text-innovacion font-black">Software</span></span>
+              <img src="/isotipo.svg" alt="" width={48} height={48} className="w-12 h-12" />
+              <span className="font-extrabold text-2xl tracking-tight whitespace-nowrap">TESELAR <span className="text-innovacion font-black">Software</span></span>
             </div>
             <p className="text-xs text-claridad/75 font-light leading-relaxed max-w-sm mt-2 [text-wrap:pretty]">
               {currentLng === 'es'
@@ -1435,7 +1445,7 @@ export default function Page({ params }: PageProps) {
             </p>
 
             {/* Social profiles and the booking link for the free diagnosis */}
-            <div className="flex items-center gap-3 mt-4">
+            <div className="flex flex-wrap items-center gap-3 mt-4">
               <a
                 href="https://www.linkedin.com/company/teselarsoftware"
                 target="_blank"
@@ -1462,7 +1472,7 @@ export default function Page({ params }: PageProps) {
                 rel="noopener noreferrer"
                 aria-label={t.hero.cta_alt}
                 title={t.hero.cta_alt}
-                className="h-10 px-4 rounded-xl glass-panel border border-innovacion/30 flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-innovacion hover:bg-innovacion hover:text-teselar-dark transition-all duration-300"
+                className="h-10 px-4 rounded-xl glass-panel border border-innovacion/30 flex items-center gap-2 whitespace-nowrap text-[11px] font-black uppercase tracking-wider text-innovacion hover:bg-innovacion hover:text-teselar-dark transition-all duration-300"
               >
                 <CalendarCheck size={15} aria-hidden="true" />
                 {t.hero.cta_alt}
@@ -1474,9 +1484,8 @@ export default function Page({ params }: PageProps) {
           <div className="md:col-span-2">
             <h3 className="text-sm font-bold text-innovacion mb-5">{currentLng === 'es' ? 'Navegación' : currentLng === 'ca' ? 'Navegació' : 'Navigation'}</h3>
             <div className="flex flex-col gap-3.5 text-xs text-claridad/65 font-medium">
+              {/* Lo que no esta en el menu de arriba (ADR-126, addenda del 18/12), con el titulo de su seccion */}
               <a href="#values" className="hover:text-innovacion transition-colors">{t.nav.values}</a>
-              <a href="#services" className="hover:text-innovacion transition-colors">{t.nav.services}</a>
-              <a href="#pricing" className="hover:text-innovacion transition-colors">{t.nav.pricing}</a>
               <a href="#process" className="hover:text-innovacion transition-colors">{t.nav.process}</a>
               <a href="#faq" className="hover:text-innovacion transition-colors">{t.nav.faq}</a>
               <a href={`${destacado.href}?origen=pie`} className="hover:text-innovacion transition-colors">{destacado.tituloCorto}</a>
@@ -1495,8 +1504,25 @@ export default function Page({ params }: PageProps) {
             </div>
           </div>
 
+          {/* Zona y glosario: antes solo se llegaba con el enlace directo (Rubén, 18/12); como en el pie de las paginas interiores */}
+          <div className="md:col-span-2">
+            <h3 className="text-sm font-bold text-innovacion mb-5">{ETIQUETAS_PUEBLO[currentLng as Locale].zona}</h3>
+            <div className="flex flex-col gap-3.5 text-xs text-claridad/65 font-medium">
+              {PUEBLOS.map((p) => (
+                <a key={p.id} href={rutaPueblo(p, currentLng as Locale)} className="hover:text-innovacion transition-colors">
+                  {p.textos[currentLng as Locale].nombre}
+                </a>
+              ))}
+              {esIdiomaGlosario(currentLng as Locale) && (
+                <a href={rutaIndiceGlosario(currentLng as 'es' | 'ca')} className="pt-2 hover:text-innovacion transition-colors">
+                  {ETIQUETAS_GLOSARIO[currentLng as 'es' | 'ca'].glosario}
+                </a>
+              )}
+            </div>
+          </div>
+
           {/* Column 3: Contact information */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <h3 className="text-sm font-bold text-innovacion mb-5">{lng === 'es' ? 'Contacto y Sede' : lng === 'ca' ? 'Contacte i Seu' : 'Contact & Headquarters'}</h3>
             <div className="space-y-4 text-xs font-light text-claridad/75 leading-relaxed">
               <div className="flex items-center gap-3">

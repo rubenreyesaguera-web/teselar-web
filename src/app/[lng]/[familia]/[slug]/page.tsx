@@ -17,6 +17,7 @@ import { PUEBLOS, puebloPorSlug, rutaPueblo } from '../../../../data/pueblos';
 import { GLOSARIO, IDIOMAS_GLOSARIO, rutaTermino, terminoPorSlug } from '../../../../data/glosario';
 import { PaginaTermino, metadatosTermino } from './PaginaTermino';
 import { PieFamilias } from './PieFamilias';
+import { CabeceraPaginas } from '../../../../components/CabeceraPaginas';
 
 // Las paginas de servicio (ADR-126, W9, fase 1, tramo 4): una ruta para las familias de paginas (servicios ahora; gremios
 // y pueblos en las fases 2 a 5), con el segmento de la familia traducido (`/es/servicios`, `/ca/serveis`,
@@ -140,24 +141,25 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
             "(function(){function abrir(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;}}addEventListener('hashchange',abrir);addEventListener('DOMContentLoaded',abrir);})();",
         }}
       />
-      <header className="mx-auto max-w-5xl px-5 md:px-8 pt-6 md:pt-8 flex items-center justify-between gap-4">
-        <a href={`/${idioma}`} className="text-sm font-bold tracking-wide text-claridad/85 hover:text-innovacion transition-colors">
-          Teselar Software
-        </a>
-        <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
-          {IDIOMAS.map((l) => (
-            <a
-              key={l}
-              href={rutaServicio(servicio, l)}
-              hrefLang={l}
-              aria-current={l === idioma ? 'page' : undefined}
-              className={l === idioma ? 'text-innovacion' : 'text-claridad/70 hover:text-claridad'}
-            >
-              {l.toUpperCase()}
-            </a>
-          ))}
-        </nav>
-      </header>
+      {/* El menu de la web, como en la portada (ADR-126, addenda del 18/12, A) */}
+      <CabeceraPaginas
+        idioma={idioma}
+        idiomas={
+            <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
+              {IDIOMAS.map((l) => (
+                <a
+                  key={l}
+                  href={rutaServicio(servicio, l)}
+                  hrefLang={l}
+                  aria-current={l === idioma ? 'page' : undefined}
+                  className={l === idioma ? 'text-innovacion' : 'text-claridad/70 hover:text-claridad'}
+                >
+                  {l.toUpperCase()}
+                </a>
+              ))}
+            </nav>
+        }
+      />
 
       <main className="mx-auto max-w-5xl px-5 md:px-8">
         <nav aria-label={e.servicios} className="pt-10 md:pt-14 text-sm text-claridad/70">

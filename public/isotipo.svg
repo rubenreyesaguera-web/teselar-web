@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>Teselar</title>
+  <!-- Isotipo de Teselar (13/11/2026): mosaico de teselas apagadas y la pieza que falta, en verde agua, encajando. -->
+  <rect width="120" height="120" rx="26" fill="#083C58"/>
+  <g fill="#ffffff" opacity="0.22">
+    <rect x="25" y="25" width="22" height="22" rx="4"/><rect x="49" y="25" width="22" height="22" rx="4"/><rect x="73" y="25" width="22" height="22" rx="4"/>
+    <rect x="25" y="49" width="22" height="22" rx="4"/><rect x="49" y="49" width="22" height="22" rx="4"/><rect x="73" y="49" width="22" height="22" rx="4"/>
+    <rect x="25" y="73" width="22" height="22" rx="4"/><rect x="49" y="73" width="22" height="22" rx="4"/>
+  </g>
+  <rect x="73" y="73" width="22" height="22" rx="4" fill="#00BFA5" transform="translate(5 5) rotate(-12 84 84)"/>
+</svg>
