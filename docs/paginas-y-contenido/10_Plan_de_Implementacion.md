@@ -224,6 +224,27 @@ plazos de Verifactu el mismo día.
 
 **Lo que hace Rubén:** aprobar la lista de términos y los textos.
 
+### Lo que llevó la fase 4 (18/12, medido con `medir-fase.py`)
+
+**~1 h 06 min míos y ~1 h 13 min de Rubén** (14:21-20:09), descontados: Verifactu en TesS y `llms.txt`, que salió al comprobar
+los plazos y fue en su PR aparte (#74), ~12 min míos; Bing y el permiso de Argen, ~2 min; y una pausa de Rubén de 3 h 15 min
+(16:02-19:17). Sin descontar los descuentos, `medir-fase.py` da 1 h 20 min y 4 h 28 min.
+
+- **Escaneos de los tres pueblos (W3b):** 379 fichas en ~30 min de reloj, casi todo esperando a Maps. **Abiertas de cuatro en
+  cuatro sin pausa, un tercio no carga** (126): en tandas de 25 con 20 s entre tandas, 0 errores. Cifras con 30 reseñas o más,
+  sin web propia ni reserva en la ficha: Lloret 44 de 89, Blanes 48 de 89, Tossa 6 de 10 (18/12). No se comparan con
+  septiembre: desde el 16/10 un Instagram ya no cuenta como web. Con el Idescat, contenido propio de cada pueblo.
+- **Pueblos:** cuatro pasadas del ensayo; **glosario:** cinco y un ensayo corto de la voz, que llevó a separar lo que ofrece
+  Teselar en un recuadro «Cómo lo hago yo». Lo que más tiempo llevó fueron los textos y lo legal (Verifactu, factura
+  electrónica), no el código, que reutilizó la ruta de familias.
+- **Prueba de nombres con huellas sha256** de los 1.083 nombres de los escaneos, sin ninguno legible en el repo; saltó con dos
+  etiquetas de Maps que no son negocios («Lloret de Mar», «Trabajo»), permitidas con su porqué.
+- Medidas en `medidas/2026-12-18-fase-4/`: Impeccable, solo la tipografía de la marca (pueblos y glosario, es, ca y en, móvil y
+  escritorio); Lighthouse móvil en local 99-100 de rendimiento y 100 en lo demás, 178-180 KB.
+
+**Para estimar la fase 5:** el escaneo de un pueblo, ~10 min de reloj en tandas; su página, menos que una de la F4 porque la
+plantilla y el ensayo ya están. Sin base para la investigación de qué pueblos tienen contenido propio.
+
 ## Fase 5 · Pueblos a 15 km
 
 **Entrega:** la lista de pueblos a 15 km en línea recta desde Lloret, calculada con coordenadas (no a ojo), con la
