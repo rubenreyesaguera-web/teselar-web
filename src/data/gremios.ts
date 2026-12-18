@@ -279,13 +279,13 @@ export const GREMIOS: Gremio[] = [
       ca: {
         nombre: 'Reformes',
         titulo: 'Fas el pressupost de nit, en tornar de l’obra, i el client no et contesta ni per dir-te que no.',
-        entradilla: 'El pressupost, fet amb el mòbil i enviat en PDF tan bon punt tens els números. I un avís quan un client fa dies que no contesta, perquè no se t’oblidi cap. Quan surt l’obra, cadascuna amb la seva fitxa: qui hi va, quantes hores, quin material i les fotos.',
+        entradilla: 'El pressupost, fet amb el mòbil i enviat en PDF tan bon punt tens els números. I un avís quan un client fa dies que no contesta, perquè no t’oblidis de cap. Quan surt l’obra, cadascuna amb la seva fitxa: qui hi va, quantes hores, quin material i les fotos.',
         descripcion: 'Per a reformistes i empreses de reformes: el pressupost en PDF des del mòbil en acabar la visita, un avís si no contesta i cada obra amb la seva fitxa.',
         pdfEjemplo: { texto: 'Mira un pressupost d’exemple (PDF)', href: '/pdfs/presupuesto-ejemplo-ca.pdf' },
         ejemplo: {
           etiquetaCon: 'Amb la teva automatització',
           sin: 'Vas a veure la cuina: el desplaçament, el parquímetre i dues hores amb el client explicant-te què vol. A la tarda, a la botiga a mirar preus. I a la nit, en tornar de l’obra, t’asseus a passar-ho tot en net. L’envies i no en tornes a saber res.',
-          con: 'En acabar la visita, tries al mòbil les partides i hi poses les mides; els preus surten de la teva llista i el pressupost, en PDF amb les teves dades, queda a punt al teu mòbil tan bon punt tinguis els números: l’envies per WhatsApp o per correu, com sempre. Si als tres dies, o els que tu diguis, no ha contestat, t’arriba un avís per trucar-li quan encara ho té fresc. La visita, la botiga i els números els continues fent tu; el que t’estalvies és passar-ho en net de nit.',
+          con: 'En acabar la visita, tries al mòbil les partides i hi poses les mides; els preus surten de la teva llista i el pressupost, en PDF amb les teves dades, queda a punt al teu mòbil tan bon punt tinguis els números: l’envies per WhatsApp o per correu, com sempre. Si al cap de tres dies, o dels que tu diguis, no ha contestat, t’arriba un avís per trucar-li quan encara ho té fresc. La visita, la botiga i els números els continues fent tu; el que t’estalvies és passar-ho en net de nit.',
         },
         enlaces: ['Pressupost en PDF des del mòbil i avís si el client no contesta', 'Programa per portar cada obra: operaris, hores, material i fotos', 'Auditoria: quantes hores se te’n van en pressupostos'],
         preguntas: [
@@ -390,14 +390,14 @@ export const GREMIOS: Gremio[] = [
         descripcion: 'Per a tallers mecànics: avís de les revisions i ITV que toquen, per trucar abans que un altre taller, i pressupostos i factures que surten de l’ordre.',
         ejemplo: {
           etiquetaCon: 'Amb la teva automatització',
-          sin: 'Dilluns. Truca un client de tota la vida: té la ITV dijous i necessita la revisió abans. Tens el taller ple fins a la setmana que ve, li dius que no hi arribes i l’hi fa un altre taller. Al teu Excel ja posava que li tocava fa un mes, però aquell Excel no el mira ningú.',
-          con: 'Cada cotxe té al teu full la data de la seva propera revisió i la de la seva ITV, que veus a l’adhesiu quan entra. Un mes abans, o els dies que tu diguis, t’arriba un correu amb els que toquen aquella setmana, i truques al client quan encara tens forat per donar-l’hi. Quan ve, apuntes la data de la següent i ja està.',
+          sin: 'Dilluns. Truca un client de tota la vida: té la ITV dijous i necessita la revisió abans. Tens el taller ple fins a la setmana que ve, li dius que no hi arribes i la hi fa un altre taller. Al teu Excel ja posava que li tocava fa un mes, però aquell Excel no el mira ningú.',
+          con: 'Cada cotxe té al teu full la data de la seva pròxima revisió i la de la seva ITV, que veus a l’adhesiu quan entra. Un mes abans, o els dies que tu diguis, t’arriba un correu amb els que toquen aquella setmana, i truques al client quan encara tens forat per donar-l’hi. Quan ve, apuntes la data de la següent i ja està.',
         },
         enlaces: ['Avís de les revisions que toquen i de les ITV que s’acosten', 'Programa per a tallers: ordres de treball, pressupostos i factures', 'Auditoria: quantes hores se te’n van a l’oficina'],
         preguntas: [
           {
             q: 'Ho porto tot en un Excel. Em serveix?',
-            a: 'Sí. Et passo els cotxes a un full de Google al teu nom (val un compte gratuït). Si al teu Excel hi ha l’última vegada que va venir cada cotxe, et poso jo la propera revisió a un any, o al que tu diguis; els que no la tinguin, l’hi apuntes quan entrin. A partir d’aquí apuntes al full, perquè l’automatització no veu l’Excel. Si els tens en un altre programa, em serveix un llistat tret d’ell; si és en paper, s’apunten a mesura que entren.',
+            a: 'Sí. Et passo els cotxes a un full de Google al teu nom (val un compte gratuït). Si al teu Excel hi ha l’última vegada que va venir cada cotxe, et poso jo la pròxima revisió a un any, o al que tu diguis; els que no la tinguin, l’hi apuntes quan entrin. A partir d’aquí apuntes al full, perquè l’automatització no veu l’Excel. Si els tens en un altre programa, em serveix un llistat tret d’ell; si és en paper, s’apunten a mesura que entren.',
           },
           {
             q: 'L’avís li arriba al client?',
@@ -470,7 +470,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: '¿En qué idiomas puede estar?',
-            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es automática y se comprueba con un segundo traductor automático; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Google no castiga que sea automática, sino las webs llenas de páginas que no aportan nada; aquí cada inmueble tiene su página entera en cada idioma, como pide Google. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
+            a: 'En castellano y catalán, y cuatro más que eliges tú: inglés, francés, alemán, ruso, ucraniano, holandés… Cada idioma más, 150 €. La traducción es con IA y se comprueba con un segundo traductor automático; las fichas que quieras cuidar a mano, las traduces en tu programa y la web usa las tuyas. Google no castiga que sea automática, sino las webs llenas de páginas que no aportan nada; aquí cada inmueble tiene su página entera en cada idioma, como pide Google. Si quieres una traducción profesional, o la aportas tú o, si me encargo yo, va aparte.',
           },
           {
             q: '¿Y si no tengo programa de gestión?',
@@ -509,7 +509,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'En quins idiomes pot estar?',
-            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és automàtica i es comprova amb un segon traductor automàtic; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Google no castiga que sigui automàtica, sinó les webs plenes de pàgines que no aporten res; aquí cada immoble té la seva pàgina sencera en cada idioma, com demana Google. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
+            a: 'En castellà i català, i quatre més que tries tu: anglès, francès, alemany, rus, ucraïnès, neerlandès… Cada idioma més, 150 €. La traducció és amb IA i es comprova amb un segon traductor automàtic; les fitxes que vulguis cuidar a mà, les tradueixes al teu programa i la web fa servir les teves. Google no castiga que sigui automàtica, sinó les webs plenes de pàgines que no aporten res; aquí cada immoble té la seva pàgina sencera en cada idioma, com demana Google. Si vols una traducció professional, o l’aportes tu o, si me n’encarrego jo, va a part.',
           },
           {
             q: 'I si no tinc programa de gestió?',
@@ -521,12 +521,12 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'Em posaràs el primer a Google?',
-            a: 'No t’ho puc prometre, ni jo ni ningú que et digui la veritat. El que sí que faig: cada immoble amb la seva pàgina en cada idioma, una web que carrega ràpid al mòbil i textos fets per a les teves zones de la Costa Brava. Això ajuda que Google t’ensenyi; la resta depèn de quant es mogui la teva competència.',
+            a: 'No t’ho puc prometre, ni jo ni ningú que et digui la veritat. El que sí que faig: cada immoble amb la seva pàgina en cada idioma, una web que carrega de pressa al mòbil i textos fets per a les teves zones de la Costa Brava. Això ajuda que Google t’ensenyi; la resta depèn de quant es mogui la teva competència.',
           },
         ],
         cierre: 'En quants idiomes pot llegir avui la teva web un comprador de fora?',
         precios: {
-          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant. L’allotjament i el domini van al teu nom. Et recomano Hostinger (no me’n porto comissió): l’allotjament, uns 87€ amb IVA pels quatre primers anys i, després, uns 100€ l’any; el domini, uns 12-21€ l’any. Si prefereixes un altre proveïdor, o ja tens el teu domini, també serveix.',
+          'web-inmobiliaria': '2.990€ + IVA, amb castellà, català i quatre idiomes més a la teva tria; cada idioma més, 150€. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell continua funcionant. L’allotjament i el domini van al teu nom. Et recomano Hostinger (no m’emporto comissió): l’allotjament, uns 87€ amb IVA pels quatre primers anys i, després, uns 100€ l’any; el domini, uns 12-21€ l’any. Si prefereixes un altre proveïdor, o ja tens el teu domini, també serveix.',
           ia: '990€ + IVA i 49€/mes, amb la IA inclosa. Prova-ho: és TesS, a la cantonada de la pantalla.',
         },
       },
@@ -548,7 +548,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'Which languages can it be in?',
-            a: 'Spanish and Catalan, plus four more of your choice: English, French, German, Russian, Ukrainian, Dutch… Each extra language, €150. Translation is automatic and checked with a second automatic translator; the listings you want to take care of by hand, you translate in your program and the website uses yours. Google doesn’t penalise translation for being automatic, but websites full of pages that add nothing; here every property has its full page in each language, as Google asks. If you want a professional translation, either you provide it or, if I handle it, it’s charged separately.',
+            a: 'Spanish and Catalan, plus four more of your choice: English, French, German, Russian, Ukrainian, Dutch… Each extra language, €150. Translation is done with AI and checked with a second automatic translator; the listings you want to take care of by hand, you translate in your program and the website uses yours. Google doesn’t penalise translation for being automatic, but websites full of pages that add nothing; here every property has its full page in each language, as Google asks. If you want a professional translation, either you provide it or, if I handle it, it’s charged separately.',
           },
           {
             q: 'What if I don’t have management software?',

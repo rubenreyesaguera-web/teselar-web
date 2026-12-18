@@ -110,4 +110,12 @@ describe('catalogo de la fase 3 (Ruben, 16-17/12)', () => {
     expect(TESS).not.toContain('3 idiomas incluidos');
     expect(TESS).toContain('NO saques tú el 15%');
   });
+
+  test('catalan de la fase 3 con el corrector de Softcatala y la traduccion «con IA» en la pagina de inmobiliarias (Ruben, 18/12)', () => {
+    const G = leer('../data/gremios.ts') + JSON.stringify(dictionaries.ca);
+    for (const v of ['se t’oblidi cap', 'Si als tres dies', 'l’hi fa un altre taller', 'me’n porto comissió', 'propera revisió', 'carrega ràpid']) {
+      expect(G).not.toContain(v);
+    }
+    expect(G).not.toMatch(/La traducción es automática|La traducció és automàtica|Translation is automatic/);
+  });
 });
