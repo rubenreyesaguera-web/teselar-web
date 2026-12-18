@@ -317,6 +317,26 @@ describe('precios del ADR-121', () => {
     expect(TESS).toMatch(/NUNCA des cifra ni horquilla de eso/);
     expect(TESS).toMatch(/NO digas que el programa ya cumple Verifactu/);
   });
+
+  // Real Decreto-ley 43/2026 (BOE del 25/11/2026) y nota de la AEAT del 10/12/2026: antes del 6/10/2028, para todos.
+  // Si no se convalida, se vuelve a las fechas de 2027 (pendiente del 8/1/2027 en la boveda) y esta prueba se cambia.
+  test('TesS y llms.txt dan el plazo de Verifactu de la norma de hoy', () => {
+    for (const texto of [TESS, LLMS]) {
+      expect(texto).toMatch(/6 de octubre de 2028/);
+      expect(texto).toMatch(/Real Decreto-ley 43\/2026/);
+      expect(texto).not.toMatch(/sin publicar (todavía|aún) en el BOE|1 de julio de 2027 para autónomos/);
+    }
+  });
+
+  // AEAT, preguntas frecuentes de Verifactu y de la factura electronica (10 y 14/12/2026): Word o Excel solo para escribir e
+  // imprimir no estan sujetos a Verifactu, pero la factura entre empresas y autonomos sera electronica y un PDF no vale
+  // (RD 238/2026). Ruben, 18/12, la A; el programa de gestion aun no emite factura electronica.
+  test('TesS distingue Verifactu de la factura electrónica y no promete esta', () => {
+    expect(TESS).not.toMatch(/Word, Excel o a mano: eso no servirá/);
+    expect(TESS).toMatch(/un PDF de Word no cumple/);
+    expect(TESS).toMatch(/si solo factura a particulares, Verifactu no le afecta/);
+    expect(TESS).toMatch(/NO digas que el programa de Rubén emite factura electrónica/);
+  });
 });
 
 // ADR-121 (12/11): automatizaciones en dos escalones e IA en dos caminos.

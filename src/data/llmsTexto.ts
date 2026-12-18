@@ -104,8 +104,8 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   móvil, la tablet y el ordenador, también sin cobertura; en cuentas a nombre del cliente (la base de datos, unos 25$/mes,
   la paga él); el código es suyo cuando lo ha pagado. Siempre empieza por la auditoría (150€, se descuentan); lo que se
   añada se presupuesta tras ella. Señal del 10% y 4 cuotas contra entregas. Formación, 1 semana de ajustes y el primer
-  año de mantenimiento incluidos. Las facturas salen en PDF hasta que Verifactu sea obligatorio para ese cliente (anunciado
-  para octubre de 2028, sin publicar aún en el BOE) y llegan cumpliendo sin pagar más: con el módulo de Teselar o con un
+  año de mantenimiento incluidos. Las facturas salen en PDF hasta que Verifactu sea obligatorio para ese cliente (antes del
+  6 de octubre de 2028, por el Real Decreto-ley 43/2026) y llegan cumpliendo sin pagar más: con el módulo de Teselar o con un
   programa que cumpla, conectado.
 - **IA en tu empresa** (servicio 09) — a medida, siempre tras la auditoría. Asistentes a medida en sus canales y
   conectados a sus programas; implantar herramientas de IA en su equipo (ChatGPT, Claude, Copilot…) con su información,
