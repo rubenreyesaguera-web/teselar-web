@@ -207,6 +207,17 @@ export const SERVICIOS_PUEBLO = ['citas', 'web-esencial', 'ia'];
 /** La linea de precio propia de la pagina de pueblo, si la tiene (ensayo del 18/12: «a medida, tras la auditoria» alejaba a
  *  un negocio de cita previa; Ruben, la C: el asistente de la q4 del catalogo, con su precio cerrado; «TesS», sin nombre). */
 export const PRECIO_PUEBLO: Record<string, Record<Locale, string>> = {
+  // Ensayo del glosario (18/12): «690€ · a medida, tras la auditoria + IVA» y «60€ — 150€ / mes + IVA» no se entendian.
+  automatizaciones: {
+    es: 'Cada automatización sencilla, 690€ + IVA; la que va a medida, tras la auditoría.',
+    ca: 'Cada automatització senzilla, 690€ + IVA; la que va a mida, després de l’auditoria.',
+    en: 'Each simple automation, 690€ + VAT; custom ones, after the audit.',
+  },
+  mantenimiento: {
+    es: 'Plan Básico, 60€/mes; Plan Plus, 150€/mes. Sin permanencia, + IVA.',
+    ca: 'Pla Bàsic, 60€/mes; Pla Plus, 150€/mes. Sense permanència, + IVA.',
+    en: 'Basic plan, 60€/month; Plus plan, 150€/month. No lock-in, + VAT.',
+  },
   // Segunda pasada del ensayo (18/12): siete de nueve no sabian que cambia entre las dos versiones; Ruben, la B (literal de la q10).
   citas: {
     es: 'Sin WhatsApp: tu cliente reserva en tu página de citas y el recordatorio le llega por correo, 150€ + 29€/mes. Con WhatsApp: además, un asistente contesta tu WhatsApp y reserva por ti, 450€ + 59€/mes. Sin permanencia, + IVA.',

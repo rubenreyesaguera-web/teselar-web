@@ -9,6 +9,8 @@ import {
   terminoPorId,
 } from '../../../../data/glosario';
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
+import { precioExplicado } from '../../../../data/gremios';
+import { PRECIO_PUEBLO } from '../../../../data/pueblos';
 import { PieFamilias } from './PieFamilias';
 
 // La pagina de un termino del glosario (PRD, «Plantillas fijas»: articulo): titulo «X: que es y para que sirve», entradilla
@@ -120,6 +122,13 @@ export function PaginaTermino({ termino, idioma }: { termino: Termino; idioma: I
               <h2 className="text-sm font-bold text-innovacion mb-3">{e.ejemplo}</h2>
               <p className="text-lg leading-relaxed text-claridad/95 text-pretty">{tx.ejemplo}</p>
             </aside>
+            {/* Lo que ofrece Teselar, aparte y firmado (Ruben, 18/12, la B) */}
+            {tx.mio && (
+              <aside aria-labelledby="mio" className="rounded-lg border border-innovacion/40 p-6">
+                <h2 id="mio" className="text-sm font-bold text-innovacion mb-3">{e.mio}</h2>
+                <p className="text-lg leading-relaxed text-claridad/90 text-pretty">{tx.mio}</p>
+              </aside>
+            )}
             {termino.fuentes && (
               <section aria-labelledby="fuentes">
                 <h2 id="fuentes" className="text-sm font-bold text-claridad/80 mb-3">{e.fuentes}</h2>
@@ -145,7 +154,8 @@ export function PaginaTermino({ termino, idioma }: { termino: Termino; idioma: I
                 return (
                   <li key={s.id}>
                     <a href={rutaServicio(s, idioma)} className={enlace}>{c.titulo}</a>
-                    <p className="mt-1 text-base text-claridad/75 max-w-[48ch] text-pretty">{c.ideal}</p>
+                    {/* El precio, como en gremios y pueblos (ensayo del glosario, 18/12: la descripcion larga del catalogo liaba y ocho de quince preguntaban cuanto cuesta) */}
+                    <p className="mt-1 text-base text-claridad/75 max-w-[48ch] text-pretty">{PRECIO_PUEBLO[s.id]?.[idioma] ?? precioExplicado(s.id, idioma) ?? `${c.precio} ${es.iva}`}</p>
                   </li>
                 );
               })}

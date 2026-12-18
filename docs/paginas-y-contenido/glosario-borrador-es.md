@@ -1,4 +1,8 @@
-# Glosario · borrador en castellano (fase 4) — TEXTO DE CLAUDE, aprobado por Rubén el 18/12 («bastante bien»; Verifactu rehecho con él: Word, Excel, gestoría B y factura electrónica)
+# Glosario · borrador en castellano (fase 4) — HISTORIA: el texto vigente está en `src/data/glosario.ts`
+
+> Tras el ensayo (18/12) cambió la estructura: lo que ofrece Teselar va aparte, en el recuadro «Cómo lo hago yo» (Rubén, la B),
+> y varias frases (ver `ensayo/respuestas/Glosario_2026-12-18_respuestas.md` del repo raíz). Este borrador es el que aprobó
+> Rubén el 18/12 («bastante bien»; Verifactu rehecho con él: Word, Excel, gestoría B y factura electrónica).
 
 > Escrito el 18/12/2026 con `textos-teselar`, `marketing-psychology`, `offers` y `comercial`. Los 15 términos los aprobó
 > Rubén ese día. Cada uno con la plantilla de artículo del PRD: título «X: qué es y para qué sirve en tu negocio»,

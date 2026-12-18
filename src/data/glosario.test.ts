@@ -51,7 +51,7 @@ describe('glosario (fase 4)', () => {
     // Verifactu dice lo mismo que TesS (PR #74): el plazo de hoy y la factura electronica aparte.
     const v = terminoPorId('verifactu')!.textos.es;
     expect(JSON.stringify(v)).toMatch(/6 de octubre de 2028/);
-    expect(JSON.stringify(v)).toMatch(/un PDF no cumple/);
+    expect(JSON.stringify(v)).toMatch(/que un PDF no cumple/);
   });
 
   test('la plantilla de artículo: título «qué es», ejemplo con «Imagina» y descripción que cabe', () => {
