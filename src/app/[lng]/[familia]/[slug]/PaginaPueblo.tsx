@@ -4,8 +4,8 @@ import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
 import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
-import { GREMIOS, rutaGremio } from '../../../../data/gremios';
-import { ETIQUETAS_PUEBLO, PUEBLOS, type Pueblo, SERVICIOS_PUEBLO, rutaPueblo } from '../../../../data/pueblos';
+import { GREMIOS, precioExplicado, rutaGremio } from '../../../../data/gremios';
+import { ETIQUETAS_PUEBLO, PRECIO_PUEBLO, PUEBLOS, type Pueblo, SERVICIOS_PUEBLO, rutaPueblo } from '../../../../data/pueblos';
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
 import { PieFamilias } from './PieFamilias';
 
@@ -128,7 +128,8 @@ export function PaginaPueblo({ pueblo, idioma }: { pueblo: Pueblo; idioma: Local
                   return (
                     <li key={s.id}>
                       <a href={rutaServicio(s, idioma)} className={enlace}>{c.titulo}</a>
-                      <p className="mt-1 text-base text-claridad/75">{c.precio} {es.iva}</p>
+                      {/* La misma frase de precio que en las paginas de gremio (ensayo del 18/12: la horquilla de citas no se entendia) */}
+                      <p className="mt-1 text-base text-claridad/75 max-w-[60ch] text-pretty">{PRECIO_PUEBLO[s.id]?.[idioma] ?? precioExplicado(s.id, idioma) ?? `${c.precio} ${es.iva}`}</p>
                     </li>
                   );
                 })}

@@ -51,7 +51,7 @@ export const PUEBLOS: Pueblo[] = [
           'He mirado en Google Maps las peluquerías, barberías, centros de estética y de uñas, fisioterapeutas y podólogos de Lloret. De los 89 que tienen 30 reseñas o más, 44 no tienen web propia ni forma de reservar desde su ficha de Google. Para coger hora hay que llamar o escribir, y esperar a que alguien conteste.',
           'Y en Lloret mucho cliente no es de aquí: hay 124 hoteles con 29.756 plazas, y casi cuatro de cada diez vecinos tienen nacionalidad extranjera. El que busca hora desde el hotel, a las once de la noche o en otro idioma, tiene a otros 88 en la misma lista.',
         ],
-        fuente: 'Escaneo propio del 18 de diciembre de 2026; un perfil de Instagram no cuenta como web. Hoteles y población: Idescat, 2025.',
+        fuente: 'Lo he contado yo en Google Maps, ficha a ficha, el 18 de diciembre de 2026; un perfil de Instagram no cuenta como web. Hoteles y población: Idescat, 2025.',
         cierre: '¿Te puede reservar hora el que te busca desde el hotel a las once de la noche?',
       },
       ca: {
@@ -64,7 +64,7 @@ export const PUEBLOS: Pueblo[] = [
           'He mirat a Google Maps les perruqueries, barberies, centres d’estètica i d’ungles, fisioterapeutes i podòlegs de Lloret. Dels 89 que tenen 30 ressenyes o més, 44 no tenen web pròpia ni manera de reservar des de la seva fitxa de Google. Per agafar hora cal trucar o escriure, i esperar que algú contesti.',
           'I a Lloret molts clients no són d’aquí: hi ha 124 hotels amb 29.756 places, i gairebé quatre de cada deu veïns tenen nacionalitat estrangera. Qui busca hora des de l’hotel, a les onze de la nit o en un altre idioma, en té 88 més a la mateixa llista.',
         ],
-        fuente: 'Recompte propi del 18 de desembre de 2026; un perfil d’Instagram no compta com a web. Hotels i població: Idescat, 2025.',
+        fuente: 'Ho he comptat jo a Google Maps, fitxa a fitxa, el 18 de desembre de 2026; un perfil d’Instagram no compta com a web. Hotels i població: Idescat, 2025.',
         cierre: 'Et pot reservar hora qui et busca des de l’hotel a les onze de la nit?',
       },
       en: {
@@ -77,7 +77,7 @@ export const PUEBLOS: Pueblo[] = [
           'I looked up Lloret’s hair salons, barbers, beauty and nail salons, physiotherapists and podiatrists on Google Maps. Of the 89 with 30 reviews or more, 44 have no website of their own and no way to book from their Google profile. To get an appointment you have to call or message, and wait for someone to answer.',
           'And in Lloret many customers aren’t from here: there are 124 hotels with 29,756 beds, and almost four in ten residents hold a foreign nationality. Someone looking for an appointment from their hotel, at eleven at night or in another language, has 88 others on the same list.',
         ],
-        fuente: 'Our own count, 18 December 2026; an Instagram profile doesn’t count as a website. Hotels and population: Idescat, 2025.',
+        fuente: 'I counted them myself on Google Maps, one listing at a time, on 18 December 2026; an Instagram profile doesn’t count as a website. Hotels and population: Idescat, 2025.',
         cierre: 'Can someone looking for you from their hotel at eleven at night book an appointment?',
       },
     },
@@ -96,7 +96,7 @@ export const PUEBLOS: Pueblo[] = [
           'He mirado en Google Maps las peluquerías, barberías, centros de estética y de uñas, fisioterapeutas y podólogos de Blanes. De los 89 que tienen 30 reseñas o más, 48 no tienen web propia ni forma de reservar desde su ficha de Google: más de la mitad. Para coger hora hay que llamar o escribir.',
           'Blanes tiene más plazas de camping que de hotel: 10.242 en sus 11 campings, frente a 3.650 en hotel. En verano, el que llega para una semana y quiere cortarse el pelo busca en el móvil, y no siempre puede llamar.',
         ],
-        fuente: 'Escaneo propio del 18 de diciembre de 2026; un perfil de Instagram no cuenta como web. Campings y hoteles: Idescat, 2025.',
+        fuente: 'Lo he contado yo en Google Maps, ficha a ficha, el 18 de diciembre de 2026; un perfil de Instagram no cuenta como web. Campings y hoteles: Idescat, 2025.',
         cierre: '¿Qué pasa en agosto con el que te escribe mientras atiendes?',
       },
       ca: {
@@ -109,7 +109,7 @@ export const PUEBLOS: Pueblo[] = [
           'He mirat a Google Maps les perruqueries, barberies, centres d’estètica i d’ungles, fisioterapeutes i podòlegs de Blanes. Dels 89 que tenen 30 ressenyes o més, 48 no tenen web pròpia ni manera de reservar des de la seva fitxa de Google: més de la meitat. Per agafar hora cal trucar o escriure.',
           'Blanes té més places de càmping que d’hotel: 10.242 als seus 11 càmpings, davant de 3.650 en hotel. A l’estiu, qui arriba per una setmana i vol tallar-se els cabells busca al mòbil, i no sempre pot trucar.',
         ],
-        fuente: 'Recompte propi del 18 de desembre de 2026; un perfil d’Instagram no compta com a web. Càmpings i hotels: Idescat, 2025.',
+        fuente: 'Ho he comptat jo a Google Maps, fitxa a fitxa, el 18 de desembre de 2026; un perfil d’Instagram no compta com a web. Càmpings i hotels: Idescat, 2025.',
         cierre: 'Què passa a l’agost amb qui t’escriu mentre atens?',
       },
       en: {
@@ -122,7 +122,7 @@ export const PUEBLOS: Pueblo[] = [
           'I looked up Blanes’s hair salons, barbers, beauty and nail salons, physiotherapists and podiatrists on Google Maps. Of the 89 with 30 reviews or more, 48 have no website of their own and no way to book from their Google profile: more than half. To get an appointment you have to call or message.',
           'Blanes has more campsite places than hotel beds: 10,242 across its 11 campsites, against 3,650 in hotels. In summer, someone here for a week who wants a haircut searches on their phone, and can’t always call.',
         ],
-        fuente: 'Our own count, 18 December 2026; an Instagram profile doesn’t count as a website. Campsites and hotels: Idescat, 2025.',
+        fuente: 'I counted them myself on Google Maps, one listing at a time, on 18 December 2026; an Instagram profile doesn’t count as a website. Campsites and hotels: Idescat, 2025.',
         cierre: 'What happens in August with the customer who messages you while you’re with someone?',
       },
     },
@@ -141,7 +141,7 @@ export const PUEBLOS: Pueblo[] = [
           'En Tossa hay pocos negocios de cita previa en Google Maps: he contado 16 entre peluquerías, estética, uñas, fisioterapia y podología. De los 10 con 30 reseñas o más, 6 no tienen web propia ni forma de reservar desde su ficha de Google.',
           'Tossa tiene 6.426 vecinos y más del doble de plazas para dormir: 7.562 en hotel y 6.741 en camping. En temporada, buena parte de quien busca hora no es de aquí.',
         ],
-        fuente: 'Escaneo propio del 18 de diciembre de 2026; un perfil de Instagram no cuenta como web. Población y alojamientos: Idescat, 2025 y 2026.',
+        fuente: 'Lo he contado yo en Google Maps, ficha a ficha, el 18 de diciembre de 2026; un perfil de Instagram no cuenta como web. Población y alojamientos: Idescat, 2025 y 2026.',
         cierre: '¿Cuántos clientes de fuera te escriben en temporada sin que les puedas contestar?',
       },
       ca: {
@@ -154,7 +154,7 @@ export const PUEBLOS: Pueblo[] = [
           'A Tossa hi ha pocs negocis de cita prèvia a Google Maps: n’he comptat 16 entre perruqueries, estètica, ungles, fisioteràpia i podologia. Dels 10 amb 30 ressenyes o més, 6 no tenen web pròpia ni manera de reservar des de la seva fitxa de Google.',
           'Tossa té 6.426 veïns i més del doble de places per dormir: 7.562 en hotel i 6.741 en càmping. En temporada, bona part de qui busca hora no és d’aquí.',
         ],
-        fuente: 'Recompte propi del 18 de desembre de 2026; un perfil d’Instagram no compta com a web. Població i allotjaments: Idescat, 2025 i 2026.',
+        fuente: 'Ho he comptat jo a Google Maps, fitxa a fitxa, el 18 de desembre de 2026; un perfil d’Instagram no compta com a web. Població i allotjaments: Idescat, 2025 i 2026.',
         cierre: 'Quants clients de fora t’escriuen en temporada sense que els puguis contestar?',
       },
       en: {
@@ -167,7 +167,7 @@ export const PUEBLOS: Pueblo[] = [
           'There are few appointment-based businesses in Tossa on Google Maps: I counted 16 across hair, beauty, nails, physiotherapy and podiatry. Of the 10 with 30 reviews or more, 6 have no website of their own and no way to book from their Google profile.',
           'Tossa has 6,426 residents and more than twice as many places to sleep: 7,562 in hotels and 6,741 at campsites. In season, a good share of the people looking for an appointment aren’t from here.',
         ],
-        fuente: 'Our own count, 18 December 2026; an Instagram profile doesn’t count as a website. Population and accommodation: Idescat, 2025 and 2026.',
+        fuente: 'I counted them myself on Google Maps, one listing at a time, on 18 December 2026; an Instagram profile doesn’t count as a website. Population and accommodation: Idescat, 2025 and 2026.',
         cierre: 'How many visitors message you in season without getting an answer?',
       },
     },
@@ -203,6 +203,22 @@ export const ETIQUETAS_PUEBLO: Record<Locale, {
 
 /** Los servicios que enlaza cada pagina de pueblo, ademas de los gremios: los de quien coge citas (el escaneo) y la IA. */
 export const SERVICIOS_PUEBLO = ['citas', 'web-esencial', 'ia'];
+
+/** La linea de precio propia de la pagina de pueblo, si la tiene (ensayo del 18/12: «a medida, tras la auditoria» alejaba a
+ *  un negocio de cita previa; Ruben, la C: el asistente de la q4 del catalogo, con su precio cerrado; «TesS», sin nombre). */
+export const PRECIO_PUEBLO: Record<string, Record<Locale, string>> = {
+  // Segunda pasada del ensayo (18/12): siete de nueve no sabian que cambia entre las dos versiones; Ruben, la B (literal de la q10).
+  citas: {
+    es: 'Sin WhatsApp: tu cliente reserva en tu página de citas y el recordatorio le llega por correo, 150€ + 29€/mes. Con WhatsApp: además, un asistente contesta tu WhatsApp y reserva por ti, 450€ + 59€/mes. Sin permanencia, + IVA.',
+    ca: 'Sense WhatsApp: el teu client reserva a la teva pàgina de cites i el recordatori li arriba per correu, 150€ + 29€/mes. Amb WhatsApp: a més, un assistent contesta el teu WhatsApp i reserva per tu, 450€ + 59€/mes. Sense permanència, + IVA.',
+    en: 'Without WhatsApp: your customer books on your booking page and the reminder arrives by email, 150€ + 29€/month. With WhatsApp: on top of that, an assistant answers your WhatsApp and books for you, 450€ + 59€/month. No lock-in, + VAT.',
+  },
+  ia: {
+    es: 'Un asistente como el chat de esta web, que contesta en el idioma de quien le escribe: 990€ + 49€/mes + IVA.',
+    ca: 'Un assistent com el xat d’aquesta web, que contesta en l’idioma de qui li escriu: 990€ + 49€/mes + IVA.',
+    en: 'An assistant like the chat on this website, answering in whatever language people write in: 990€ + 49€/month + VAT.',
+  },
+};
 
 export const rutaPueblo = (p: Pueblo, lng: Locale) => `/${lng}/${FAMILIA_PUEBLOS[lng]}/${p.slug}`;
 
