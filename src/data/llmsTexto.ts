@@ -90,7 +90,8 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   comprueba portal por portal. Con el panel propio, a Kyero va sola cada noche; Idealista, Fotocasa y Habitaclia dependen
   de que den su clave. Buscador con filtros, fichas con galería y mapa, castellano, catalán y cuatro idiomas más a elegir
   (+150€ cada idioma más), cada inmueble con su página en cada idioma (si el programa no trae la traducción, la web la hace
-  sola), SEO local, textos legales, sin cookies de seguimiento, 1 semana de ajustes y 3 meses de mantenimiento; después
+  sola, con IA; si el programa no deja conectar la web, el panel propio, aunque entonces sube cada inmueble en los dos
+  sitios), SEO local, textos legales, sin cookies de seguimiento, 1 semana de ajustes y 3 meses de mantenimiento; después
   recomendado, porque vigila la conexión. Alojamiento y dominio a nombre del cliente: Teselar recomienda Hostinger (sin
   comisión), unos 87€ con IVA los cuatro primeros años y después unos 100€ al año, y el dominio unos 12-21€ al año; el
   cliente puede elegir otro proveedor. Por qué una web propia y no la del programa: se hace para su agencia y no sale de
@@ -205,7 +206,8 @@ vivo gratis tras el lanzamiento. Proyecto combinado (varios servicios a la vez):
 va al 100% y cada adicional lleva un 15% de descuento (la auditoría queda excluida de este descuento).
 No incluido (gestionado por Teselar pero a cargo del cliente): dominio, hosting, comisiones de pago,
 correo empresarial, licencias de herramientas de IA para su equipo (la IA de los asistentes que construye Teselar y la de citas sí va en su cuota), redacción de textos/fotos, traducción humana profesional o jurada
-(la traducción automática, comprobada con un segundo traductor automático, sí va incluida), publicidad de pago y redes sociales. En el producto
+(la traducción con IA, comprobada con un segundo traductor automático, sí va incluida; el traductor automático de
+las fichas de la Web Inmobiliaria, por encima de su cuota gratuita, lo paga el cliente), publicidad de pago y redes sociales. En el producto
 de citas, el coste del modelo de IA SÍ va incluido en la cuota mensual (uso normal: hasta 500
 conversaciones al mes con una agenda y 250 más por cada agenda más, para todo el negocio; si un mes se pasa, no se corta: se mira
 con el cliente y, si se repite, se ajusta la cuota), y el cliente no tiene que darse de

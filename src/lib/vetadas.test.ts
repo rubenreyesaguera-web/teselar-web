@@ -48,7 +48,8 @@ describe('idiomas y precio del asistente (Ruben, 15/12)', () => {
   test('castellano y catalan, juntos e incluidos, en las cuatro webs (doc 40 de la boveda)', () => {
     const s = dictionaries.es.services;
     for (const f of [s.s3.f4, s.s6.f6, s.s5.f5, s.s7.f4]) expect(f).toMatch(/^Castellano(,| y) catalán/);
-    expect(s.s5.price).toContain('3 idiomas');
+    // 18/12 (Ruben): la etiqueta no cuenta castellano y catalan como dos (era «3 idiomas»).
+    expect(s.s5.price).toContain('castellano, catalán y 1 idioma más');
     // 17/12 (ADR-121): la Inmobiliaria, castellano y catalan y cuatro idiomas mas a elegir.
     expect(s.s7.price).toContain('4 idiomas más');
     expect(JSON.stringify(dictionaries)).not.toMatch(/1 idioma incluido|1 idioma inclòs|1 language included/);
@@ -93,5 +94,20 @@ describe('catalogo de la fase 3 (Ruben, 16-17/12)', () => {
       expect(sv.s3.f3).toMatch(/sin coste|sense cost|at no cost/);
     }
     expect(TESS).toContain('UNO SOLO por cliente');
+  });
+
+  test('repaso con Ruben del 17-18/12: traduccion con IA, idiomas sin contar dos veces, el traductor y los dos sitios', () => {
+    expect(dictionaries.es.faq.q5.a).toContain('La traducción con IA va incluida');
+    for (const t of [JSON.stringify(dictionaries), TESS, LLMS]) {
+      expect(t).not.toMatch(/traducci[oó]n? autom[aà]tica,? (va incluida|hi va inclosa|comprobada|comprovada)|Automatic translation is included|\(automatic translation, checked/);
+    }
+    for (const lng of LNG) {
+      const sv = dictionaries[lng].services;
+      expect(sv.s5.price).not.toMatch(/3 (idiomas|idiomes|languages)/);
+      expect(sv.s7.f8).toMatch(/dos sitios|dos llocs|both places/);
+      expect(dictionaries[lng].pricing.not_included.desc).toMatch(/cuota gratuita|quota gratuïta|free quota/);
+    }
+    expect(TESS).not.toContain('3 idiomas incluidos');
+    expect(TESS).toContain('NO saques tú el 15%');
   });
 });

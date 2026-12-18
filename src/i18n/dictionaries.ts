@@ -126,7 +126,7 @@ export const dictionaries = {
         title: '06. Web Completa',
         ideal: 'Pymes que necesitan la web de verdad de su negocio: catálogo o portfolio, blog y preparada para clientes extranjeros.',
         corta: 'La web de tu negocio con catálogo, blog y en tres idiomas.',
-        price: '2.490€ (3 idiomas incluidos)',
+        price: '2.490€ (castellano, catalán y 1 idioma más)',
         tag: 'React + Vite + Headless CMS',
         hereda: 'Incluye todo lo de la Web Esencial (04): diseño responsive, formulario y botón de WhatsApp, SEO básico, textos legales, sin cookies de seguimiento, 1 semana de ajustes en vivo y 3 meses de mantenimiento incluidos',
         f1: 'Hasta 8 secciones, que dejamos cerradas por escrito en la propuesta',
@@ -167,7 +167,7 @@ export const dictionaries = {
         f5: 'Sin duplicar trabajo: si tu programa ya publica en los portales (Idealista, Fotocasa, Habitaclia, Kyero…), sigue igual; antes de la propuesta compruebo, portal por portal, que tiene conexión con los que usas. Con tu propio panel, a Kyero va sola cada noche; Idealista, Fotocasa y Habitaclia dependen de que te den su clave',
         f6: 'Formulario de contacto por propiedad y botón de WhatsApp',
         f7: 'SEO local, textos legales, sin cookies de seguimiento, 1 semana de ajustes y 3 meses de mantenimiento incluidos. Después te lo recomiendo: es lo que vigila que la conexión con tu programa no se rompa; sin él sigue funcionando, pero si se rompe te enteras tú. El alojamiento y el dominio van a tu nombre: te recomiendo Hostinger (no me llevo comisión), unos 87€ con IVA por los cuatro primeros años y después unos 100€ al año, o el proveedor que prefieras',
-        f8: 'Antes de la propuesta compruebo que tu programa deja conectar la web; si no lo deja, te lo digo, y tienes la opción de tu propio panel'
+        f8: 'Antes de la propuesta compruebo que tu programa deja conectar la web; si no lo deja, te lo digo antes de empezar, y tienes la opción de tu propio panel, aunque entonces subirás cada inmueble en los dos sitios'
       },
       s8: {
         title: '08. Programas de gestión a medida',
@@ -253,7 +253,7 @@ export const dictionaries = {
       },
       not_included: {
         title: 'Lo que NO está incluido',
-        desc: 'Costes de terceros a cargo del cliente — aunque te los gestiono yo: dominio y hosting, comisiones de pasarelas de pago (Stripe/PayPal), correo empresarial, herramientas de email marketing y las licencias de herramientas de IA para tu equipo (la IA de los asistentes que construyo y la de citas sí va incluida en su cuota). Tampoco incluye: redacción de textos y fotografías (los aporta el cliente; redacción asistida por IA disponible como extra), traducción humana profesional o jurada (la traducción automática, comprobada con un segundo traductor automático, sí va incluida en los idiomas contratados; la profesional la aportas tú o, si me encargo yo, va aparte), publicidad de pago (Google/Meta Ads), gestión de redes sociales, y funcionalidades nuevas fuera del alcance acordado, que se presupuestan aparte. En el producto de citas con WhatsApp, tampoco los mensajes que envía WhatsApp: desde el 1 de octubre de 2026 Meta los cobra (entre 1,7 y 3,3 céntimos por cita reservada, calculado con su tarifa oficial) y te los factura directamente a ti, porque la cuenta de WhatsApp es tuya; lo que escriben tus clientes es gratis siempre. El coste del modelo de IA sí va incluido en la cuota mensual, para un uso normal del negocio (hasta 500 conversaciones al mes con una agenda y 250 más por cada agenda más).'
+        desc: 'Costes de terceros a cargo del cliente — aunque te los gestiono yo: dominio y hosting, comisiones de pasarelas de pago (Stripe/PayPal), correo empresarial, herramientas de email marketing, el traductor automático de las fichas de la Web Inmobiliaria por encima de su cuota gratuita y las licencias de herramientas de IA para tu equipo (la IA de los asistentes que construyo y la de citas sí va incluida en su cuota). Tampoco incluye: redacción de textos y fotografías (los aporta el cliente; redacción asistida por IA disponible como extra), traducción humana profesional o jurada (la traducción con IA, comprobada con un segundo traductor automático, sí va incluida en los idiomas contratados; la profesional la aportas tú o, si me encargo yo, va aparte), publicidad de pago (Google/Meta Ads), gestión de redes sociales, y funcionalidades nuevas fuera del alcance acordado, que se presupuestan aparte. En el producto de citas con WhatsApp, tampoco los mensajes que envía WhatsApp: desde el 1 de octubre de 2026 Meta los cobra (entre 1,7 y 3,3 céntimos por cita reservada, calculado con su tarifa oficial) y te los factura directamente a ti, porque la cuenta de WhatsApp es tuya; lo que escriben tus clientes es gratis siempre. El coste del modelo de IA sí va incluido en la cuota mensual, para un uso normal del negocio (hasta 500 conversaciones al mes con una agenda y 250 más por cada agenda más).'
       },
       payment: {
         title: 'Formas de pago y condiciones',
@@ -306,7 +306,7 @@ export const dictionaries = {
       subtitle: 'Lo que más me preguntan antes de empezar un proyecto. Si tienes otra duda, escríbeme.',
       q1: {
         q: '¿Cuánto cuesta una página web?',
-        a: 'La Web Esencial y la Web Completa tienen precio cerrado: la Esencial (una página o hasta 4 secciones) cuesta 990€, y la Completa (blog, panel de gestión, portfolio y 3 idiomas) 2.490€. Las dos incluyen 1 semana de ajustes en vivo tras el lanzamiento y 3 meses de mantenimiento. Lo que entra se ve en la charla gratis y queda escrito en la propuesta; lo que se salga de ahí, como una integración o una zona privada, se presupuesta aparte.'
+        a: 'La Web Esencial y la Web Completa tienen precio cerrado: la Esencial (una página o hasta 4 secciones) cuesta 990€, y la Completa (blog, panel de gestión, portfolio, y castellano, catalán y un idioma más) 2.490€. Las dos incluyen 1 semana de ajustes en vivo tras el lanzamiento y 3 meses de mantenimiento. Lo que entra se ve en la charla gratis y queda escrito en la propuesta; lo que se salga de ahí, como una integración o una zona privada, se presupuesta aparte.'
       },
       q2: {
         q: '¿Trabajas solo en Lloret de Mar o también fuera?',
@@ -322,7 +322,7 @@ export const dictionaries = {
       },
       q5: {
         q: '¿En qué idiomas haces las webs?',
-        a: 'Me comunico y trabajo en castellano, catalán e inglés, pero tu proyecto puede entregarse en cualquier idioma que necesites gracias a traducción asistida por IA — no estoy limitado a esos tres. La Web Esencial y la tienda online incluyen castellano y catalán (cada idioma más, +90€ en la Esencial y +150€ en la tienda, con sus primeros 50 productos); la Web Completa, castellano, catalán y uno más, y la Web Inmobiliaria, castellano, catalán y cuatro más que eliges tú (+150€ cada idioma más en las dos). Castellano y catalán van siempre juntos porque en Cataluña lo que ofreces en tu web a particulares tiene que estar también en catalán. El idioma de más no cuesta lo mismo en todas las webs porque lo que se paga es traducir y comprobar el texto, y depende de cuánto hay. La traducción incluye todo lo que hay en la web el día que te la entrego; lo que escribas después en el blog no va incluido: o lo traduces tú, o me lo pasas y te lo traduzco dentro de la hora de cambios al mes del mantenimiento. La traducción automática va incluida, comprobada con un segundo traductor automático; si quieres una profesional o jurada, la aportas tú o, si me encargo yo, va aparte.'
+        a: 'Me comunico y trabajo en castellano, catalán e inglés, pero tu proyecto puede entregarse en cualquier idioma que necesites gracias a traducción asistida por IA — no estoy limitado a esos tres. La Web Esencial y la tienda online incluyen castellano y catalán (cada idioma más, +90€ en la Esencial y +150€ en la tienda, con sus primeros 50 productos); la Web Completa, castellano, catalán y uno más, y la Web Inmobiliaria, castellano, catalán y cuatro más que eliges tú (+150€ cada idioma más en las dos). Castellano y catalán van siempre juntos porque en Cataluña lo que ofreces en tu web a particulares tiene que estar también en catalán. El idioma de más no cuesta lo mismo en todas las webs porque lo que se paga es traducir y comprobar el texto, y depende de cuánto hay. La traducción incluye todo lo que hay en la web el día que te la entrego; lo que escribas después en el blog no va incluido: o lo traduces tú, o me lo pasas y te lo traduzco dentro de la hora de cambios al mes del mantenimiento. La traducción con IA va incluida, comprobada con un segundo traductor automático; si quieres una profesional o jurada, la aportas tú o, si me encargo yo, va aparte.'
       },
       q6: {
         q: '¿Qué incluye el mantenimiento mensual?',
@@ -684,7 +684,7 @@ export const dictionaries = {
         title: '06. Web Completa',
         ideal: 'Pimes que necessiten la web de veritat del seu negoci: catàleg o portfoli, blog i preparada per a clients estrangers.',
         corta: 'La web del teu negoci amb catàleg, blog i en tres idiomes.',
-        price: '2.490€ (3 idiomes inclosos)',
+        price: '2.490€ (castellà, català i 1 idioma més)',
         tag: 'React + Vite + Headless CMS',
         hereda: 'Inclou tot el de la Web Essencial (04): disseny responsive, formulari i botó de WhatsApp, SEO bàsic, textos legals, sense galetes de seguiment, 1 setmana d’ajustaments en viu i 3 mesos de manteniment inclosos',
         f1: 'Fins a 8 seccions, que deixem tancades per escrit a la proposta',
@@ -725,7 +725,7 @@ export const dictionaries = {
         f5: 'Sense duplicar feina: si el teu programa ja publica als portals (Idealista, Fotocasa, Habitaclia, Kyero…), continua igual; abans de la proposta comprovo, portal per portal, que té connexió amb els que fas servir. Amb el teu propi panell, a Kyero hi va sola cada nit; Idealista, Fotocasa i Habitaclia depenen que et donin la seva clau',
         f6: 'Formulari de contacte per propietat i botó de WhatsApp',
         f7: 'SEO local, textos legals, sense galetes de seguiment, 1 setmana d’ajustaments i 3 mesos de manteniment inclosos. Després te’l recomano: és el que vigila que la connexió amb el teu programa no es trenqui; sense ell continua funcionant, però si es trenca te n’assabentes tu. L’allotjament i el domini van al teu nom: et recomano Hostinger (no me’n porto comissió), uns 87€ amb IVA pels quatre primers anys i després uns 100€ l’any, o el proveïdor que prefereixis',
-        f8: 'Abans de la proposta comprovo que el teu programa deixa connectar la web; si no ho deixa, t’ho dic, i tens l’opció del teu propi panell'
+        f8: 'Abans de la proposta comprovo que el teu programa deixa connectar la web; si no ho deixa, t’ho dic abans de començar, i tens l’opció del teu propi panell, tot i que llavors pujaràs cada immoble als dos llocs'
       },
       s8: {
         title: '08. Programes de gestió a mida',
@@ -809,7 +809,7 @@ export const dictionaries = {
       },
       not_included: {
         title: 'El que NO està inclòs',
-        desc: 'Costos de tercers a càrrec del client — tot i que te\'ls gestiono jo: domini i allotjament (hosting), comissions de passarel·les de pagament (Stripe/PayPal), correu empresarial, eines de màrqueting per email i les llicències d’eines d’IA per al teu equip (la IA dels assistents que construeixo i la de cites sí que va inclosa a la seva quota). Tampoc inclou: redacció de textos i fotografies (els aporta el client; redacció assistida per IA disponible com a extra), traducció humana professional o jurada (la traducció automàtica, comprovada amb un segon traductor automàtic, sí que va inclosa en els idiomes contractats; la professional l’aportes tu o, si me n’encarrego jo, va a part), publicitat de pagament (Google/Meta Ads), gestió de xarxes socials, i funcionalitats noves fora de l\'abast acordat, que es pressuposten a part. En el producte de cites amb WhatsApp, tampoc els missatges que envia WhatsApp: des de l\'1 d\'octubre de 2026 Meta els cobra (entre 1,7 i 3,3 cèntims per cita reservada, calculat amb la seva tarifa oficial) i te\'ls factura directament a tu, perquè el compte de WhatsApp és teu; el que escriuen els teus clients és gratis sempre. El cost del model d\'IA sí que va inclòs a la quota mensual, per a un ús normal del negoci (fins a 500 converses al mes amb una agenda i 250 més per cada agenda més).'
+        desc: 'Costos de tercers a càrrec del client — tot i que te\'ls gestiono jo: domini i allotjament (hosting), comissions de passarel·les de pagament (Stripe/PayPal), correu empresarial, eines de màrqueting per email, el traductor automàtic de les fitxes de la Web Immobiliària per sobre de la seva quota gratuïta i les llicències d’eines d’IA per al teu equip (la IA dels assistents que construeixo i la de cites sí que va inclosa a la seva quota). Tampoc inclou: redacció de textos i fotografies (els aporta el client; redacció assistida per IA disponible com a extra), traducció humana professional o jurada (la traducció amb IA, comprovada amb un segon traductor automàtic, sí que va inclosa en els idiomes contractats; la professional l’aportes tu o, si me n’encarrego jo, va a part), publicitat de pagament (Google/Meta Ads), gestió de xarxes socials, i funcionalitats noves fora de l\'abast acordat, que es pressuposten a part. En el producte de cites amb WhatsApp, tampoc els missatges que envia WhatsApp: des de l\'1 d\'octubre de 2026 Meta els cobra (entre 1,7 i 3,3 cèntims per cita reservada, calculat amb la seva tarifa oficial) i te\'ls factura directament a tu, perquè el compte de WhatsApp és teu; el que escriuen els teus clients és gratis sempre. El cost del model d\'IA sí que va inclòs a la quota mensual, per a un ús normal del negoci (fins a 500 converses al mes amb una agenda i 250 més per cada agenda més).'
       },
       payment: {
         title: 'Formes de pagament i condicions',
@@ -862,7 +862,7 @@ export const dictionaries = {
       subtitle: 'El que més em pregunten abans de començar un projecte. Si tens un altre dubte, escriu-me.',
       q1: {
         q: 'Quant costa una pàgina web?',
-        a: 'La Web Essencial i la Web Completa tenen preu tancat: l’Essencial (una pàgina o fins a 4 seccions) costa 990€, i la Web Completa (blog, panell de gestió, portfoli i 3 idiomes) 2.490€. Totes dues inclouen 1 setmana d’ajustaments en viu després del llançament i 3 mesos de manteniment. El que hi entra es mira a la xerrada gratuïta i queda escrit a la proposta; el que en surti, com una integració o una zona privada, es pressuposta a part.'
+        a: 'La Web Essencial i la Web Completa tenen preu tancat: l’Essencial (una pàgina o fins a 4 seccions) costa 990€, i la Web Completa (blog, panell de gestió, portfoli, i castellà, català i un idioma més) 2.490€. Totes dues inclouen 1 setmana d’ajustaments en viu després del llançament i 3 mesos de manteniment. El que hi entra es mira a la xerrada gratuïta i queda escrit a la proposta; el que en surti, com una integració o una zona privada, es pressuposta a part.'
       },
       q2: {
         q: 'Treballes només a Lloret de Mar o també fora?',
@@ -878,7 +878,7 @@ export const dictionaries = {
       },
       q5: {
         q: 'En quins idiomes fas les webs?',
-        a: 'Em comunico i treballo en castellà, català i anglès, però el teu projecte es pot lliurar en qualsevol idioma que necessitis gràcies a la traducció assistida per IA — no estic limitat a aquests tres. La Web Essencial i la botiga en línia inclouen castellà i català (cada idioma més, +90€ a l’Essencial i +150€ a la botiga, amb els seus primers 50 productes); la Web Completa, castellà, català i un més, i la Web Immobiliària, castellà, català i quatre més que tries tu (+150€ cada idioma més a les dues). Castellà i català van sempre junts perquè a Catalunya el que ofereixes a la teva web a particulars ha d’estar també en català. L’idioma de més no costa el mateix a totes les webs perquè el que es paga és traduir i comprovar el text, i depèn de quant n’hi ha. La traducció inclou tot el que hi ha a la web el dia que te la lliuro; el que escriguis després al blog no hi va inclòs: o ho tradueixes tu, o m’ho passes i t’ho tradueixo dins de l’hora de canvis al mes del manteniment. La traducció automàtica hi va inclosa, comprovada amb un segon traductor automàtic; si en vols una de professional o jurada, l’aportes tu o, si me n’encarrego jo, va a part.'
+        a: 'Em comunico i treballo en castellà, català i anglès, però el teu projecte es pot lliurar en qualsevol idioma que necessitis gràcies a la traducció assistida per IA — no estic limitat a aquests tres. La Web Essencial i la botiga en línia inclouen castellà i català (cada idioma més, +90€ a l’Essencial i +150€ a la botiga, amb els seus primers 50 productes); la Web Completa, castellà, català i un més, i la Web Immobiliària, castellà, català i quatre més que tries tu (+150€ cada idioma més a les dues). Castellà i català van sempre junts perquè a Catalunya el que ofereixes a la teva web a particulars ha d’estar també en català. L’idioma de més no costa el mateix a totes les webs perquè el que es paga és traduir i comprovar el text, i depèn de quant n’hi ha. La traducció inclou tot el que hi ha a la web el dia que te la lliuro; el que escriguis després al blog no hi va inclòs: o ho tradueixes tu, o m’ho passes i t’ho tradueixo dins de l’hora de canvis al mes del manteniment. La traducció amb IA hi va inclosa, comprovada amb un segon traductor automàtic; si en vols una de professional o jurada, l’aportes tu o, si me n’encarrego jo, va a part.'
       },
       q6: {
         q: 'Què inclou el manteniment mensual?',
@@ -1221,7 +1221,7 @@ export const dictionaries = {
         title: '06. Complete Web',
         ideal: 'SMEs that need their business\'s real website: catalog or portfolio, blog, and ready for foreign customers.',
         corta: 'Your business website with a catalogue, a blog and three languages.',
-        price: '2,490€ (3 languages included)',
+        price: '2,490€ (Spanish, Catalan and 1 more language)',
         tag: 'React + Vite + Headless CMS',
         hereda: 'Includes everything in the Essential Website (04): responsive design, contact form and WhatsApp button, basic SEO, legal texts, no tracking cookies, 1 week of live adjustments and 3 months of maintenance included',
         f1: 'Up to 8 sections, closed in writing in the proposal',
@@ -1262,7 +1262,7 @@ export const dictionaries = {
         f5: 'No duplicate work: if your program already publishes to the portals (Idealista, Fotocasa, Habitaclia, Kyero…), nothing changes; before the proposal I check, portal by portal, that it’s connected to the ones you use. With your own panel, Kyero gets it automatically every night; Idealista, Fotocasa and Habitaclia depend on them giving you their key',
         f6: 'Per-property contact form and WhatsApp button',
         f7: 'Local SEO, legal texts, no tracking cookies, 1 week of adjustments and 3 months of maintenance included. After that I recommend it: it is what watches that the connection to your program does not break; without it the site keeps working, but if it breaks you find out yourself. Hosting and domain are in your name: I recommend Hostinger (I don’t get a commission), about 87€ including VAT for the first four years and then about 100€ a year, or the provider you prefer',
-        f8: 'Before the proposal I check that your program allows the website to connect; if it does not, I tell you, and you have the option of your own panel'
+        f8: 'Before the proposal I check that your program allows the website to connect; if it does not, I tell you before we start, and you have the option of your own panel, although you will then upload each property in both places'
       },
       s8: {
         title: '08. Custom management software',
@@ -1346,7 +1346,7 @@ export const dictionaries = {
       },
       not_included: {
         title: 'What is NOT included',
-        desc: 'Third-party costs paid by the client — though I handle the setup for you: domain and hosting, payment gateway fees (Stripe/PayPal), business email, email marketing tools, and licences for your team’s AI tools (the AI in the assistants I build and in the booking product is included in their fee). Also not included: copywriting and photography (provided by the client; AI-assisted copywriting available as an extra), professional or sworn human translation (automatic translation, checked with a second automatic translator, IS included with contracted languages; a professional one you provide yourself or, if I handle it, is extra), paid advertising (Google/Meta Ads), social media management, and new features outside the agreed scope, which are quoted separately. For the booking product with WhatsApp, the messages WhatsApp sends are not included either: from 1 October 2026 Meta charges for them (between 1.7 and 3.3 cents per booking, worked out from its official rates) and bills you directly, because the WhatsApp account is yours; what your clients write is always free. The cost of the AI model IS included in the monthly fee, for normal business use (up to 500 conversations a month with one calendar, plus 250 for each extra calendar).'
+        desc: 'Third-party costs paid by the client — though I handle the setup for you: domain and hosting, payment gateway fees (Stripe/PayPal), business email, email marketing tools, the automatic translator for Real Estate Website listings above its free quota, and licences for your team’s AI tools (the AI in the assistants I build and in the booking product is included in their fee). Also not included: copywriting and photography (provided by the client; AI-assisted copywriting available as an extra), professional or sworn human translation (AI translation, checked with a second automatic translator, IS included with contracted languages; a professional one you provide yourself or, if I handle it, is extra), paid advertising (Google/Meta Ads), social media management, and new features outside the agreed scope, which are quoted separately. For the booking product with WhatsApp, the messages WhatsApp sends are not included either: from 1 October 2026 Meta charges for them (between 1.7 and 3.3 cents per booking, worked out from its official rates) and bills you directly, because the WhatsApp account is yours; what your clients write is always free. The cost of the AI model IS included in the monthly fee, for normal business use (up to 500 conversations a month with one calendar, plus 250 for each extra calendar).'
       },
       payment: {
         title: 'Payment terms and methods',
@@ -1399,7 +1399,7 @@ export const dictionaries = {
       subtitle: 'What people ask me most before starting a project. Got another question? Just write to me.',
       q1: {
         q: 'How much does a website cost?',
-        a: 'The Essential Website and the Complete Website have a fixed price: the Essential one (one page or up to 4 sections) costs 990€, and the Complete one (blog, admin panel, portfolio and 3 languages) 2,490€. Both include 1 week of live adjustments after launch and 3 months of maintenance. What goes in is agreed in the free call and written into the proposal; anything beyond it, such as an integration or a private area, is quoted separately.'
+        a: 'The Essential Website and the Complete Website have a fixed price: the Essential one (one page or up to 4 sections) costs 990€, and the Complete one (blog, admin panel, portfolio, and Spanish, Catalan and one more language) 2,490€. Both include 1 week of live adjustments after launch and 3 months of maintenance. What goes in is agreed in the free call and written into the proposal; anything beyond it, such as an integration or a private area, is quoted separately.'
       },
       q2: {
         q: 'Do you only work in Lloret de Mar, or also further afield?',
@@ -1415,7 +1415,7 @@ export const dictionaries = {
       },
       q5: {
         q: 'What languages do you build websites in?',
-        a: 'I communicate and work in Spanish, Catalan and English, but your project can be delivered in any language you need thanks to AI-assisted translation — I am not limited to those three. The Essential Website and the online shop include Spanish and Catalan (each extra language +90€ on the Essential and +150€ on the shop, with its first 50 products); the Complete Website, Spanish, Catalan and one more, and the Real Estate Website, Spanish, Catalan and four more of your choice (+150€ each extra language on both). Spanish and Catalan always go together because in Catalonia what you offer consumers on your website must also be in Catalan. An extra language does not cost the same on every site because what you pay for is translating and checking the text, and that depends on how much there is. Translation covers everything on the site on the day I hand it over; what you write later on the blog is not included: either you translate it, or you send it to me and I translate it within the monthly hour of changes in the maintenance plan. Automatic translation is included, checked with a second automatic translator; if you want a professional or sworn one, you provide it or, if I handle it, it is extra.'
+        a: 'I communicate and work in Spanish, Catalan and English, but your project can be delivered in any language you need thanks to AI-assisted translation — I am not limited to those three. The Essential Website and the online shop include Spanish and Catalan (each extra language +90€ on the Essential and +150€ on the shop, with its first 50 products); the Complete Website, Spanish, Catalan and one more, and the Real Estate Website, Spanish, Catalan and four more of your choice (+150€ each extra language on both). Spanish and Catalan always go together because in Catalonia what you offer consumers on your website must also be in Catalan. An extra language does not cost the same on every site because what you pay for is translating and checking the text, and that depends on how much there is. Translation covers everything on the site on the day I hand it over; what you write later on the blog is not included: either you translate it, or you send it to me and I translate it within the monthly hour of changes in the maintenance plan. AI translation is included, checked with a second automatic translator; if you want a professional or sworn one, you provide it or, if I handle it, it is extra.'
       },
       q6: {
         q: 'What does the monthly maintenance plan include?',
