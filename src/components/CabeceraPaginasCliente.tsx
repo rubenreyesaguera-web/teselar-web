@@ -41,7 +41,6 @@ export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores }: { idiom
       <nav className="max-w-7xl mx-auto glass-panel px-5 md:px-6 py-3 rounded-full flex justify-between items-center gap-4 shadow-lg shadow-teselar-dark/20">
         {/* Nombre accesible igual al texto que se ve: en movil el texto se oculta y queda solo el logo (Lighthouse, link-name) */}
         <a href={`/${idioma}`} aria-label="TESELAR Software" className="flex items-center gap-3 hover:opacity-85 transition-opacity">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/isotipo.svg" alt="" width={36} height={36} className="w-9 h-9" />
           <span className="font-extrabold text-lg md:text-xl tracking-tight whitespace-nowrap hidden sm:inline-block lg:hidden xl:inline-block">
             TESELAR <span className="text-innovacion font-black">Software</span>
