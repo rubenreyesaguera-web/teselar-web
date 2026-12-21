@@ -65,7 +65,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lng: stri
         'es-ES': `${baseUrl}/es`,
         'ca-ES': `${baseUrl}/ca`,
         'en-US': `${baseUrl}/en`,
-        'x-default': `${baseUrl}/en`,
+        // La raiz redirige segun el idioma del navegador: es la x-default (Search Console, 21/12).
+        'x-default': `${baseUrl}/`,
       },
     },
     openGraph: {

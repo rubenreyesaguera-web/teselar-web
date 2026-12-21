@@ -360,3 +360,13 @@ describe('automatizaciones e IA del ADR-121', () => {
     expect(LAYOUT).toContain("['s1', 's9', 's2', 's3', 's6', 's5', 's7', 's8', 's4']");
   });
 });
+
+describe('hreflang de la portada', () => {
+  // La raiz (/) redirige segun el idioma del navegador (middleware), asi que es la x-default de la portada:
+  // lo que Google pide para las portadas que redirigen por idioma. Con /en, Google tomaba la raiz por una
+  // copia de /es y elegia la raiz como canonica (Search Console, 21/12: /es «Duplicada»).
+  test('x-default es la raiz, no un idioma', () => {
+    expect(LAYOUT).toContain("'x-default': `${baseUrl}/`");
+    expect(LAYOUT).not.toMatch(/'x-default': `\$\{baseUrl\}\/(es|ca|en)`/);
+  });
+});
