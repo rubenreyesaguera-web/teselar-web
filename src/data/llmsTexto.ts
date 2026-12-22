@@ -79,8 +79,9 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   La conexión con lo que ya usa (stock de la tienda física, facturación, TPV) se presupuesta aparte; cobrar también en el
   mostrador con Shopify viene incluido en su cuota y comparte el stock.
 - **Web Completa** — 2.490€, precio cerrado, castellano, catalán y un idioma más incluidos (+150€ cada idioma más). Hasta 8 secciones
-  cerradas por escrito en la propuesta, blog con panel de gestión de contenidos, portfolio, SEO técnico completo,
-  formación, 1 semana de ajustes y 3 meses de mantenimiento. Sin auditoría; lo que se salga del alcance (una
+  cerradas por escrito en la propuesta, blog con panel de gestión de contenidos, portfolio, formulario por
+  pasos de hasta 7 preguntas que avisa y lo deja todo apuntado en una hoja tipo Excel, SEO técnico completo y preparada para asistentes
+  como ChatGPT (sin prometer en qué puesto sale), formación, 1 semana de ajustes y 3 meses de mantenimiento. Sin auditoría; lo que se salga del alcance (una
   integración, una zona privada) se presupuesta aparte. El idioma de más cuesta distinto en cada web porque se paga
   traducir y comprobar el texto; lo que el cliente escriba después en el blog no va incluido.
 - **Web Inmobiliaria** — 2.990€, precio cerrado. Si la inmobiliaria usa un programa de gestión (Inmovilla, Witei,

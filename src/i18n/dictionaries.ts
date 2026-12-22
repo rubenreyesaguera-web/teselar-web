@@ -137,10 +137,11 @@ export const dictionaries = {
         f2: 'Galería de tus trabajos, que se puede filtrar por tipo',
         f3: 'Sección autogestionable de blog, artículos o noticias',
         f4: 'Un panel para cambiar tú los textos y las fotos',
-        f5: 'Castellano, catalán y un idioma más, con detección automática — cada idioma más, +150€',
-        f6: 'SEO técnico completo (sitemap, hreflang, Google Search Console)',
-        f7: '1 semana de ajustes en vivo y formación de uso',
-        f8: 'Añádele un asistente como el de esta web: 990€ + 49€/mes, con la IA incluida. Pruébala: es TesS, la tienes en la esquina de la pantalla'
+        f5: 'Formulario por pasos, hasta 7 preguntas, que te avisa y lo deja todo apuntado en una hoja tipo Excel: cuando contestas, ya sabes con quién hablas',
+        f6: 'Castellano, catalán y un idioma más, con detección automática — cada idioma más, +150€',
+        f7: 'Preparada para que te encuentren en Google (SEO técnico completo) y en asistentes como ChatGPT, sin prometerte en qué puesto sales',
+        f8: '1 semana de ajustes en vivo y formación de uso',
+        f9: 'Añádele un asistente como el de esta web: 990€ + 49€/mes, con la IA incluida. Pruébala: es TesS, la tienes en la esquina de la pantalla'
       },
       s6: {
         title: '05. Tienda online / e-commerce',
@@ -697,10 +698,11 @@ export const dictionaries = {
         f2: 'Galeria dels teus treballs, que es pot filtrar per tipus',
         f3: 'Secció autogestionable de blog, articles o notícies',
         f4: 'Un panell per canviar tu mateix els textos i les fotos',
-        f5: 'Castellà, català i un idioma més, amb detecció automàtica — cada idioma més, +150€',
-        f6: 'SEO tècnic complet (sitemap, hreflang, Google Search Console)',
-        f7: '1 setmana d\'ajustaments en viu i formació d\'ús inclosa',
-        f8: 'Afegeix-hi un assistent com el d’aquesta web: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
+        f5: 'Formulari per passos, fins a 7 preguntes, que t’avisa i ho deixa tot apuntat en un full de càlcul, com un Excel: quan contestes, ja saps amb qui parles',
+        f6: 'Castellà, català i un idioma més, amb detecció automàtica — cada idioma més, +150€',
+        f7: 'Preparada perquè et trobin a Google (SEO tècnic complet) i en assistents com ChatGPT, sense prometre’t en quin lloc surts',
+        f8: '1 setmana d\'ajustaments en viu i formació d\'ús inclosa',
+        f9: 'Afegeix-hi un assistent com el d’aquesta web: 990€ + 49€/mes, amb la IA inclosa. Prova-la: és la TesS, la tens a la cantonada de la pantalla'
       },
       s6: {
         title: '05. Botiga en línia / e-commerce',
@@ -1236,10 +1238,11 @@ export const dictionaries = {
         f2: 'Gallery of your work, filterable by type',
         f3: 'Self-managed section for blog, articles, or news',
         f4: 'A panel to change the texts and photos yourself',
-        f5: 'Spanish, Catalan and one more language, with automatic detection — each extra language +150€',
-        f6: 'Complete technical SEO (sitemap, hreflang, Google Search Console)',
-        f7: '1 week of live support and comprehensive training included',
-        f8: 'Add an assistant like the one on this site: 990€ + 49€/month, AI included. Try her: she is TesS, in the corner of your screen'
+        f5: 'Step-by-step form, up to 7 questions, that notifies you and saves every answer in a spreadsheet: when you reply, you already know who you’re talking to',
+        f6: 'Spanish, Catalan and one more language, with automatic detection — each extra language +150€',
+        f7: 'Ready to be found on Google (complete technical SEO) and in assistants like ChatGPT, with no promises about where you’ll rank',
+        f8: '1 week of live support and comprehensive training included',
+        f9: 'Add an assistant like the one on this site: 990€ + 49€/month, AI included. Try her: she is TesS, in the corner of your screen'
       },
       s6: {
         title: '05. E-commerce / Online Store',

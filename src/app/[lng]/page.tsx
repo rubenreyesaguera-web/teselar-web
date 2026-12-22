@@ -301,7 +301,7 @@ export default function Page({ params }: PageProps) {
       price: t.services.s5.price,
       tag: t.services.s5.tag,
       icon: Briefcase,
-      features: [t.services.s5.hereda, t.services.s5.f1, t.services.s5.f2, t.services.s5.f3, t.services.s5.f4, t.services.s5.f5, t.services.s5.f6, t.services.s5.f7, t.services.s5.f8]
+      features: [t.services.s5.hereda, t.services.s5.f1, t.services.s5.f2, t.services.s5.f3, t.services.s5.f4, t.services.s5.f5, t.services.s5.f6, t.services.s5.f7, t.services.s5.f8, t.services.s5.f9]
     },
     {
       id: 's7',

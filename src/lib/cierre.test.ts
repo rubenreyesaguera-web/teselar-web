@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { dictionaries } from '../i18n/dictionaries';
 import { TEXTOS } from '../data/cuandoAlgoFalla';
-import { TRABAJOS } from '../data/trabajos';
+import { TRABAJOS, TRABAJOS_DE_PAGINA } from '../data/trabajos';
+import { SERVICIOS } from '../data/servicios';
 
 // Fase 1 del plan de paginas, tramo 1 (ADR-126, addenda del 15/12): bloque de cierre, barra del movil comun y pie traducido.
 const LNGS = ['es', 'ca', 'en'] as const;
@@ -77,6 +78,21 @@ describe('trabajos reales (W5)', () => {
   test('sin nombrar herramientas ni decir que el codigo lo escribe una IA (31/10, ADR-123)', () => {
     const todo = JSON.stringify(TRABAJOS.map((t) => t.textos));
     expect(todo).not.toMatch(/claude|anthropic|gemini|groq|openrouter|chatgpt|obsidian|c[oó]digo|codi |code/i);
+  });
+
+  test('la web de Argen, en Web Completa y no en la portada; y la ficha lo incluye sin prometer un puesto (Ruben, 22/12)', () => {
+    expect(TRABAJOS.some((t) => t.id === 'argen')).toBe(false);
+    expect(readFileSync(new URL('../components/TrabajosReales.tsx', import.meta.url), 'utf8') + PORTADA).not.toMatch(/TRABAJOS_DE_PAGINA|argen/i);
+    expect(SERVICIOS.find((s) => s.id === 'web-completa')?.trabajo).toBe('argen');
+    const argen = TRABAJOS_DE_PAGINA.find((t) => t.id === 'argen')!;
+    const SIN_PROMESA = { es: /sin prometerte en qué puesto/, ca: /sense prometre’t en quin lloc/, en: /no promises about where/ };
+    for (const lng of LNGS) {
+      expect(existsSync(new URL(`../../public${argen.imagen(lng)}`, import.meta.url))).toBe(true);
+      expect(argen.href(lng)).toMatch(/^https:\/\/argenenergias\.es\//);
+      const s5 = dictionaries[lng].services.s5;
+      expect(s5.f5).toContain('7');
+      expect(s5.f7).toMatch(SIN_PROMESA[lng]);
+    }
   });
 
   test('en la portada, entre el catalogo y los precios', () => {

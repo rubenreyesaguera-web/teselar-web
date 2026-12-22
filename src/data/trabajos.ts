@@ -10,11 +10,12 @@ import { SERVICIOS, rutaServicio } from './servicios';
 const aServicio = (id: string) => (lng: Locale) => rutaServicio(SERVICIOS.find((s) => s.id === id)!, lng);
 
 export interface Trabajo {
-  id: 'reservas' | 'demo' | 'asistente';
+  id: 'reservas' | 'demo' | 'asistente' | 'argen';
   /** Clave del servicio en `dictionaries[lng].services` al que lleva (02 = s9, 08 = s8, 09 = s4). */
-  servicio: 's9' | 's8' | 's4';
+  servicio: 's9' | 's8' | 's4' | 's5';
   imagen: (lng: Locale) => string;
-  textos: Record<Locale, { linea: string; alt: string; enlace: string }>;
+  /** `linea2`, segundo parrafo si lo hay. */
+  textos: Record<Locale, { linea: string; linea2?: string; alt: string; enlace: string }>;
   href: (lng: Locale) => string;
 }
 
@@ -94,6 +95,38 @@ export const TRABAJOS: Trabajo[] = [
         linea: 'It answers whoever visits this website, at any hour, with my prices. What it doesn’t know, it tells you to ask me.',
         alt: 'Conversation with TesS, this website’s assistant: an installation company in Blanes asks what it can be offered',
         enlace: 'AI in your business',
+      },
+    },
+  },
+];
+
+// Trabajos que salen en la pagina de su servicio y NO en la portada (Ruben, 22/12: el titular se esta midiendo). La web de Argen,
+// con su texto aprobado ese dia; no dice que es de la familia porque no recomienda nada: cuando este el caso con la frase de su
+// duena, si se dice (ADR-126, addenda del 22/12). Imagen: su web publica en 3D (`bocetos/2026-12-22_argen-y-pelu-web`).
+export const TRABAJOS_DE_PAGINA: Trabajo[] = [
+  {
+    id: 'argen',
+    servicio: 's5',
+    imagen: (lng) => `/trabajos/argen-${lng}.webp`,
+    href: (lng) => ({ es: 'https://argenenergias.es/', ca: 'https://argenenergias.es/index-ca.html', en: 'https://argenenergias.es/index-en.html' })[lng],
+    textos: {
+      es: {
+        linea: 'Cuando Argen Energías llama a una empresa que le ha pedido un estudio, ya sabe a qué se dedica, más o menos cuánto paga de luz y si le va mejor por la mañana o por la tarde. Se lo ha preguntado su web, que lo deja todo apuntado.',
+        linea2: 'La hice para que la encuentren en Google y en ChatGPT, y para que quien entre pida el estudio en vez de mirar y marcharse.',
+        alt: 'La web de Argen Energías en el ordenador y, delante, en el móvil, la primera pregunta del formulario: ¿tienes una empresa o eres particular?',
+        enlace: 'Ver la web de Argen',
+      },
+      ca: {
+        linea: 'Quan Argen Energías truca a una empresa que li ha demanat un estudi, ja sap a què es dedica, més o menys quant paga de llum i si li va millor al matí o a la tarda. L’hi ha preguntat la seva web, que ho deixa tot apuntat.',
+        linea2: 'La vaig fer perquè la trobin a Google i a ChatGPT, i perquè qui hi entri demani l’estudi en comptes de mirar i marxar.',
+        alt: 'La web d’Argen Energías a l’ordinador i, al davant, al mòbil, la primera pregunta del formulari: teniu una empresa o sou particular?',
+        enlace: 'Veure la web d’Argen',
+      },
+      en: {
+        linea: 'When Argen Energías calls a business that has asked for a review, they already know what it does, roughly how much it pays for electricity and whether mornings or afternoons suit it better. Their website has already asked, and it saves every answer.',
+        linea2: 'I built it so that people find it on Google and ChatGPT, and so that whoever visits asks for the review instead of looking around and leaving.',
+        alt: 'The Argen Energías website on a computer and, in front, on a phone, the first question of its form: do you have a business or are you a household?',
+        enlace: 'See the Argen website',
       },
     },
   },
