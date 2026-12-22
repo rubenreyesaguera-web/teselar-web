@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dictionaries } from '../i18n/dictionaries';
 import { TEXTOS } from '../data/cuandoAlgoFalla';
 import { SERVICIOS } from '../data/servicios';
-import { TRABAJOS } from '../data/trabajos';
+import { TRABAJOS, TRABAJOS_DE_PAGINA } from '../data/trabajos';
 import { GREMIOS } from '../data/gremios';
 import { textoLlms } from '../data/llms';
 
@@ -11,7 +11,7 @@ import { textoLlms } from '../data/llms';
 // 31/10). Lo que la revision quito no puede volver por descuido.
 const leer = (ruta: string) => readFileSync(new URL(ruta, import.meta.url), 'utf8');
 const PORTADA = leer('../app/[lng]/page.tsx');
-const PUBLICO = [JSON.stringify(dictionaries), JSON.stringify(TEXTOS), JSON.stringify(SERVICIOS), JSON.stringify(TRABAJOS), JSON.stringify(GREMIOS), PORTADA, textoLlms()];
+const PUBLICO = [JSON.stringify(dictionaries), JSON.stringify(TEXTOS), JSON.stringify(SERVICIOS), JSON.stringify([...TRABAJOS, ...TRABAJOS_DE_PAGINA]), JSON.stringify(GREMIOS), PORTADA, textoLlms()];
 
 describe('palabras vetadas', () => {
   test('lo que quito la revision del 15/12', () => {
@@ -47,7 +47,7 @@ describe('idiomas y precio del asistente (Ruben, 15/12)', () => {
 
   test('castellano y catalan, juntos e incluidos, en las cuatro webs (doc 40 de la boveda)', () => {
     const s = dictionaries.es.services;
-    for (const f of [s.s3.f4, s.s6.f6, s.s5.f5, s.s7.f4]) expect(f).toMatch(/^Castellano(,| y) catalán/);
+    for (const f of [s.s3.f4, s.s6.f6, s.s5.f6, s.s7.f4]) expect(f).toMatch(/^Castellano(,| y) catalán/);
     // 18/12 (Ruben): la etiqueta no cuenta castellano y catalan como dos (era «3 idiomas»).
     expect(s.s5.price).toContain('castellano, catalán y 1 idioma más');
     // 17/12 (ADR-121): la Inmobiliaria, castellano y catalan y cuatro idiomas mas a elegir.

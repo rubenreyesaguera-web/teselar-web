@@ -9,7 +9,7 @@ import { ChatWidget } from '../../../../components/ChatWidget';
 import {
   ETIQUETAS_SERVICIO, FAMILIA_SERVICIOS, SERVICIOS, contenidoServicio, rutaServicio, servicioPorSlug,
 } from '../../../../data/servicios';
-import { ALTO_CAPTURA, ANCHO_CAPTURA, TRABAJOS } from '../../../../data/trabajos';
+import { ALTO_CAPTURA, ANCHO_CAPTURA, TRABAJOS, TRABAJOS_DE_PAGINA } from '../../../../data/trabajos';
 import { GREMIOS, gremioPorSlug, gremiosDeServicio, rutaGremio } from '../../../../data/gremios';
 import { PaginaGremio, metadatosGremio } from './PaginaGremio';
 import { PaginaPueblo, metadatosPueblo } from './PaginaPueblo';
@@ -98,7 +98,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
   const t = dictionaries[idioma];
   const e = ETIQUETAS_SERVICIO[idioma];
   const c = contenidoServicio(servicio, idioma);
-  const trabajo = TRABAJOS.find((tr) => tr.id === servicio.trabajo);
+  const trabajo = [...TRABAJOS, ...TRABAJOS_DE_PAGINA].find((tr) => tr.id === servicio.trabajo);
   const i = SERVICIOS.indexOf(servicio);
   const vecinos = [SERVICIOS[(i + SERVICIOS.length - 1) % SERVICIOS.length], SERVICIOS[(i + 1) % SERVICIOS.length]];
   const url = `${BASE_URL}${rutaServicio(servicio, idioma)}`;
@@ -251,8 +251,11 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
             <div>
               <h2 id="funcionando" className="text-2xl md:text-3xl font-bold tracking-tight mb-4">{e.funcionando}</h2>
               <p className="text-lg leading-relaxed text-claridad/90 text-pretty">{trabajo.textos[idioma].linea}</p>
-              {trabajo.id === 'demo' && (
-                <a href={`/${idioma}/demo`} className="mt-5 inline-block font-semibold text-claridad underline underline-offset-[6px] decoration-innovacion hover:decoration-claridad">
+              {trabajo.textos[idioma].linea2 && (
+                <p className="mt-4 text-lg leading-relaxed text-claridad/90 text-pretty">{trabajo.textos[idioma].linea2}</p>
+              )}
+              {(trabajo.id === 'demo' || trabajo.id === 'argen') && (
+                <a href={trabajo.href(idioma)} className="mt-5 inline-block font-semibold text-claridad underline underline-offset-[6px] decoration-innovacion hover:decoration-claridad">
                   {trabajo.textos[idioma].enlace}
                 </a>
               )}

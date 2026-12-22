@@ -110,7 +110,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     // Escena (Ruben, 15/12): el mismo fin que la Web Esencial (que el visitante haga algo), desde quien ya tiene una web grande.
-    id: 'web-completa', clave: 's5', numero: '06', faqs: ['q1', 'q5', 'q12'],
+    id: 'web-completa', clave: 's5', numero: '06', faqs: ['q1', 'q5', 'q12'], trabajo: 'argen',
     escena: {
       es: 'Tu web tiene de todo: galería, varias secciones, hasta un blog que escribiste una temporada. Y aun así, quien entra mira y se va sin escribirte, porque nada le dice qué hacer.',
       ca: 'La teva web té de tot: galeria, diverses seccions, fins i tot un blog que vas escriure una temporada. I tot i així, qui hi entra mira i se’n va sense escriure’t, perquè res no li diu què ha de fer.',

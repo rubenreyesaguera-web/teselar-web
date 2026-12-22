@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { dictionaries } from '../i18n/dictionaries';
 import { FAMILIA_SERVICIOS, SERVICIOS, contenidoServicio, rutaServicio, servicioPorSlug } from './servicios';
-import { TRABAJOS } from './trabajos';
+import { TRABAJOS, TRABAJOS_DE_PAGINA } from './trabajos';
 
 // Fase 1, tramo 4 del plan de paginas (ADR-126, W9): las diez paginas de servicio en los tres idiomas.
 const LNGS = ['es', 'ca', 'en'] as const;
@@ -60,7 +60,7 @@ describe('paginas de servicio', () => {
         const href = tr.href(lng);
         expect(rutas.has(href) || href === `/${lng}/demo`).toBe(true);
       }
-    for (const s of SERVICIOS) if (s.trabajo) expect(TRABAJOS.some((t) => t.id === s.trabajo)).toBe(true);
+    for (const s of SERVICIOS) if (s.trabajo) expect([...TRABAJOS, ...TRABAJOS_DE_PAGINA].some((t) => t.id === s.trabajo)).toBe(true);
   });
 });
 
