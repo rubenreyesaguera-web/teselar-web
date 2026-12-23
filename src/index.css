@@ -441,6 +441,12 @@
   content-visibility: auto;
 }
 
+/* Con un destino en la dirección (/es#contact) se pintan todas las secciones: con las alturas estimadas de abajo, el
+   salto se quedaba corto hasta 6.400 px en el móvil (medido el 23/12). Sin destino, no cambia nada. */
+:root:has(:target) .content-visibility-auto {
+  content-visibility: visible;
+}
+
 #values { contain-intrinsic-size: auto 800px; }
 #services { contain-intrinsic-size: auto 1200px; }
 #roi-simulator { contain-intrinsic-size: auto 850px; }
