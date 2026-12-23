@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Bot, X, Send, Sparkles } from 'lucide-react';
+import { trozosConEnlaces } from '@/lib/chat/enlaces';
 
 interface Msg {
   sender: 'bot' | 'user';
@@ -164,7 +165,9 @@ export function ChatWidget({ lng }: { lng: string }) {
                     ? 'bg-innovacion text-teselar-dark rounded-br-md font-medium'
                     : 'bg-claridad/8 text-claridad/90 rounded-bl-md border border-claridad/10'
                 }`}>
-                  {m.text}
+                  {m.sender === 'user' ? m.text : trozosConEnlaces(m.text).map((x, k) => x.url ? (
+                    <a key={k} href={x.url} target="_blank" rel="noopener noreferrer" className="relative inline-block before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] font-medium text-innovacion underline underline-offset-2 [overflow-wrap:anywhere] hover:text-claridad focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-innovacion rounded-sm">{x.texto}</a>
+                  ) : x.texto)}
                 </div>
               </div>
             ))}
