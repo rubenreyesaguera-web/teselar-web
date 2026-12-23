@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { ordenDelTurno, tipoDeTurno, type Mensaje } from './turno';
+import { idiomaDe, ordenDelTurno, tipoDeTurno, type Mensaje } from './turno';
 
 const saludo: Mensaje = { sender: 'bot', text: '¡Hola! Soy TesS. ¿En qué te ayudo?' };
 const u = (text: string): Mensaje => ({ sender: 'user', text });
@@ -70,6 +70,31 @@ describe('orden del turno de TesS', () => {
     expect(orden).toContain('NO repitas el precio');
     expect(orden).toContain('Rubén lo mira contigo en una charla gratuita de 30 minutos. ¿Te paso el enlace para elegir hora, o prefieres que te llame él?');
     expect(orden).toContain('sin ninguna otra pregunta delante');
+  });
+
+  // 23/12: la versión con WhatsApp se monta con el primer negocio que la contrate; TesS no puede dar a entender que ya funciona.
+  test('si pregunta si lo de WhatsApp ya funciona o si lo puede ver, contesta eso con el enlace, también de primeras', () => {
+    for (const p of [
+      '¿El asistente que coge citas por WhatsApp está ya hecho o es un proyecto?',
+      '¿Y lo de WhatsApp ya lo tiene funcionando alguien? ¿Lo puedo ver?',
+      'Tinc un centre d’estètica. Puc provar l’assistent de WhatsApp abans de contractar-lo?',
+      'Does the WhatsApp booking assistant already work? Can I try it?',
+    ]) expect(tipoDeTurno([saludo], p)).toBe('ya_funciona');
+    expect(['¿Y lo de WhatsApp ya lo tiene funcionando alguien? ¿Lo puedo ver?', '¿Ya está en marcha lo de WhatsApp?'].map(idiomaDe)).toEqual(['es', 'es']);
+    // Una sola frase, la de su idioma: con la garantía bien dicha y el enlace.
+    const es = ordenDelTurno([], '¿El asistente de WhatsApp está ya hecho o es un proyecto?')!;
+    const ca = ordenDelTurno([], 'L’assistent de WhatsApp ja funciona? El puc provar?')!;
+    const en = ordenDelTurno([], 'Does the WhatsApp assistant already work?')!;
+    expect(es).toContain('te devuelve la puesta en marcha');
+    expect(ca).toContain('et torna la posada en marxa');
+    expect(en).toContain('refunds the setup fee');
+    expect(es).not.toContain('Encara');
+    for (const o of [es, ca, en]) expect(o).toContain('https://reservas.teselarsoftware.com/teselarsoftware');
+    for (const p of [
+      'Soy electricista, los avisos me llegan por WhatsApp. ¿Qué tenéis?',
+      'Buenas, soy fisioterapeuta y llevo las citas por WhatsApp. ¿Cómo funciona lo vuestro?',
+      '¿Puedo ver una web de ejemplo?',
+    ]) expect(tipoDeTurno([saludo], p)).toBe('primera');
   });
 
   test('una conversación normal, sin llamada ofrecida, no lleva orden', () => {
