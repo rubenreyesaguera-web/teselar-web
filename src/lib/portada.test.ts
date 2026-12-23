@@ -145,7 +145,8 @@ describe('textos de la cuarta pasada', () => {
     for (const lng of LNGS) expect(dictionaries[lng].pricing.basic.desc).not.toMatch(/Sistemas a Medida|Sistemes a Mida|Custom Systems|^(Tu web vigilada|La teva web vigilada|Your website watched)/);
   });
 
-  // ADR-120: citas son dos versiones (sin y con WhatsApp), 8 € por agenda más, y el tope crece 250 por agenda.
+  // ADR-120: citas son dos versiones (sin y con WhatsApp), y el tope crece 250 por agenda desde la cuarta. D142 y D143 (23/12): la
+  // cuota incluye hasta tres agendas; desde la cuarta, 8 € cada una. En ningun sitio puede volver «una agenda» o «cada agenda mas».
   test('citas dice sus dos versiones y la cuota su tope', () => {
     for (const lng of LNGS) {
       expect(dictionaries[lng].services.s9.planes).toMatch(/150€.*29€.*450€.*59€.*8€/);
@@ -154,6 +155,19 @@ describe('textos de la cuarta pasada', () => {
     expect(PORTADA).toContain('t.services.s9.planes');
     expect(PORTADA).toContain('t.pricing.citas.tope');
     for (const t of [TESS, LLMS]) expect(t).toMatch(/no se corta/);
+  });
+
+  test('la cuota de citas incluye hasta tres agendas, en todos los sitios (D142 y D143)', () => {
+    const TRES = { es: /hasta tres agendas.*desde la cuarta/i, ca: /fins a tres agendes.*des de la quarta/i, en: /up to three calendars.*from the fourth/i };
+    for (const lng of LNGS) {
+      const d = dictionaries[lng];
+      for (const t of [d.services.s9.planes, d.pricing.citas.desc, d.faq.q10.a]) expect(t).toMatch(TRES[lng]);
+      expect(d.pricing.citas.tope).toMatch(/desde la cuarta|des de la quarta|from the fourth/);
+    }
+    for (const t of [TESS, LLMS]) expect(t).toMatch(/hasta\s+tres\s+agendas/i);
+    const GREMIOS = readFileSync(new URL('../data/gremios.ts', import.meta.url), 'utf8');
+    for (const t of [JSON.stringify(dictionaries), TESS, LLMS, GREMIOS])
+      expect(t).not.toMatch(/cada agenda más|cada agenda més|extra calendar|con una agenda[^s]|incluye\s+una agenda|por agenda más/i);
   });
 
   test('los datos separan citas del 05 y nombran la agenda', () => {

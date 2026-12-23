@@ -254,11 +254,12 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
               {trabajo.textos[idioma].linea2 && (
                 <p className="mt-4 text-lg leading-relaxed text-claridad/90 text-pretty">{trabajo.textos[idioma].linea2}</p>
               )}
-              {(trabajo.id === 'demo' || trabajo.id === 'argen') && (
+              {(trabajo.id === 'demo' || trabajo.id === 'argen' || trabajo.id === 'peluqueria') && (
                 <a href={trabajo.href(idioma)} className="mt-5 inline-block font-semibold text-claridad underline underline-offset-[6px] decoration-innovacion hover:decoration-claridad">
                   {trabajo.textos[idioma].enlace}
                 </a>
               )}
+              {trabajo.textos[idioma].nota && <p className="mt-2 text-base text-claridad/75">{trabajo.textos[idioma].nota}</p>}
             </div>
           </section>
         )}
