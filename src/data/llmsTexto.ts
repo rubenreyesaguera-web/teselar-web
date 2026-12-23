@@ -44,7 +44,8 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   repaso de la web y las redes va incluido y por separado es gratuito.
 - **Citas que se reservan solas** (servicio 02) — un solo producto en dos versiones, sin permanencia:
   **sin WhatsApp, 150€ de puesta en marcha + 29€/mes; con WhatsApp, 450€ + 59€/mes.** La cuota incluye
-  una agenda; cada agenda más (otra persona o cabina que atiende a la vez) suma 8€/mes en las dos.
+  hasta tres agendas (una por cada persona o cabina que atiende a la vez); desde la cuarta, cada una
+  suma 8€/mes, en las dos versiones.
   **Con WhatsApp**, un asistente atiende el WhatsApp del negocio 24 horas al día: consulta los huecos
   libres, reserva la cita, la confirma y manda el recordatorio, sin que nadie tenga que contestar.
   Requiere la app WhatsApp Business; enlazar el número con el sistema depende de una aprobación de
@@ -210,7 +211,7 @@ correo empresarial, licencias de herramientas de IA para su equipo (la IA de los
 (la traducción con IA, comprobada con un segundo traductor automático, sí va incluida; el traductor automático de
 las fichas de la Web Inmobiliaria, por encima de su cuota gratuita, lo paga el cliente), publicidad de pago y redes sociales. En el producto
 de citas, el coste del modelo de IA SÍ va incluido en la cuota mensual (uso normal: hasta 500
-conversaciones al mes con una agenda y 250 más por cada agenda más, para todo el negocio; si un mes se pasa, no se corta: se mira
+conversaciones al mes y 250 más por cada agenda desde la cuarta, para todo el negocio; si un mes se pasa, no se corta: se mira
 con el cliente y, si se repite, se ajusta la cuota), y el cliente no tiene que darse de
 alta en ningún servicio de IA. Lo que no se incluye son los mensajes de WhatsApp: desde el 1 de octubre de 2026 Meta cobra los mensajes
 enviados y los factura directamente al cliente, porque la cuenta de WhatsApp es suya. Sale entre 1,7
@@ -241,7 +242,8 @@ plus a written report on which processes cost time or money and what can be auto
 with a priced proposal — deducted from the project if that proposal is accepted within 30 days, and it includes the
 digital pre-diagnosis of the website and social media, which on its own is free.
 Services: process audit (150€), appointments that book themselves (one product in two versions, no
-lock-in: without WhatsApp 150€ + 29€/mo, with WhatsApp 450€ + 59€/mo, +8€/mo per extra calendar,
+lock-in: without WhatsApp 150€ + 29€/mo, with WhatsApp 450€ + 59€/mo, up to three calendars included
+and +8€/mo for each one from the fourth,
 Google Calendar sync and Google review requests included, with a three-month guarantee), simple
 automations (690€ each; custom ones after the audit), essential websites (990€), complete
 websites (2,490€), online shops on Shopify (1,490€), real-estate websites connected to the agency's property program

@@ -48,7 +48,7 @@ export const SERVICIOS: Servicio[] = [
   {
     // Escena y pregunta de cierre (Ruben, 15/12): el dolor no son las citas perdidas, que lo tienen asumido, sino el dia de
     // descanso con el movil. Sale de Betty (Estetica Kapriz, 1/10, doc 13; banco de frases, doc 39, resumida).
-    id: 'citas', clave: 's9', numero: '02', faqs: ['q10', 'q11', 'q14'], trabajo: 'reservas',
+    id: 'citas', clave: 's9', numero: '02', faqs: ['q10', 'q11', 'q22'], trabajo: 'peluqueria',
     escena: {
       es: 'El lunes cierras para descansar. Y te lo pasas con el móvil: los recordatorios de la semana, uno a uno, y de paso contestando a quien quiere hora para el martes.',
       ca: 'El dilluns tanques per descansar. I te’l passes amb el mòbil: els recordatoris de la setmana, un per un, i de passada contestant qui vol hora per a dimarts.',

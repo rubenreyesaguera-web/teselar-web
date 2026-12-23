@@ -10,12 +10,12 @@ import { SERVICIOS, rutaServicio } from './servicios';
 const aServicio = (id: string) => (lng: Locale) => rutaServicio(SERVICIOS.find((s) => s.id === id)!, lng);
 
 export interface Trabajo {
-  id: 'reservas' | 'demo' | 'asistente' | 'argen';
+  id: 'reservas' | 'demo' | 'asistente' | 'argen' | 'peluqueria';
   /** Clave del servicio en `dictionaries[lng].services` al que lleva (02 = s9, 08 = s8, 09 = s4). */
   servicio: 's9' | 's8' | 's4' | 's5';
   imagen: (lng: Locale) => string;
-  /** `linea2`, segundo parrafo si lo hay. */
-  textos: Record<Locale, { linea: string; linea2?: string; alt: string; enlace: string }>;
+  /** `linea2`, segundo parrafo si lo hay; `nota`, lo que hay que saber antes de pulsar el enlace. */
+  textos: Record<Locale, { linea: string; linea2?: string; alt: string; enlace: string; nota?: string }>;
   href: (lng: Locale) => string;
 }
 
@@ -127,6 +127,38 @@ export const TRABAJOS_DE_PAGINA: Trabajo[] = [
         linea2: 'I built it so that people find it on Google and ChatGPT, and so that whoever visits asks for the review instead of looking around and leaving.',
         alt: 'The Argen Energías website on a computer and, in front, on a phone, the first question of its form: do you have a business or are you a household?',
         enlace: 'See the Argen website',
+      },
+    },
+  },
+  // La Tijera Verde, la peluqueria de demostracion (Ruben, 22 y 23/12), en «Programa de citas» en lugar de la agenda de Ruben, que
+  // sigue en la portada. Texto en castellano aprobado el 22/12; sus servicios se llaman aqui como en la demostracion. El precio y las
+  // agendas que dice al acabar son los de esta pagina: si cambian, tambien `teselar-citas/src/lib/reserva/demo.ts`.
+  {
+    id: 'peluqueria',
+    servicio: 's9',
+    imagen: (lng) => `/trabajos/peluqueria-${lng}.webp`,
+    href: (lng) => `https://reservas.teselarsoftware.es/${lng}/la-tijera-verde?o=web`,
+    textos: {
+      es: {
+        linea: 'Es lunes y la peluquería está cerrada. Una clienta entra en su página, elige corte y peinado, ve que Nora tiene un hueco el jueves a las once y lo reserva. La peluquera se entera cuando mira la agenda. No ha contestado ni un mensaje.',
+        linea2: 'El recordatorio sale solo, por correo, el día antes. La peluquería es inventada, pero el programa ya funciona: es el mismo con el que se reserva la charla conmigo.',
+        alt: 'En el móvil, la página de reservas de una peluquería de prueba, cerrada, con el corte elegido; detrás, la agenda de Nora con la cita del jueves a las once',
+        enlace: 'Reserva una cita de prueba',
+        nota: 'No te pide ningún dato y no se manda ningún correo.',
+      },
+      ca: {
+        linea: 'És dilluns i la perruqueria està tancada. Una clienta entra a la seva pàgina, tria tall i pentinat, veu que la Nora té un forat dijous a les onze i el reserva. La perruquera se n’assabenta quan mira l’agenda. No ha contestat ni un missatge.',
+        linea2: 'El recordatori surt sol, per correu, el dia abans. La perruqueria és inventada, però el programa ja funciona: és el mateix amb què es reserva la xerrada amb mi.',
+        alt: 'Al mòbil, la pàgina de reserves d’una perruqueria de prova, tancada, amb el tall triat; al darrere, l’agenda de la Nora amb la cita de dijous a les onze',
+        enlace: 'Reserva una cita de prova',
+        nota: 'No et demana cap dada i no s’envia cap correu.',
+      },
+      en: {
+        linea: 'It’s Monday and the salon is closed. A client opens its booking page, picks a haircut and a blow-dry, sees that Nora is free on Thursday at eleven and books it. The hairdresser finds out when she looks at her calendar. She hasn’t answered a single message.',
+        linea2: 'The reminder goes out by itself, by email, the day before. The salon is made up, but the program already works: it’s the same one you use to book a call with me.',
+        alt: 'On a phone, the booking page of a practice hair salon, closed, with a haircut selected; behind it, Nora’s calendar with Thursday’s eleven o’clock appointment',
+        enlace: 'Book a test appointment',
+        nota: 'It doesn’t ask for any of your details and no email is sent.',
       },
     },
   },

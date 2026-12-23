@@ -95,6 +95,18 @@ describe('trabajos reales (W5)', () => {
     }
   });
 
+  test('la peluqueria de prueba, en «Programa de citas», con su enlace en cada idioma y dicha como inventada (Ruben, 22 y 23/12)', () => {
+    expect(SERVICIOS.find((s) => s.id === 'citas')?.trabajo).toBe('peluqueria');
+    const p = TRABAJOS_DE_PAGINA.find((t) => t.id === 'peluqueria')!;
+    const INVENTADA = { es: /es inventada/, ca: /és inventada/, en: /is made up/ };
+    for (const lng of LNGS) {
+      expect(existsSync(new URL(`../../public${p.imagen(lng)}`, import.meta.url))).toBe(true);
+      expect(p.href(lng)).toBe(`https://reservas.teselarsoftware.es/${lng}/la-tijera-verde?o=web`);
+      expect(p.textos[lng].linea2).toMatch(INVENTADA[lng]);
+    }
+    expect(readFileSync(new URL('../app/[lng]/[familia]/[slug]/page.tsx', import.meta.url), 'utf8')).toContain("trabajo.id === 'peluqueria'");
+  });
+
   test('en la portada, entre el catalogo y los precios', () => {
     const i = PORTADA.indexOf('<TrabajosReales');
     expect(i).toBeGreaterThan(PORTADA.indexOf('id="services"'));
