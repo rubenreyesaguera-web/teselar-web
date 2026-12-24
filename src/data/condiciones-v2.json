@@ -29,10 +29,10 @@
       {
         "titulo": "4. Forma de pago",
         "puntos": [
-          "Señal: el 10 % del proyecto, con un mínimo de 150 €, al aceptar. Reserva el hueco en el calendario y no paga trabajo. Si antes hubo una auditoría de procesos, sus 150 € se descuentan de la señal si el cliente acepta la propuesta en los 30 días siguientes a recibirla.",
-          "El resto, en las cuotas que indica la propuesta. Cada cuota se paga contra una entrega, no contra una fecha.",
+          "Señal: el 10 % del proyecto, con un mínimo de 150 €, al aceptar. Forma parte del precio y reserva el hueco en el calendario. Si el cliente deja el proyecto sin causa, no se devuelve (cláusula 13). Si antes hubo una auditoría de procesos, sus 150 € se descuentan de la señal si el cliente acepta la propuesta en los 30 días siguientes a recibirla.",
+          "El resto, en las cuotas que indica la propuesta. Cada una se paga contra una entrega, no contra una fecha. Las cuotas mensuales son otra cosa y van en la cláusula 5.",
           "Solo por transferencia bancaria.",
-          "Cada cuota se factura cuando su entrega queda aceptada (cláusula 6) y se paga en los 15 días naturales siguientes a la factura.",
+          "Cada cuota de entrega se factura cuando esa entrega queda aceptada (cláusula 6) y se paga en los 15 días naturales siguientes a la factura.",
           "Retrasos: una factura no pagada a tiempo devenga el interés de demora legal y la indemnización de 40 € por costes de cobro que fija la Ley 3/2004.",
           "Impago: Teselar avisará por escrito y, si en 10 días naturales no se ha pagado, podrá suspender el trabajo y el servicio sin que eso sea un incumplimiento suyo. Si el impago continúa, se aplica la cláusula 13."
         ]
@@ -40,9 +40,9 @@
       {
         "titulo": "5. Cuotas mensuales, cambios de precio y bajas",
         "puntos": [
-          "Nada se renueva solo. Teselar avisa un mes antes de que se acabe lo incluido en el precio.",
-          "Sin permanencia. El cliente puede darse de baja de una cuota mensual avisando con 15 días por escrito a info@teselarsoftware.com. La baja tiene efecto al final del periodo ya pagado, y Teselar confirma por escrito que la ha recibido y la fecha en que tiene efecto.",
-          "Al darse de baja, lo que es del cliente se queda con él. Lo que necesita la cuota para funcionar se para, con 15 días de aviso.",
+          "Si el precio incluye meses de mantenimiento, no se renuevan solos: Teselar avisa un mes antes de que se acaben. Una cuota mensual que el cliente ha contratado se paga por adelantado y sigue mes a mes hasta que la deja.",
+          "Sin permanencia. El cliente puede darse de baja de una cuota mensual avisando con 15 días por escrito a info@teselarsoftware.com. La baja tiene efecto al final del periodo ya pagado, y ese día se para lo que necesita la cuota para funcionar. Teselar confirma por escrito que la ha recibido y la fecha en que tiene efecto.",
+          "Al darse de baja, lo que es del cliente se queda con él. Lo que necesita la cuota para funcionar son el producto de citas y los asistentes de IA.",
           "Teselar no cambia la cuota por su cuenta. Si un tercero del que depende el servicio sube sus precios (Meta, el proveedor del modelo, el alojamiento), Teselar avisará con 30 días y el cliente podrá darse de baja sin coste.",
           "Si es Teselar quien deja de prestar un servicio con cuota, avisará por escrito con 60 días. Durante ese tiempo el servicio sigue funcionando, el cliente puede irse antes sin coste y se le devuelve la parte de la cuota que no haya usado. Teselar le entrega sus datos en una hoja de cálculo."
         ]
@@ -77,8 +77,8 @@
           "Las plantillas, componentes y herramientas que Teselar ya tenía siguen siendo de Teselar. El cliente recibe una licencia gratuita, para todo el mundo y sin límite de tiempo, para usarlas como parte de lo entregado.",
           "Teselar consiente que el cliente transmita estos derechos a quien adquiera o continúe su negocio.",
           "Si el cliente quiere la exclusiva sobre lo creado para él, se pacta y se presupuesta en su propuesta.",
-          "Los productos que Teselar ofrece como servicio con cuota (por ejemplo, el de citas) son de Teselar, y el cliente los usa mientras paga la cuota. Sus datos y contenidos son siempre suyos.",
-          "Si una parte de lo entregado no estuviera protegida por la propiedad intelectual, las partes acuerdan que lo dicho en esta cláusula se le aplica igualmente como obligación del contrato.",
+          "El producto de citas es de Teselar, y el cliente lo usa mientras paga la cuota. De quién es cada asistente de IA lo dicen las condiciones particulares. Los datos y contenidos del cliente son siempre suyos.",
+          "Aunque la ley no proteja alguna parte de lo entregado como propiedad intelectual, lo dicho en esta cláusula se cumple igual, porque las partes lo acuerdan en este contrato.",
           "Portfolio: Teselar puede citar al cliente (nombre y logo) y enseñar el trabajo sin datos personales de nadie; en clientes del sector salud, solo con datos inventados. El cliente puede retirar este permiso de ahí en adelante."
         ]
       },
@@ -112,7 +112,8 @@
         "puntos": [
           "El contrato dura lo que dure el servicio descrito en la propuesta y, si hay cuota mensual, hasta que una de las partes la dé de baja según la cláusula 5.",
           "Incumplimiento: si una parte no cumple, la otra puede exigir que cumpla o resolver el contrato y, en los dos casos, pedir la indemnización que corresponda. Antes de resolver, avisará por escrito y dará 15 días naturales para corregirlo.",
-          "Si el cliente termina sin causa: paga las entregas ya aceptadas y, como compensación por el trabajo hecho, la parte proporcional de la entrega en curso, según el tiempo transcurrido sobre el previsto para ella en la propuesta. La señal no se devuelve. Lo desarrollado sigue siendo de Teselar (cláusula 9); si el cliente lo quiere, puede adquirirlo pagando lo que falte del proyecto. Sus datos se le devuelven y se borran como dice el anexo.",
+          "Si el cliente termina sin causa: paga las entregas ya aceptadas y, como compensación por el trabajo hecho, la parte proporcional del pago de la entrega en curso, según el tiempo transcurrido sobre el previsto para ella en la propuesta. Por ejemplo, si estaba prevista en 30 días y lo deja el día 15, paga la mitad de lo que costaba esa entrega. Nunca paga más que la entrega entera, y no cuentan los días de retraso, sean de quien sean, ni los de espera a un tercero, como Meta. La señal no se devuelve, y va aparte de lo anterior. Si ya lo pagó todo al aceptar, no paga nada más. Lo desarrollado sigue siendo de Teselar (cláusula 9); si el cliente lo quiere, puede adquirirlo pagando lo que falte del proyecto. El producto de citas no se puede adquirir, porque es de Teselar. Si el proyecto lleva una web junto con otra cosa y la web ya está publicada, el cliente se la queda con pagar el precio de la web: cuenta lo que haya pagado por entregas aceptadas, pero no la señal ni la parte de la entrega a medias, y puede poner la diferencia. Sus datos se le devuelven y se borran como dice el anexo.",
+          "Si es Teselar quien no puede terminar el proyecto: entrega al cliente lo que haya pagado, con su código y con los derechos de la cláusula 9 sobre ello, para que pueda seguirlo otro profesional. Le devuelve la señal y no le cobra la entrega a medias. El cliente conserva además lo que le reconozca la ley.",
           "Si Teselar termina por impago: después del aviso de 10 días y la suspensión de la cláusula 4. El cliente paga lo entregado y aceptado, y la cesión de la cláusula 9 no se produce hasta que lo haya pagado todo."
         ]
       },
@@ -135,13 +136,13 @@
       "puntos": [
         "Objeto y duración: Teselar trata los datos personales que el cliente le confía solo para prestar el servicio de la propuesta aceptada, mientras dure el servicio.",
         "Datos e interesados: los que el servicio necesita según la propuesta (por ejemplo, nombre, teléfono, dirección, citas o trabajos de los clientes del negocio). Si un producto trata categorías especiales de datos, lo dicen sus condiciones particulares.",
-        "Instrucciones: Teselar trata los datos solo siguiendo las instrucciones documentadas del cliente, también para sacarlos de la Unión Europea, salvo que una ley le obligue a otra cosa; en ese caso se lo dirá antes, si esa ley lo permite. El contrato y la configuración del servicio son esas instrucciones. Si Teselar cree que una instrucción incumple la normativa de protección de datos, se lo dirá al cliente de inmediato.",
+        "Instrucciones: las instrucciones documentadas del cliente son el contrato y la configuración del servicio. Teselar trata los datos solo siguiendo esas instrucciones, salvo que una ley le obligue a otra cosa; en ese caso se lo dirá antes, si esa ley lo permite. Lo mismo vale para sacar datos de la Unión Europea: solo con los proveedores que nombran las condiciones particulares o la propuesta. Si Teselar cree que una instrucción incumple la normativa de protección de datos, se lo dirá al cliente de inmediato.",
         "Confidencialidad: quien trate los datos por parte de Teselar se compromete por escrito a mantenerlos en secreto.",
-        "Seguridad: Teselar aplica medidas adecuadas al riesgo: cifrado en las comunicaciones, acceso con usuario y contraseña y copias de seguridad con la frecuencia que digan las condiciones particulares o la propuesta desde que se trabaja con datos reales. La propuesta o las condiciones particulares pueden añadir otras.",
+        "Seguridad: Teselar aplica medidas adecuadas al riesgo: cifrado en las comunicaciones, acceso con usuario y contraseña y, desde que se trabaja con datos reales, copias de seguridad con la frecuencia que digan las condiciones particulares o la propuesta. La propuesta o las condiciones particulares pueden añadir otras.",
         "Subencargados: el cliente autoriza a Teselar a usar los proveedores que indiquen la propuesta o las condiciones particulares del producto. Los servicios contratados a nombre del cliente son proveedores suyos, no de Teselar. Teselar avisará antes de añadir o cambiar uno, y el cliente podrá oponerse.",
         "Derechos de los interesados: Teselar exportará o borrará los datos de una persona cuando el cliente se lo pida.",
         "Brechas y evaluaciones de impacto: Teselar ayudará al cliente a cumplir sus obligaciones de seguridad y avisará de cualquier brecha sin dilación indebida y, en todo caso, en 48 horas desde que la conozca.",
-        "Al terminar: el cliente elige recibir sus datos (en un formato de hoja de cálculo) y después se borran. Las copias de seguridad se borran solas en 30 días.",
+        "Al terminar: el cliente elige recibir sus datos (en un formato de hoja de cálculo) y después se borran. Las copias de seguridad se borran solas en los 30 días siguientes a ese borrado.",
         "Comprobaciones: Teselar dará la documentación que el cliente le pida para demostrar que cumple. Si el cliente quiere una visita, con 30 días de aviso y a su cargo."
       ]
     }
