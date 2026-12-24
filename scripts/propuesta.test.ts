@@ -13,7 +13,7 @@ import { aceptarPropuesta, MAX_INTENTOS_FALLIDOS, type Justificante } from '../s
 import { hashCapacidad, nuevaCapacidad } from '../src/lib/propuestas/canonico';
 import { CONDICIONES, huellaCondiciones } from '../src/lib/propuestas/condiciones';
 import { huellaParticulares } from '../src/lib/propuestas/particulares';
-import ejemplo from './propuesta.ejemplo.json';
+import ejemplo from './propuesta.prueba.json';
 import { avance, conectar, crear, exportar, invalidar, migrar, sustituir, urlDeConexion, type Publicada } from './propuesta';
 
 const BASE = 'propuestas_tests';

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import ejemplo from '../../../scripts/propuesta.ejemplo.json';
+import ejemplo from '../../../scripts/propuesta.prueba.json';
 import { hashOferta } from './canonico';
 import { construirInstantanea, hoyEnMadrid, senalEsperada, sumarDias, validarContenido } from './instantanea';
 

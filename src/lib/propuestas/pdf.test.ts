@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { PDFDocument } from 'pdf-lib';
-import ejemplo from '../../../scripts/propuesta.ejemplo.json';
+import ejemplo from '../../../scripts/propuesta.prueba.json';
 import { construirInstantanea, validarContenido } from './instantanea';
 import { CONDICIONES, LENGUAS } from './condiciones';
 import { aWinAnsi, generarPdf } from './pdf';

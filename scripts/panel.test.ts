@@ -17,7 +17,7 @@ import {
 import { leerEstadisticas, limpiarVisitas } from '../src/lib/panel/estadisticas';
 import { guardarVisita, validarVisita } from '../src/lib/estadisticas/visita';
 import { validarContacto, type CamposContacto } from '../src/lib/panel/resumen';
-import ejemplo from './propuesta.ejemplo.json';
+import ejemplo from './propuesta.prueba.json';
 import { conectar, crear, migrar, urlDeConexion, type Publicada } from './propuesta';
 
 const BASE = 'propuestas_tests';

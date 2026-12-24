@@ -1,0 +1,112 @@
+{
+  "productos": [
+    "citas"
+  ],
+  "idioma": "es",
+  "portada": {
+    "titular": "Ejemplo: las citas, contestadas aunque estés en cabina.",
+    "subtitulo": "Ejemplo: tus clientas reservan por WhatsApp o en tu página, a cualquier hora."
+  },
+  "partes": {
+    "cliente": {
+      "nombre": "Clienta de Prueba",
+      "negocio": "Negocio Sintético (no es un cliente real)"
+    },
+    "proveedor": {
+      "nombre": "Rubén Reyes Agüera",
+      "marca": "Teselar Software",
+      "nif": "47897952-S"
+    }
+  },
+  "situacion": {
+    "palabras_del_cliente": [
+      "Ejemplo: «Los lunes se me va la mañana contestando WhatsApp.»",
+      "Ejemplo: «Las citas las apunto en una libreta.»"
+    ],
+    "lo_que_funciona": "Ejemplo: la atención en el local, que no se toca."
+  },
+  "solucion": {
+    "resumen": "Un asistente que da, cambia y anula citas en tu WhatsApp, y una página para reservar.",
+    "dia_a_dia": [
+      "La agenda deja el papel y pasa a un panel que miras en el móvil.",
+      "Las citas que entran de noche aparecen apuntadas por la mañana.",
+      "Las que te pidan en persona o por teléfono las apuntas tú en el panel, para que nadie reserve encima."
+    ]
+  },
+  "alcance": [
+    "Versión con WhatsApp: asistente en tu número y página de reservas.",
+    "Hasta tres agendas y 500 conversaciones al mes, con la inteligencia artificial incluida en la cuota.",
+    "Conexión con tu Google Calendar en los dos sentidos: lo que apuntas en uno sale en el otro.",
+    "Avisos y recordatorios por correo; quien no deja su correo no los recibe.",
+    "Petición de reseñas en Google después de la visita."
+  ],
+  "entregables": [
+    "El asistente contestando en tu número de WhatsApp.",
+    "Tu página de reservas, enlazada en tu web, tu ficha de Google y tu Instagram.",
+    "Las citas que ya tienes apuntadas, pasadas a la agenda."
+  ],
+  "exclusiones": [
+    "Los mensajes de WhatsApp los cobra Meta directamente a ti, con su tarifa.",
+    "Desde la cuarta agenda, 8 € + IVA al mes cada una.",
+    "Lo que esté fuera de este alcance se presupuesta aparte."
+  ],
+  "dependencias": [
+    "Tu número en la app WhatsApp Business.",
+    "Tus servicios, con su duración y su precio, y tu horario.",
+    "Las citas que ya tienes: valen fotos de la agenda.",
+    "Datos que se tratan: nombre, teléfono, correo, citas y conversaciones de tus clientas. Los proveedores y dónde están los datos, en la cláusula 2.21 de las condiciones particulares."
+  ],
+  "calendario": [
+    {
+      "tramo": "Montarlo y probarlo con un número de prueba",
+      "depende_de": "Teselar",
+      "plazo": "Por confirmar"
+    },
+    {
+      "tramo": "Enlazar tu número",
+      "depende_de": "Meta",
+      "plazo": "Sin plazo publicado. Si a los 45 días no está, eliges entre esperar o cancelar"
+    }
+  ],
+  "precio": {
+    "moneda": "EUR",
+    "conceptos": [
+      {
+        "concepto": "Puesta en marcha",
+        "importe_centimos": 45000,
+        "periodicidad": "unico"
+      },
+      {
+        "concepto": "Cuota mensual, sin permanencia",
+        "importe_centimos": 5900,
+        "periodicidad": "mensual"
+      }
+    ]
+  },
+  "impuestos": {
+    "precios_mas_iva": true,
+    "nota": null
+  },
+  "pagos": {
+    "hitos": [
+      {
+        "hito": "Señal",
+        "importe_centimos": 15000,
+        "cuando": "Al aceptar"
+      },
+      {
+        "hito": "Entrega",
+        "importe_centimos": 30000,
+        "cuando": "Tu número enlazado y el asistente funcionando"
+      }
+    ],
+    "notas": [
+      "La entrega se factura cuando la das por buena y se paga en los 15 días siguientes.",
+      "La cuota empieza el día en que tu número queda enlazado y se paga por adelantado cada mes, con una transferencia que programas en tu banco.",
+      "Así no pagas por adelantado un trabajo que todavía no has visto."
+    ]
+  },
+  "garantia": "Si en los tres primeros meses no entra ninguna cita reservada fuera de tu horario de atención, te devuelvo los 450 € de la puesta en marcha, con su IVA, y el servicio se apaga. Las cuotas no se devuelven. Tu horario de atención, a estos efectos: de martes a sábado, de 9:30 a 19:00. Las condiciones completas, en las cláusulas 2.13 a 2.16.",
+  "vigencia_dias": 30,
+  "siguiente_paso": "Si te encaja, pulsa «Aceptar propuesta» y te escribo con los datos para la señal."
+}

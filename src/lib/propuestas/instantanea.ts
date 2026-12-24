@@ -103,6 +103,7 @@ function texto(v: unknown, ruta: string): string {
   if (typeof v !== 'string') falla(ruta, 'tiene que ser texto');
   const s = v.normalize('NFC').trim();
   if (s === '') falla(ruta, 'esta vacio (si falta el dato, «Por confirmar»)');
+  if (s.includes('[FALTA')) falla(ruta, `queda por rellenar: ${s}`);
   return s;
 }
 

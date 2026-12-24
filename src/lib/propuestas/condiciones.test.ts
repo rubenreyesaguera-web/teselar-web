@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import ejemplo from '../../../scripts/propuesta.ejemplo.json';
+import ejemplo from '../../../scripts/propuesta.prueba.json';
 import { CONDICIONES, huellaCondiciones, LENGUAS } from './condiciones';
 import { TEXTOS } from './textos';
 import { validarDatos } from './aceptar';

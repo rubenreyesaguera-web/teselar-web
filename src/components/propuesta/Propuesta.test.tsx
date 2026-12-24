@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import ejemplo from '../../../scripts/propuesta.ejemplo.json';
+import ejemplo from '../../../scripts/propuesta.prueba.json';
 import { hashOferta } from '@/lib/propuestas/canonico';
 import { construirInstantanea, validarContenido, type InstantaneaV1 } from '@/lib/propuestas/instantanea';
 import type { Estado } from '@/lib/propuestas/leer';
