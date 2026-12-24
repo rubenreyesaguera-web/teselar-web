@@ -1,0 +1,149 @@
+{
+  "es": {
+    "titulo": "Condiciones generales de contratación de Teselar Software",
+    "intro": [
+      "Estas condiciones se aplican a todos los servicios que Teselar Software presta a negocios (autónomos y sociedades) que los contratan para su actividad. Junto con la propuesta aceptada y, si las hay, las condiciones particulares del producto, forman el contrato."
+    ],
+    "clausulas": [
+      {
+        "titulo": "1. Partes",
+        "puntos": [
+          "Prestador: Rubén Reyes Agüera, con NIF 47897952-S, que actúa con el nombre comercial Teselar Software, con domicilio en Lloret de Mar (Girona). Contacto: info@teselarsoftware.com.",
+          "Cliente: quien acepta la propuesta, con los datos que declara al aceptarla: nombre completo, DNI o NIE y domicilio y, si es una sociedad, su razón social, su NIF y el cargo de quien acepta.",
+          "Quien acepta en nombre de una sociedad declara que tiene poderes suficientes para hacerlo y responde de esa declaración. Si no figura como administrador en el Registro Mercantil, Teselar podrá pedirle la escritura de poderes antes de empezar."
+        ]
+      },
+      {
+        "titulo": "2. Objeto",
+        "puntos": [
+          "El servicio es el que describe la propuesta aceptada: alcance, entregables, exclusiones y calendario, tal como quedaron en la versión que el cliente aceptó. Lo que no esté en el alcance se presupuesta aparte."
+        ]
+      },
+      {
+        "titulo": "3. Precio e impuestos",
+        "puntos": [
+          "Los importes son los de la propuesta aceptada, más el IVA que corresponda.",
+          "La propuesta se puede aceptar durante el plazo de vigencia que indica, que es de 30 días salvo que diga otra cosa."
+        ]
+      },
+      {
+        "titulo": "4. Forma de pago",
+        "puntos": [
+          "Señal: el 10 % del proyecto, con un mínimo de 150 €, al aceptar. Reserva el hueco en el calendario y no paga trabajo. Si antes hubo una auditoría de procesos, sus 150 € se descuentan de la señal si el cliente acepta la propuesta en los 30 días siguientes a recibirla.",
+          "El resto, en las cuotas que indica la propuesta. Cada cuota se paga contra una entrega, no contra una fecha.",
+          "Solo por transferencia bancaria.",
+          "Cada cuota se factura cuando su entrega queda aceptada (cláusula 6) y se paga en los 15 días naturales siguientes a la factura.",
+          "Retrasos: una factura no pagada a tiempo devenga el interés de demora legal y la indemnización de 40 € por costes de cobro que fija la Ley 3/2004.",
+          "Impago: Teselar avisará por escrito y, si en 10 días naturales no se ha pagado, podrá suspender el trabajo y el servicio sin que eso sea un incumplimiento suyo. Si el impago continúa, se aplica la cláusula 13."
+        ]
+      },
+      {
+        "titulo": "5. Cuotas mensuales, cambios de precio y bajas",
+        "puntos": [
+          "Nada se renueva solo. Teselar avisa un mes antes de que se acabe lo incluido en el precio.",
+          "Sin permanencia. El cliente puede darse de baja de una cuota mensual avisando con 15 días por escrito a info@teselarsoftware.com. La baja tiene efecto al final del periodo ya pagado, y Teselar confirma por escrito que la ha recibido y la fecha en que tiene efecto.",
+          "Al darse de baja, lo que es del cliente se queda con él. Lo que necesita la cuota para funcionar se para, con 15 días de aviso.",
+          "Teselar no cambia la cuota por su cuenta. Si un tercero del que depende el servicio sube sus precios (Meta, el proveedor del modelo, el alojamiento), Teselar avisará con 30 días y el cliente podrá darse de baja sin coste.",
+          "Si es Teselar quien deja de prestar un servicio con cuota, avisará por escrito con 60 días. Durante ese tiempo el servicio sigue funcionando, el cliente puede irse antes sin coste y se le devuelve la parte de la cuota que no haya usado. Teselar le entrega sus datos en una hoja de cálculo."
+        ]
+      },
+      {
+        "titulo": "6. Aceptación de las entregas",
+        "puntos": [
+          "Cada entrega es algo que el cliente puede comprobar por sí mismo. Tiene 7 días naturales para revisarla; si en ese plazo no comunica por escrito una objeción concreta, la entrega queda aceptada.",
+          "Una objeción tiene que señalar en qué no cumple la entrega lo que dice la propuesta aceptada. Lo que se pida de más es un cambio de alcance (cláusula 8).",
+          "Teselar corrige lo objetado y se lo enseña al cliente, en persona, por videollamada o por escrito con capturas. Si la corrección resuelve lo que decía la objeción, la entrega queda aceptada en ese momento. Si el cliente considera que no lo resuelve, se aplica la cláusula 14."
+        ]
+      },
+      {
+        "titulo": "7. Obligaciones de cada parte",
+        "puntos": [
+          "Teselar hace lo que dice el alcance, en los plazos que dependen de Teselar, y avisa de los que dependen de otros.",
+          "El cliente aporta lo que la propuesta indica en «Lo que necesito de ti».",
+          "Si el cliente no aporta algo a tiempo, los plazos que dependen de eso se mueven lo mismo que se retrase, y no cuenta como retraso de Teselar. Si el retraso pasa de 30 días, Teselar puede proponer un calendario nuevo para lo que queda, según su disponibilidad."
+        ]
+      },
+      {
+        "titulo": "8. Cambios de alcance",
+        "puntos": [
+          "Un cambio comercial es una versión nueva de la propuesta, que el cliente tiene que volver a aceptar."
+        ]
+      },
+      {
+        "titulo": "9. Propiedad intelectual",
+        "puntos": [
+          "Cuando el cliente haya pagado todos los importes del proyecto, Teselar le cede, sin exclusiva, los derechos de explotación sobre lo creado para él (diseño, código fuente y código objeto, configuración y documentación): de reproducción, transformación (incluido modificar y ampliar el código), distribución y comunicación pública, para todo el mundo y durante todo el tiempo que duren esos derechos. Se le entrega el código fuente en un repositorio a su nombre o en una copia completa. Antes de la puesta en marcha, el cliente puede usar lo entregado para revisarlo. Desde la puesta en marcha puede usarlo en su negocio aunque queden cuotas por pagar, mientras esté al corriente. La cesión llega con el último pago.",
+          "Teselar conserva sus derechos y puede reutilizar el código en otros proyectos, pero nunca los datos del cliente ni de sus clientes, su marca, sus textos, sus contenidos ni la información confidencial de su negocio.",
+          "Las plantillas, componentes y herramientas que Teselar ya tenía siguen siendo de Teselar. El cliente recibe una licencia gratuita, para todo el mundo y sin límite de tiempo, para usarlas como parte de lo entregado.",
+          "Teselar consiente que el cliente transmita estos derechos a quien adquiera o continúe su negocio.",
+          "Si el cliente quiere la exclusiva sobre lo creado para él, se pacta y se presupuesta en su propuesta.",
+          "Los productos que Teselar ofrece como servicio con cuota (por ejemplo, el de citas) son de Teselar, y el cliente los usa mientras paga la cuota. Sus datos y contenidos son siempre suyos.",
+          "Si una parte de lo entregado no estuviera protegida por la propiedad intelectual, las partes acuerdan que lo dicho en esta cláusula se le aplica igualmente como obligación del contrato.",
+          "Portfolio: Teselar puede citar al cliente (nombre y logo) y enseñar el trabajo sin datos personales de nadie; en clientes del sector salud, solo con datos inventados. El cliente puede retirar este permiso de ahí en adelante."
+        ]
+      },
+      {
+        "titulo": "10. Protección de datos",
+        "puntos": [
+          "Cuando Teselar trata datos de los clientes del cliente para prestar el servicio, lo hace como encargado del tratamiento, por cuenta del cliente y según el anexo de encargo del tratamiento, que forma parte de estas condiciones.",
+          "Los datos de quien acepta la propuesta los trata Teselar como responsable, para registrar la aceptación y gestionar el contrato, como explica la política de privacidad de teselarsoftware.com."
+        ]
+      },
+      {
+        "titulo": "11. Garantías y responsabilidad",
+        "puntos": [
+          "Solo se garantiza lo que diga la sección de garantía de la propuesta o de las condiciones particulares.",
+          "La responsabilidad de Teselar por cualquier daño derivado del servicio se limita al importe que el cliente haya pagado por el servicio que lo causó en los 12 meses anteriores al daño. No responde del lucro cesante ni de daños indirectos. Esta limitación no se aplica a los daños causados con dolo o culpa grave, ni limita los derechos de las personas cuyos datos se tratan.",
+          "Teselar no responde de los fallos, cortes o cambios de condiciones de servicios de terceros que no controla (Meta/WhatsApp, Google, el alojamiento). Si uno de ellos cambia o corta el servicio, Teselar avisará en cuanto lo sepa y propondrá una alternativa razonable. Si no la hay, cualquiera de las dos partes puede terminar el servicio afectado sin penalización."
+        ]
+      },
+      {
+        "titulo": "12. Cómo se contrata y qué se guarda",
+        "puntos": [
+          "Pasos: Teselar envía al cliente un enlace personal a su propuesta, desde la que puede abrir estas condiciones generales y las particulares de lo que contrata. El cliente la lee, abre «Aceptar propuesta», revisa en ese mismo diálogo las condiciones de la propuesta y los enlaces a las condiciones generales y particulares, rellena sus datos, marca las casillas y confirma. Al cliente se le aplican las versiones que enlaza su propuesta, aunque Teselar publique otras después.",
+          "Corregir errores: hasta que pulsa «Confirmar aceptación», el cliente puede revisar y cambiar todo lo que ha escrito. Si después ve un error en sus datos, basta con escribir a info@teselarsoftware.com. Si lo que quiere cambiar es la propuesta, se hace una versión nueva (cláusula 8).",
+          "Archivo: Teselar guarda la versión aceptada, su huella SHA-256, la fecha y la hora del servidor, las casillas marcadas, las versiones de las condiciones generales y particulares y los datos declarados. Al aceptar, el cliente recibe por correo un PDF con la propuesta aceptada, estas condiciones, las particulares de lo que contrata y el anexo de encargo del tratamiento; ese correo es además el acuse de recibo de la aceptación.",
+          "Lenguas: el contrato se puede formalizar en castellano o en catalán, a elección del cliente. Estas condiciones y las particulares están disponibles en los dos idiomas, en ejemplares separados.",
+          "Aceptar así es una forma válida de contratar y de dejar constancia del consentimiento."
+        ]
+      },
+      {
+        "titulo": "13. Duración y terminación",
+        "puntos": [
+          "El contrato dura lo que dure el servicio descrito en la propuesta y, si hay cuota mensual, hasta que una de las partes la dé de baja según la cláusula 5.",
+          "Incumplimiento: si una parte no cumple, la otra puede exigir que cumpla o resolver el contrato y, en los dos casos, pedir la indemnización que corresponda. Antes de resolver, avisará por escrito y dará 15 días naturales para corregirlo.",
+          "Si el cliente termina sin causa: paga las entregas ya aceptadas y, como compensación por el trabajo hecho, la parte proporcional de la entrega en curso, según el tiempo transcurrido sobre el previsto para ella en la propuesta. La señal no se devuelve. Lo desarrollado sigue siendo de Teselar (cláusula 9); si el cliente lo quiere, puede adquirirlo pagando lo que falte del proyecto. Sus datos se le devuelven y se borran como dice el anexo.",
+          "Si Teselar termina por impago: después del aviso de 10 días y la suspensión de la cláusula 4. El cliente paga lo entregado y aceptado, y la cesión de la cláusula 9 no se produce hasta que lo haya pagado todo."
+        ]
+      },
+      {
+        "titulo": "14. Ley aplicable y desacuerdos",
+        "puntos": [
+          "El contrato se rige por la ley española, sin perjuicio del derecho civil catalán cuando sea aplicable.",
+          "Antes de acudir a los tribunales, las partes intentarán resolver el desacuerdo hablándolo directamente, a petición por escrito de cualquiera de ellas, durante 30 días."
+        ]
+      },
+      {
+        "titulo": "15. Qué documento manda",
+        "puntos": [
+          "Si hay contradicción, manda la propuesta aceptada, después las condiciones particulares del producto y después estas condiciones generales. Lo aceptado no lo cambia ninguna de las partes por su cuenta."
+        ]
+      }
+    ],
+    "anexo": {
+      "titulo": "Anexo. Encargo del tratamiento de datos (art. 28 del RGPD)",
+      "puntos": [
+        "Objeto y duración: Teselar trata los datos personales que el cliente le confía solo para prestar el servicio de la propuesta aceptada, mientras dure el servicio.",
+        "Datos e interesados: los que el servicio necesita según la propuesta (por ejemplo, nombre, teléfono, dirección, citas o trabajos de los clientes del negocio). Si un producto trata categorías especiales de datos, lo dicen sus condiciones particulares.",
+        "Instrucciones: Teselar trata los datos solo siguiendo las instrucciones documentadas del cliente, también para sacarlos de la Unión Europea, salvo que una ley le obligue a otra cosa; en ese caso se lo dirá antes, si esa ley lo permite. El contrato y la configuración del servicio son esas instrucciones. Si Teselar cree que una instrucción incumple la normativa de protección de datos, se lo dirá al cliente de inmediato.",
+        "Confidencialidad: quien trate los datos por parte de Teselar se compromete por escrito a mantenerlos en secreto.",
+        "Seguridad: Teselar aplica medidas adecuadas al riesgo: cifrado en las comunicaciones, acceso con usuario y contraseña y copias de seguridad con la frecuencia que digan las condiciones particulares o la propuesta desde que se trabaja con datos reales. La propuesta o las condiciones particulares pueden añadir otras.",
+        "Subencargados: el cliente autoriza a Teselar a usar los proveedores que indiquen la propuesta o las condiciones particulares del producto. Los servicios contratados a nombre del cliente son proveedores suyos, no de Teselar. Teselar avisará antes de añadir o cambiar uno, y el cliente podrá oponerse.",
+        "Derechos de los interesados: Teselar exportará o borrará los datos de una persona cuando el cliente se lo pida.",
+        "Brechas y evaluaciones de impacto: Teselar ayudará al cliente a cumplir sus obligaciones de seguridad y avisará de cualquier brecha sin dilación indebida y, en todo caso, en 48 horas desde que la conozca.",
+        "Al terminar: el cliente elige recibir sus datos (en un formato de hoja de cálculo) y después se borran. Las copias de seguridad se borran solas en 30 días.",
+        "Comprobaciones: Teselar dará la documentación que el cliente le pida para demostrar que cumple. Si el cliente quiere una visita, con 30 días de aviso y a su cargo."
+      ]
+    }
+  }
+}

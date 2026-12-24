@@ -1,0 +1,687 @@
+{
+  "es": {
+    "titulo": "Condiciones particulares de Teselar Software",
+    "apartados": [
+      {
+        "id": "comunes",
+        "titulo": "Comunes",
+        "nota": "Valen para todos los productos",
+        "clausulas": [
+          {
+            "id": "C1",
+            "parrafos": [
+              "Los precios, el alcance y el calendario son los de la propuesta aceptada. Los importes de estas condiciones son los del catálogo, más IVA."
+            ]
+          },
+          {
+            "id": "C2",
+            "parrafos": [
+              "El proyecto se paga con una señal del 10 % (mínimo 150 €) y el resto en cuotas contra entregas. Cuántas son y qué entrega cierra cada una lo dice la propuesta, salvo en los productos que tienen aquí su propia forma de pago."
+            ]
+          },
+          {
+            "id": "C3",
+            "parrafos": [
+              "Los proyectos incluyen una semana de ajustes desde que lo entregado se pone en marcha."
+            ]
+          },
+          {
+            "id": "C4",
+            "parrafos": [
+              "Desde que lo entregado se pone en marcha, el cliente puede usarlo en su negocio aunque queden cuotas por pagar, mientras esté al corriente. La cesión de derechos de la cláusula 9 llega cuando lo ha pagado todo."
+            ]
+          },
+          {
+            "id": "C5",
+            "parrafos": [
+              "El cliente aporta los textos, las fotos y los accesos. Paga directamente los servicios de terceros: dominio, alojamiento, base de datos, comisiones de cobro, correo, licencias y cuotas de otras plataformas. Van en cuentas a su nombre. Teselar puede recomendarle proveedores y ayudarle con el alta, y el cliente puede elegir otros que sirvan para lo contratado."
+            ]
+          },
+          {
+            "id": "C6",
+            "parrafos": [
+              "Castellano y catalán cuentan como un solo idioma y van siempre incluidos en las webs y la tienda. La traducción se hace con inteligencia artificial y se comprueba con un segundo traductor automático; no la revisa una persona. La traducción profesional o jurada la aporta el cliente o se presupuesta aparte. Lo que el cliente escriba después de la entrega no está incluido."
+            ]
+          },
+          {
+            "id": "C7",
+            "parrafos": [
+              "El cliente es responsable de los contenidos que aporta y de tener derecho a usarlos. Los textos legales se preparan con los datos que él da; antes de publicarlos los revisa y confirma que describen lo que hace su negocio."
+            ]
+          },
+          {
+            "id": "C8",
+            "parrafos": [
+              "Si Teselar puede ver datos personales de los clientes o del equipo del cliente para montar o mantener lo contratado, lo hace como encargado, según el anexo. La propuesta dice qué datos son, de quién y qué proveedores de Teselar intervienen."
+            ]
+          },
+          {
+            "id": "C9",
+            "parrafos": [
+              "Solo tiene garantía de resultado el producto de citas, en los términos de su apartado."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01",
+        "titulo": "Auditoría de procesos",
+        "nota": "150 €",
+        "clausulas": [
+          {
+            "id": "1.1",
+            "parrafos": [
+              "Incluye una sesión de 60 a 90 minutos con los datos del cliente delante, el mapa de hasta tres procesos, un informe escrito de 2 o 3 páginas y un repaso de su web y sus redes."
+            ]
+          },
+          {
+            "id": "1.2",
+            "parrafos": [
+              "Cuesta 150 € y se paga antes de la sesión. No se devuelve aunque después no haya propuesta: se paga el tiempo y el informe."
+            ]
+          },
+          {
+            "id": "1.3",
+            "parrafos": [
+              "Con el informe, Teselar envía la propuesta con su precio. Si no ve nada que compense al cliente, se lo dice y no hay propuesta."
+            ]
+          },
+          {
+            "id": "1.4",
+            "parrafos": [
+              "Si el cliente acepta la propuesta en los 30 días siguientes a recibirla, los 150 € se descuentan de la señal. Si la señal es mayor, paga la diferencia."
+            ]
+          },
+          {
+            "id": "1.5",
+            "parrafos": [
+              "Teselar mantiene en secreto lo que vea del negocio y solo lo usa para el informe y la propuesta. Si el cliente da permiso, la sesión se graba para preparar el informe; el audio se borra al transcribirlo."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "02",
+        "titulo": "Citas que se reservan solas",
+        "nota": "150 € + 29 €/mes sin WhatsApp · 450 € + 59 €/mes con WhatsApp",
+        "clausulas": [
+          {
+            "id": "2.1",
+            "parrafos": [
+              "Es un producto de Teselar, el mismo para todos los negocios, que el cliente usa mientras paga la cuota. Hay dos versiones. Sin WhatsApp, sus clientes reservan en una página de citas y reciben los avisos por correo. Con WhatsApp, además, un asistente atiende el WhatsApp del negocio y reserva, cambia y anula citas."
+            ]
+          },
+          {
+            "id": "2.2",
+            "parrafos": [
+              "La puesta en marcha cuesta 150 € sin WhatsApp y 450 € con WhatsApp. La cuota es de 29 € o 59 € al mes. No hay permanencia."
+            ]
+          },
+          {
+            "id": "2.3",
+            "parrafos": [
+              "La cuota incluye hasta tres agendas. Una agenda es una fila de citas que no se pueden pisar entre sí, sea de una persona, una cabina o una máquina."
+            ]
+          },
+          {
+            "id": "2.4",
+            "parrafos": [
+              "Desde la cuarta, cada agenda suma 8 € al mes. La abre Teselar cuando el cliente la pide y ha llegado el pago; ese mes se paga entero. Si el cliente la desactiva y lo comunica por escrito, deja de pagarla según la cláusula 5."
+            ]
+          },
+          {
+            "id": "2.5",
+            "parrafos": [
+              "Sin WhatsApp, los 150 € se pagan al aceptar y la configuración empieza cuando llega la transferencia."
+            ]
+          },
+          {
+            "id": "2.6",
+            "parrafos": [
+              "Con WhatsApp, se pagan 150 € al aceptar y los 300 € restantes con la entrega, que es el día en que el número del cliente queda enlazado y el asistente funciona. Esos 300 € se facturan cuando la entrega queda aceptada y se pagan en los 15 días siguientes a la factura."
+            ]
+          },
+          {
+            "id": "2.7",
+            "parrafos": [
+              "La cuota y los tres meses de la garantía empiezan el día de la puesta en marcha. Sin WhatsApp, es el día en que los enlaces de reserva quedan colocados; con WhatsApp, el día en que el número del cliente queda enlazado."
+            ]
+          },
+          {
+            "id": "2.8",
+            "parrafos": [
+              "La cuota se paga por adelantado cada mes, con una transferencia periódica que el cliente programa en su banco."
+            ]
+          },
+          {
+            "id": "2.9",
+            "parrafos": [
+              "La cuota incluye el servicio en marcha y vigilado, la conexión con Google Calendar en los dos sentidos, la petición de reseñas en Google y los cambios de configuración."
+            ]
+          },
+          {
+            "id": "2.10",
+            "parrafos": [
+              "Con WhatsApp, la cuota incluye la inteligencia artificial para 500 conversaciones al mes entre todo el negocio, y 250 más por cada agenda desde la cuarta. Si un mes se supera, el servicio no se corta. Si se repite, Teselar propone una cuota nueva, que solo se aplica si el cliente la acepta. Si no la acepta, sigue con la que tiene."
+            ]
+          },
+          {
+            "id": "2.11",
+            "parrafos": [
+              "Los mensajes de WhatsApp los cobra Meta directamente al cliente, con su tarifa."
+            ]
+          },
+          {
+            "id": "2.12",
+            "parrafos": [
+              "Enlazar el número depende de Meta. Si a los 45 días de pedirlo no está enlazado, el cliente elige entre esperar o cancelar, y si cancela no paga los 300 € restantes. La señal de 150 € no se devuelve."
+            ]
+          },
+          {
+            "id": "2.13",
+            "parrafos": [
+              "Garantía, en las dos versiones: si en los tres primeros meses no entra ninguna cita reservada fuera del horario de atención del negocio, Teselar devuelve los 150 € o los 450 € de la puesta en marcha, con su IVA. No devuelve las cuotas. El servicio se apaga, con 15 días de aviso, y el cliente recibe sus datos como dice la 2.22. Solo se aplica si el cliente ha tenido el servicio los tres meses y está al corriente de pago. Si se da de baja antes o se le suspende por impago, no hay garantía."
+            ]
+          },
+          {
+            "id": "2.14",
+            "parrafos": [
+              "Cuentan las citas que hace el cliente final en la página de reserva o con el asistente, no las que apunta el negocio. El horario de atención se escribe en la propuesta y no cambia durante esos tres meses a efectos de la garantía. El cliente ve el contador en su panel."
+            ]
+          },
+          {
+            "id": "2.15",
+            "parrafos": [
+              "Sin WhatsApp, la garantía pide que los enlaces de reserva sigan donde se dejaron el día de la puesta en marcha: la web, la ficha de Google y el Instagram que tenga el negocio. Teselar guarda una captura de cada uno."
+            ]
+          },
+          {
+            "id": "2.16",
+            "parrafos": [
+              "Al cumplirse los tres meses, Teselar envía al cliente lo que marca el contador. El cliente puede pedir la garantía por escrito durante el mes siguiente; si no la pide en ese plazo, la pierde. Teselar paga en 15 días naturales."
+            ]
+          },
+          {
+            "id": "2.17",
+            "parrafos": [
+              "Si el servicio se suspende por impago, la página deja de dar citas, pero el cliente sigue entrando en su panel para atender las que ya tiene."
+            ]
+          },
+          {
+            "id": "2.18",
+            "parrafos": [
+              "Teselar entra en el panel del cliente solo para configurarlo, darle soporte o arreglar algo. Lo que hace queda a nombre de Teselar."
+            ]
+          },
+          {
+            "id": "2.19",
+            "parrafos": [
+              "Con WhatsApp, Teselar solo lee conversaciones si hay un fallo que corregir o si el cliente se lo pide. El asistente dice en su primer mensaje que es automático. Las conversaciones se borran a los 90 días del último mensaje; el cliente puede pedir un plazo más corto."
+            ]
+          },
+          {
+            "id": "2.20",
+            "parrafos": [
+              "Datos que se tratan: nombre, teléfono, correo, citas y bonos de los clientes del negocio, los usuarios de su equipo y, con WhatsApp, las conversaciones. En fisioterapia, clínicas y otros negocios de salud, son datos de salud, porque la propia cita ya dice algo de la persona. Los recordatorios no dicen el servicio ni el motivo."
+            ]
+          },
+          {
+            "id": "2.21",
+            "parrafos": [
+              "Proveedores de Teselar para este producto: Supabase (base de datos), Vercel (aplicación), Brevo (correo) y Cloudflare (copia cifrada diaria). Con WhatsApp, también Google (inteligencia artificial, en la Unión Europea). Google Calendar, Google Meet y WhatsApp van en las cuentas del cliente y son proveedores suyos."
+            ]
+          },
+          {
+            "id": "2.22",
+            "parrafos": [
+              "Al darse de baja, el cliente recibe un Excel con sus clientes, todas sus citas y sus bonos. El servicio se para en la fecha de la baja. A los 30 días se borran los datos, y las copias de seguridad se borran solas en otros 30."
+            ]
+          },
+          {
+            "id": "2.23",
+            "parrafos": [
+              "El cliente mantiene al día sus servicios, precios y horarios. Si su local está en Cataluña, escribe también en catalán el nombre de los servicios."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "03",
+        "titulo": "Automatizaciones",
+        "nota": "690 € la sencilla · a medida, tras la auditoría",
+        "clausulas": [
+          {
+            "id": "3.1",
+            "parrafos": [
+              "Una automatización sencilla es un solo flujo entre herramientas que ya se conectan entre sí, probado y documentado. Cuesta 690 €."
+            ]
+          },
+          {
+            "id": "3.2",
+            "parrafos": [
+              "Va a medida, y se presupuesta tras la auditoría, lo que obliga a leer documentos, conectar un programa que no trae conexión, pasar datos entre dos programas en los dos sentidos o atender por WhatsApp."
+            ]
+          },
+          {
+            "id": "3.3",
+            "parrafos": [
+              "El chatbot guiado para la web o Telegram contesta con respuestas fijas que escribe el cliente, sin inteligencia artificial y sin cuota. Cuesta 690 €, como una automatización sencilla."
+            ]
+          },
+          {
+            "id": "3.4",
+            "parrafos": [
+              "Funciona en las cuentas del cliente, que paga las plataformas que use. Es suya, con su configuración y su código, cuando la ha pagado."
+            ]
+          },
+          {
+            "id": "3.5",
+            "parrafos": [
+              "Incluye 3 meses de Plan Básico. Después el mantenimiento es opcional. Sin él, la automatización sigue funcionando, pero nadie la vigila, y lo que se rompa se presupuesta."
+            ]
+          },
+          {
+            "id": "3.6",
+            "parrafos": [
+              "El mantenimiento cubre arreglarla si cambia una conexión o caduca un acceso. No cubre funciones nuevas, cambios del proceso ni herramientas que no estuvieran en la propuesta."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "04",
+        "titulo": "Web Esencial",
+        "nota": "990 €",
+        "clausulas": [
+          {
+            "id": "4.1",
+            "parrafos": [
+              "Una página o hasta 4 secciones, adaptada al móvil, con formulario de contacto, botón de WhatsApp, SEO técnico básico, enlace con la ficha de Google y el Instagram, y textos legales. No lleva blog, y los textos los aporta el cliente."
+            ]
+          },
+          {
+            "id": "4.2",
+            "parrafos": [
+              "Castellano y catalán incluidos. Cada idioma más, 90 €."
+            ]
+          },
+          {
+            "id": "4.3",
+            "parrafos": [
+              "Se entrega sin cookies de seguimiento. Si el cliente pide añadirlas, o una herramienta que las use, hará falta un aviso de consentimiento, que se presupuesta."
+            ]
+          },
+          {
+            "id": "4.4",
+            "parrafos": [
+              "Incluye 3 meses de Plan Básico. Teselar avisa un mes antes de que acaben y el cliente decide si sigue. Sin mantenimiento, la web es suya y sigue publicada mientras él pague su alojamiento y su dominio, pero sin vigilancia."
+            ]
+          },
+          {
+            "id": "4.5",
+            "parrafos": [
+              "Si el cliente contrata también un programa de gestión de Teselar, la conexión del formulario con el programa va incluida."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "05",
+        "titulo": "Tienda online",
+        "nota": "1.490 €",
+        "clausulas": [
+          {
+            "id": "5.1",
+            "parrafos": [
+              "Se monta sobre Shopify, en una cuenta a nombre del cliente, con un diseño a su marca a partir de una plantilla de Shopify."
+            ]
+          },
+          {
+            "id": "5.2",
+            "parrafos": [
+              "Incluye hasta 50 productos cargados, cobro con tarjeta y Bizum, envíos, impuestos, textos legales de venta y la app de facturas configurada. Cada 50 productos más cuestan 90 € si los carga Teselar con los datos en su plantilla, y nada si los carga el cliente."
+            ]
+          },
+          {
+            "id": "5.3",
+            "parrafos": [
+              "Castellano y catalán incluidos. Cada idioma más, 150 € con los primeros 50 productos, y 90 € por cada 50 productos más. Esos 90 € no se pagan si el cliente da la traducción en la plantilla."
+            ]
+          },
+          {
+            "id": "5.4",
+            "parrafos": [
+              "Shopify se ocupa de que la tienda esté en línea, de la seguridad, del cobro y de las actualizaciones. La app de facturas las emite y las envía. Teselar elige y configura la app, que tendrá la declaración responsable de su fabricante, y hace el diseño, el catálogo y la configuración."
+            ]
+          },
+          {
+            "id": "5.5",
+            "parrafos": [
+              "Las cuotas de Shopify y de la app y las comisiones de cobro las paga el cliente directamente."
+            ]
+          },
+          {
+            "id": "5.6",
+            "parrafos": [
+              "Quien vende es el cliente. Él responde ante los compradores de los productos, los precios, los envíos, las devoluciones, los impuestos y las facturas."
+            ]
+          },
+          {
+            "id": "5.7",
+            "parrafos": [
+              "Conectar la tienda con el stock, la facturación o la caja que ya use el cliente se presupuesta aparte."
+            ]
+          },
+          {
+            "id": "5.8",
+            "parrafos": [
+              "Incluye 3 meses de Plan Básico, en los que Teselar vigila que entren los pagos y las facturas. Después es opcional. Sin mantenimiento, la tienda sigue siendo del cliente y funcionando."
+            ]
+          },
+          {
+            "id": "5.9",
+            "parrafos": [
+              "Es del cliente el diseño hecho para él. La plantilla, las apps y Shopify siguen siendo de sus dueños y se usan con sus condiciones."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "06",
+        "titulo": "Web Completa",
+        "nota": "2.490 €",
+        "clausulas": [
+          {
+            "id": "6.1",
+            "parrafos": [
+              "Incluye hasta 8 secciones fijadas en la propuesta, adaptación al móvil, galería de trabajos con filtros, blog y un panel para cambiar textos y fotos, con formación para usarlo. Lleva un formulario de contacto, que puede ir por pasos, con hasta 7 preguntas: avisa al cliente de cada respuesta y la deja apuntada en una hoja de cálculo. Incluye también botón de WhatsApp, enlace con la ficha de Google y el Instagram, textos legales y el SEO técnico que detalla la propuesta."
+            ]
+          },
+          {
+            "id": "6.2",
+            "parrafos": [
+              "Castellano, catalán y un idioma más incluidos. Cada idioma más, 150 €."
+            ]
+          },
+          {
+            "id": "6.3",
+            "parrafos": [
+              "Teselar prepara la web para que la encuentren los buscadores y los asistentes de inteligencia artificial. No promete en qué puesto sale."
+            ]
+          },
+          {
+            "id": "6.4",
+            "parrafos": [
+              "Lo que se salga de lo escrito, como una integración o una zona privada, se presupuesta aparte."
+            ]
+          },
+          {
+            "id": "6.5",
+            "parrafos": [
+              "Se entrega sin cookies de seguimiento. Si el cliente pide añadirlas, o una herramienta que las use, hará falta un aviso de consentimiento, que se presupuesta."
+            ]
+          },
+          {
+            "id": "6.6",
+            "parrafos": [
+              "Incluye 3 meses de Plan Básico. Teselar avisa un mes antes de que acaben y el cliente decide si sigue. Sin mantenimiento, la web es suya y sigue publicada mientras él pague su alojamiento y su dominio, pero sin vigilancia."
+            ]
+          },
+          {
+            "id": "6.7",
+            "parrafos": [
+              "Si el cliente contrata también un programa de gestión de Teselar, la conexión del formulario con el programa va incluida."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "07",
+        "titulo": "Web Inmobiliaria",
+        "nota": "2.990 €",
+        "clausulas": [
+          {
+            "id": "7.1",
+            "parrafos": [
+              "Web con buscador, filtros, fichas con galería y mapa, destacados, contacto por inmueble, SEO local y textos legales."
+            ]
+          },
+          {
+            "id": "7.2",
+            "parrafos": [
+              "Los inmuebles llegan a la web de una de estas dos formas, al mismo precio: desde el programa de gestión del cliente, conectado, o desde un panel propio en el que los sube él. La propuesta dice cuál."
+            ]
+          },
+          {
+            "id": "7.3",
+            "parrafos": [
+              "Teselar comprueba antes de la propuesta que el programa deja conectar la web. Si no lo permite, el cliente puede elegir el panel, y entonces sube cada inmueble en los dos sitios."
+            ]
+          },
+          {
+            "id": "7.4",
+            "parrafos": [
+              "En los portales publica el programa del cliente. Con el panel, la web prepara cada noche el fichero para Kyero. Idealista, Fotocasa, Habitaclia y otros dependen de que cada portal dé su clave, y no están incluidos si la propuesta no los nombra."
+            ]
+          },
+          {
+            "id": "7.5",
+            "parrafos": [
+              "Castellano, catalán y cuatro idiomas más, a elegir. Cada idioma más, 150 €. Si el programa no trae la ficha traducida, la web la traduce sola. Si el traductor supera su cuota gratuita, el exceso lo paga el cliente en su cuenta."
+            ]
+          },
+          {
+            "id": "7.6",
+            "parrafos": [
+              "Incluye 3 meses de Plan Básico. Después es opcional y recomendado, porque vigila la conexión. Sin él, si la conexión falla, Teselar no se entera, y arreglarla se presupuesta."
+            ]
+          },
+          {
+            "id": "7.7",
+            "parrafos": [
+              "Si el cliente cambia de programa de gestión, la web sigue siendo suya y conectarla al nuevo se presupuesta."
+            ]
+          },
+          {
+            "id": "7.8",
+            "parrafos": [
+              "El cliente responde de los datos, los precios y las fotos de sus inmuebles, también cuando llegan solos desde su programa."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "08",
+        "titulo": "Programas de gestión a medida",
+        "nota": "5.900 € por pieza · dos, 10.915 € · tres, 15.930 €",
+        "clausulas": [
+          {
+            "id": "8.1",
+            "parrafos": [
+              "Son tres piezas que se contratan sueltas o juntas: clientes y contratos, técnicos y avisos, y facturación y stock. El alcance de cada una se cierra en la propuesta. Empieza siempre por la auditoría, y lo que se añada a las piezas se presupuesta con ella."
+            ]
+          },
+          {
+            "id": "8.2",
+            "parrafos": [
+              "No hay límite de usuarios ni se paga por usuario."
+            ]
+          },
+          {
+            "id": "8.3",
+            "parrafos": [
+              "Se paga con una señal del 10 % y 4 cuotas: cuando el cliente aprueba el diseño y el alcance, cuando prueba el núcleo con datos de prueba, cuando el programa está en marcha con sus datos y el equipo formado, y al aceptarlo tras las semanas de uso real que diga la propuesta."
+            ]
+          },
+          {
+            "id": "8.4",
+            "parrafos": [
+              "La base de datos va en una cuenta a nombre del cliente, en la Unión Europea, y la paga él. Hoy cuesta unos 25 dólares al mes. Teselar tiene acceso solo para construir y mantener el programa."
+            ]
+          },
+          {
+            "id": "8.5",
+            "parrafos": [
+              "En el móvil, el programa guarda sin cobertura lo que diga la propuesta y lo envía al volver la señal."
+            ]
+          },
+          {
+            "id": "8.6",
+            "parrafos": [
+              "El programa saca las facturas en PDF hasta que Verifactu sea obligatorio para el cliente. Hasta entonces, esas facturas no están adaptadas a Verifactu. Si el módulo de Teselar está listo antes de esa fecha, la adaptación va incluida.",
+              "Si no va a estarlo, Teselar avisa al cliente por escrito al menos 60 días antes de la fecha, y él elige:",
+              "a) Seguir con Teselar. Teselar conecta un programa que cumpla, elegido por ella, y paga la cuota que haga falta para emitir las facturas del cliente, mientras él use el programa de gestión y hasta que el módulo esté listo. Entonces lo pasa al módulo, sin coste.",
+              "b) Buscar otro programa por su cuenta. El de gestión deja de sacar facturas, sin coste para el cliente, y Teselar le entrega sus datos. Todo lo demás sigue funcionando. La cuota del programa que elija la paga él, y conectarlo se presupuesta aparte."
+            ]
+          },
+          {
+            "id": "8.7",
+            "parrafos": [
+              "Si el programa lleva el registro de jornada, el cliente es quien debe guardarlo cuatro años, también si deja de usar el programa."
+            ]
+          },
+          {
+            "id": "8.8",
+            "parrafos": [
+              "El programa es del cliente, con su código, cuando lo ha pagado entero."
+            ]
+          },
+          {
+            "id": "8.9",
+            "parrafos": [
+              "Incluye la formación del equipo y el primer año de Plan Básico, una sola vez por proyecto aunque haya varias piezas. Después es opcional."
+            ]
+          },
+          {
+            "id": "8.10",
+            "parrafos": [
+              "Si solo hace falta apuntar horas y material, la propuesta puede cambiar la pieza de técnicos por un formulario en el móvil, con el precio que indique."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "09",
+        "titulo": "IA en tu empresa",
+        "nota": "Asistente para la web, 990 € + 49 €/mes · lo demás, a medida",
+        "clausulas": [
+          {
+            "id": "9.1",
+            "parrafos": [
+              "El asistente para la web contesta con la información del negocio y recoge el contacto. No toca la agenda. Cuesta 990 € y 49 € al mes, no necesita auditoría y sirve también para webs que no ha hecho Teselar."
+            ]
+          },
+          {
+            "id": "9.2",
+            "parrafos": [
+              "Los asistentes a medida, las tareas que prepara la inteligencia artificial y revisa una persona, la implantación de herramientas y la formación se presupuestan tras la auditoría. La propuesta fija la cuota de cada asistente y su tope de conversaciones."
+            ]
+          },
+          {
+            "id": "9.3",
+            "parrafos": [
+              "La cuota de un asistente incluye la inteligencia artificial, que va en una cuenta de pago de Teselar, revisar cada mes sus conversaciones, corregir lo que conteste mal y mantener al día su información. En el de la web, hasta 500 conversaciones al mes; si se superan, no se corta, y para cambiar la cuota hace falta el acuerdo del cliente. La cuota empieza el día en que el asistente contesta a los primeros clientes reales."
+            ]
+          },
+          {
+            "id": "9.4",
+            "parrafos": [
+              "El asistente a medida y su código son del cliente cuando los ha pagado. Si deja la cuota, se para, con 15 días de aviso, porque la inteligencia artificial va en la cuenta de Teselar. Para recuperarlo puede volver a pagar la cuota o pedir presupuesto para pasarlo a una cuenta suya."
+            ]
+          },
+          {
+            "id": "9.5",
+            "parrafos": [
+              "El asistente para la web se entrega con el código de la web cuando el cliente lo ha pagado. Lo preparado para su negocio es suyo. La pieza común con la que se construye sigue siendo de Teselar, y el cliente puede usarla y modificarla en su web sin límite de tiempo. Si deja la cuota, el asistente se para, con 15 días de aviso, porque la inteligencia artificial va en la cuenta de Teselar. Para recuperarlo puede volver a pagar la cuota o pedir presupuesto para pasarlo a una cuenta suya. En una web que Teselar no toque, la propuesta dice cómo se instala y qué se entrega."
+            ]
+          },
+          {
+            "id": "9.6",
+            "parrafos": [
+              "El asistente dice que es automático en su primer mensaje. Puede equivocarse: el cliente le da información correcta y avisa de lo que vea mal. Lo que conteste no sustituye a una persona cuando haya que decidir algo importante."
+            ]
+          },
+          {
+            "id": "9.7",
+            "parrafos": [
+              "Las conversaciones se guardan 90 días para poder revisarlas y después se borran solas. El cliente puede pedir un plazo más corto."
+            ]
+          },
+          {
+            "id": "9.8",
+            "parrafos": [
+              "Las licencias de herramientas para el equipo (ChatGPT, Claude, Copilot y otras) van a nombre del cliente, que las paga y acepta sus condiciones. Teselar las elige con él, las configura, escribe las normas de uso y forma al equipo."
+            ]
+          },
+          {
+            "id": "9.9",
+            "parrafos": [
+              "Quedan fuera los usos que la ley considera de alto riesgo, como filtrar candidatos a un empleo o evaluar trabajadores."
+            ]
+          },
+          {
+            "id": "9.10",
+            "parrafos": [
+              "El proveedor de inteligencia artificial de cada asistente se indica en la propuesta. Será siempre un servicio de pago que no entrene con las conversaciones."
+            ]
+          },
+          {
+            "id": "9.11",
+            "parrafos": [
+              "Acompañamiento de IA: 150 € al mes por 5 horas, sin permanencia. Las horas no se acumulan. Con el Plan Plus, sus 5 horas valen también para esto."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mantenimiento",
+        "titulo": "Mantenimiento",
+        "nota": "Plan Básico, 60 €/mes · Plan Plus, 150 €/mes",
+        "clausulas": [
+          {
+            "id": "M1",
+            "parrafos": [
+              "Hay un solo plan por cliente, que cubre todo lo que Teselar le ha hecho. Las cuotas de citas y de los asistentes van aparte."
+            ]
+          },
+          {
+            "id": "M2",
+            "parrafos": [
+              "Plan Básico: vigilancia automática las 24 horas, copias de seguridad semanales, actualizaciones, corrección de errores, 1 hora de cambios al mes, respuesta en 48 horas laborables como máximo e informe trimestral."
+            ]
+          },
+          {
+            "id": "M3",
+            "parrafos": [
+              "Plan Plus: lo del Básico, con copias diarias, 5 horas al mes, vigilancia de los cobros, revisión trimestral de velocidad y SEO, respuesta el mismo día, también en fines de semana, festivos y vacaciones, y en 4 horas si la incidencia es crítica, e informe mensual. Los plazos del Plan Plus cuentan de 8:00 a 22:00, hora peninsular española, todos los días del año. Lo que llegue fuera de esas horas cuenta desde las 8:00 siguientes."
+            ]
+          },
+          {
+            "id": "M4",
+            "parrafos": [
+              "Los plazos son para contestar y ponerse con ello, no para tenerlo resuelto. Es crítica la incidencia que impide usar lo contratado o cobrar."
+            ]
+          },
+          {
+            "id": "M5",
+            "parrafos": [
+              "Las horas son del cliente y valen para cualquier cosa que tenga con Teselar. No se acumulan, y lo que falte se presupuesta."
+            ]
+          },
+          {
+            "id": "M6",
+            "parrafos": [
+              "Lo incluido es siempre el Plan Básico: 3 meses en las automatizaciones, las webs y la tienda, y un año en los programas de gestión. Empieza a contar el día en que lo entregado empieza a usarse de verdad: cuando se publica la web o la tienda, se activa la automatización o el equipo empieza a trabajar con el programa. Teselar le confirma esa fecha al cliente por escrito. Si el cliente tiene varios periodos incluidos, vale el que acabe más tarde."
+            ]
+          },
+          {
+            "id": "M7",
+            "parrafos": [
+              "Es opcional y sin permanencia. Teselar avisa un mes antes de que acabe lo incluido y no lo renueva por su cuenta. Si el cliente no contesta, el plan acaba en esa fecha y no se le cobra nada. Sin plan, lo del cliente sigue siendo suyo; volver más tarde puede llevar una puesta al día, que se presupuesta."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
