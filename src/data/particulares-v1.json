@@ -683,5 +683,690 @@
         ]
       }
     ]
+  },
+  "ca": {
+    "titulo": "Condicions particulars de Teselar Software",
+    "apartados": [
+      {
+        "id": "comunes",
+        "titulo": "Comunes",
+        "nota": "Valen per a tots els productes",
+        "clausulas": [
+          {
+            "id": "C1",
+            "parrafos": [
+              "Els preus, l'abast i el calendari són els de la proposta acceptada. Els imports d'aquestes condicions són els del catàleg, més IVA."
+            ]
+          },
+          {
+            "id": "C2",
+            "parrafos": [
+              "El projecte es paga amb un senyal del 10 % (mínim 150 €) i la resta en quotes contra lliuraments. Quantes són i quin lliurament tanca cadascuna ho diu la proposta, excepte en els productes que tenen aquí la seva pròpia forma de pagament. Quan la proposta anomena un lliurament («en publicar-la»), diu què tanca la quota, no el dia de pagament: es factura quan aquell lliurament queda acceptat i es paga en els 15 dies següents (clàusules 4 i 6 de les generals)."
+            ]
+          },
+          {
+            "id": "C3",
+            "parrafos": [
+              "Els projectes inclouen una setmana d'ajustos des que el que s'ha lliurat es posa en marxa. Les fallades del que s'ha lliurat es corregeixen sense cost durant la revisió de cada lliurament, aquella setmana i el manteniment inclòs. Després les cobreix la quota del producte, si en té, o el pla de manteniment, mentre el client els continuï pagant; sense cap dels dos, l'arranjament es pressuposta."
+            ]
+          },
+          {
+            "id": "C4",
+            "parrafos": [
+              "Des que el que s'ha lliurat es posa en marxa, el client ho pot fer servir al seu negoci encara que quedin quotes per pagar, mentre estigui al corrent. La cessió de drets de la clàusula 9 arriba quan ho ha pagat tot. Quan aquestes condicions diuen que una cosa és del client, volen dir això: la pot fer servir, canviar-la i portar-la a un altre professional sense pagar més a Teselar, i Teselar pot reutilitzar el codi en altres projectes."
+            ]
+          },
+          {
+            "id": "C5",
+            "parrafos": [
+              "El client aporta els textos, les fotos i els accessos. Paga directament els serveis de tercers: domini, allotjament, base de dades, comissions de cobrament, correu, llicències i quotes d'altres plataformes. Van en comptes al seu nom, i la proposta diu quins calen. Els proveïdors que l'apartat d'un producte anomena com a proveïdors de Teselar els paga Teselar. Teselar li pot recomanar proveïdors i ajudar-lo amb l'alta, i el client en pot triar d'altres que serveixin per al que ha contractat."
+            ]
+          },
+          {
+            "id": "C6",
+            "parrafos": [
+              "Castellà i català compten com una sola llengua i van sempre inclosos a les webs i a la botiga. La traducció es fa amb intel·ligència artificial i es comprova amb un segon traductor automàtic; no la revisa cap persona. La traducció professional o jurada l'aporta el client o es pressuposta a part. El que el client escrigui després del lliurament no està inclòs, tret que l'apartat del seu producte digui una altra cosa."
+            ]
+          },
+          {
+            "id": "C7",
+            "parrafos": [
+              "El client és responsable dels continguts que aporta i de tenir dret a fer-los servir. Els textos legals es preparen amb les dades que ell dona; abans de publicar-los els revisa i confirma que descriuen el que fa el seu negoci."
+            ]
+          },
+          {
+            "id": "C8",
+            "parrafos": [
+              "Si Teselar pot veure dades personals dels clients o de l'equip del client per muntar o mantenir el que s'ha contractat, ho fa com a encarregat, segons l'annex. L'apartat del producte o la proposta diuen quines dades són, de qui i quins proveïdors de Teselar hi intervenen."
+            ]
+          },
+          {
+            "id": "C9",
+            "parrafos": [
+              "Només té garantia de resultat el producte de cites, en els termes del seu apartat."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01",
+        "titulo": "Auditoria de processos",
+        "nota": "150 €",
+        "clausulas": [
+          {
+            "id": "1.1",
+            "parrafos": [
+              "Inclou una sessió de 60 a 90 minuts amb les dades del client al davant, el mapa de fins a tres processos, un informe escrit de 2 o 3 pàgines i un repàs de la seva web i les seves xarxes."
+            ]
+          },
+          {
+            "id": "1.2",
+            "parrafos": [
+              "Costa 150 € i es paga abans de la sessió. No es retorna si el client l'anul·la, perquè reserva el dia, ni si després no hi ha proposta, perquè es paga el temps i l'informe. Canviar el dia no és anul·lar-la."
+            ]
+          },
+          {
+            "id": "1.3",
+            "parrafos": [
+              "Amb l'informe, Teselar envia la proposta amb el seu preu. Si no veu res que compensi al client, l'hi diu i no hi ha proposta."
+            ]
+          },
+          {
+            "id": "1.4",
+            "parrafos": [
+              "Si el client accepta la proposta en els 30 dies següents a rebre-la, els 150 € es descompten del senyal. Si el senyal és més alt, paga la diferència."
+            ]
+          },
+          {
+            "id": "1.5",
+            "parrafos": [
+              "Teselar manté en secret el que vegi del negoci i només ho fa servir per a l'informe i la proposta. Si el client hi dona permís, la sessió es grava per preparar l'informe; l'àudio s'esborra en transcriure'l."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "02",
+        "titulo": "Cites que es reserven soles",
+        "nota": "150 € + 29 €/mes sense WhatsApp · 450 € + 59 €/mes amb WhatsApp",
+        "clausulas": [
+          {
+            "id": "2.1",
+            "parrafos": [
+              "És un producte de Teselar, el mateix per a tots els negocis, que el client fa servir mentre paga la quota. Hi ha dues versions. Sense WhatsApp, els seus clients reserven en una pàgina de cites i reben els avisos per correu. Amb WhatsApp, a més, un assistent atén el WhatsApp del negoci i reserva, canvia i anul·la cites."
+            ]
+          },
+          {
+            "id": "2.2",
+            "parrafos": [
+              "La posada en marxa costa 150 € sense WhatsApp i 450 € amb WhatsApp. La quota és de 29 € o 59 € al mes. No hi ha permanència."
+            ]
+          },
+          {
+            "id": "2.3",
+            "parrafos": [
+              "La quota inclou fins a tres agendes. Una agenda és una fila de cites que no es poden trepitjar entre si, sigui d'una persona, una cabina o una màquina."
+            ]
+          },
+          {
+            "id": "2.4",
+            "parrafos": [
+              "A partir de la quarta, cada agenda suma 8 € al mes. L'obre Teselar quan el client la demana i ha arribat el pagament; aquell mes es paga sencer. Si el client la desactiva i ho comunica per escrit, deixa de pagar-la segons la clàusula 5."
+            ]
+          },
+          {
+            "id": "2.5",
+            "parrafos": [
+              "Sense WhatsApp, els 150 € es paguen en acceptar i la configuració comença quan arriba la transferència. No es retornen si el client canvia d'idea."
+            ]
+          },
+          {
+            "id": "2.6",
+            "parrafos": [
+              "Amb WhatsApp, es paguen 150 € en acceptar i els 300 € restants amb el lliurament, que és el dia que el número del client queda enllaçat i l'assistent funciona. Aquests 300 € es facturen quan el lliurament queda acceptat i es paguen en els 15 dies següents a la factura."
+            ]
+          },
+          {
+            "id": "2.7",
+            "parrafos": [
+              "La quota i els tres mesos de la garantia comencen el dia de la posada en marxa. Sense WhatsApp, és el dia que els enllaços de reserva queden col·locats; amb WhatsApp, el dia que el número del client queda enllaçat."
+            ]
+          },
+          {
+            "id": "2.8",
+            "parrafos": [
+              "La quota es paga per avançat cada mes, amb una transferència periòdica que el client programa al seu banc."
+            ]
+          },
+          {
+            "id": "2.9",
+            "parrafos": [
+              "La quota inclou el servei en marxa i vigilat, la connexió amb Google Calendar en els dos sentits, la petició de ressenyes a Google i els canvis de configuració."
+            ]
+          },
+          {
+            "id": "2.10",
+            "parrafos": [
+              "Amb WhatsApp, la quota inclou la intel·ligència artificial per a 500 converses al mes entre tot el negoci, i 250 més per cada agenda a partir de la quarta. Si un mes se supera, el servei no es talla. Si es repeteix, Teselar proposa una quota nova, que només s'aplica si el client l'accepta. Si no l'accepta, continua amb la que té."
+            ]
+          },
+          {
+            "id": "2.11",
+            "parrafos": [
+              "Els missatges de WhatsApp els cobra Meta directament al client, amb la seva tarifa."
+            ]
+          },
+          {
+            "id": "2.12",
+            "parrafos": [
+              "Enllaçar el número depèn de Meta. Si al cap de 45 dies de demanar-ho no està enllaçat, el client tria entre esperar o cancel·lar, i si cancel·la no paga els 300 € restants. El senyal de 150 € no es retorna. Si cancel·la abans d'aquests 45 dies, s'aplica la clàusula 13 de les generals."
+            ]
+          },
+          {
+            "id": "2.13",
+            "parrafos": [
+              "Garantia, en les dues versions: si en els tres primers mesos no entra cap cita reservada fora de l'horari d'atenció del negoci, Teselar retorna els 150 € o els 450 € de la posada en marxa, amb el seu IVA. No retorna les quotes. El servei s'apaga, amb 15 dies d'avís, i el client rep les seves dades com diu la 2.22. Només s'aplica si el client ha tingut el servei els tres mesos i està al corrent de pagament. Si es dona de baixa abans o se li suspèn per impagament, no hi ha garantia."
+            ]
+          },
+          {
+            "id": "2.14",
+            "parrafos": [
+              "Compten les cites que fa el client final a la pàgina de reserva o amb l'assistent, no les que apunta el negoci. L'horari d'atenció s'escriu a la proposta i no canvia durant aquests tres mesos a l'efecte de la garantia. El client veu el comptador al seu panell."
+            ]
+          },
+          {
+            "id": "2.15",
+            "parrafos": [
+              "Sense WhatsApp, la garantia demana que els enllaços de reserva continuïn on es van deixar el dia de la posada en marxa: la web, la fitxa de Google i l'Instagram que tingui el negoci. Teselar guarda una captura de cadascun."
+            ]
+          },
+          {
+            "id": "2.16",
+            "parrafos": [
+              "Quan es compleixen els tres mesos, Teselar envia al client el que marca el comptador. El client pot demanar la garantia per escrit durant el mes següent; si no la demana en aquest termini, la perd. Teselar paga en 15 dies naturals."
+            ]
+          },
+          {
+            "id": "2.17",
+            "parrafos": [
+              "Si el servei se suspèn per impagament, la pàgina deixa de donar cites, però el client continua entrant al seu panell per atendre les que ja té."
+            ]
+          },
+          {
+            "id": "2.18",
+            "parrafos": [
+              "Teselar entra al panell del client només per configurar-lo, donar-li suport o arreglar alguna cosa. El que hi fa queda a nom de Teselar."
+            ]
+          },
+          {
+            "id": "2.19",
+            "parrafos": [
+              "Amb WhatsApp, Teselar només llegeix converses si hi ha una fallada per corregir o si el client l'hi demana. L'assistent diu en el seu primer missatge que és automàtic. Les converses s'esborren al cap de 90 dies de l'últim missatge; el client pot demanar un termini més curt."
+            ]
+          },
+          {
+            "id": "2.20",
+            "parrafos": [
+              "Dades que es tracten: nom, telèfon, correu, cites i bons dels clients del negoci, els usuaris del seu equip i, amb WhatsApp, les converses. En fisioteràpia, clíniques i altres negocis de salut, són dades de salut, perquè la mateixa cita ja diu alguna cosa de la persona. Els recordatoris no diuen el servei ni el motiu."
+            ]
+          },
+          {
+            "id": "2.21",
+            "parrafos": [
+              "Proveïdors de Teselar per a aquest producte: Supabase (base de dades), Vercel (aplicació), Brevo (correu) i Cloudflare (còpia xifrada diària). La base de dades és a Alemanya, i el correu i la còpia, a la Unió Europea. L'aplicació funciona a Alemanya, als servidors de Vercel, que és una empresa dels Estats Units. Amb WhatsApp, també Google (intel·ligència artificial, a la Unió Europea). Google Calendar, Google Meet i WhatsApp van en els comptes del client i són proveïdors seus."
+            ]
+          },
+          {
+            "id": "2.22",
+            "parrafos": [
+              "En donar-se de baixa, el client rep un Excel amb els seus clients, totes les seves cites i els seus bons. El servei s'atura en la data de la baixa. Al cap de 30 dies s'esborren les dades, i les còpies de seguretat s'esborren soles en 30 més."
+            ]
+          },
+          {
+            "id": "2.23",
+            "parrafos": [
+              "El client manté al dia els seus serveis, preus i horaris. Si el seu local és a Catalunya, escriu també en català el nom dels serveis."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "03",
+        "titulo": "Automatitzacions",
+        "nota": "690 € la senzilla · a mida, després de l'auditoria",
+        "clausulas": [
+          {
+            "id": "3.1",
+            "parrafos": [
+              "Una automatització senzilla és un sol flux entre eines que ja es connecten entre si, provat i documentat. Costa 690 €."
+            ]
+          },
+          {
+            "id": "3.2",
+            "parrafos": [
+              "Es fa a mida, i es pressuposta després de l'auditoria, tot allò que obliga a llegir documents, connectar un programa que no porta connexió, passar dades entre dos programes en els dos sentits o atendre per WhatsApp."
+            ]
+          },
+          {
+            "id": "3.3",
+            "parrafos": [
+              "El xatbot guiat per a la web o Telegram contesta amb respostes fixes que escriu el client, sense intel·ligència artificial i sense quota. Costa 690 €, com una automatització senzilla."
+            ]
+          },
+          {
+            "id": "3.4",
+            "parrafos": [
+              "Funciona en els comptes del client, que paga les plataformes que faci servir. És seva, amb la seva configuració i el seu codi, quan l'ha pagada."
+            ]
+          },
+          {
+            "id": "3.5",
+            "parrafos": [
+              "Inclou 3 mesos de Pla Bàsic. Després el manteniment és opcional. Sense manteniment, l'automatització continua funcionant, però ningú no la vigila, i el que s'espatlli es pressuposta."
+            ]
+          },
+          {
+            "id": "3.6",
+            "parrafos": [
+              "El manteniment cobreix arreglar-la si canvia una connexió o caduca un accés. No cobreix funcions noves, canvis del procés ni eines que no fossin a la proposta, tret del que càpiga en l'hora de canvis de cada mes."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "04",
+        "titulo": "Web Essencial",
+        "nota": "990 €",
+        "clausulas": [
+          {
+            "id": "4.1",
+            "parrafos": [
+              "Una pàgina o fins a 4 seccions, adaptada al mòbil, amb formulari de contacte, botó de WhatsApp, SEO tècnic bàsic, enllaç amb la fitxa de Google i l'Instagram, i textos legals. No porta blog, i els textos els aporta el client."
+            ]
+          },
+          {
+            "id": "4.2",
+            "parrafos": [
+              "Castellà i català inclosos. Cada idioma més, 90 €."
+            ]
+          },
+          {
+            "id": "4.3",
+            "parrafos": [
+              "Es lliura sense galetes de seguiment. Si el client demana afegir-ne, o una eina que en faci servir, caldrà un avís de consentiment, que es pressuposta."
+            ]
+          },
+          {
+            "id": "4.4",
+            "parrafos": [
+              "Inclou 3 mesos de Pla Bàsic. Teselar avisa un mes abans que s'acabin i el client decideix si continua. Sense manteniment, la web és seva i continua publicada mentre ell pagui el seu allotjament i el seu domini, però sense vigilància."
+            ]
+          },
+          {
+            "id": "4.5",
+            "parrafos": [
+              "Si el client contracta també un programa de gestió de Teselar, la connexió del formulari amb el programa va inclosa."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "05",
+        "titulo": "Botiga en línia",
+        "nota": "1.490 €",
+        "clausulas": [
+          {
+            "id": "5.1",
+            "parrafos": [
+              "Es munta sobre Shopify, en un compte a nom del client, amb un disseny a la seva marca a partir d'una plantilla de Shopify."
+            ]
+          },
+          {
+            "id": "5.2",
+            "parrafos": [
+              "Un producte amb diverses talles o colors compta com un de sol. Inclou fins a 50 productes carregats, cobrament amb targeta i Bizum, enviaments, impostos, textos legals de venda i l'app de factures configurada. Cada 50 productes més costen 90 € si els carrega Teselar amb les dades a la seva plantilla, i res si els carrega el client."
+            ]
+          },
+          {
+            "id": "5.3",
+            "parrafos": [
+              "Castellà i català inclosos. Cada idioma més, 150 € amb els primers 50 productes, i 90 € per cada 50 productes més. Aquests 90 € no es paguen si el client dona la traducció a la plantilla."
+            ]
+          },
+          {
+            "id": "5.4",
+            "parrafos": [
+              "Shopify s'ocupa que la botiga estigui en línia, de la seguretat, del cobrament i de les actualitzacions. L'app de factures les emet i les envia. Teselar tria i configura l'app, que tindrà la declaració responsable del seu fabricant, i fa el disseny, el catàleg i la configuració."
+            ]
+          },
+          {
+            "id": "5.5",
+            "parrafos": [
+              "Les quotes de Shopify i de l'app i les comissions de cobrament les paga el client directament."
+            ]
+          },
+          {
+            "id": "5.6",
+            "parrafos": [
+              "Qui ven és el client. Ell respon davant dels compradors dels productes, els preus, els enviaments, les devolucions, els impostos i les factures."
+            ]
+          },
+          {
+            "id": "5.7",
+            "parrafos": [
+              "Connectar la botiga amb l'estoc, la facturació o la caixa que ja faci servir el client es pressuposta a part."
+            ]
+          },
+          {
+            "id": "5.8",
+            "parrafos": [
+              "Inclou 3 mesos de Pla Bàsic, en què Teselar vigila que entrin els pagaments i les factures. Després és opcional, i a la botiga el Pla Bàsic continua incloent aquesta vigilància. Sense manteniment, la botiga continua sent del client i funcionant."
+            ]
+          },
+          {
+            "id": "5.9",
+            "parrafos": [
+              "És del client el disseny fet per a ell. La plantilla, les apps i Shopify continuen sent dels seus propietaris i es fan servir amb les seves condicions."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "06",
+        "titulo": "Web Completa",
+        "nota": "2.490 €",
+        "clausulas": [
+          {
+            "id": "6.1",
+            "parrafos": [
+              "Inclou fins a 8 seccions fixades a la proposta, adaptació al mòbil, galeria de treballs amb filtres, blog i un panell per canviar textos i fotos, amb formació per fer-lo servir. Porta un formulari de contacte, que pot anar per passos, amb fins a 7 preguntes: avisa el client de cada resposta i la deixa apuntada en un full de càlcul. Inclou també botó de WhatsApp, enllaç amb la fitxa de Google i l'Instagram, textos legals i el SEO tècnic que detalla la proposta."
+            ]
+          },
+          {
+            "id": "6.2",
+            "parrafos": [
+              "Castellà, català i un idioma més inclosos. Cada idioma més, 150 €."
+            ]
+          },
+          {
+            "id": "6.3",
+            "parrafos": [
+              "Teselar prepara la web perquè la trobin els cercadors i els assistents d'intel·ligència artificial. No promet en quin lloc surt."
+            ]
+          },
+          {
+            "id": "6.4",
+            "parrafos": [
+              "El que surti del que està escrit, com una integració o una zona privada, es pressuposta a part."
+            ]
+          },
+          {
+            "id": "6.5",
+            "parrafos": [
+              "Es lliura sense galetes de seguiment. Si el client demana afegir-ne, o una eina que en faci servir, caldrà un avís de consentiment, que es pressuposta."
+            ]
+          },
+          {
+            "id": "6.6",
+            "parrafos": [
+              "Inclou 3 mesos de Pla Bàsic. Teselar avisa un mes abans que s'acabin i el client decideix si continua. Sense manteniment, la web és seva i continua publicada mentre ell pagui el seu allotjament i el seu domini, però sense vigilància."
+            ]
+          },
+          {
+            "id": "6.7",
+            "parrafos": [
+              "Si el client contracta també un programa de gestió de Teselar, la connexió del formulari amb el programa va inclosa."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "07",
+        "titulo": "Web Immobiliària",
+        "nota": "2.990 €",
+        "clausulas": [
+          {
+            "id": "7.1",
+            "parrafos": [
+              "Web amb cercador, filtres, fitxes amb galeria i mapa, destacats, contacte per immoble, SEO local i textos legals. Cada contacte de la web entra al programa del client, si aquest ho permet, o li arriba per correu."
+            ]
+          },
+          {
+            "id": "7.2",
+            "parrafos": [
+              "Els immobles arriben a la web d'una d'aquestes dues maneres, al mateix preu: des del programa de gestió del client, connectat, o des d'un panell propi on els puja ell, amb el seu estat: disponible, reservat o venut. La proposta diu quina."
+            ]
+          },
+          {
+            "id": "7.3",
+            "parrafos": [
+              "Teselar comprova abans de la proposta que el programa deixa connectar la web. Si no ho permet, el client pot triar el panell, i aleshores puja cada immoble als dos llocs."
+            ]
+          },
+          {
+            "id": "7.4",
+            "parrafos": [
+              "Als portals publica el programa del client. Amb el panell, la web prepara cada nit el fitxer per a Kyero. Idealista, Fotocasa, Habitaclia i altres depenen que cada portal doni la seva clau, i no estan inclosos si la proposta no els anomena."
+            ]
+          },
+          {
+            "id": "7.5",
+            "parrafos": [
+              "Castellà, català i quatre idiomes més, a triar. Cada idioma més, 150 €. Les fitxes surten en tots aquests idiomes, també les que es pugin després del lliurament: si no arriben traduïdes, la web les tradueix sola. Si el traductor supera la seva quota gratuïta, l'excés el paga el client al seu compte."
+            ]
+          },
+          {
+            "id": "7.6",
+            "parrafos": [
+              "Inclou 3 mesos de Pla Bàsic. Després és opcional i recomanat, perquè vigila la connexió amb el programa o, si hi ha panell, el fitxer per a Kyero. Sense aquest pla, si falla alguna d'aquestes coses, Teselar no se n'assabenta, i arreglar-ho es pressuposta."
+            ]
+          },
+          {
+            "id": "7.7",
+            "parrafos": [
+              "Si el client canvia de programa de gestió, la web continua sent seva i connectar-la al nou es pressuposta."
+            ]
+          },
+          {
+            "id": "7.8",
+            "parrafos": [
+              "El client respon de les dades, els preus i les fotos dels seus immobles, també quan arriben sols des del seu programa."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "08",
+        "titulo": "Programes de gestió a mida",
+        "nota": "5.900 € per peça · dues, 10.915 € · tres, 15.930 €",
+        "clausulas": [
+          {
+            "id": "8.1",
+            "parrafos": [
+              "Són tres peces que es contracten soltes o juntes: clients i contractes, tècnics i avisos, i facturació i estoc. L'abast de cadascuna es tanca a la proposta. Comença sempre per l'auditoria, i el que s'afegeixi a les peces es pressuposta amb ella."
+            ]
+          },
+          {
+            "id": "8.2",
+            "parrafos": [
+              "No hi ha límit d'usuaris ni es paga per usuari."
+            ]
+          },
+          {
+            "id": "8.3",
+            "parrafos": [
+              "Es paga amb un senyal del 10 % i 4 quotes: quan el client aprova el disseny i el detall de cada pantalla, dins de l'abast de la proposta, quan prova la part principal del programa amb dades de prova, quan el programa està en marxa amb les seves dades i l'equip format, i en acceptar-lo després de les setmanes d'ús real que digui la proposta. En aquestes setmanes Teselar ajusta el que calgui dins de l'abast, de manera que el programa no té a part la setmana d'ajustos de la C3. Els 7 dies per revisar aquest últim lliurament comencen quan s'acaben les setmanes d'ús real."
+            ]
+          },
+          {
+            "id": "8.4",
+            "parrafos": [
+              "La base de dades va en un compte a nom del client, a la Unió Europea, i la paga ell. Avui costa uns 25 dòlars al mes. Teselar hi té accés només per construir i mantenir el programa."
+            ]
+          },
+          {
+            "id": "8.5",
+            "parrafos": [
+              "Al mòbil, el programa guarda sense cobertura el que digui la proposta i ho envia quan torna el senyal."
+            ]
+          },
+          {
+            "id": "8.6",
+            "parrafos": [
+              "Aquest punt és només per a qui contracta la peça de facturació i estoc. El programa treu les factures en PDF fins que Verifactu sigui obligatori per al client. Fins aleshores, aquestes factures no estan adaptades a Verifactu. Si el mòdul de Teselar està a punt abans d'aquesta data, l'adaptació va inclosa.",
+              "Si no hi estarà, Teselar avisa el client per escrit almenys 60 dies abans de la data, i ell tria:",
+              "a) Continuar amb Teselar. Teselar connecta un programa que compleixi, triat per ella, i paga la quota que calgui per emetre les factures del client, mentre ell faci servir el programa de gestió i fins que el mòdul estigui a punt. Aleshores el passa al mòdul, sense cost.",
+              "b) Buscar un altre programa pel seu compte. El de gestió deixa de treure factures, sense cost per al client, i Teselar li lliura les seves dades. Tota la resta continua funcionant. La quota del programa que triï la paga ell, i connectar-lo es pressuposta a part."
+            ]
+          },
+          {
+            "id": "8.7",
+            "parrafos": [
+              "Si el programa porta el registre de jornada, és el client qui l'ha de guardar quatre anys, també si deixa de fer servir el programa."
+            ]
+          },
+          {
+            "id": "8.8",
+            "parrafos": [
+              "El programa és del client, amb el seu codi, quan l'ha pagat sencer."
+            ]
+          },
+          {
+            "id": "8.9",
+            "parrafos": [
+              "Inclou la formació de l'equip i el primer any de Pla Bàsic, una sola vegada per projecte encara que hi hagi diverses peces. Després és opcional: sense aquest pla, el programa continua funcionant, però Teselar no el vigila ni en fa les còpies de seguretat."
+            ]
+          },
+          {
+            "id": "8.10",
+            "parrafos": [
+              "Si només cal apuntar hores i material, la proposta pot canviar la peça de tècnics per un formulari al mòbil, amb el preu que indiqui."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "09",
+        "titulo": "IA a la teva empresa",
+        "nota": "Assistent per a la web, 990 € + 49 €/mes · la resta, a mida",
+        "clausulas": [
+          {
+            "id": "9.1",
+            "parrafos": [
+              "L'assistent per a la web contesta amb la informació del negoci i recull el contacte. No toca l'agenda. Costa 990 € i 49 € al mes, no necessita auditoria i serveix també per a webs que no ha fet Teselar."
+            ]
+          },
+          {
+            "id": "9.2",
+            "parrafos": [
+              "Els assistents a mida, les tasques que prepara la intel·ligència artificial i revisa una persona, la implantació d'eines i la formació es pressuposten després de l'auditoria. La proposta fixa la quota de cada assistent i el seu límit de converses."
+            ]
+          },
+          {
+            "id": "9.3",
+            "parrafos": [
+              "La quota d'un assistent inclou la intel·ligència artificial, que va en un compte de pagament de Teselar, revisar cada mes les seves converses, corregir el que contesti malament i mantenir-ne al dia la informació. En el de la web, fins a 500 converses al mes; si se superen, no es talla, i per canviar la quota cal l'acord del client. La quota comença el dia que l'assistent contesta als primers clients reals."
+            ]
+          },
+          {
+            "id": "9.4",
+            "parrafos": [
+              "L'assistent a mida i el seu codi són del client quan els ha pagat. Si deixa la quota, s'atura el dia que té efecte la baixa, perquè la intel·ligència artificial va en el compte de Teselar. Per recuperar-lo pot tornar a pagar la quota o demanar pressupost per passar-lo a un compte seu."
+            ]
+          },
+          {
+            "id": "9.5",
+            "parrafos": [
+              "L'assistent per a la web es lliura amb el seu codi quan el client l'ha pagat, juntament amb el de la web si l'ha fet Teselar. El que s'ha preparat per al seu negoci és seu. La peça comuna amb què es construeix, que és el programa del xat i val per a qualsevol negoci, continua sent de Teselar, i el client la pot fer servir i modificar a la seva web sense límit de temps. Si deixa la quota, l'assistent s'atura el dia que té efecte la baixa, perquè la intel·ligència artificial va en el compte de Teselar. Per recuperar-lo pot tornar a pagar la quota o demanar pressupost per passar-lo a un compte seu. En una web que Teselar no toqui, la proposta diu com s'instal·la i què es lliura."
+            ]
+          },
+          {
+            "id": "9.6",
+            "parrafos": [
+              "L'assistent diu que és automàtic en el seu primer missatge. Es pot equivocar: el client li dona informació correcta i avisa del que vegi malament. El que contesti no substitueix una persona quan calgui decidir una cosa important."
+            ]
+          },
+          {
+            "id": "9.7",
+            "parrafos": [
+              "Les converses es guarden 90 dies per poder revisar-les i després s'esborren soles. El client pot demanar un termini més curt."
+            ]
+          },
+          {
+            "id": "9.8",
+            "parrafos": [
+              "Les llicències d'eines per a l'equip (ChatGPT, Claude, Copilot i altres) van a nom del client, que les paga i n'accepta les condicions. Teselar les tria amb ell, les configura, escriu les normes d'ús i forma l'equip."
+            ]
+          },
+          {
+            "id": "9.9",
+            "parrafos": [
+              "En queden fora els usos que la llei considera d'alt risc, com filtrar candidats a una feina o avaluar treballadors."
+            ]
+          },
+          {
+            "id": "9.10",
+            "parrafos": [
+              "El proveïdor d'intel·ligència artificial de cada assistent s'indica a la proposta. Serà sempre un servei de pagament que no entreni amb les converses."
+            ]
+          },
+          {
+            "id": "9.11",
+            "parrafos": [
+              "Acompanyament d'IA: 150 € al mes per 5 hores, sense permanència. Les hores no s'acumulen. Amb el Pla Plus, les seves 5 hores valen també per a això."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mantenimiento",
+        "titulo": "Manteniment",
+        "nota": "Pla Bàsic, 60 €/mes · Pla Plus, 150 €/mes",
+        "clausulas": [
+          {
+            "id": "M1",
+            "parrafos": [
+              "Hi ha un sol pla per client, que cobreix tot el que Teselar li ha fet. Les quotes de cites i dels assistents van a part."
+            ]
+          },
+          {
+            "id": "M2",
+            "parrafos": [
+              "Pla Bàsic: vigilància automàtica les 24 hores, còpies de seguretat setmanals, actualitzacions, correcció d'errors, 1 hora de canvis al mes, resposta en 48 hores laborables com a màxim i informe trimestral."
+            ]
+          },
+          {
+            "id": "M3",
+            "parrafos": [
+              "Pla Plus: el del Bàsic, amb còpies diàries, 5 hores al mes, vigilància dels cobraments, revisió trimestral de velocitat i SEO, resposta el mateix dia, també en caps de setmana, festius i vacances, i en 4 hores si la incidència és crítica, i informe mensual. Els terminis del Pla Plus compten de 8:00 a 22:00, hora peninsular espanyola, tots els dies de l'any. El que arribi fora d'aquestes hores compta des de les 8:00 següents."
+            ]
+          },
+          {
+            "id": "M4",
+            "parrafos": [
+              "Els terminis són per contestar i posar-s'hi, no per tenir-ho resolt. 48 hores laborables són dos dies laborables. És crítica la incidència que impedeix fer servir el que s'ha contractat o cobrar."
+            ]
+          },
+          {
+            "id": "M5",
+            "parrafos": [
+              "Les hores són del client i valen per a qualsevol cosa que tingui amb Teselar. No s'acumulen, i el que falti es pressuposta."
+            ]
+          },
+          {
+            "id": "M6",
+            "parrafos": [
+              "El que va inclòs és sempre el Pla Bàsic: 3 mesos en les automatitzacions, les webs i la botiga, i un any en els programes de gestió. Comença a comptar el dia que el que s'ha lliurat es comença a fer servir de debò: quan es publica la web o la botiga, s'activa l'automatització o l'equip comença a treballar amb el programa. Teselar confirma aquesta data al client per escrit. Si el client té diversos períodes inclosos, val el que acabi més tard."
+            ]
+          },
+          {
+            "id": "M7",
+            "parrafos": [
+              "És opcional i sense permanència. Teselar avisa un mes abans que s'acabi el que va inclòs i no ho renova pel seu compte. Si el client no contesta, el pla s'acaba en aquella data i no se li cobra res. Sense pla, el que és del client continua sent seu; tornar més tard pot comportar una posada al dia, que es pressuposta."
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

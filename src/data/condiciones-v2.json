@@ -146,5 +146,153 @@
         "Comprobaciones: Teselar dará la documentación que el cliente le pida para demostrar que cumple. Si el cliente quiere una visita, con 30 días de aviso y a su cargo."
       ]
     }
+  },
+  "ca": {
+    "titulo": "Condicions generals de contractació de Teselar Software",
+    "intro": [
+      "Aquestes condicions s'apliquen a tots els serveis que Teselar Software presta a negocis (autònoms i societats) que els contracten per a la seva activitat. Juntament amb la proposta acceptada i, si n'hi ha, les condicions particulars del producte, formen el contracte."
+    ],
+    "clausulas": [
+      {
+        "titulo": "1. Parts",
+        "puntos": [
+          "Prestador: Rubén Reyes Agüera, amb NIF 47897952-S, que actua amb el nom comercial Teselar Software, amb domicili a Lloret de Mar (Girona). Contacte: info@teselarsoftware.com.",
+          "Client: qui accepta la proposta, amb les dades que declara en acceptar-la: nom complet, DNI o NIE i domicili i, si és una societat, la seva raó social, el seu NIF i el càrrec de qui accepta.",
+          "Qui accepta en nom d'una societat declara que té prou poders per fer-ho i respon d'aquesta declaració. Si no consta com a administrador al Registre Mercantil, Teselar li podrà demanar l'escriptura de poders abans de començar."
+        ]
+      },
+      {
+        "titulo": "2. Objecte",
+        "puntos": [
+          "El servei és el que descriu la proposta acceptada: abast, lliuraments, exclusions i calendari, tal com van quedar en la versió que el client va acceptar. El que no estigui a l'abast es pressuposta a part."
+        ]
+      },
+      {
+        "titulo": "3. Preu i impostos",
+        "puntos": [
+          "Els imports són els de la proposta acceptada, més l'IVA que correspongui.",
+          "La proposta es pot acceptar durant el termini de vigència que indica, que és de 30 dies si no diu una altra cosa."
+        ]
+      },
+      {
+        "titulo": "4. Forma de pagament",
+        "puntos": [
+          "Senyal: el 10 % del projecte, amb un mínim de 150 €, en acceptar. Forma part del preu i reserva el lloc al calendari. Si el client deixa el projecte sense causa, no es retorna (clàusula 13). Si abans hi va haver una auditoria de processos, els seus 150 € es descompten del senyal si el client accepta la proposta en els 30 dies següents a rebre-la.",
+          "La resta, en les quotes que indica la proposta. Cadascuna es paga contra un lliurament, no contra una data. Les quotes mensuals són una altra cosa i van a la clàusula 5.",
+          "Només per transferència bancària.",
+          "Cada quota de lliurament es factura quan aquell lliurament queda acceptat (clàusula 6) i es paga en els 15 dies naturals següents a la factura.",
+          "Retards: una factura no pagada a temps meritarà l'interès de demora legal i la indemnització de 40 € per costos de cobrament que fixa la Llei 3/2004.",
+          "Impagament: Teselar avisarà per escrit i, si en 10 dies naturals no s'ha pagat, podrà suspendre la feina i el servei sense que això sigui un incompliment seu. Si l'impagament continua, s'aplica la clàusula 13."
+        ]
+      },
+      {
+        "titulo": "5. Quotes mensuals, canvis de preu i baixes",
+        "puntos": [
+          "Si el preu inclou mesos de manteniment, no es renoven sols: Teselar avisa un mes abans que s'acabin. Una quota mensual que el client ha contractat es paga per avançat i continua mes a mes fins que la deixa.",
+          "Sense permanència. El client es pot donar de baixa d'una quota mensual avisant amb 15 dies per escrit a info@teselarsoftware.com. La baixa té efecte al final del període ja pagat, i aquell dia s'atura el que necessita la quota per funcionar. Teselar confirma per escrit que l'ha rebuda i la data en què té efecte.",
+          "En donar-se de baixa, el que és del client es queda amb ell. El que necessita la quota per funcionar són el producte de cites i els assistents d'IA.",
+          "Teselar no canvia la quota pel seu compte. Si un tercer de qui depèn el servei apuja els seus preus (Meta, el proveïdor del model, l'allotjament), Teselar avisarà amb 30 dies i el client es podrà donar de baixa sense cost.",
+          "Si és Teselar qui deixa de prestar un servei amb quota, avisarà per escrit amb 60 dies. Durant aquest temps el servei continua funcionant, el client pot marxar abans sense cost i se li retorna la part de la quota que no hagi fet servir. Teselar li lliura les seves dades en un full de càlcul."
+        ]
+      },
+      {
+        "titulo": "6. Acceptació dels lliuraments",
+        "puntos": [
+          "Cada lliurament és una cosa que el client pot comprovar per si mateix. Té 7 dies naturals per revisar-lo; si en aquest termini no comunica per escrit una objecció concreta, el lliurament queda acceptat.",
+          "Una objecció ha d'assenyalar en què no compleix el lliurament el que diu la proposta acceptada. El que es demani de més és un canvi d'abast (clàusula 8).",
+          "Teselar corregeix el que s'ha objectat i l'hi mostra al client, en persona, per videotrucada o per escrit amb captures. Si la correcció resol el que deia l'objecció, el lliurament queda acceptat en aquell moment. Si el client considera que no ho resol, s'aplica la clàusula 14."
+        ]
+      },
+      {
+        "titulo": "7. Obligacions de cada part",
+        "puntos": [
+          "Teselar fa el que diu l'abast, en els terminis que depenen de Teselar, i avisa dels que depenen d'altres.",
+          "El client aporta el que la proposta indica a «El que necessito de tu».",
+          "Si el client no aporta alguna cosa a temps, els terminis afectats es desplacen tant com duri el retard, i no compta com a retard de Teselar. Si el retard passa de 30 dies, Teselar pot proposar un calendari nou per al que queda, segons la seva disponibilitat."
+        ]
+      },
+      {
+        "titulo": "8. Canvis d'abast",
+        "puntos": [
+          "Un canvi comercial és una versió nova de la proposta, que el client ha de tornar a acceptar."
+        ]
+      },
+      {
+        "titulo": "9. Propietat intel·lectual",
+        "puntos": [
+          "Quan el client hagi pagat tots els imports del projecte, Teselar li cedeix, sense exclusiva, els drets d'explotació sobre el que s'ha creat per a ell (disseny, codi font i codi objecte, configuració i documentació): de reproducció, transformació (inclosa la modificació i l'ampliació del codi), distribució i comunicació pública, per a tot el món i durant tot el temps que durin aquests drets. Se li lliura el codi font en un repositori al seu nom o en una còpia completa. Abans de la posada en marxa, el client pot fer servir el que s'ha lliurat per revisar-ho. Des de la posada en marxa ho pot fer servir al seu negoci encara que quedin quotes per pagar, mentre estigui al corrent. La cessió arriba amb l'últim pagament.",
+          "Teselar conserva els seus drets i pot reutilitzar el codi en altres projectes, però mai les dades del client ni dels seus clients, la seva marca, els seus textos, els seus continguts ni la informació confidencial del seu negoci.",
+          "Les plantilles, components i eines que Teselar ja tenia continuen sent de Teselar. El client rep una llicència gratuïta, per a tot el món i sense límit de temps, per fer-les servir com a part del que s'ha lliurat.",
+          "Teselar consent que el client transmeti aquests drets a qui adquireixi o continuï el seu negoci.",
+          "Si el client vol l'exclusiva sobre el que s'ha creat per a ell, es pacta i es pressuposta a la seva proposta.",
+          "El producte de cites és de Teselar, i el client el fa servir mentre paga la quota. De qui és cada assistent d'IA ho diuen les condicions particulars. Les dades i els continguts del client són sempre seus.",
+          "Encara que la llei no protegeixi alguna part del que s'ha lliurat com a propietat intel·lectual, el que diu aquesta clàusula es compleix igual, perquè les parts ho acorden en aquest contracte.",
+          "Portfoli: Teselar pot citar el client (nom i logotip) i mostrar la feina sense dades personals de ningú; en clients del sector salut, només amb dades inventades. El client pot retirar aquest permís d'aquí endavant."
+        ]
+      },
+      {
+        "titulo": "10. Protecció de dades",
+        "puntos": [
+          "Quan Teselar tracta dades dels clients del client per prestar el servei, ho fa com a encarregat del tractament, per compte del client i segons l'annex d'encàrrec del tractament, que forma part d'aquestes condicions.",
+          "Les dades de qui accepta la proposta les tracta Teselar com a responsable, per registrar l'acceptació i gestionar el contracte, tal com explica la política de privadesa de teselarsoftware.com."
+        ]
+      },
+      {
+        "titulo": "11. Garanties i responsabilitat",
+        "puntos": [
+          "Només es garanteix el que digui la secció de garantia de la proposta o de les condicions particulars.",
+          "La responsabilitat de Teselar per qualsevol dany derivat del servei es limita a l'import que el client hagi pagat pel servei que l'ha causat en els 12 mesos anteriors al dany. No respon del lucre cessant ni de danys indirectes. Aquesta limitació no s'aplica als danys causats amb dol o culpa greu, ni limita els drets de les persones les dades de les quals es tracten.",
+          "Teselar no respon de les fallades, talls o canvis de condicions de serveis de tercers que no controla (Meta/WhatsApp, Google, l'allotjament). Si un d'ells canvia o talla el servei, Teselar avisarà tan aviat com ho sàpiga i proposarà una alternativa raonable. Si no n'hi ha, qualsevol de les dues parts pot acabar el servei afectat sense penalització."
+        ]
+      },
+      {
+        "titulo": "12. Com es contracta i què es guarda",
+        "puntos": [
+          "Passos: Teselar envia al client un enllaç personal a la seva proposta, des de la qual pot obrir aquestes condicions generals i les particulars del que contracta. El client la llegeix, obre «Acceptar la proposta», revisa en aquell mateix diàleg les condicions de la proposta i els enllaços a les condicions generals i particulars, omple les seves dades, marca les caselles i confirma. Al client se li apliquen les versions que enllaça la seva proposta, encara que Teselar en publiqui d'altres després.",
+          "Corregir errors: fins que prem «Confirmar l'acceptació», el client pot revisar i canviar tot el que ha escrit. Si després veu un error a les seves dades, n'hi ha prou d'escriure a info@teselarsoftware.com. Si el que vol canviar és la proposta, se'n fa una versió nova (clàusula 8).",
+          "Arxiu: Teselar guarda la versió acceptada, la seva empremta SHA-256, la data i l'hora del servidor, les caselles marcades, les versions de les condicions generals i particulars i les dades declarades. En acceptar, el client rep per correu un PDF amb la proposta acceptada, aquestes condicions, les particulars del que contracta i l'annex d'encàrrec del tractament; aquest correu és també la confirmació de recepció de l'acceptació.",
+          "Llengües: el contracte es pot formalitzar en castellà o en català, a elecció del client. Aquestes condicions i les particulars estan disponibles en les dues llengües, en exemplars separats.",
+          "Acceptar així és una forma vàlida de contractar i de deixar constància del consentiment."
+        ]
+      },
+      {
+        "titulo": "13. Durada i terminació",
+        "puntos": [
+          "El contracte dura el que duri el servei descrit a la proposta i, si hi ha quota mensual, fins que una de les parts la doni de baixa segons la clàusula 5.",
+          "Incompliment: si una part no compleix, l'altra pot exigir-ne el compliment o resoldre el contracte i, en tots dos casos, demanar la indemnització que correspongui. Abans de resoldre, avisarà per escrit i donarà 15 dies naturals per corregir-ho.",
+          "Si el client acaba sense causa: paga els lliuraments ja acceptats i, com a compensació per la feina feta, la part proporcional del pagament del lliurament en curs, segons el temps transcorregut sobre el previst per a aquest lliurament a la proposta. Per exemple, si estava previst en 30 dies i ho deixa el dia 15, paga la meitat del que costava aquell lliurament. Mai no paga més que el lliurament sencer, i no compten els dies de retard, siguin de qui siguin, ni els d'espera a un tercer, com Meta. El senyal no es retorna, i va a part de l'anterior. Si ja ho va pagar tot en acceptar, no paga res més. El que s'ha desenvolupat continua sent de Teselar (clàusula 9); si el client ho vol, ho pot adquirir pagant el que falti del projecte. El producte de cites no es pot adquirir, perquè és de Teselar. Si el projecte porta una web juntament amb una altra cosa i la web ja està publicada, el client se la queda si paga el preu de la web: compta el que hagi pagat per lliuraments acceptats, però no el senyal ni la part del lliurament a mitges, i pot posar la diferència. Les seves dades se li retornen i s'esborren com diu l'annex.",
+          "Si és Teselar qui no pot acabar el projecte: lliura al client el que hagi pagat, amb el seu codi i amb els drets de la clàusula 9 sobre això, perquè ho pugui continuar un altre professional. Li retorna el senyal i no li cobra el lliurament a mitges. El client conserva, a més, el que li reconegui la llei.",
+          "Si Teselar acaba per impagament: després de l'avís de 10 dies i la suspensió de la clàusula 4. El client paga el que s'ha lliurat i acceptat, i la cessió de la clàusula 9 no es produeix fins que ho hagi pagat tot."
+        ]
+      },
+      {
+        "titulo": "14. Llei aplicable i desacords",
+        "puntos": [
+          "El contracte es regeix per la llei espanyola, sense perjudici del dret civil català quan sigui aplicable.",
+          "Abans d'anar als tribunals, les parts intentaran resoldre el desacord parlant-ne directament, a petició per escrit de qualsevol d'elles, durant 30 dies."
+        ]
+      },
+      {
+        "titulo": "15. Quin document mana",
+        "puntos": [
+          "Si hi ha contradicció, mana la proposta acceptada, després les condicions particulars del producte i després aquestes condicions generals. El que s'ha acceptat no ho canvia cap de les parts pel seu compte."
+        ]
+      }
+    ],
+    "anexo": {
+      "titulo": "Annex. Encàrrec del tractament de dades (art. 28 del RGPD)",
+      "puntos": [
+        "Objecte i durada: Teselar tracta les dades personals que el client li confia només per prestar el servei de la proposta acceptada, mentre duri el servei.",
+        "Dades i interessats: les que el servei necessita segons la proposta (per exemple, nom, telèfon, adreça, cites o feines dels clients del negoci). Si un producte tracta categories especials de dades, ho diuen les seves condicions particulars.",
+        "Instruccions: les instruccions documentades del client són el contracte i la configuració del servei. Teselar tracta les dades només seguint aquestes instruccions, tret que una llei l'obligui a una altra cosa; en aquest cas l'hi dirà abans, si aquella llei ho permet. El mateix val per treure dades de la Unió Europea: només amb els proveïdors que anomenen les condicions particulars o la proposta. Si Teselar creu que una instrucció incompleix la normativa de protecció de dades, ho dirà al client immediatament.",
+        "Confidencialitat: qui tracti les dades per part de Teselar es compromet per escrit a mantenir-les en secret.",
+        "Seguretat: Teselar aplica mesures adequades al risc: xifratge en les comunicacions, accés amb usuari i contrasenya i, des que es treballa amb dades reals, còpies de seguretat amb la freqüència que diguin les condicions particulars o la proposta. La proposta o les condicions particulars en poden afegir d'altres.",
+        "Subencarregats: el client autoritza Teselar a fer servir els proveïdors que indiquin la proposta o les condicions particulars del producte. Els serveis contractats a nom del client són proveïdors seus, no de Teselar. Teselar avisarà abans d'afegir-ne o canviar-ne un, i el client s'hi podrà oposar.",
+        "Drets dels interessats: Teselar exportarà o esborrarà les dades d'una persona quan el client li ho demani.",
+        "Bretxes i avaluacions d'impacte: Teselar ajudarà el client a complir les seves obligacions de seguretat i l'avisarà de qualsevol bretxa sense dilació indeguda i, en tot cas, en 48 hores des que la conegui.",
+        "En acabar: el client tria rebre les seves dades (en un format de full de càlcul) i després s'esborren. Les còpies de seguretat s'esborren soles en els 30 dies següents a aquest esborrament.",
+        "Comprovacions: Teselar donarà la documentació que el client li demani per demostrar que compleix. Si el client vol una visita, amb 30 dies d'avís i a càrrec seu."
+      ]
+    }
   }
 }
