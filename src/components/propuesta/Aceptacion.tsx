@@ -12,21 +12,25 @@ import type { Justificante } from '@/lib/propuestas/aceptar';
 import type { Estado } from '@/lib/propuestas/leer';
 import { euros, momento } from '@/lib/propuestas/formato';
 import type { Lengua } from '@/lib/propuestas/condiciones';
+import { primerPago } from '@/lib/propuestas/pagos';
 import { TEXTOS, type Textos } from '@/lib/propuestas/textos';
 import Condiciones from './Condiciones';
+import EnlacesCondiciones, { type RutasCondiciones } from './EnlacesCondiciones';
 
-/** Lo que el dialogo necesita de las condiciones generales; el texto entero se queda en el servidor. */
+/** Lo que el dialogo necesita de las condiciones de esta propuesta; el texto entero se queda en el servidor. */
 export interface DatosCondiciones {
-  version: number;
-  /** La pagina de las condiciones en la lengua de la propuesta, y en la otra. */
-  ruta: string;
-  otra: string;
+  generales: number;
+  particulares: number;
+  /** «Web Completa y Mantenimiento». */
+  nombres: string;
+  rutas: RutasCondiciones;
 }
 
 interface Ctx {
   abrir: () => void;
   T: Textos;
-  estado: Estado;
+  /** Vigente y con sus condiciones: las propuestas de antes del 24/12 no las llevan y no se pueden aceptar. */
+  aceptable: boolean;
   alcanceAbierto: boolean;
   alternarAlcance: () => void;
 }
@@ -70,11 +74,12 @@ export function ProveedorAceptacion({
   instantanea: InstantaneaV1;
   offerHash: string;
   estado: Estado;
-  condiciones: DatosCondiciones;
+  condiciones: DatosCondiciones | null;
   children: React.ReactNode;
 }) {
   const l: Lengua = instantanea.idioma ?? 'es';
   const T = TEXTOS[l];
+  const aceptable = estado === 'vigente' && condiciones !== null;
   const dialogo = useRef<HTMLDialogElement>(null);
   const router = useRouter();
   const [capacidad, setCapacidad] = useState<string | null>(null);
@@ -99,9 +104,9 @@ export function ProveedorAceptacion({
   }, [instantanea.referencia]);
 
   const abrir = useCallback(() => {
-    if (estado !== 'vigente') return;
+    if (!aceptable) return;
     dialogo.current?.showModal();
-  }, [estado]);
+  }, [aceptable]);
 
   const alternarAlcance = useCallback(() => {
     setAlcanceAbierto((abierto) => {
@@ -138,7 +143,6 @@ export function ProveedorAceptacion({
           casilla_leido: f.get('leido') === 'on',
           casilla_autoridad: f.get('autoridad') === 'on',
           casilla_condiciones: f.get('condiciones') === 'on',
-          condiciones_version: condiciones.version,
           lengua: l,
           idempotency_key: claveDelIntento(instantanea.referencia, instantanea.version),
         }),
@@ -154,13 +158,13 @@ export function ProveedorAceptacion({
     }
   }
 
-  const primerPago = instantanea.pagos.hitos[0];
+  const pago = primerPago(instantanea);
 
   return (
-    <Contexto.Provider value={{ abrir, T, estado, alcanceAbierto, alternarAlcance }}>
+    <Contexto.Provider value={{ abrir, T, aceptable, alcanceAbierto, alternarAlcance }}>
       {children}
       {/* Solo si se puede aceptar: el dialogo cerrado tambien va en el HTML, con todas las condiciones dentro. */}
-      {estado === 'vigente' && (
+      {estado === 'vigente' && condiciones && (
         <dialog ref={dialogo} lang={l} className="dialogo" aria-labelledby="dialogo-titulo" onClose={() => envio.fase === 'hecho' && router.refresh()}>
           <div className="dialogo-cabecera">
             <h2 id="dialogo-titulo">{envio.fase === 'hecho' ? T.propuestaAceptada : T.loQueAceptas}</h2>
@@ -193,7 +197,7 @@ export function ProveedorAceptacion({
                   </div>
                 </dl>
                 {!envio.yaEstaba && envio.correo && <p>{T.correoEnviado(envio.correo)}</p>}
-                {primerPago && <p>{T.primerPago(primerPago.hito, euros(primerPago.importe_centimos))}</p>}
+                <p>{pago ? T.primerPago(pago.hito, `${euros(pago.importe_centimos)}${pago.mensual ? T.alMes : ''}`) : T.senalPagada}</p>
                 <button type="button" className="boton boton-principal" onClick={cerrar}>
                   {T.volver}
                 </button>
@@ -265,15 +269,7 @@ export function ProveedorAceptacion({
                     <label className="casilla">
                       <input type="checkbox" name="condiciones" required />
                       <span>
-                        {T.casillaCondiciones(condiciones.version)[0]}
-                        {/* Pestana nueva: un enlace aqui no puede tocar el fragmento de esta pagina (la capacidad). */}
-                        <a href={condiciones.ruta} target="_blank" rel="noopener">
-                          {T.casillaCondiciones(condiciones.version)[1]}
-                        </a>
-                        {T.casillaCondiciones(condiciones.version)[2]}{' '}
-                        <a href={condiciones.otra} target="_blank" rel="noopener" lang={l === 'es' ? 'ca' : 'es'}>
-                          {l === 'es' ? '(en català)' : '(en castellano)'}
-                        </a>
+                        <EnlacesCondiciones trozos={T.casillaCondiciones(condiciones.generales, condiciones.nombres, condiciones.particulares)} rutas={condiciones.rutas} />
                       </span>
                     </label>
                     <label className="casilla">
@@ -311,7 +307,7 @@ export function ProveedorAceptacion({
 
 export function BotonAceptar({ className = 'boton boton-principal', children }: { className?: string; children?: React.ReactNode }) {
   const ctx = useContext(Contexto);
-  if (!ctx || ctx.estado !== 'vigente') return null;
+  if (!ctx?.aceptable) return null;
   return (
     <button type="button" className={className} onClick={ctx.abrir}>
       {children ?? ctx.T.botonAceptar} <span aria-hidden="true">→</span>

@@ -1,0 +1,89 @@
+{
+  "productos": [
+    "auditoria"
+  ],
+  "idioma": "ca",
+  "portada": {
+    "titular": "Veure on se te'n va el temps, abans de muntar res.",
+    "subtitulo": "Una sessió amb els teus papers al davant i un informe escrit amb el que canviaria i el que no."
+  },
+  "partes": {
+    "cliente": {
+      "nombre": "[FALTA: nombre]",
+      "negocio": "[FALTA: negocio]"
+    },
+    "proveedor": {
+      "nombre": "Rubén Reyes Agüera",
+      "marca": "Teselar Software",
+      "nif": "47897952-S"
+    }
+  },
+  "situacion": {
+    "palabras_del_cliente": [
+      "[FALTA: el que va dir, amb les seves paraules]"
+    ],
+    "lo_que_funciona": null
+  },
+  "solucion": {
+    "resumen": "Una auditoria de processos: mirem junts com treballes i et dic per escrit què compensa canviar.",
+    "dia_a_dia": [
+      "Si no veig res que et compensi, t'ho dic i no hi ha proposta.",
+      "Si després acceptes la proposta que en surti en 30 dies, els 150 € es descompten del seu senyal."
+    ]
+  },
+  "alcance": [
+    "Una sessió de 60 a 90 minuts, amb les teves dades al davant.",
+    "El mapa de fins a tres processos, els que triïs tu: per exemple, pressupostos, comandes o cites.",
+    "Un repàs de la teva web i les teves xarxes."
+  ],
+  "entregables": [
+    "Un informe escrit de 2 o 3 pàgines.",
+    "Si compensa, la proposta amb el seu preu."
+  ],
+  "exclusiones": [
+    "Muntar el que surti de l'informe: va en la seva pròpia proposta."
+  ],
+  "dependencias": [
+    "Els papers d'un mes qualsevol, tal com els tinguis. No cal que portis xifres calculades.",
+    "Als teus papers hi pot haver noms de clients. No els faig servir per a res més que l'informe i no hi intervé cap proveïdor meu. Només gravo la sessió si m'hi deixes: la passo a text al meu ordinador i esborro l'àudio."
+  ],
+  "calendario": [
+    {
+      "tramo": "La sessió",
+      "depende_de": "tots dos",
+      "plazo": "El dia que acordem, després del pagament"
+    },
+    {
+      "tramo": "L'informe",
+      "depende_de": "Teselar",
+      "plazo": "[FALTA: dies després de la sessió]"
+    }
+  ],
+  "precio": {
+    "moneda": "EUR",
+    "conceptos": [
+      {
+        "concepto": "Auditoria de processos",
+        "importe_centimos": 15000,
+        "periodicidad": "unico"
+      }
+    ]
+  },
+  "impuestos": {
+    "precios_mas_iva": true,
+    "nota": null
+  },
+  "pagos": {
+    "hitos": [
+      {
+        "hito": "Pagament únic",
+        "importe_centimos": 15000,
+        "cuando": "En acceptar, abans de la sessió"
+      }
+    ],
+    "notas": []
+  },
+  "garantia": null,
+  "vigencia_dias": 30,
+  "siguiente_paso": "Si t'encaixa, prem «Acceptar la proposta» i t'escric amb les dades per al pagament i per triar el dia."
+}

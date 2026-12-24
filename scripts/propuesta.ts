@@ -184,6 +184,7 @@ export async function avance(client: Client, referencia: string, n: number, desh
     if (rows.length === 0) throw new Error(`${referencia} no esta aceptada: el seguimiento empieza al aceptar`);
     const hitos = (rows[0].snapshot as InstantaneaV1).pagos.hitos;
     if (!Number.isSafeInteger(n) || n < 1 || n > hitos.length) throw new Error(`El hito va de 1 a ${hitos.length}`);
+    if (hitos[n - 1].pagado_el) throw new Error(`El hito ${n} es la auditoria, que ya estaba pagada: no se marca`);
     const ultimo = await client.query(
       `SELECT tipo FROM evento WHERE proposal_id = $1 AND tipo IN ('hito_cumplido', 'hito_deshecho')
          AND (detalle->>'hito')::int = $2 ORDER BY evento_id DESC LIMIT 1`,

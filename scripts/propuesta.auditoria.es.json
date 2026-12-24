@@ -1,0 +1,89 @@
+{
+  "productos": [
+    "auditoria"
+  ],
+  "idioma": "es",
+  "portada": {
+    "titular": "Ver dónde se te va el tiempo, antes de montar nada.",
+    "subtitulo": "Una sesión con tus papeles delante y un informe escrito con lo que cambiaría y lo que no."
+  },
+  "partes": {
+    "cliente": {
+      "nombre": "[FALTA: nombre]",
+      "negocio": "[FALTA: negocio]"
+    },
+    "proveedor": {
+      "nombre": "Rubén Reyes Agüera",
+      "marca": "Teselar Software",
+      "nif": "47897952-S"
+    }
+  },
+  "situacion": {
+    "palabras_del_cliente": [
+      "[FALTA: lo que dijo, con sus palabras]"
+    ],
+    "lo_que_funciona": null
+  },
+  "solucion": {
+    "resumen": "Una auditoría de procesos: miramos juntos cómo trabajas y te digo por escrito qué compensa cambiar.",
+    "dia_a_dia": [
+      "Si no veo nada que te compense, te lo digo y no hay propuesta.",
+      "Si después aceptas la propuesta que salga de aquí en 30 días, los 150 € se descuentan de su señal."
+    ]
+  },
+  "alcance": [
+    "Una sesión de 60 a 90 minutos, con tus datos delante.",
+    "El mapa de hasta tres procesos, los que elijas tú: por ejemplo, presupuestos, pedidos o citas.",
+    "Un repaso de tu web y tus redes."
+  ],
+  "entregables": [
+    "Un informe escrito de 2 o 3 páginas.",
+    "Si compensa, la propuesta con su precio."
+  ],
+  "exclusiones": [
+    "Montar lo que salga del informe: va en su propia propuesta."
+  ],
+  "dependencias": [
+    "Los papeles de un mes cualquiera, como los tengas. No hace falta que traigas cifras calculadas.",
+    "En tus papeles puede haber nombres de clientes. No los uso para nada más que el informe y no interviene ningún proveedor mío. Solo grabo la sesión si me dejas: la paso a texto en mi ordenador y borro el audio."
+  ],
+  "calendario": [
+    {
+      "tramo": "La sesión",
+      "depende_de": "los dos",
+      "plazo": "El día que acordemos, después del pago"
+    },
+    {
+      "tramo": "El informe",
+      "depende_de": "Teselar",
+      "plazo": "[FALTA: días después de la sesión]"
+    }
+  ],
+  "precio": {
+    "moneda": "EUR",
+    "conceptos": [
+      {
+        "concepto": "Auditoría de procesos",
+        "importe_centimos": 15000,
+        "periodicidad": "unico"
+      }
+    ]
+  },
+  "impuestos": {
+    "precios_mas_iva": true,
+    "nota": null
+  },
+  "pagos": {
+    "hitos": [
+      {
+        "hito": "Pago único",
+        "importe_centimos": 15000,
+        "cuando": "Al aceptar, antes de la sesión"
+      }
+    ],
+    "notas": []
+  },
+  "garantia": null,
+  "vigencia_dias": 30,
+  "siguiente_paso": "Si te encaja, pulsa «Aceptar propuesta» y te escribo con los datos para el pago y para elegir el día."
+}

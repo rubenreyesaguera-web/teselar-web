@@ -4,6 +4,9 @@
 import type { Lengua } from './condiciones';
 import type { Estado } from './leer';
 
+/** Un texto con enlaces a las condiciones dentro: los trozos sueltos son texto; los otros, el enlace que dicen. */
+export type Trozo = string | { a: 'generales' | 'particulares'; t: string };
+
 export interface Textos {
   estado: Record<Estado, string>;
   alMes: string;
@@ -43,6 +46,7 @@ export interface Textos {
   pagos: string;
   cuandoSePaga: string;
   cumplidoEl: (cuando: string) => string;
+  pagadoEl: (cuando: string) => string;
   pendiente: string;
   // Dialogo y condiciones de la propuesta
   loQueAceptas: string;
@@ -71,7 +75,10 @@ export interface Textos {
   dni: string;
   correo: string;
   casillaLeido: (ref: string, version: number) => string;
-  casillaCondiciones: (version: number) => [string, string, string];
+  /** La casilla nombra lo que contrata (ADR-129, texto 4). */
+  casillaCondiciones: (generales: number, nombres: string, particulares: number) => Trozo[];
+  /** Antes de «Aceptar propuesta» (ADR-129, texto 5). */
+  puedesLeer: Trozo[];
   casillaAutoridadSociedad: string;
   casillaAutoridadAutonomo: string;
   avisoLegal: (responsable: string) => [string, string, string];
@@ -87,7 +94,11 @@ export interface Textos {
   huellaAceptado: string;
   correoEnviado: (correo: string) => string;
   primerPago: (hito: string, importe: string) => string;
+  /** Cuando la auditoria ya cubre la señal (ADR-129, 6). */
+  senalPagada: string;
   volver: string;
+  // La pagina de las condiciones particulares
+  particulares: { version: (n: number, desde: string) => string; deLaPropuesta: (ref: string) => string; cerrar: string; generales: (v: number) => string; otra: string; indice: string };
 }
 
 const es: Textos = {
@@ -128,6 +139,7 @@ const es: Textos = {
   pagos: 'Pagos',
   cuandoSePaga: 'Cuándo se paga',
   cumplidoEl: (c) => `Cumplido el ${c}`,
+  pagadoEl: (c) => `Ya pagado el ${c}`,
   pendiente: 'Pendiente',
   loQueAceptas: 'Lo que aceptas',
   propuestaAceptada: 'Propuesta aceptada',
@@ -147,10 +159,10 @@ const es: Textos = {
   huellaVersion: 'Huella de esta versión (SHA-256):',
   antesTitulo: 'Antes de aceptar',
   antes: [
-    'Pasos: revisas aquí lo que aceptas y las condiciones generales, rellenas tus datos, marcas las casillas y confirmas.',
+    'Pasos: revisas aquí lo que aceptas y los enlaces a las condiciones generales y particulares, rellenas tus datos, marcas las casillas y confirmas.',
     'Hasta que pulses «Confirmar aceptación» puedes revisar y cambiar todo lo que has escrito. Si después ves un error en tus datos, escríbeme a info@teselarsoftware.com.',
-    'Se guarda la versión aceptada con su huella, la fecha, las casillas, la versión de las condiciones y tus datos. Al aceptar te llega por correo un PDF con todo: es tu copia y el acuse de recibo.',
-    'El contrato se puede formalizar en castellano o en catalán; las condiciones están en los dos idiomas.',
+    'Se guarda la versión aceptada con su huella, la fecha, las casillas, las versiones de las condiciones y tus datos. Al aceptar te llega por correo un PDF con todo: es tu copia y el acuse de recibo.',
+    'El contrato se puede formalizar en castellano o en catalán, como prefieras; las condiciones están en los dos idiomas.',
   ],
   quienAcepta: 'Quién acepta',
   aceptasComo: 'Aceptas como',
@@ -167,11 +179,24 @@ const es: Textos = {
   dni: 'DNI o NIE de quien acepta',
   correo: 'Correo',
   casillaLeido: (r, v) => `He leído y acepto esta propuesta (${r}, versión ${v}).`,
-  casillaCondiciones: (v) => ['He leído y acepto las ', `condiciones generales (versión ${v})`, ' y su anexo de encargo del tratamiento de datos.'],
+  casillaCondiciones: (v, nombres, vp) => [
+    'He leído y acepto las ',
+    { a: 'generales', t: `condiciones generales (versión ${v})` },
+    ', su anexo de encargo del tratamiento de datos y las ',
+    { a: 'particulares', t: `condiciones particulares de ${nombres} (versión ${vp})` },
+    '.',
+  ],
+  puedesLeer: [
+    'Antes de aceptar puedes leer las ',
+    { a: 'generales', t: 'condiciones generales' },
+    ' y las ',
+    { a: 'particulares', t: 'particulares de lo que contratas' },
+    '.',
+  ],
   casillaAutoridadSociedad: 'Actúo en nombre de la sociedad y tengo poderes para aceptarla.',
   casillaAutoridadAutonomo: 'Acepto en mi propio nombre, como autónomo.',
   avisoLegal: (resp) => [
-    'Tus datos y tu autoridad para aceptar los declaras tú: se comprueba que el DNI y el NIF estén bien escritos, pero no que sean tuyos. Al confirmar, aceptas esta propuesta y las condiciones generales. ',
+    'Tus datos y tu autoridad para aceptar los declaras tú: se comprueba que el DNI y el NIF estén bien escritos, pero no que sean tuyos. Al confirmar, aceptas esta propuesta y las condiciones generales y particulares. ',
     `Responsable: ${resp}. Finalidad: registrar la aceptación de esta propuesta y gestionar el contrato (nombre, DNI, domicilio, correo y, si aceptas como sociedad, su razón social, su NIF y tu cargo). Se conserva lo que dure el contrato y sus obligaciones legales. Tus derechos y el resto de la información, en la `,
     '.',
   ],
@@ -184,9 +209,18 @@ const es: Textos = {
   yaEstaba: 'Esta propuesta ya estaba aceptada.',
   aceptadaElRotulo: 'Aceptada el',
   huellaAceptado: 'Huella de lo aceptado',
-  correoEnviado: (c) => `En unos minutos te llega a ${c} un PDF con la propuesta, las condiciones generales y el justificante.`,
+  correoEnviado: (c) => `En unos minutos te llega a ${c} un PDF con la propuesta, las condiciones generales y particulares y el justificante.`,
   primerPago: (h, i) => `En breve te escribo con los datos para el primer pago (${h}: ${i} + IVA).`,
+  senalPagada: 'Con la auditoría ya tienes pagada la señal: no tienes que pagar nada para empezar.',
   volver: 'Volver a la propuesta',
+  particulares: {
+    version: (n, desde) => `Versión ${n}, en vigor desde el ${desde}`,
+    deLaPropuesta: (ref) => `Son las de la propuesta ${ref}: solo lo que contratas.`,
+    cerrar: 'Para volver a tu propuesta, cierra esta pestaña.',
+    generales: (v) => `Condiciones generales (versión ${v})`,
+    otra: 'Llegeix-les en català',
+    indice: 'Apartados',
+  },
 };
 
 const ca: Textos = {
@@ -227,6 +261,7 @@ const ca: Textos = {
   pagos: 'Pagaments',
   cuandoSePaga: 'Quan es paga',
   cumplidoEl: (c) => `Complert el ${c}`,
+  pagadoEl: (c) => `Ja pagat el ${c}`,
   pendiente: 'Pendent',
   loQueAceptas: 'El que acceptes',
   propuestaAceptada: 'Proposta acceptada',
@@ -246,10 +281,10 @@ const ca: Textos = {
   huellaVersion: 'Empremta d’aquesta versió (SHA-256):',
   antesTitulo: 'Abans d’acceptar',
   antes: [
-    'Passos: revises aquí el que acceptes i les condicions generals, omples les teves dades, marques les caselles i confirmes.',
+    'Passos: revises aquí el que acceptes i els enllaços a les condicions generals i particulars, omples les teves dades, marques les caselles i confirmes.',
     'Fins que premis «Confirmar l’acceptació» pots revisar i canviar tot el que has escrit. Si després veus un error a les teves dades, escriu-me a info@teselarsoftware.com.',
-    'Es guarda la versió acceptada amb la seva empremta, la data, les caselles, la versió de les condicions i les teves dades. En acceptar, t’arriba per correu un PDF amb tot: és la teva còpia i la confirmació de recepció.',
-    'El contracte es pot formalitzar en castellà o en català; les condicions són en les dues llengües.',
+    'Es guarda la versió acceptada amb la seva empremta, la data, les caselles, les versions de les condicions i les teves dades. En acceptar, t’arriba per correu un PDF amb tot: és la teva còpia i la confirmació de recepció.',
+    'El contracte es pot formalitzar en castellà o en català, com prefereixis; les condicions són en les dues llengües.',
   ],
   quienAcepta: 'Qui accepta',
   aceptasComo: 'Acceptes com a',
@@ -266,11 +301,24 @@ const ca: Textos = {
   dni: 'DNI o NIE de qui accepta',
   correo: 'Correu',
   casillaLeido: (r, v) => `He llegit i accepto aquesta proposta (${r}, versió ${v}).`,
-  casillaCondiciones: (v) => ['He llegit i accepto les ', `condicions generals (versió ${v})`, ' i el seu annex d’encàrrec del tractament de dades.'],
+  casillaCondiciones: (v, nombres, vp) => [
+    'He llegit i accepto les ',
+    { a: 'generales', t: `condicions generals (versió ${v})` },
+    ', el seu annex d’encàrrec del tractament de dades i les ',
+    { a: 'particulares', t: `condicions particulars ${/^[aeiou]/i.test(nombres) ? 'd’' : 'de '}${nombres} (versió ${vp})` },
+    '.',
+  ],
+  puedesLeer: [
+    'Abans d’acceptar pots llegir les ',
+    { a: 'generales', t: 'condicions generals' },
+    ' i les ',
+    { a: 'particulares', t: 'particulars del que contractes' },
+    '.',
+  ],
   casillaAutoridadSociedad: 'Actuo en nom de la societat i tinc poders per acceptar-la.',
   casillaAutoridadAutonomo: 'Accepto en nom meu, com a autònom.',
   avisoLegal: (resp) => [
-    'Les teves dades i la teva autoritat per acceptar les declares tu: es comprova que el DNI i el NIF estiguin ben escrits, però no que siguin teus. En confirmar, acceptes aquesta proposta i les condicions generals. ',
+    'Les teves dades i la teva autoritat per acceptar les declares tu: es comprova que el DNI i el NIF estiguin ben escrits, però no que siguin teus. En confirmar, acceptes aquesta proposta i les condicions generals i particulars. ',
     `Responsable: ${resp}. Finalitat: registrar l’acceptació d’aquesta proposta i gestionar el contracte (nom, DNI, domicili, correu i, si acceptes com a societat, la seva raó social, el seu NIF i el teu càrrec). Es conserva mentre duri el contracte i les seves obligacions legals. Els teus drets i la resta de la informació, a la `,
     '.',
   ],
@@ -283,9 +331,18 @@ const ca: Textos = {
   yaEstaba: 'Aquesta proposta ja estava acceptada.',
   aceptadaElRotulo: 'Acceptada el',
   huellaAceptado: 'Empremta del que s’ha acceptat',
-  correoEnviado: (c) => `D’aquí a uns minuts t’arribarà a ${c} un PDF amb la proposta, les condicions generals i el justificant.`,
+  correoEnviado: (c) => `D’aquí a uns minuts t’arribarà a ${c} un PDF amb la proposta, les condicions generals i particulars i el justificant.`,
   primerPago: (h, i) => `Aviat t’escric amb les dades per al primer pagament (${h}: ${i} + IVA).`,
+  senalPagada: 'Amb l’auditoria ja tens pagat el senyal: no has de pagar res per començar.',
   volver: 'Tornar a la proposta',
+  particulares: {
+    version: (n, desde) => `Versió ${n}, en vigor des del ${desde}`,
+    deLaPropuesta: (ref) => `Són les de la proposta ${ref}: només el que contractes.`,
+    cerrar: 'Per tornar a la teva proposta, tanca aquesta pestanya.',
+    generales: (v) => `Condicions generals (versió ${v})`,
+    otra: 'Léelas en castellano',
+    indice: 'Apartats',
+  },
 };
 
 export const TEXTOS: Record<Lengua, Textos> = { es, ca };

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import ejemplo from '../../../scripts/propuesta.ejemplo.json';
+import ejemplo from '../../../scripts/propuesta.prueba.json';
 import { CONDICIONES, huellaCondiciones, LENGUAS } from './condiciones';
 import { TEXTOS } from './textos';
 import { validarDatos } from './aceptar';
@@ -41,15 +41,14 @@ describe('aceptar exige las condiciones', () => {
   const base = {
     referencia: 'P-2026-001', version: 1, offer_hash: 'a'.repeat(64), tipo: 'autonomo', nombre: 'Persona de Prueba',
     dni: '12345678Z', correo: 'prueba@example.com', domicilio: 'Carrer de Prova 1, 17310 Lloret de Mar',
-    casilla_leido: true, casilla_autoridad: true, casilla_condiciones: true, condiciones_version: CONDICIONES.version,
+    casilla_leido: true, casilla_autoridad: true, casilla_condiciones: true,
     idempotency_key: 'x'.repeat(32),
   };
 
-  test('con todo, pasa; sin la casilla de condiciones o sin su versión, no', () => {
+  test('con todo, pasa; sin la casilla de condiciones, no', () => {
     expect(typeof validarDatos(base)).toBe('object');
     expect(validarDatos({ ...base, casilla_condiciones: false })).toBe('Marca las tres casillas para aceptar');
     expect(validarDatos({ ...base, casilla_condiciones: undefined })).toBe('Marca las tres casillas para aceptar');
-    expect(typeof validarDatos({ ...base, condiciones_version: undefined })).toBe('string');
   });
 
   test('los fallos salen en la lengua de la propuesta; una lengua rara es castellano', () => {

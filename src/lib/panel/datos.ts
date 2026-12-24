@@ -83,8 +83,10 @@ export function componerPropuesta(f: FilaPropuesta, eventos: FilaEvento[], enlac
       hito: h.hito,
       importe_centimos: h.importe_centimos,
       cuando: h.cuando,
-      cumplido: cumplidos[i + 1] ?? null,
-      cobrado: cobrados[i + 1] ?? null,
+      // La auditoria ya pagada (ADR-129, 6) nace cumplida y cobrada; no se marca desde aqui.
+      cumplido: h.pagado_el ?? cumplidos[i + 1] ?? null,
+      cobrado: h.pagado_el ?? cobrados[i + 1] ?? null,
+      previo: Boolean(h.pagado_el),
     })),
     setup_centimos: f.snapshot.precio.conceptos.filter((c) => c.periodicidad === 'unico').reduce((t, c) => t + c.importe_centimos, 0),
     aperturas: f.primera && f.ultima && f.veces ? { primera: iso(f.primera), ultima: iso(f.ultima), veces: f.veces } : null,

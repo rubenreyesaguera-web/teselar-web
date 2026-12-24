@@ -34,7 +34,7 @@ export function FilaPropuesta({ p, detalle }: { p: PropuestaPanel; detalle?: str
   const datos = [
     detalle,
     p.aperturas ? `abierta ${p.aperturas.veces === 1 ? '1 vez' : `${p.aperturas.veces} veces`}, la última el ${dia(p.aperturas.ultima)}` : p.estado === 'vigente' ? 'sin abrir con su enlace' : null,
-    p.estado === 'aceptada' ? `cobrado ${euros(cobrados)} de ${euros(total)}` : null,
+    p.estado === 'aceptada' && p.hitos.length ? `cobrado ${euros(cobrados)} de ${euros(total)}` : null,
     p.contacto?.colaborador ? `de parte de ${p.contacto.colaborador}` : null,
   ].filter(Boolean);
   return (

@@ -1,13 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 import { PDFDocument } from 'pdf-lib';
-import ejemplo from '../../../scripts/propuesta.ejemplo.json';
+import ejemplo from '../../../scripts/propuesta.prueba.json';
 import { construirInstantanea, validarContenido } from './instantanea';
 import { CONDICIONES, LENGUAS } from './condiciones';
 import { aWinAnsi, generarPdf } from './pdf';
 import { textoAcuse } from './aviso';
 import type { Identidad, Justificante } from './aceptar';
 
-const instantanea = construirInstantanea(validarContenido(structuredClone(ejemplo)), { referencia: 'P-2026-001', version: 1, fecha: '2026-10-06' });
+const en = (idioma: 'es' | 'ca') =>
+  construirInstantanea(validarContenido({ ...structuredClone(ejemplo), idioma }), { referencia: 'P-2026-001', version: 1, fecha: '2026-10-06' });
+const instantanea = en('es');
 const j: Justificante = { referencia: 'P-2026-001', version: 1, offer_hash: 'f'.repeat(64), accepted_at: '2026-10-08T09:15:00.000Z' };
 const sociedad: Identidad = {
   nombre: 'Persona de Prueba', dni: '12345678Z', correo: 'prueba@example.com', tipo: 'sociedad',
@@ -24,7 +26,7 @@ describe('el PDF del cliente (ADR-117)', () => {
 
   for (const l of LENGUAS) {
     test(`${l}: se genera, con metadatos de Teselar y sin rastro de la librería`, async () => {
-      const bytes = await generarPdf({ instantanea: { ...instantanea, idioma: l }, justificante: j, quien: sociedad, lengua: l, domicilioProveedor: 'Lloret de Mar (Girona)' });
+      const bytes = await generarPdf({ instantanea: en(l), justificante: j, quien: sociedad, lengua: l, domicilioProveedor: 'Lloret de Mar (Girona)' });
       expect(new TextDecoder().decode(bytes.slice(0, 5))).toBe('%PDF-');
       const doc = await PDFDocument.load(bytes, { updateMetadata: false });
       expect(doc.getProducer()).toBe('Teselar Software');
@@ -38,7 +40,7 @@ describe('el PDF del cliente (ADR-117)', () => {
 
 describe('el correo del acuse', () => {
   test('castellano: «Un saludo,» sin nombre debajo en el texto; la firma lo pone', () => {
-    const a = textoAcuse(j, sociedad, 'es', 'neondb');
+    const a = textoAcuse(j, sociedad, 'es', 'neondb', instantanea);
     expect(a.asunto).toBe('Propuesta P-2026-001 aceptada: tu copia y el justificante');
     expect(a.texto).toContain('Hola, Persona:');
     expect(a.texto).toContain('he recibido tu aceptación el 8 de octubre de 2026 a las 11:15.');
@@ -49,7 +51,7 @@ describe('el correo del acuse', () => {
   });
 
   test('catalán, y las pruebas lo dicen en el asunto', () => {
-    const a = textoAcuse(j, sociedad, 'ca', 'propuestas_pruebas');
+    const a = textoAcuse(j, sociedad, 'ca', 'propuestas_pruebas', en('ca'));
     expect(a.asunto).toBe('[PRUEBAS] Proposta P-2026-001 acceptada: la teva còpia i el justificant');
     expect(a.texto).toContain('Gràcies per acceptar la proposta P-2026-001');
     expect(a.texto).toContain('el 8 d’octubre del 2026 a les 11:15.');
@@ -57,6 +59,6 @@ describe('el correo del acuse', () => {
   });
 
   test('lo que escribe el cliente no se cuela como HTML', () => {
-    expect(textoAcuse(j, { ...sociedad, nombre: '<b>Hola</b> x' }, 'es', 'neondb').html).toContain('&lt;b&gt;Hola&lt;/b&gt;');
+    expect(textoAcuse(j, { ...sociedad, nombre: '<b>Hola</b> x' }, 'es', 'neondb', instantanea).html).toContain('&lt;b&gt;Hola&lt;/b&gt;');
   });
 });

@@ -77,6 +77,8 @@ export interface HitoPanel {
   cumplido: string | null;
   /** «Cobrado el…» que apunto Ruben (AAAA-MM-DD), o null. Nunca lo ve el cliente. */
   cobrado: string | null;
+  /** La auditoria que ya estaba pagada al enviar la propuesta: ni se marca ni se desmarca. */
+  previo: boolean;
 }
 
 export type Acuse = 'enviado' | 'fallido' | 'pendiente';

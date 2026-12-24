@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
           const p = await leerPropuesta(j.referencia);
           if (!p) throw new Error('No se pudo leer la propuesta para el PDF');
           const pdf = await generarPdf({ instantanea: p.instantanea, justificante: j, quien, lengua, domicilioProveedor: DOMICILIO });
-          const a = textoAcuse(j, quien, lengua, base);
+          const a = textoAcuse(j, quien, lengua, base, p.instantanea);
           await enviarAcuse({ para: quien.correo, ...a, pdf });
           await registrarEvento(url, j.referencia, 'acuse_enviado', { lengua, bytes: pdf.length });
         } catch (e) {

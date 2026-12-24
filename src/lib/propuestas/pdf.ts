@@ -7,20 +7,24 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import type { InstantaneaV1 } from './instantanea';
 import type { Identidad, Justificante } from './aceptar';
-import { CONDICIONES, huellaCondiciones, type Lengua } from './condiciones';
+import { condicionesVersion, huellaCondiciones, type Lengua } from './condiciones';
+import { contratoDe } from './contrato';
 import { euros, fechaLarga, momento } from './formato';
+import { lineaDePago } from './pagos';
 import { TEXTOS } from './textos';
 
 const ROTULOS = {
   es: {
     titulo: (ref: string) => `Propuesta ${ref} aceptada`,
-    subtitulo: 'Copia para el cliente: propuesta aceptada, condiciones generales y anexo de encargo del tratamiento.',
+    subtitulo: 'Copia para el cliente: propuesta aceptada, condiciones generales y particulares y anexo de encargo del tratamiento.',
     justificante: 'Justificante de la aceptación',
     referencia: 'Propuesta',
     aceptadaEl: 'Aceptada el',
     huellaOferta: 'Huella de la propuesta aceptada (SHA-256)',
     condiciones: (v: number) => `Condiciones generales aceptadas: versión ${v}`,
-    huellaCondiciones: 'Huella de las condiciones (SHA-256)',
+    huellaCondiciones: 'Huella de las condiciones generales (SHA-256)',
+    particulares: (n: string, v: number) => `Condiciones particulares aceptadas: ${n}, versión ${v}`,
+    huellaParticulares: 'Huella de las condiciones particulares (SHA-256)',
     partes: 'Partes',
     prestador: 'Prestador',
     cliente: 'Cliente',
@@ -34,13 +38,15 @@ const ROTULOS = {
   },
   ca: {
     titulo: (ref: string) => `Proposta ${ref} acceptada`,
-    subtitulo: 'Còpia per al client: proposta acceptada, condicions generals i annex d’encàrrec del tractament.',
+    subtitulo: 'Còpia per al client: proposta acceptada, condicions generals i particulars i annex d’encàrrec del tractament.',
     justificante: 'Justificant de l’acceptació',
     referencia: 'Proposta',
     aceptadaEl: 'Acceptada el',
     huellaOferta: 'Empremta de la proposta acceptada (SHA-256)',
     condiciones: (v: number) => `Condicions generals acceptades: versió ${v}`,
-    huellaCondiciones: 'Empremta de les condicions (SHA-256)',
+    huellaCondiciones: 'Empremta de les condicions generals (SHA-256)',
+    particulares: (n: string, v: number) => `Condicions particulars acceptades: ${n}, versió ${v}`,
+    huellaParticulares: 'Empremta de les condicions particulars (SHA-256)',
     partes: 'Parts',
     prestador: 'Prestador',
     cliente: 'Client',
@@ -137,11 +143,11 @@ class Escritor {
     this.y -= 2;
   }
 
-  punto(t: string, marca = '•') {
+  punto(t: string, marca = '•', sangria = 14) {
     const tam = 10;
     if (this.y - tam * 1.4 < MARGEN) this.nueva();
     this.pagina.drawText(aWinAnsi(marca), { x: MARGEN, y: this.y - tam * 1.4, size: tam, font: this.normal, color: AZUL });
-    this.texto(t, { sangria: 14, tam });
+    this.texto(t, { sangria, tam });
   }
 
   pies(rotulo: (n: number, de: number) => string, ref: string) {
@@ -169,6 +175,9 @@ export interface DatosPdf {
 export async function generarPdf({ instantanea: p, justificante: j, quien, lengua: l, domicilioProveedor }: DatosPdf): Promise<Uint8Array> {
   const R = ROTULOS[l];
   const T = TEXTOS[l];
+  // Las que lleva la propuesta. Las de antes del 24/12 no lo decian: eran las generales v1, sin particulares.
+  const contrato = contratoDe(p);
+  const generales = contrato?.generales.condiciones ?? condicionesVersion(1)!;
   const doc = await PDFDocument.create();
   // Metadatos propios: ni el nombre de la libreria ni nada que no sea Teselar.
   doc.setTitle(R.titulo(j.referencia));
@@ -190,8 +199,12 @@ export async function generarPdf({ instantanea: p, justificante: j, quien, lengu
   e.texto(`${R.referencia}: ${j.referencia} · ${T.versionN(j.version)}`);
   e.texto(`${R.aceptadaEl}: ${momento(ahora, l)} · ${j.accepted_at} UTC`);
   e.texto(`${R.huellaOferta}: ${j.offer_hash}`);
-  e.texto(R.condiciones(CONDICIONES.version));
-  e.texto(`${R.huellaCondiciones}: ${huellaCondiciones(l)}`);
+  e.texto(R.condiciones(generales.version));
+  e.texto(`${R.huellaCondiciones}: ${huellaCondiciones(l, generales)}`);
+  if (contrato) {
+    e.texto(R.particulares(contrato.particulares.nombres, contrato.particulares.version));
+    e.texto(`${R.huellaParticulares}: ${contrato.particulares.huella}`);
+  }
 
   e.titulo(R.partes);
   const prov = p.partes.proveedor;
@@ -223,13 +236,24 @@ export async function generarPdf({ instantanea: p, justificante: j, quien, lengu
   bloque(B.necesito, p.dependencias);
   bloque(B.calendario, p.calendario.map((t) => `${t.tramo} — ${T.dependeDe.toLowerCase()} ${t.depende_de}: ${t.plazo}`));
   bloque(B.precio, p.precio.conceptos.map((c) => `${c.concepto}: ${euros(c.importe_centimos)}${c.periodicidad === 'mensual' ? T.alMes : ''}${T.masIva}`));
-  bloque(B.pagos, [...p.pagos.hitos.map((h) => `${h.hito}: ${euros(h.importe_centimos)}${T.masIva} — ${h.cuando}`), ...p.pagos.notas]);
+  bloque(B.pagos, [...p.pagos.hitos.map((h) => lineaDePago(h, l)), ...p.pagos.notas]);
   if (p.impuestos.nota) bloque('IVA', [p.impuestos.nota]);
   if (p.garantia) bloque(B.garantia, [p.garantia]);
   bloque(B.vigencia, [T.vigenciaHasta(p.vigencia.dias, fechaLarga(p.vigencia.hasta, l))]);
 
-  const c = CONDICIONES.texto[l];
-  e.titulo(`${c.titulo} · ${T.versionN(CONDICIONES.version)}`);
+  // Primero lo de su producto, que manda sobre las generales (clausula 15).
+  if (contrato) {
+    const x = contrato.particulares;
+    e.titulo(`${x.titulo} · ${T.versionN(x.version)}`);
+    for (const a of x.apartados) {
+      e.texto(a.titulo, { negrita: true, antes: 10 });
+      e.texto(a.nota, { color: GRIS });
+      for (const cl of a.clausulas) cl.parrafos.forEach((t, i) => e.punto(t, i === 0 ? cl.id : '', 30));
+    }
+  }
+
+  const c = generales.texto[l];
+  e.titulo(`${c.titulo} · ${T.versionN(generales.version)}`);
   c.intro.forEach((t) => e.texto(t));
   for (const cl of c.clausulas) {
     e.texto(cl.titulo, { negrita: true, antes: 8 });

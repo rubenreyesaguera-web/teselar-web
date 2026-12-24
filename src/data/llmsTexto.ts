@@ -155,8 +155,9 @@ cifras verificadas y no se inventan.
   automatizaciones, su gestión o su IA; no se acumulan. Los asistentes de IA (49€/mes el de la web) y las citas
   (29-59€/mes) llevan cuota propia, aparte de este mantenimiento.
 - **Plan Plus — 150€/mes**: todo lo del Básico con copias diarias, 5h/mes de desarrollo (no
-  acumulables), vigilancia de pasarelas de pago, respuesta el mismo día, también en fines de semana, festivos y vacaciones
-  (4h en incidencia crítica), informe mensual. El Básico cubre lo normal; el Plus es para quien no puede esperar.
+  acumulables), vigilancia de pasarelas de pago, respuesta el mismo día, todos los días del año, de 8:00 a 22:00
+  (hora peninsular), y en 4 horas si el cliente no puede trabajar o cobrar, informe mensual. Lo que llega después de las 22:00
+  cuenta desde las 8:00 del día siguiente. Los plazos son para contestar y ponerse con ello, no para tenerlo resuelto. El Básico cubre lo normal; el Plus es para quien no puede esperar.
 
 ## Dónde quedan los datos
 
