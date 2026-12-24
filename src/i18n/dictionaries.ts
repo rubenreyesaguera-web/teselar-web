@@ -233,7 +233,7 @@ export const dictionaries = {
         f1: 'Todo lo del Básico, con copias de seguridad diarias',
         f2: '5h/mes para lo que necesites: tu web, tus automatizaciones, tu gestión o tu IA (no acumulables)',
         f3: 'Vigilancia de pasarelas de pago + revisión trimestral de velocidad y SEO',
-        f4: 'Respuesta el mismo día, también en fines de semana, festivos y vacaciones (4h en incidencia crítica), e informe mensual'
+        f4: 'Respuesta el mismo día, todos los días del año, de 8:00 a 22:00 (hora peninsular), y en 4 horas si no puedes trabajar o cobrar. Informe mensual'
       },
       citas: {
         title: 'Citas que se reservan solas · cuota del servicio',
@@ -331,7 +331,7 @@ export const dictionaries = {
       },
       q6: {
         q: '¿Qué incluye el mantenimiento mensual?',
-        a: 'Dos planes sin permanencia: el Básico (60€/mes) incluye monitorización 24/7, copias de seguridad semanales, actualizaciones, 1h/mes de cambios e informe trimestral. El Plus (150€/mes) añade copias diarias, 5h/mes de desarrollo, vigilancia de pasarelas de pago, respuesta el mismo día, también en fines de semana, festivos y vacaciones, e informe mensual. Las horas de cambios son tuyas, no de un producto: valen para tu web, tus automatizaciones, tu gestión o tu IA. Aparte del mantenimiento hay dos cuotas propias, porque son servicios funcionando y no una web vigilada: los asistentes de IA (49€/mes el de tu web, con la IA incluida) y las Citas que se reservan solas (29-59€/mes). Y si solo tienes IA conmigo, el Acompañamiento de IA son 150€/mes con 5 horas.'
+        a: 'Dos planes sin permanencia: el Básico (60€/mes) incluye monitorización 24/7, copias de seguridad semanales, actualizaciones, 1h/mes de cambios e informe trimestral. El Plus (150€/mes) añade copias diarias, 5h/mes de desarrollo, vigilancia de pasarelas de pago, respuesta el mismo día, todos los días del año, de 8:00 a 22:00 (hora peninsular), en 4 horas si no puedes trabajar o cobrar, e informe mensual. Lo que llega después de las 22:00 cuenta desde las 8:00 del día siguiente. Los plazos son para contestarte y ponerme con ello, no para tenerlo resuelto. Las horas de cambios son tuyas, no de un producto: valen para tu web, tus automatizaciones, tu gestión o tu IA. Aparte del mantenimiento hay dos cuotas propias, porque son servicios funcionando y no una web vigilada: los asistentes de IA (49€/mes el de tu web, con la IA incluida) y las Citas que se reservan solas (29-59€/mes). Y si solo tienes IA conmigo, el Acompañamiento de IA son 150€/mes con 5 horas.'
       },
       q7: {
         q: '¿Cómo se paga un proyecto?',
@@ -797,7 +797,7 @@ export const dictionaries = {
         f1: 'Tot el del Bàsic, amb còpies de seguretat diàries',
         f2: '5h/mes per al que necessitis: la teva web, les teves automatitzacions, la teva gestió o la teva IA (no acumulables)',
         f3: 'Vigilància de passarel·les de pagament + revisió trimestral de velocitat i SEO',
-        f4: 'Resposta el mateix dia, també en caps de setmana, festius i vacances (4h en incidència crítica), i informe mensual'
+        f4: 'Resposta el mateix dia, tots els dies de l’any, de 8:00 a 22:00 (hora peninsular), i en 4 hores si no pots treballar o cobrar. Informe mensual'
       },
       citas: {
         title: 'Cites que es reserven soles · quota del servei',
@@ -895,7 +895,7 @@ export const dictionaries = {
       },
       q6: {
         q: 'Què inclou el manteniment mensual?',
-        a: 'Dos plans sense permanència: el Bàsic (60€/mes) inclou monitorització 24/7, còpies de seguretat setmanals, actualitzacions, 1h/mes de canvis i informe trimestral. El Plus (150€/mes) afegeix còpies diàries, 5h/mes de desenvolupament, vigilància de passarel·les de pagament, resposta el mateix dia, també en caps de setmana, festius i vacances, i informe mensual. Les hores de canvis són teves, no d’un producte: valen per a la teva web, les teves automatitzacions, la teva gestió o la teva IA. A part del manteniment hi ha dues quotes pròpies, perquè són serveis funcionant i no una web vigilada: els assistents d’IA (49€/mes el de la teva web, amb la IA inclosa) i les Cites que es reserven soles (29-59€/mes). I si només tens IA amb mi, l’Acompanyament d’IA són 150€/mes amb 5 hores.'
+        a: 'Dos plans sense permanència: el Bàsic (60€/mes) inclou monitorització 24/7, còpies de seguretat setmanals, actualitzacions, 1h/mes de canvis i informe trimestral. El Plus (150€/mes) afegeix còpies diàries, 5h/mes de desenvolupament, vigilància de passarel·les de pagament, resposta el mateix dia, tots els dies de l’any, de 8:00 a 22:00 (hora peninsular), en 4 hores si no pots treballar o cobrar, i informe mensual. El que arriba després de les 22:00 compta des de les 8:00 de l’endemà. Els terminis són per contestar-te i posar-m’hi, no per tenir-ho resolt. Les hores de canvis són teves, no d’un producte: valen per a la teva web, les teves automatitzacions, la teva gestió o la teva IA. A part del manteniment hi ha dues quotes pròpies, perquè són serveis funcionant i no una web vigilada: els assistents d’IA (49€/mes el de la teva web, amb la IA inclosa) i les Cites que es reserven soles (29-59€/mes). I si només tens IA amb mi, l’Acompanyament d’IA són 150€/mes amb 5 hores.'
       },
       q7: {
         q: 'Com es paga un projecte?',
@@ -1342,7 +1342,7 @@ export const dictionaries = {
         f1: 'Everything in Basic, with daily backups',
         f2: '5h/month for whatever you need: your website, your automations, your management software or your AI (non-cumulative)',
         f3: 'Payment gateway monitoring + quarterly speed and SEO review',
-        f4: 'Same-day response, weekends, bank holidays and holidays included (4h for critical issues), and monthly report'
+        f4: 'Same-day response, every day of the year, from 8:00 to 22:00 (Spanish mainland time), and within 4 hours if you cannot work or get paid. Monthly report'
       },
       citas: {
         title: 'Appointments that book themselves · service fee',
@@ -1440,7 +1440,7 @@ export const dictionaries = {
       },
       q6: {
         q: 'What does the monthly maintenance plan include?',
-        a: 'Two no-lock-in plans: Basic (60€/month) includes 24/7 monitoring, weekly backups, updates, 1h/month of changes, and a quarterly report. Plus (150€/month) adds daily backups, 5h/month of development, payment gateway monitoring, same-day response, weekends, bank holidays and holidays included, and a monthly report. The hours of changes are yours, not a product’s: they count for your website, your automations, your management software or your AI. Separate from maintenance there are two fees of their own, because they are running services rather than a watched website: AI assistants (49€/month for your website one, AI included) and Appointments that book themselves (29-59€/month). And if you only have AI with me, AI support is 150€/month with 5 hours.'
+        a: 'Two no-lock-in plans: Basic (60€/month) includes 24/7 monitoring, weekly backups, updates, 1h/month of changes, and a quarterly report. Plus (150€/month) adds daily backups, 5h/month of development, payment gateway monitoring, same-day response, every day of the year, from 8:00 to 22:00 (Spanish mainland time), within 4 hours if you cannot work or get paid, and a monthly report. Anything that arrives after 22:00 counts from 8:00 the next day. These times are for answering you and getting to work on it, not for having it fixed. The hours of changes are yours, not a product’s: they count for your website, your automations, your management software or your AI. Separate from maintenance there are two fees of their own, because they are running services rather than a watched website: AI assistants (49€/month for your website one, AI included) and Appointments that book themselves (29-59€/month). And if you only have AI with me, AI support is 150€/month with 5 hours.'
       },
       q7: {
         q: 'How do I pay for a project?',
