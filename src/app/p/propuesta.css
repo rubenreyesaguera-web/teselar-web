@@ -522,6 +522,11 @@ blockquote {
   gap: 6px;
 }
 
+/* Con la auditoria son seis pasos: de tres en tres, para que quepa «1887,75 €» en el movil. */
+.tarjeta .camino-pasos.muchos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .tarjeta .camino-paso {
   padding: 10px;
   border-radius: 12px;
@@ -790,6 +795,119 @@ blockquote {
 /* ---------- Barra del movil ---------- */
 .barra-movil {
   display: none;
+}
+
+/* Los enlaces a las condiciones, antes de aceptar (ADR-129) */
+.puedes-leer {
+  margin: 0 0 16px;
+  max-width: 44ch;
+  font-size: 15px;
+  color: var(--tinta-suave);
+}
+
+.puedes-leer a,
+.casilla a,
+.particulares a {
+  text-underline-offset: 3px;
+}
+
+.cierre .puedes-leer,
+.cierre .puedes-leer a {
+  margin: 0;
+  color: #fff;
+}
+
+/* ---------- Condiciones particulares (/p/<ref>/condiciones/<lengua>) ---------- */
+.particulares {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+}
+
+.particulares h1 {
+  font-size: clamp(28px, 4.4vw, 40px);
+  text-wrap: balance;
+}
+
+.particulares header p {
+  margin-bottom: 6px;
+}
+
+.particulares .nota {
+  font-size: 15px;
+}
+
+.particulares-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.particulares-enlaces a,
+.particulares nav a {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+.particulares nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 14px 0 0;
+  padding: 6px 0;
+  list-style: none;
+  border-block: 1px solid var(--linea);
+}
+
+.particulares nav li + li {
+  margin-top: 0;
+}
+
+.particulares section {
+  margin-top: 48px;
+  scroll-margin-top: 24px;
+}
+
+.particulares h2 {
+  margin-bottom: 4px;
+}
+
+.particulares dl {
+  margin: 18px 0 0;
+}
+
+.particulares dl > div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 66ch);
+  gap: 8px;
+}
+
+.particulares dl > div + div {
+  margin-top: 14px;
+}
+
+.particulares dt {
+  font-weight: 700;
+  color: var(--marca);
+  font-variant-numeric: tabular-nums;
+}
+
+.particulares dd {
+  margin: 0;
+}
+
+.particulares dd p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.particulares dd p + p {
+  margin-top: 8px;
+}
+
+.particulares footer {
+  margin-top: 48px;
+  color: var(--tinta-suave);
 }
 
 /* ---------- Dialogo «Lo que aceptas» ---------- */
@@ -1139,6 +1257,14 @@ blockquote {
   .dialogo-cuerpo {
     padding: 16px 16px 32px;
   }
+
+  .particulares {
+    padding: 32px 16px 56px;
+  }
+
+  .particulares dl > div {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
 }
 
 @media print {
@@ -1155,8 +1281,19 @@ blockquote {
   }
 
   .seccion,
-  .camino {
+  .camino,
+  .particulares dl > div {
     break-inside: avoid;
+  }
+
+  .particulares {
+    padding: 0;
+  }
+
+  .particulares nav,
+  .particulares footer,
+  .particulares-enlaces {
+    display: none;
   }
 
   .camino-detalle[hidden],

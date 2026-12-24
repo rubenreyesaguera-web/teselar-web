@@ -92,8 +92,10 @@ describe('la señal (ADR-061)', () => {
   test('una propuesta solo de cuotas mensuales no tiene señal que comprobar', () => {
     const c = copia() as typeof ejemplo;
     c.precio.conceptos = [c.precio.conceptos[1]];
-    c.pagos.hitos = [{ hito: 'Primera cuota', importe_centimos: 0, cuando: 'Al empezar' }];
+    c.pagos.hitos = [];
     expect(() => validarContenido(c)).not.toThrow();
+    c.pagos.hitos = [{ hito: 'Primera cuota', importe_centimos: 0, cuando: 'Al empezar' }];
+    expect(() => validarContenido(c)).toThrow('$.pagos.hitos');
   });
 });
 

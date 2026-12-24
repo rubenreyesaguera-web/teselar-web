@@ -8,8 +8,9 @@
 // los importes son enteros en centimos, y lo que pagan los hitos cuadra con lo que cuesta la puesta en marcha.
 // Lo que falte por saber se escribe «Por confirmar» en el texto; nunca se rellena (regla 1 del doc 24).
 
-import type { Lengua } from './condiciones';
+import { CONDICIONES, huellaCondiciones, type Lengua } from './condiciones';
 import { dniValido, nifSociedadValido, normalizarDocumento } from './identificacion';
+import { esProducto, huellaParticulares, PARTICULARES, PRODUCTOS, type Producto } from './particulares';
 
 export const SCHEMA_VERSION = 1;
 
@@ -23,6 +24,8 @@ export interface HitoDePago {
   hito: string;
   importe_centimos: number;
   cuando: string;
+  /** Solo en el primero: la auditoria que ya pago y que se descuenta de la señal (`AAAA-MM-DD`; ADR-129, 6). */
+  pagado_el?: string;
 }
 
 export interface TramoDeCalendario {
@@ -33,6 +36,8 @@ export interface TramoDeCalendario {
 
 /** Lo que se rellena a mano (el JSON que lee `scripts/propuesta.ts crear`). */
 export interface ContenidoV1 {
+  /** Que contrata: decide que condiciones particulares lee y acepta (ADR-129). */
+  productos: Producto[];
   /** La portada: la frase que vende el resultado, con las palabras del cliente; no se inventa. */
   portada: { titular: string; subtitulo: string };
   partes: {
@@ -61,12 +66,21 @@ export interface ContenidoV1 {
 }
 
 /** Lo que se guarda y se firma con el hash: el contenido mas lo que pone el script. */
-export interface InstantaneaV1 extends Omit<ContenidoV1, 'vigencia_dias'> {
+export interface InstantaneaV1 extends Omit<ContenidoV1, 'vigencia_dias' | 'productos'> {
   schema_version: typeof SCHEMA_VERSION;
   referencia: string;
   version: number;
   fecha: string;
   vigencia: { dias: number; hasta: string };
+  /**
+   * Las condiciones con las que se envio: version y huella, en la lengua de la propuesta. Entran en el `offer_hash`. Falta en
+   * las de antes del 24/12/2026 (asi no cambian de huella); todas las nuevas la llevan.
+   */
+  condiciones?: {
+    generales: { version: number; huella: string };
+    particulares: { version: number; huella: string };
+    productos: Producto[];
+  };
 }
 
 type Obj = Record<string, unknown>;
@@ -119,12 +133,25 @@ function concepto(v: unknown, ruta: string): Concepto {
   };
 }
 
+function fecha(v: unknown, ruta: string): string {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v)) || new Date(v).toISOString().slice(0, 10) !== v) {
+    falla(ruta, 'tiene que ser una fecha AAAA-MM-DD');
+  }
+  return v;
+}
+
+function producto(v: unknown, ruta: string): Producto {
+  if (!esProducto(v)) falla(ruta, `tiene que ser uno de: ${PRODUCTOS.join(', ')}`);
+  return v;
+}
+
 function hitoDePago(v: unknown, ruta: string): HitoDePago {
-  const o = objeto(v, ruta, ['hito', 'importe_centimos', 'cuando']);
+  const o = objeto(v, ruta, ['hito', 'importe_centimos', 'cuando'], ['pagado_el']);
   return {
     hito: texto(o.hito, `${ruta}.hito`),
     importe_centimos: centimos(o.importe_centimos, `${ruta}.importe_centimos`),
     cuando: texto(o.cuando, `${ruta}.cuando`),
+    ...('pagado_el' in o ? { pagado_el: fecha(o.pagado_el, `${ruta}.pagado_el`) } : {}),
   };
 }
 
@@ -148,6 +175,8 @@ function nifProveedor(v: unknown): string {
 
 /** La señal de ADR-061: el 10 % de la puesta en marcha (redondeado al centimo), con un minimo de 150 €. */
 export const SENAL_MINIMA_CENTIMOS = 15000;
+/** Lo que cuesta la auditoria (clausula 1.2), y lo que se descuenta de la señal. */
+export const AUDITORIA_CENTIMOS = 15000;
 export function senalEsperada(puestaEnMarchaCentimos: number): number {
   return Math.max(Math.round(puestaEnMarchaCentimos / 10), SENAL_MINIMA_CENTIMOS);
 }
@@ -160,6 +189,7 @@ export interface OpcionesValidacion {
 /** Valida y normaliza el JSON rellenado. Lanza con la ruta exacta del primer fallo. */
 export function validarContenido(entrada: unknown, opciones: OpcionesValidacion = {}): ContenidoV1 {
   const o = objeto(entrada, '$', [
+    'productos',
     'portada', 'partes', 'situacion', 'solucion', 'alcance', 'entregables', 'exclusiones', 'dependencias',
     'calendario', 'precio', 'impuestos', 'pagos', 'garantia', 'vigencia_dias', 'siguiente_paso',
   ], ['idioma']);
@@ -181,7 +211,11 @@ export function validarContenido(entrada: unknown, opciones: OpcionesValidacion 
     falla('$.vigencia_dias', 'dias enteros entre 1 y 365 (el doc 24 fija 30)');
   }
 
+  const productos = lista(o.productos, '$.productos', producto);
+  if (new Set(productos).size !== productos.length) falla('$.productos', 'hay alguno repetido');
+
   const contenido: ContenidoV1 = {
+    productos,
     portada: { titular: texto(portada.titular, '$.portada.titular'), subtitulo: texto(portada.subtitulo, '$.portada.subtitulo') },
     partes: {
       cliente: { nombre: texto(cliente.nombre, '$.partes.cliente.nombre'), negocio: texto(cliente.negocio, '$.partes.cliente.negocio') },
@@ -203,7 +237,7 @@ export function validarContenido(entrada: unknown, opciones: OpcionesValidacion 
     calendario: lista(o.calendario, '$.calendario', tramo),
     precio: { moneda: 'EUR', conceptos: lista(precio.conceptos, '$.precio.conceptos', concepto) },
     impuestos: { precios_mas_iva: true, nota: textoONulo(impuestos.nota, '$.impuestos.nota') },
-    pagos: { hitos: lista(pagos.hitos, '$.pagos.hitos', hitoDePago), notas: textos(pagos.notas, '$.pagos.notas', 0) },
+    pagos: { hitos: lista(pagos.hitos, '$.pagos.hitos', hitoDePago, 0), notas: textos(pagos.notas, '$.pagos.notas', 0) },
     garantia: textoONulo(o.garantia, '$.garantia'),
     vigencia_dias: o.vigencia_dias,
     siguiente_paso: texto(o.siguiente_paso, '$.siguiente_paso'),
@@ -217,14 +251,29 @@ export function validarContenido(entrada: unknown, opciones: OpcionesValidacion 
     falla('$.pagos.hitos', `suman ${porHitos} centimos y los conceptos de pago unico, ${unico}`);
   }
 
-  // El primer pago es la señal (ADR-061), salvo que se diga a proposito lo contrario y por que.
-  if (unico > 0 && !opciones.senalDistinta?.trim()) {
-    const esperada = senalEsperada(unico);
-    const primera = contenido.pagos.hitos[0].importe_centimos;
+  // Solo cuota mensual (el Acompañamiento de IA, un plan): sin hitos, porque no hay nada que entregar por partes.
+  if (unico === 0) {
+    if (contenido.pagos.hitos.length) falla('$.pagos.hitos', 'sin ningun pago unico no puede haber hitos: dejalo vacio');
+    if (!contenido.precio.conceptos.some((c) => c.importe_centimos > 0)) falla('$.precio.conceptos', 'no hay nada que cobrar');
+  }
+
+  // La auditoria ya pagada va la primera, entera, y se descuenta de la señal (ADR-061 y ADR-129, 6).
+  const [primero, ...resto] = contenido.pagos.hitos;
+  if (resto.some((h) => h.pagado_el)) falla('$.pagos.hitos', 'solo el primero (la auditoria) puede estar ya pagado');
+  const auditoria = primero?.pagado_el ? primero.importe_centimos : 0;
+  if (auditoria && auditoria !== AUDITORIA_CENTIMOS) falla('$.pagos.hitos[0].importe_centimos', `la auditoria son ${AUDITORIA_CENTIMOS} centimos`);
+  if (auditoria && productos.includes('auditoria')) falla('$.productos', 'la auditoria ya esta pagada: no se contrata otra vez');
+
+  // El primer pago es la señal (ADR-061), salvo que se diga a proposito lo contrario y por que. Si la auditoria ya la cubre
+  // entera, no hay paso de señal: lo siguiente es la primera cuota.
+  const i = auditoria ? 1 : 0;
+  const esperada = senalEsperada(unico) - auditoria;
+  if (unico > 0 && esperada > 0 && !opciones.senalDistinta?.trim()) {
+    const primera = contenido.pagos.hitos[i]?.importe_centimos;
     if (primera !== esperada) {
       falla(
-        '$.pagos.hitos[0].importe_centimos',
-        `la señal es el 10 % de la puesta en marcha con un minimo de 150 € (ADR-061): ${esperada} centimos, no ${primera}. ` +
+        `$.pagos.hitos[${i}].importe_centimos`,
+        `la señal es el 10 % de la puesta en marcha con un minimo de 150 € (ADR-061)${auditoria ? ', menos la auditoria' : ''}: ${esperada} centimos, no ${primera}. ` +
           'Para saltarse la regla a proposito: --senal-distinta "<motivo>"',
       );
     }
@@ -248,13 +297,19 @@ export function construirInstantanea(
   contenido: ContenidoV1,
   meta: { referencia: string; version: number; fecha: string },
 ): InstantaneaV1 {
-  const { vigencia_dias, ...resto } = contenido;
+  const { vigencia_dias, productos, ...resto } = contenido;
+  const l = contenido.idioma ?? 'es';
   return {
     schema_version: SCHEMA_VERSION,
     referencia: meta.referencia,
     version: meta.version,
     fecha: meta.fecha,
     vigencia: { dias: vigencia_dias, hasta: sumarDias(meta.fecha, vigencia_dias) },
+    condiciones: {
+      generales: { version: CONDICIONES.version, huella: huellaCondiciones(l) },
+      particulares: { version: PARTICULARES.version, huella: huellaParticulares(productos, l) },
+      productos,
+    },
     ...resto,
   };
 }

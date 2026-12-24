@@ -1,4 +1,7 @@
 {
+  "productos": [
+    "citas"
+  ],
   "portada": {
     "titular": "Ejemplo: las citas, contestadas aunque estés en cabina.",
     "subtitulo": "Ejemplo: un asistente en tu WhatsApp que da y cambia las citas a cualquier hora."

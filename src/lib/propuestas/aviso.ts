@@ -2,8 +2,11 @@
 // verdad, y si el correo falla la aceptacion sigue guardada (el fallo queda como evento, hito 6.6).
 import nodemailer from 'nodemailer';
 import type { Identidad, Justificante } from './aceptar';
-import { CONDICIONES, type Lengua } from './condiciones';
+import type { Lengua } from './condiciones';
 import { fechaLarga } from './formato';
+import type { InstantaneaV1 } from './instantanea';
+import { primerPago } from './pagos';
+import { TEXTOS } from './textos';
 
 export const DESTINO_AVISOS = 'info@teselarsoftware.com';
 
@@ -47,7 +50,7 @@ function firmaHtml(l: Lengua): string {
 }
 
 /** El texto del correo al cliente, en la lengua de su propuesta. Despedida sin nombre: la firma ya empieza por el. */
-export function textoAcuse(j: Justificante, quien: Identidad, l: Lengua, base: string) {
+export function textoAcuse(j: Justificante, quien: Identidad, l: Lengua, base: string, p: InstantaneaV1) {
   const etiqueta = base === 'neondb' ? '' : '[PRUEBAS] ';
   // En el correo, fecha y hora a secas: el cliente y Teselar estan en la misma zona (Ruben, 29/10).
   const d = new Date(j.accepted_at);
@@ -55,20 +58,22 @@ export function textoAcuse(j: Justificante, quien: Identidad, l: Lengua, base: s
   const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d);
   const cuando = `${fechaLarga(dia, l)} ${l === 'ca' ? 'a les' : 'a las'} ${hora}`;
   const nombre = quien.nombre.split(/\s+/)[0];
+  const v = p.condiciones?.generales.version ?? 1;
+  const nada = !primerPago(p); // la auditoria ya cubre la señal
   const parrafos =
     l === 'ca'
       ? [
           `Hola, ${nombre}:`,
           `Gràcies per acceptar la proposta ${j.referencia} (versió ${j.version}). Et confirmo que he rebut la teva acceptació el ${cuando}.`,
-          `T’adjunto un PDF amb la proposta acceptada, les condicions generals (versió ${CONDICIONES.version}) i l’annex d’encàrrec del tractament de dades. És la teva còpia: guarda-la.`,
-          'Aviat t’escric amb les dades per al primer pagament. Si veus algun error a les teves dades, respon a aquest correu.',
+          `T’adjunto un PDF amb la proposta acceptada, les condicions generals (versió ${v}), les particulars del que contractes i l’annex d’encàrrec del tractament de dades. És la teva còpia: guarda-la.`,
+          `${nada ? TEXTOS.ca.senalPagada : 'Aviat t’escric amb les dades per al primer pagament.'} Si veus algun error a les teves dades, respon a aquest correu.`,
           'Salutacions,',
         ]
       : [
           `Hola, ${nombre}:`,
           `Gracias por aceptar la propuesta ${j.referencia} (versión ${j.version}). Te confirmo que he recibido tu aceptación el ${cuando}.`,
-          `Te adjunto un PDF con la propuesta aceptada, las condiciones generales (versión ${CONDICIONES.version}) y el anexo de encargo del tratamiento de datos. Es tu copia: guárdala.`,
-          'En breve te escribo con los datos para el primer pago. Si ves algún error en tus datos, contesta a este correo.',
+          `Te adjunto un PDF con la propuesta aceptada, las condiciones generales (versión ${v}), las particulares de lo que contratas y el anexo de encargo del tratamiento de datos. Es tu copia: guárdala.`,
+          `${nada ? TEXTOS.es.senalPagada : 'En breve te escribo con los datos para el primer pago.'} Si ves algún error en tus datos, contesta a este correo.`,
           'Un saludo,',
         ];
   return {
@@ -104,7 +109,7 @@ export function textoAceptacion(j: Justificante, quien: Identidad, base: string)
       `Huella de la versión aceptada: ${j.offer_hash}`,
       `Base: ${base}`,
       '',
-      'Siguiente paso: pasarle los datos para la señal.',
+      'Siguiente paso: pasarle los datos para el primer pago. Si la auditoría ya cubría la señal, no paga nada para empezar.',
     ].join('\n'),
   };
 }

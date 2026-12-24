@@ -9,12 +9,10 @@ import type { Estado } from '@/lib/propuestas/leer';
 // Fuera de Next no hay router; el render en servidor solo necesita que exista.
 mock.module('next/navigation', () => ({ useRouter: () => ({ refresh() {} }) }));
 const { default: Propuesta } = await import('./Propuesta');
+const { default: Particulares } = await import('./Particulares');
 
-const instantanea = construirInstantanea(validarContenido(structuredClone(ejemplo)), {
-  referencia: 'P-2026-001',
-  version: 2,
-  fecha: '2026-10-06',
-});
+const META = { referencia: 'P-2026-001', version: 2, fecha: '2026-10-06' };
+const instantanea = construirInstantanea(validarContenido(structuredClone(ejemplo)), META);
 
 function pintar(p: InstantaneaV1, estado: Estado = 'vigente', aceptadaEl: Date | null = null, cumplidos: Record<number, string> = {}): string {
   return renderToStaticMarkup(
@@ -34,7 +32,10 @@ function textosDe(v: unknown, fuera: string[] = []): string[] {
 }
 
 // Fechas e importes se formatean; las enumeraciones (unico/mensual, EUR) se traducen. El resto, tal cual.
-const FORMATEADOS = new Set(['2026-10-06', '2026-11-05', 'unico', 'mensual', 'EUR', 'P-2026-001']);
+// Las huellas y los productos de `condiciones` no se leen: deciden los enlaces y la casilla.
+const FORMATEADOS = new Set([
+  instantanea.condiciones!.generales.huella, instantanea.condiciones!.particulares.huella, ...instantanea.condiciones!.productos,
+  '2026-10-06', '2026-11-05', 'unico', 'mensual', 'EUR', 'P-2026-001']);
 
 describe('la página sale de la instantánea', () => {
   const html = pintar(instantanea);
@@ -120,7 +121,7 @@ describe('estados', () => {
 });
 
 describe('en catalán (29/10)', () => {
-  const ca = { ...instantanea, idioma: 'ca' as const };
+  const ca = construirInstantanea(validarContenido({ ...structuredClone(ejemplo), idioma: 'ca' }), META);
   const h = pintar(ca);
 
   test('las palabras propias salen en catalán y no queda ninguna en castellano', () => {
@@ -140,11 +141,54 @@ describe('en catalán (29/10)', () => {
   });
 });
 
+describe('las condiciones, antes de aceptar (ADR-129)', () => {
+  const enlaces = (h: string) => [...h.matchAll(/<a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+
+  test('los dos enlaces salen dos veces (portada y cierre), en pestaña nueva y a la versión de la propuesta', () => {
+    const uno = [['/es/legal/condiciones/2', 'condiciones generales'], ['/p/P-2026-001/condiciones/es', 'particulares de lo que contratas']];
+    expect(enlaces(pintar(instantanea))).toEqual([...uno, ...uno]);
+  });
+
+  test('una propuesta de antes, sin condiciones, se lee pero no se puede aceptar', () => {
+    const { condiciones: _fuera, ...vieja } = instantanea;
+    const h = pintar(vieja);
+    expect(h).toContain(escapar(instantanea.solucion.resumen));
+    expect(h).not.toContain('Aceptar propuesta <span');
+    expect(h).not.toContain('<dialog');
+  });
+
+  test('la página de las particulares enseña solo lo contratado, en la lengua pedida', () => {
+    const es = renderToStaticMarkup(<Particulares instantanea={instantanea} lengua="es" />);
+    expect([...es.matchAll(/<h2[^>]*>([^<]+)</g)].map((m) => m[1])).toEqual(['Comunes', 'Citas que se reservan solas']);
+    expect(es).toContain('href="/p/P-2026-001/condiciones/ca"');
+    expect(es).not.toMatch(/Verifactu|Shopify/);
+    expect(renderToStaticMarkup(<Particulares instantanea={instantanea} lengua="ca" />)).toContain('Cites que es reserven soles');
+  });
+});
+
+describe('la auditoría ya pagada, en la tarjeta', () => {
+  test('primer paso con ✓ antes de aceptar, con su fecha, y el precio entero a la vista', () => {
+    const c = structuredClone(ejemplo);
+    const p = construirInstantanea(
+      validarContenido({
+        ...c,
+        pagos: { notas: [], hitos: [{ hito: 'Auditoría', importe_centimos: 15000, cuando: 'Antes de la sesión', pagado_el: '2026-09-28' }, ...c.pagos.hitos.slice(1)] },
+      }),
+      META,
+    );
+    const h = pintar(p);
+    expect(h).toContain('765\u00a0€<span> + IVA</span>');
+    expect(h).toMatch(/camino-paso hecho"[^>]*><span class="camino-punto" aria-hidden="true">✓/);
+    expect(h).toContain('Ya pagado el 28 de septiembre de 2026');
+    expect(h.match(/aria-selected="true"[^>]*aria-controls="paso-detalle-1"/)).not.toBeNull(); // abre por lo que falta
+  });
+});
+
 describe('el diálogo antes de aceptar (ADR-117)', () => {
   test('lleva la información previa de la LSSI y ya no dice «no es una firma electrónica»', () => {
     const h = pintar(instantanea);
     expect(h).toContain('Antes de aceptar');
-    expect(h).toContain('el contrato se puede formalizar en castellano o en catalán'.replace('el', 'El'));
+    expect(h).toContain('el contrato se puede formalizar en castellano o en catalán, como prefieras'.replace('el', 'El'));
     expect(h).not.toContain('firma electrónica');
   });
 });

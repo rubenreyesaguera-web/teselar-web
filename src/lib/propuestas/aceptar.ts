@@ -7,8 +7,10 @@
 //   410 vencida o retirada · 403 sin capacidad valida · 429 demasiados intentos fallidos · 400 datos mal · 404 no existe
 import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
 import { capacidadValida } from './canonico';
-import { CONDICIONES, huellaCondiciones, type Lengua } from './condiciones';
+import type { Lengua } from './condiciones';
+import { contratoDe } from './contrato';
 import { dniValido, nifSociedadValido, normalizarDocumento } from './identificacion';
+import type { InstantaneaV1 } from './instantanea';
 import { FORMA_REFERENCIA } from './leer';
 
 export const MAX_INTENTOS_FALLIDOS = 20;
@@ -34,7 +36,7 @@ const MENSAJES = {
     bloqueada: 'Demasiados intentos. Escríbeme y te mando un enlace nuevo',
     sin_capacidad: 'Para aceptar, abre el enlace completo que te envié',
     version_nueva: 'Hay una versión más reciente de esta propuesta. Recarga la página',
-    condiciones_nuevas: 'Las condiciones generales han cambiado. Recarga la página para ver las vigentes',
+    sin_condiciones: 'Esta propuesta es anterior a las condiciones actuales. Escríbeme y te mando una al día',
     retirada: 'Esta propuesta se ha retirado',
     vencida: 'Esta propuesta ha vencido',
     no_vigente: 'Esta versión ya no está vigente. Recarga la página',
@@ -59,7 +61,7 @@ const MENSAJES = {
     bloqueada: 'Massa intents. Escriu-me i t’envio un enllaç nou',
     sin_capacidad: 'Per acceptar, obre l’enllaç complet que et vaig enviar',
     version_nueva: 'Hi ha una versió més recent d’aquesta proposta. Torna a carregar la pàgina',
-    condiciones_nuevas: 'Les condicions generals han canviat. Torna a carregar la pàgina per veure les vigents',
+    sin_condiciones: 'Aquesta proposta és anterior a les condicions actuals. Escriu-me i te n’envio una al dia',
     retirada: 'Aquesta proposta s’ha retirat',
     vencida: 'Aquesta proposta ha vençut',
     no_vigente: 'Aquesta versió ja no és vigent. Torna a carregar la pàgina',
@@ -100,9 +102,8 @@ export interface DatosAceptacion {
   cargo: string | null;
   casilla_leido: boolean;
   casilla_autoridad: boolean;
-  /** Las condiciones generales y su anexo (ADR-117): la casilla y la version que se le enseno. */
+  /** Las generales, su anexo y las particulares (ADR-117 y ADR-129). Las versiones no las dice el navegador: van en la instantanea. */
   casilla_condiciones: boolean;
-  condiciones_version: number;
   /** La lengua de la propuesta: la del justificante, el correo y el PDF. */
   lengua: Lengua;
   idempotency_key: string;
@@ -141,7 +142,6 @@ export function validarDatos(entrada: unknown): string | DatosAceptacion {
     casilla_leido: e.casilla_leido === true,
     casilla_autoridad: e.casilla_autoridad === true,
     casilla_condiciones: e.casilla_condiciones === true,
-    condiciones_version: typeof e.condiciones_version === 'number' ? e.condiciones_version : NaN,
     lengua,
     idempotency_key: t('idempotency_key'),
   };
@@ -158,7 +158,6 @@ export function validarDatos(entrada: unknown): string | DatosAceptacion {
     if (!datos.cargo || datos.cargo.length < 2 || datos.cargo.length > 100) return m.cargo;
   }
   if (!datos.casilla_leido || !datos.casilla_autoridad || !datos.casilla_condiciones) return m.casillas;
-  if (!Number.isSafeInteger(datos.condiciones_version) || datos.condiciones_version < 1) return m.faltan;
   return datos;
 }
 
@@ -202,7 +201,7 @@ export async function aceptarPropuesta(
   const sql = neon(url);
 
   const versiones = (await sql`
-    SELECT version, offer_hash, status, expires_at, capability_hash, intentos_fallidos
+    SELECT version, offer_hash, status, expires_at, capability_hash, intentos_fallidos, snapshot
       FROM propuesta_version WHERE proposal_id = ${datos.referencia} ORDER BY version DESC LIMIT 1`) as {
     version: number;
     offer_hash: string;
@@ -210,6 +209,7 @@ export async function aceptarPropuesta(
     expires_at: string | Date;
     capability_hash: string;
     intentos_fallidos: number;
+    snapshot: InstantaneaV1;
   }[];
   if (!versiones.length) return r(L, 404, 'no_existe', 'no_existe');
   const ultima = versiones[0];
@@ -233,10 +233,14 @@ export async function aceptarPropuesta(
   if (ultima.version !== datos.version || ultima.offer_hash.trim() !== datos.offer_hash) {
     return r(L, 409, 'version_nueva', 'version_nueva');
   }
-  // Se acepta el texto de condiciones que hay ahora; si el navegador ensenaba otro, que recargue y lo vea.
-  if (datos.condiciones_version !== CONDICIONES.version) return r(L, 409, 'condiciones_nuevas', 'condiciones_nuevas');
   if (ultima.status !== 'publicada') return r(L, 410, 'retirada', 'retirada');
   if (new Date(ultima.expires_at) <= new Date()) return r(L, 410, 'vencida', 'vencida');
+
+  // Las condiciones son las que enlaza la propuesta (clausula 12), en su lengua. `contratoDe` lanza si su texto ya no es el mismo.
+  const contrato = contratoDe(ultima.snapshot);
+  if (!contrato) return r(L, 409, 'sin_condiciones', 'sin_condiciones');
+  const { generales, particulares } = contrato;
+  const lengua: Lengua = ultima.snapshot.idioma ?? 'es';
 
   // Una sola sentencia: copia los terminos de la base, guarda la identidad aparte y deja el evento. Si otra
   // aceptacion se ha colado entre medias, ON CONFLICT no inserta nada y se responde con la que gano.
@@ -245,9 +249,11 @@ export async function aceptarPropuesta(
     filas = (await sql`
       WITH a AS (
         INSERT INTO aceptacion (proposal_id, version, snapshot, offer_hash, casilla_leido, casilla_autoridad, idempotency_key,
-                                casilla_condiciones, condiciones_version, condiciones_hash, lengua)
+                                casilla_condiciones, condiciones_version, condiciones_hash, lengua,
+                                particulares_version, particulares_hash, productos)
         SELECT proposal_id, version, snapshot, offer_hash, true, true, ${datos.idempotency_key},
-               true, ${CONDICIONES.version}, ${huellaCondiciones(L)}, ${L}
+               true, ${generales.version}, ${generales.huella}, ${lengua},
+               ${particulares.version}, ${particulares.huella}, ${particulares.productos}
           FROM propuesta_version WHERE proposal_id = ${datos.referencia} AND version = ${datos.version}
         ON CONFLICT DO NOTHING
         RETURNING acceptance_id, proposal_id, version, accepted_at
@@ -281,7 +287,7 @@ export async function aceptarPropuesta(
     accepted_at: new Date(filas[0].accepted_at).toISOString(),
   };
   const { nombre, dni, correo, tipo, razon_social, nif_sociedad, domicilio, cargo } = datos;
-  avisar?.(justificante, { nombre, dni, correo, tipo, razon_social, nif_sociedad, domicilio, cargo }, L);
+  avisar?.(justificante, { nombre, dni, correo, tipo, razon_social, nif_sociedad, domicilio, cargo }, lengua);
   return r(L, 201, 'aceptada', 'aceptada', justificante);
 }
 

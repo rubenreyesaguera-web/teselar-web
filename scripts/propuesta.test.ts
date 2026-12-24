@@ -10,8 +10,9 @@ import type { Client } from '@neondatabase/serverless';
 import { hashOferta, jsonCanonico } from '../src/lib/propuestas/canonico';
 import { leerPropuesta } from '../src/lib/propuestas/leer';
 import { aceptarPropuesta, MAX_INTENTOS_FALLIDOS, type Justificante } from '../src/lib/propuestas/aceptar';
-import { nuevaCapacidad } from '../src/lib/propuestas/canonico';
+import { hashCapacidad, nuevaCapacidad } from '../src/lib/propuestas/canonico';
 import { CONDICIONES, huellaCondiciones } from '../src/lib/propuestas/condiciones';
+import { huellaParticulares } from '../src/lib/propuestas/particulares';
 import ejemplo from './propuesta.ejemplo.json';
 import { avance, conectar, crear, exportar, invalidar, migrar, sustituir, urlDeConexion, type Publicada } from './propuesta';
 
@@ -43,17 +44,18 @@ describe.skipIf(!hayBase)(`contra la base ${BASE}`, () => {
   const aceptar = (ref: string, version: number, snapshot: unknown, hash: string, clave = randomUUID()) =>
     db.query(
       `INSERT INTO aceptacion (proposal_id, version, snapshot, offer_hash, casilla_leido, casilla_autoridad, idempotency_key,
-                               casilla_condiciones, condiciones_version, condiciones_hash, lengua)
-       VALUES ($1, $2, $3::jsonb, $4, true, true, $5, true, $6, $7, 'es') RETURNING acceptance_id, accepted_at`,
-      [ref, version, JSON.stringify(snapshot), hash, clave, CONDICIONES.version, huellaCondiciones('es')],
+                               casilla_condiciones, condiciones_version, condiciones_hash, lengua,
+                               particulares_version, particulares_hash, productos)
+       VALUES ($1, $2, $3::jsonb, $4, true, true, $5, true, $6, $7, 'es', 1, $8, '{citas}') RETURNING acceptance_id, accepted_at`,
+      [ref, version, JSON.stringify(snapshot), hash, clave, CONDICIONES.version, huellaCondiciones('es'), huellaParticulares(['citas'], 'es')],
     );
 
   test('criterio del hito 6.3: dos versiones, dos hashes, y la v1 intacta tras crear la v2', async () => {
-    const v1 = await crear(db, ejemplo, { fecha: '2026-10-06' });
-    expect(v1.referencia).toBe('P-2026-001');
+    const v1 = await crear(db, ejemplo, { fecha: '2099-10-06' });
+    expect(v1.referencia).toBe('P-2099-001');
     const antes = (await db.query(`SELECT snapshot, offer_hash FROM propuesta_version WHERE proposal_id = $1 AND version = 1`, [v1.referencia])).rows[0];
 
-    const v2 = await sustituir(db, v1.referencia, otra(), { fecha: '2026-10-07' });
+    const v2 = await sustituir(db, v1.referencia, otra(), { fecha: '2099-10-07' });
     expect(v2.version).toBe(2);
     expect(v2.offerHash).not.toBe(v1.offerHash);
     expect(v2.capacidad).not.toBe(v1.capacidad);
@@ -76,65 +78,65 @@ describe.skipIf(!hayBase)(`contra la base ${BASE}`, () => {
   test('la vigencia acaba al final del dia «hasta», hora de Lloret', async () => {
     const { rows } = await db.query(
       `SELECT to_char(expires_at AT TIME ZONE 'Europe/Madrid', 'YYYY-MM-DD HH24:MI') AS fin, snapshot->'vigencia'->>'hasta' AS hasta
-         FROM propuesta_version WHERE proposal_id = 'P-2026-001' AND version = 1`,
+         FROM propuesta_version WHERE proposal_id = 'P-2099-001' AND version = 1`,
     );
-    expect(rows[0]).toEqual({ fin: '2026-11-06 00:00', hasta: '2026-11-05' });
+    expect(rows[0]).toEqual({ fin: '2099-11-06 00:00', hasta: '2099-11-05' });
   });
 
   test('la base no deja cambiar ni borrar una version', async () => {
-    await expect(db.query(`UPDATE propuesta_version SET snapshot = '{}'::jsonb WHERE proposal_id = 'P-2026-001' AND version = 1`)).rejects.toThrow('no cambia');
-    await expect(db.query(`UPDATE propuesta_version SET offer_hash = repeat('0', 64) WHERE proposal_id = 'P-2026-001' AND version = 1`)).rejects.toThrow('no cambia');
-    await expect(db.query(`UPDATE propuesta_version SET status = 'publicada' WHERE proposal_id = 'P-2026-001' AND version = 1`)).rejects.toThrow('no cambia de estado');
-    await expect(db.query(`DELETE FROM propuesta_version WHERE proposal_id = 'P-2026-001'`)).rejects.toThrow('no se borran');
+    await expect(db.query(`UPDATE propuesta_version SET snapshot = '{}'::jsonb WHERE proposal_id = 'P-2099-001' AND version = 1`)).rejects.toThrow('no cambia');
+    await expect(db.query(`UPDATE propuesta_version SET offer_hash = repeat('0', 64) WHERE proposal_id = 'P-2099-001' AND version = 1`)).rejects.toThrow('no cambia');
+    await expect(db.query(`UPDATE propuesta_version SET status = 'publicada' WHERE proposal_id = 'P-2099-001' AND version = 1`)).rejects.toThrow('no cambia de estado');
+    await expect(db.query(`DELETE FROM propuesta_version WHERE proposal_id = 'P-2099-001'`)).rejects.toThrow('no se borran');
   });
 
   test('no puede haber dos versiones publicadas a la vez', async () => {
-    const x = (await db.query(`SELECT * FROM propuesta_version WHERE proposal_id = 'P-2026-001' AND version = 2`)).rows[0];
+    const x = (await db.query(`SELECT * FROM propuesta_version WHERE proposal_id = 'P-2099-001' AND version = 2`)).rows[0];
     await expect(
       db.query(
         `INSERT INTO propuesta_version (proposal_id, version, schema_version, snapshot, offer_hash, capability_hash, expires_at)
-         VALUES ('P-2026-001', 3, 1, $1::jsonb, $2, repeat('a', 64), now() + interval '1 day')`,
+         VALUES ('P-2099-001', 3, 1, $1::jsonb, $2, repeat('a', 64), now() + interval '1 day')`,
         [JSON.stringify(x.snapshot), x.offer_hash],
       ),
     ).rejects.toThrow('propuesta_version_una_publicada');
   });
 
   test('la capacidad no se guarda en claro en ningun sitio', async () => {
-    const p = await crear(db, ejemplo, { fecha: '2026-10-06' });
-    expect(p.referencia).toBe('P-2026-002');
+    const p = await crear(db, ejemplo, { fecha: '2099-10-06' });
+    expect(p.referencia).toBe('P-2099-002');
     const volcado = JSON.stringify(await exportar(db));
     expect(volcado).not.toContain(p.capacidad);
     expect(volcado).toContain(p.offerHash);
   });
 
   test('la aceptacion: solo la version viva, con su misma instantanea y hash, y una sola vez', async () => {
-    const vivas = (await db.query(`SELECT version, snapshot, offer_hash FROM propuesta_version WHERE proposal_id = 'P-2026-001' ORDER BY version`)).rows;
+    const vivas = (await db.query(`SELECT version, snapshot, offer_hash FROM propuesta_version WHERE proposal_id = 'P-2099-001' ORDER BY version`)).rows;
     const [v1, v2] = vivas;
 
-    await expect(aceptar('P-2026-001', 1, v1.snapshot, v1.offer_hash)).rejects.toThrow('esta sustituida');
-    await expect(aceptar('P-2026-001', 2, v1.snapshot, v2.offer_hash)).rejects.toThrow('no son los de la version');
-    await expect(aceptar('P-2026-001', 2, v2.snapshot, v1.offer_hash)).rejects.toThrow('no son los de la version');
+    await expect(aceptar('P-2099-001', 1, v1.snapshot, v1.offer_hash)).rejects.toThrow('esta sustituida');
+    await expect(aceptar('P-2099-001', 2, v1.snapshot, v2.offer_hash)).rejects.toThrow('no son los de la version');
+    await expect(aceptar('P-2099-001', 2, v2.snapshot, v1.offer_hash)).rejects.toThrow('no son los de la version');
     await expect(
       db.query(
         `INSERT INTO aceptacion (proposal_id, version, snapshot, offer_hash, casilla_leido, casilla_autoridad, idempotency_key)
-         VALUES ('P-2026-001', 2, $1::jsonb, $2, true, false, $3)`,
+         VALUES ('P-2099-001', 2, $1::jsonb, $2, true, false, $3)`,
         [JSON.stringify(v2.snapshot), v2.offer_hash, randomUUID()],
       ),
     ).rejects.toThrow('aceptacion_check');
 
-    const ok = await aceptar('P-2026-001', 2, v2.snapshot, v2.offer_hash);
+    const ok = await aceptar('P-2099-001', 2, v2.snapshot, v2.offer_hash);
     expect(ok.rows).toHaveLength(1);
     // La hora es la del servidor, aunque se intente poner otra.
     expect(Math.abs(new Date(ok.rows[0].accepted_at).getTime() - Date.now())).toBeLessThan(5 * 60_000);
 
-    await expect(aceptar('P-2026-001', 2, v2.snapshot, v2.offer_hash)).rejects.toThrow('aceptacion_proposal_id_key');
+    await expect(aceptar('P-2099-001', 2, v2.snapshot, v2.offer_hash)).rejects.toThrow('aceptacion_proposal_id_key');
   });
 
   test('lo aceptado no se cambia, no se borra y no se sustituye', async () => {
     await expect(db.query(`UPDATE aceptacion SET casilla_leido = true`)).rejects.toThrow('solo anadir');
     await expect(db.query(`DELETE FROM aceptacion`)).rejects.toThrow('solo anadir');
-    await expect(sustituir(db, 'P-2026-001', otra())).rejects.toThrow('ya esta aceptada');
-    await expect(db.query(`UPDATE propuesta_version SET status = 'sustituida' WHERE proposal_id = 'P-2026-001' AND version = 2`)).rejects.toThrow('ya esta aceptada');
+    await expect(sustituir(db, 'P-2099-001', otra())).rejects.toThrow('ya esta aceptada');
+    await expect(db.query(`UPDATE propuesta_version SET status = 'sustituida' WHERE proposal_id = 'P-2099-001' AND version = 2`)).rejects.toThrow('ya esta aceptada');
     await expect(db.query(`DELETE FROM evento`)).rejects.toThrow('solo anadir');
   });
 
@@ -144,9 +146,9 @@ describe.skipIf(!hayBase)(`contra la base ${BASE}`, () => {
   });
 
   test('invalidar retira la version viva y deja el evento con su motivo', async () => {
-    expect(await invalidar(db, 'P-2026-002', 'Prueba: enviada a quien no era')).toBe(1);
-    await expect(invalidar(db, 'P-2026-002', 'otra vez')).rejects.toThrow('ninguna version publicada');
-    const { rows } = await db.query(`SELECT tipo, detalle FROM evento WHERE proposal_id = 'P-2026-002' ORDER BY evento_id`);
+    expect(await invalidar(db, 'P-2099-002', 'Prueba: enviada a quien no era')).toBe(1);
+    await expect(invalidar(db, 'P-2099-002', 'otra vez')).rejects.toThrow('ninguna version publicada');
+    const { rows } = await db.query(`SELECT tipo, detalle FROM evento WHERE proposal_id = 'P-2099-002' ORDER BY evento_id`);
     expect(rows.map((r) => r.tipo)).toEqual(['creada', 'invalidada']);
     expect(rows[1].detalle.motivo).toBe('Prueba: enviada a quien no era');
   });
@@ -155,13 +157,13 @@ describe.skipIf(!hayBase)(`contra la base ${BASE}`, () => {
     const antes = process.env.DATABASE_URL;
     process.env.DATABASE_URL = urlDeConexion(BASE);
     try {
-      const aceptada = await leerPropuesta('P-2026-001');
+      const aceptada = await leerPropuesta('P-2099-001');
       expect(aceptada?.estado).toBe('aceptada');
       expect(aceptada?.instantanea.version).toBe(2);
       expect(aceptada?.instantanea.precio.conceptos[1].importe_centimos).toBe(17500);
-      expect((await leerPropuesta('P-2026-002'))?.estado).toBe('retirada');
-      expect((await leerPropuesta('P-2026-003'))?.estado).toBe('vencida');
-      expect(await leerPropuesta('P-2026-999')).toBeNull();
+      expect((await leerPropuesta('P-2099-002'))?.estado).toBe('retirada');
+      expect((await leerPropuesta('P-2026-001'))?.estado).toBe('vencida');
+      expect(await leerPropuesta('P-2099-999')).toBeNull();
       const vigente = await crear(db, ejemplo);
       const leida = await leerPropuesta(vigente.referencia);
       expect(leida?.estado).toBe('vigente');
@@ -187,7 +189,6 @@ describe.skipIf(!hayBase)(`contra la base ${BASE}`, () => {
       casilla_leido: true,
       casilla_autoridad: true,
       casilla_condiciones: true,
-      condiciones_version: CONDICIONES.version,
       idempotency_key: randomUUID().replace(/-/g, ''),
       ...cambios,
     });
@@ -195,7 +196,7 @@ describe.skipIf(!hayBase)(`contra la base ${BASE}`, () => {
     test('datos mal: 400, y no cuenta como intento fallido', async () => {
       const p = await crear(db, ejemplo);
       for (const malo of [
-        { casilla_leido: false }, { casilla_autoridad: false }, { casilla_condiciones: false }, { condiciones_version: undefined }, { correo: 'no-es-correo' }, { nombre: '  ' }, { idempotency_key: 'corta' },
+        { casilla_leido: false }, { casilla_autoridad: false }, { casilla_condiciones: false }, { correo: 'no-es-correo' }, { nombre: '  ' }, { idempotency_key: 'corta' },
         { tipo: undefined }, { tipo: 'particular' }, { dni: '12345678A' }, { dni: '' },
         { tipo: 'sociedad' },
         { tipo: 'sociedad', razon_social: 'Ejemplo, S.L.', nif_sociedad: 'B12345670', cargo: 'Administradora' },
@@ -235,12 +236,32 @@ describe.skipIf(!hayBase)(`contra la base ${BASE}`, () => {
       expect([r.status, r.body.codigo]).toEqual([409, 'version_nueva']);
     });
 
-    test('condiciones de otra versión: 409 «condiciones_nuevas», y no se crea nada (ADR-117)', async () => {
+    test('una propuesta sin condiciones (de antes del 24/12) no se acepta: 409, y no se crea nada', async () => {
       const p = await crear(db, ejemplo);
-      const r = await aceptarPropuesta(url(), p.capacidad, datos(p, { condiciones_version: CONDICIONES.version + 1 }));
-      expect([r.status, r.body.codigo]).toEqual([409, 'condiciones_nuevas']);
-      const { rows } = await db.query(`SELECT count(*)::int AS n FROM aceptacion WHERE proposal_id = $1`, [p.referencia]);
+      const { condiciones: _fuera, ...vieja } = p.instantanea;
+      const hash = hashOferta(vieja);
+      const ref = p.referencia.replace(/\d{3}$/, '900');
+      await db.query(
+        `INSERT INTO propuesta_version (proposal_id, version, schema_version, snapshot, offer_hash, capability_hash, expires_at)
+         VALUES ($1, 1, 1, $2::jsonb, $3, $4, now() + interval '1 day')`,
+        [ref, JSON.stringify(vieja), hash, hashCapacidad('x'.repeat(43))],
+      );
+      const r = await aceptarPropuesta(url(), 'x'.repeat(43), datos({ ...p, referencia: ref, offerHash: hash }));
+      expect([r.status, r.body.codigo]).toEqual([409, 'sin_condiciones']);
+      const { rows } = await db.query(`SELECT count(*)::int AS n FROM aceptacion WHERE proposal_id = $1`, [ref]);
       expect(rows[0].n).toBe(0);
+    });
+
+    test('la base no deja entrar una aceptación sin las particulares', async () => {
+      const p = await crear(db, ejemplo);
+      await expect(
+        db.query(
+          `INSERT INTO aceptacion (proposal_id, version, snapshot, offer_hash, casilla_leido, casilla_autoridad, idempotency_key,
+                                   casilla_condiciones, condiciones_version, condiciones_hash, lengua)
+           VALUES ($1, 1, $2::jsonb, $3, true, true, $4, true, 2, $5, 'es')`,
+          [p.referencia, JSON.stringify(p.instantanea), p.offerHash, randomUUID(), huellaCondiciones('es')],
+        ),
+      ).rejects.toThrow('aceptacion_particulares_check');
     });
 
     test('la base no deja entrar una aceptación sin las condiciones', async () => {
@@ -284,6 +305,7 @@ describe.skipIf(!hayBase)(`contra la base ${BASE}`, () => {
       expect([a[0].casilla_condiciones, a[0].condiciones_version, a[0].condiciones_hash, a[0].lengua]).toEqual([
         true, CONDICIONES.version, huellaCondiciones('es'), 'es',
       ]);
+      expect([a[0].particulares_version, a[0].particulares_hash, a[0].productos]).toEqual([1, huellaParticulares(['citas'], 'es'), ['citas']]);
       const quien = (await db.query(`SELECT nombre, dni, correo, tipo, razon_social, nif_sociedad FROM aceptacion_identidad WHERE acceptance_id = $1`, [a[0].acceptance_id])).rows;
       expect(quien).toEqual([{ nombre: 'Persona de Prueba', dni: '12345678Z', correo: 'prueba@example.com', tipo: 'autonomo', razon_social: null, nif_sociedad: null }]);
       const ev = (await db.query(`SELECT tipo FROM evento WHERE proposal_id = $1 ORDER BY evento_id`, [p.referencia])).rows.map((x) => x.tipo);

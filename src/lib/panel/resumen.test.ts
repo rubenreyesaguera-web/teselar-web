@@ -93,7 +93,7 @@ describe('«Hoy»', () => {
   });
 
   test('hitos cumplidos sin cobrar', () => {
-    const h = (n: number, cumplido: string | null, cobrado: string | null) => ({ n, hito: `H${n}`, importe_centimos: 100, cuando: '', cumplido, cobrado });
+    const h = (n: number, cumplido: string | null, cobrado: string | null) => ({ n, hito: `H${n}`, importe_centimos: 100, cuando: '', cumplido, cobrado, previo: false });
     const r = resumenHoy(
       [propuesta({ estado: 'aceptada', hitos: [h(1, '2026-10-10T10:00:00Z', '2026-10-11'), h(2, '2026-10-20T10:00:00Z', null), h(3, null, null)] })],
       [],

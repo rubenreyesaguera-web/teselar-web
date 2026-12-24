@@ -50,9 +50,10 @@ describe.skipIf(!hayBase)(`panel contra la base ${BASE}`, () => {
     vigente = await crear(db, ejemplo, { fecha: '2099-01-02' });
     const { rows: a } = await db.query(
       `INSERT INTO aceptacion (proposal_id, version, snapshot, offer_hash, casilla_leido, casilla_autoridad, idempotency_key,
-                               casilla_condiciones, condiciones_version, condiciones_hash, lengua)
-       VALUES ($1, 1, $2::jsonb, $3, true, true, $4, true, $5, $6, 'es') RETURNING acceptance_id`,
-      [aceptada.referencia, JSON.stringify(aceptada.instantanea), aceptada.offerHash, randomUUID(), CONDICIONES.version, huellaCondiciones('es')],
+                               casilla_condiciones, condiciones_version, condiciones_hash, lengua,
+                               particulares_version, particulares_hash, productos)
+       VALUES ($1, 1, $2::jsonb, $3, true, true, $4, true, $5, $6, 'es', 1, $7, '{citas}') RETURNING acceptance_id`,
+      [aceptada.referencia, JSON.stringify(aceptada.instantanea), aceptada.offerHash, randomUUID(), CONDICIONES.version, huellaCondiciones('es'), aceptada.instantanea.condiciones!.particulares.huella],
     );
     await db.query(
       `INSERT INTO aceptacion_identidad (acceptance_id, nombre, dni, correo, tipo, razon_social, nif_sociedad, domicilio, cargo)

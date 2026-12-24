@@ -94,9 +94,9 @@ export default async function FichaPropuesta({ params }: { params: Promise<{ ref
 
       <section className="bloque">
         <h2>
-          Pagos <span className="cuenta">{p.estado === 'aceptada' ? `cobrado ${euros(cobrado)} de ${euros(total)}` : euros(total)}</span>
+          Pagos <span className="cuenta">{!p.hitos.length ? 'solo cuota mensual' : p.estado === 'aceptada' ? `cobrado ${euros(cobrado)} de ${euros(total)}` : euros(total)}</span>
         </h2>
-        {p.estado !== 'aceptada' && <p className="sub">Los hitos se marcan y se cobran cuando la propuesta está aceptada.</p>}
+        {p.estado !== 'aceptada' && p.hitos.length > 0 && <p className="sub">Los hitos se marcan y se cobran cuando la propuesta está aceptada.</p>}
         <ul className="lista">
           {p.hitos.map((h) => (
             <li key={h.n} id={`hito-${h.n}`} className="hito">
@@ -105,7 +105,8 @@ export default async function FichaPropuesta({ params }: { params: Promise<{ ref
                 <span>{euros(h.importe_centimos)}</span>
               </div>
               <span className="sub">{h.cuando}</span>
-              {p.estado === 'aceptada' && (
+              {h.previo && h.cobrado && <span className="etiqueta ok">Pagado el {dia(h.cobrado)}, con la auditoría</span>}
+              {p.estado === 'aceptada' && !h.previo && (
                 <ControlesHito referencia={p.referencia} n={h.n} cumplido={h.cumplido} cobrado={h.cobrado} hoy={hoyEnMadrid()} />
               )}
             </li>

@@ -42,7 +42,7 @@
         "puntos": [
           "Si el precio incluye meses de mantenimiento, no se renuevan solos: Teselar avisa un mes antes de que se acaben. Una cuota mensual que el cliente ha contratado se paga por adelantado y sigue mes a mes hasta que la deja.",
           "Sin permanencia. El cliente puede darse de baja de una cuota mensual avisando con 15 días por escrito a info@teselarsoftware.com. La baja tiene efecto al final del periodo ya pagado, y ese día se para lo que necesita la cuota para funcionar. Teselar confirma por escrito que la ha recibido y la fecha en que tiene efecto.",
-          "Al darse de baja, lo que es del cliente se queda con él. Lo que necesita la cuota para funcionar son el producto de citas y los asistentes de IA.",
+          "Al darse de baja, lo que es del cliente se queda con él. Lo que necesita la cuota para funcionar son el producto de citas y los asistentes.",
           "Teselar no cambia la cuota por su cuenta. Si un tercero del que depende el servicio sube sus precios (Meta, el proveedor del modelo, el alojamiento), Teselar avisará con 30 días y el cliente podrá darse de baja sin coste.",
           "Si es Teselar quien deja de prestar un servicio con cuota, avisará por escrito con 60 días. Durante ese tiempo el servicio sigue funcionando, el cliente puede irse antes sin coste y se le devuelve la parte de la cuota que no haya usado. Teselar le entrega sus datos en una hoja de cálculo."
         ]
@@ -77,7 +77,7 @@
           "Las plantillas, componentes y herramientas que Teselar ya tenía siguen siendo de Teselar. El cliente recibe una licencia gratuita, para todo el mundo y sin límite de tiempo, para usarlas como parte de lo entregado.",
           "Teselar consiente que el cliente transmita estos derechos a quien adquiera o continúe su negocio.",
           "Si el cliente quiere la exclusiva sobre lo creado para él, se pacta y se presupuesta en su propuesta.",
-          "El producto de citas es de Teselar, y el cliente lo usa mientras paga la cuota. De quién es cada asistente de IA lo dicen las condiciones particulares. Los datos y contenidos del cliente son siempre suyos.",
+          "El producto de citas es de Teselar, y el cliente lo usa mientras paga la cuota. De quién es cada asistente lo dicen las condiciones particulares. Los datos y contenidos del cliente son siempre suyos.",
           "Aunque la ley no proteja alguna parte de lo entregado como propiedad intelectual, lo dicho en esta cláusula se cumple igual, porque las partes lo acuerdan en este contrato.",
           "Portfolio: Teselar puede citar al cliente (nombre y logo) y enseñar el trabajo sin datos personales de nadie; en clientes del sector salud, solo con datos inventados. El cliente puede retirar este permiso de ahí en adelante."
         ]
@@ -190,7 +190,7 @@
         "puntos": [
           "Si el preu inclou mesos de manteniment, no es renoven sols: Teselar avisa un mes abans que s'acabin. Una quota mensual que el client ha contractat es paga per avançat i continua mes a mes fins que la deixa.",
           "Sense permanència. El client es pot donar de baixa d'una quota mensual avisant amb 15 dies per escrit a info@teselarsoftware.com. La baixa té efecte al final del període ja pagat, i aquell dia s'atura el que necessita la quota per funcionar. Teselar confirma per escrit que l'ha rebuda i la data en què té efecte.",
-          "En donar-se de baixa, el que és del client es queda amb ell. El que necessita la quota per funcionar són el producte de cites i els assistents d'IA.",
+          "En donar-se de baixa, el que és del client es queda amb ell. El que necessita la quota per funcionar són el producte de cites i els assistents.",
           "Teselar no canvia la quota pel seu compte. Si un tercer de qui depèn el servei apuja els seus preus (Meta, el proveïdor del model, l'allotjament), Teselar avisarà amb 30 dies i el client es podrà donar de baixa sense cost.",
           "Si és Teselar qui deixa de prestar un servei amb quota, avisarà per escrit amb 60 dies. Durant aquest temps el servei continua funcionant, el client pot marxar abans sense cost i se li retorna la part de la quota que no hagi fet servir. Teselar li lliura les seves dades en un full de càlcul."
         ]
@@ -225,7 +225,7 @@
           "Les plantilles, components i eines que Teselar ja tenia continuen sent de Teselar. El client rep una llicència gratuïta, per a tot el món i sense límit de temps, per fer-les servir com a part del que s'ha lliurat.",
           "Teselar consent que el client transmeti aquests drets a qui adquireixi o continuï el seu negoci.",
           "Si el client vol l'exclusiva sobre el que s'ha creat per a ell, es pacta i es pressuposta a la seva proposta.",
-          "El producte de cites és de Teselar, i el client el fa servir mentre paga la quota. De qui és cada assistent d'IA ho diuen les condicions particulars. Les dades i els continguts del client són sempre seus.",
+          "El producte de cites és de Teselar, i el client el fa servir mentre paga la quota. De qui és cada assistent ho diuen les condicions particulars. Les dades i els continguts del client són sempre seus.",
           "Encara que la llei no protegeixi alguna part del que s'ha lliurat com a propietat intel·lectual, el que diu aquesta clàusula es compleix igual, perquè les parts ho acorden en aquest contracte.",
           "Portfoli: Teselar pot citar el client (nom i logotip) i mostrar la feina sense dades personals de ningú; en clients del sector salut, només amb dades inventades. El client pot retirar aquest permís d'aquí endavant."
         ]

@@ -9,10 +9,12 @@ import React from 'react';
 import type { Concepto, InstantaneaV1 } from '@/lib/propuestas/instantanea';
 import type { Estado } from '@/lib/propuestas/leer';
 import { euros, fechaLarga, momento } from '@/lib/propuestas/formato';
-import { CONDICIONES, rutaCondiciones, type Lengua } from '@/lib/propuestas/condiciones';
+import { rutaCondiciones, type Lengua } from '@/lib/propuestas/condiciones';
+import { contratoDe } from '@/lib/propuestas/contrato';
 import { TEXTOS, type Textos } from '@/lib/propuestas/textos';
 import { BotonAceptar, BotonAlcance, ProveedorAceptacion, ZonaAlcance } from './Aceptacion';
 import CaminoDePagos from './CaminoDePagos';
+import EnlacesCondiciones from './EnlacesCondiciones';
 
 interface Props {
   instantanea: InstantaneaV1;
@@ -119,6 +121,16 @@ export default function Propuesta({ instantanea: p, offerHash, estado, aceptadaE
     ? `${euros(unicos.reduce((s, c) => s + c.importe_centimos, 0))} + IVA`
     : p.precio.conceptos.map((c) => precioDe(c, T)).join(' · ');
   const retirada = estado === 'retirada';
+  const contrato = contratoDe(p);
+  const rutas = contrato && {
+    generales: rutaCondiciones(l, contrato.generales.version),
+    particulares: `/p/${p.referencia}/condiciones/${l}`,
+  };
+  const puedesLeer = rutas && (
+    <p className="puedes-leer">
+      <EnlacesCondiciones trozos={T.puedesLeer} rutas={rutas} />
+    </p>
+  );
   let n = 0;
   const sig = () => ++n;
 
@@ -127,7 +139,11 @@ export default function Propuesta({ instantanea: p, offerHash, estado, aceptadaE
       instantanea={p}
       offerHash={offerHash}
       estado={estado}
-      condiciones={{ version: CONDICIONES.version, ruta: rutaCondiciones(l), otra: rutaCondiciones(l === 'es' ? 'ca' : 'es') }}
+      condiciones={
+        contrato && rutas
+          ? { generales: contrato.generales.version, particulares: contrato.particulares.version, nombres: contrato.particulares.nombres, rutas }
+          : null
+      }
     >
       <div lang={l} style={{ display: 'contents' }}>
       <header className="barra">
@@ -157,6 +173,7 @@ export default function Propuesta({ instantanea: p, offerHash, estado, aceptadaE
                 <BotonAlcance />
               </div>
             )}
+            {estado === 'vigente' && puedesLeer}
             {!retirada && (
               <p className="de">
                 {T.propuestaDe} {proveedor.nombre} · {proveedor.marca}
@@ -238,6 +255,7 @@ export default function Propuesta({ instantanea: p, offerHash, estado, aceptadaE
                 <section className="cierre" aria-labelledby="cierre-t">
                   <h2 id="cierre-t">{T.secciones.siguiente}</h2>
                   <p className="destacado">{p.siguiente_paso}</p>
+                  {puedesLeer}
                   <BotonAceptar />
                 </section>
               )}

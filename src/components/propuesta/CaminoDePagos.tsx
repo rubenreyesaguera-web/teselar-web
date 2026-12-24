@@ -4,7 +4,7 @@
 // Sale de `pagos.hitos`, que tienen todas las propuestas, asi que vale para cualquier cliente (ADR-092).
 import React, { useState } from 'react';
 import type { HitoDePago } from '@/lib/propuestas/instantanea';
-import { euros, momento } from '@/lib/propuestas/formato';
+import { euros, fechaLarga, momento } from '@/lib/propuestas/formato';
 import type { Lengua } from '@/lib/propuestas/condiciones';
 import { TEXTOS } from '@/lib/propuestas/textos';
 
@@ -20,9 +20,11 @@ export default function CaminoDePagos({
   lengua?: Lengua;
 }) {
   const T = TEXTOS[lengua];
-  const primeroPendiente = hitos.findIndex((_, i) => !cumplidos[i + 1]);
-  const [activo, setActivo] = useState(seguimiento && primeroPendiente >= 0 ? primeroPendiente : 0);
-  const hechos = Object.keys(cumplidos).length;
+  // La auditoria ya pagada va hecha desde el principio, antes incluso de aceptar (ADR-129, 6).
+  const listo = (i: number) => Boolean(cumplidos[i + 1] || hitos[i].pagado_el);
+  const primeroPendiente = hitos.findIndex((_, i) => !listo(i));
+  const [activo, setActivo] = useState(Math.max(primeroPendiente, 0));
+  const hechos = hitos.filter((_, i) => listo(i)).length;
 
   return (
     <div className="camino">
@@ -35,9 +37,9 @@ export default function CaminoDePagos({
           {T.pasosCumplidos(hechos, hitos.length)}
         </p>
       )}
-      <ol className="camino-pasos" role="tablist" aria-label={T.pagos}>
+      <ol className={`camino-pasos${hitos.length > 4 ? ' muchos' : ''}`} role="tablist" aria-label={T.pagos}>
         {hitos.map((x, i) => {
-          const hecho = Boolean(cumplidos[i + 1]);
+          const hecho = listo(i);
           return (
             <li key={i}>
               <button
@@ -69,7 +71,8 @@ export default function CaminoDePagos({
               {x.cuando}
             </p>
             <p className="camino-cifra">{euros(x.importe_centimos)} + IVA</p>
-            {seguimiento && (
+            {x.pagado_el && <p className="estado-paso ok">{T.pagadoEl(fechaLarga(x.pagado_el, lengua))}</p>}
+            {seguimiento && !x.pagado_el && (
               <p className={`estado-paso${cumplidoEl ? ' ok' : ''}`}>
                 {cumplidoEl ? T.cumplidoEl(momento(new Date(cumplidoEl), lengua)) : T.pendiente}
               </p>

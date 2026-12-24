@@ -3,6 +3,7 @@
 import React from 'react';
 import type { InstantaneaV1 } from '@/lib/propuestas/instantanea';
 import { euros, fechaLarga } from '@/lib/propuestas/formato';
+import { lineaDePago } from '@/lib/propuestas/pagos';
 import { TEXTOS } from '@/lib/propuestas/textos';
 
 function Bloque({ titulo, items }: { titulo: string; items: string[] }) {
@@ -41,7 +42,7 @@ export default function Condiciones({ instantanea: p, offerHash }: { instantanea
       />
       <Bloque
         titulo={B.pagos}
-        items={[...p.pagos.hitos.map((h) => `${h.hito}: ${euros(h.importe_centimos)}${T.masIva} — ${h.cuando}`), ...p.pagos.notas]}
+        items={[...p.pagos.hitos.map((h) => lineaDePago(h, l)), ...p.pagos.notas]}
       />
       {p.garantia && <Bloque titulo={B.garantia} items={[p.garantia]} />}
       <Bloque titulo={B.vigencia} items={[T.vigenciaHasta(p.vigencia.dias, fechaLarga(p.vigencia.hasta, l))]} />

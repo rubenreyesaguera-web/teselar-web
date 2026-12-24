@@ -6,6 +6,7 @@
 // El texto vive en `src/data/condiciones-v<n>.json` y NO se edita: un cambio es una version nueva (otro fichero y
 // otro numero aqui), porque cada aceptacion guarda la version y la huella del texto que se le enseno al cliente.
 import V1 from '@/data/condiciones-v1.json';
+import V2 from '@/data/condiciones-v2.json';
 import { jsonCanonico, sha256Hex } from './canonico';
 
 export type Lengua = 'es' | 'ca';
@@ -30,18 +31,28 @@ export interface Condiciones {
   texto: Record<Lengua, TextoCondiciones>;
 }
 
-export const CONDICIONES: Condiciones = {
-  version: 1,
-  enVigor: '2026-10-30',
-  texto: V1 as Record<Lengua, TextoCondiciones>,
+/**
+ * Todas las versiones, para siempre: una propuesta queda atada a la que se le enseno (clausula 12, ADR-129), aunque despues
+ * haya otra. `enVigor` entra en la huella: no se cambia una vez publicada ninguna propuesta con esa version.
+ */
+const VERSIONES: Record<number, Condiciones> = {
+  1: { version: 1, enVigor: '2026-10-30', texto: V1 as Record<Lengua, TextoCondiciones> },
+  2: { version: 2, enVigor: '2026-12-24', texto: V2 as Record<Lengua, TextoCondiciones> },
 };
+
+/** Las vigentes: las de la pagina publica y las que lleva una propuesta nueva. */
+export const CONDICIONES: Condiciones = VERSIONES[2];
+
+export function condicionesVersion(version: number): Condiciones | null {
+  return Object.hasOwn(VERSIONES, version) ? VERSIONES[version] : null;
+}
 
 /** La huella del texto de una lengua: lo que se guarda con la aceptacion para saber que se enseno exactamente. */
 export function huellaCondiciones(lengua: Lengua, c: Condiciones = CONDICIONES): string {
   return sha256Hex(jsonCanonico({ version: c.version, enVigor: c.enVigor, lengua, texto: c.texto[lengua] }));
 }
 
-/** La ruta publica de las condiciones en esa lengua. */
-export function rutaCondiciones(lengua: Lengua): string {
-  return `/${lengua}/legal/condiciones`;
+/** La ruta publica de las condiciones en esa lengua: las vigentes o, con `version`, una concreta. */
+export function rutaCondiciones(lengua: Lengua, version?: number): string {
+  return `/${lengua}/legal/condiciones${version === undefined ? '' : `/${version}`}`;
 }

@@ -87,6 +87,17 @@ ALTER TABLE aceptacion ADD CONSTRAINT aceptacion_condiciones_check
   CHECK (casilla_condiciones IS TRUE AND condiciones_version >= 1 AND condiciones_hash ~ '^[0-9a-f]{64}$'
          AND lengua IN ('es', 'ca')) NOT VALID;
 
+-- Condiciones particulares (ADR-129, 24/12): la version y la huella de los apartados que se le ensenaron, y los productos que
+-- los deciden. Igual que las generales: NOT VALID, porque lo aceptado antes no las llevaba y no se cambia.
+ALTER TABLE aceptacion ADD COLUMN IF NOT EXISTS particulares_version integer;
+ALTER TABLE aceptacion ADD COLUMN IF NOT EXISTS particulares_hash char(64);
+ALTER TABLE aceptacion ADD COLUMN IF NOT EXISTS productos text[];
+ALTER TABLE aceptacion DROP CONSTRAINT IF EXISTS aceptacion_particulares_check;
+ALTER TABLE aceptacion ADD CONSTRAINT aceptacion_particulares_check
+  CHECK (particulares_version IS NOT NULL AND particulares_version >= 1
+         AND particulares_hash IS NOT NULL AND particulares_hash ~ '^[0-9a-f]{64}$'
+         AND productos IS NOT NULL AND cardinality(productos) >= 1) NOT VALID;
+
 CREATE TABLE IF NOT EXISTS evento (
   evento_id   bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   proposal_id text        NOT NULL,
