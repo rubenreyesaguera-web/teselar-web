@@ -1,6 +1,7 @@
 import React from 'react';
 import '../../index.css';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { dictionaries } from '../../i18n/dictionaries';
 import { Space_Grotesk } from 'next/font/google';
 import Contador from '../../components/estadisticas/Contador';
@@ -100,6 +101,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lng: stri
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { lng } = await params;
+  // El middleware deja pasar las rutas con punto (ficheros), y las que no existen caen aqui con el fichero por idioma:
+  // `/favicon.png` daba 500 y `/foo.txt/legal/privacidad`, 200. Un idioma que no es de la web es un 404 (24/12).
+  if (!Object.hasOwn(dictionaries, lng)) notFound();
   const locale = (['es', 'ca', 'en'] as const).includes(lng as 'es' | 'ca' | 'en') ? (lng as 'es' | 'ca' | 'en') : 'en';
   const t = dictionaries[locale];
   const baseUrl = 'https://www.teselarsoftware.com';
