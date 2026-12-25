@@ -526,7 +526,7 @@ export const dictionaries = {
       panel_dia: 'Martes · lo que pasa hoy',
       panel_vacio: 'Marca arriba lo que llevas en tu empresa y aparecerá aquí.',
       cta_titulo: '¿Lo vemos con tu caso?',
-      cta_texto: 'Es una charla de 30 minutos, gratis, normalmente por videollamada. Si tu negocio está a menos de media hora de Lloret de Mar, también puede ser en persona; si estás algo más lejos, pregúntame. Después te llevas por escrito lo que vimos. Si reservas, me llega lo que has marcado aquí, para no preguntártelo otra vez.',
+      cta_texto: 'Es una charla de 30 minutos, gratis, normalmente por videollamada. Si tu negocio está a menos de media hora de Lloret de Mar, también puede ser en persona; si estás algo más lejos, pregúntame. Al día siguiente te mando un resumen de lo que me has contado y lo que haría yo. Si reservas, me llega lo que has marcado aquí, para no preguntártelo otra vez.',
       // En la demo no se dice «diagnostico» (segunda pasada del ensayo, 24/10): a una peluqueria le sonaba a medico, a
       // un taller a algo que se cobra y a otros a gancho comercial. En el resto de la web y en la página de reservas sigue el nombre.
       cta_btn: 'Reservar una charla gratis',
@@ -1091,7 +1091,7 @@ export const dictionaries = {
       panel_dia: 'Dimarts · el que passa avui',
       panel_vacio: 'Marca a dalt el que portes a la teva empresa i apareixerà aquí.',
       cta_titulo: 'Ho mirem amb el teu cas?',
-      cta_texto: 'És una xerrada de 30 minuts, gratuïta, normalment per videotrucada. Si el teu negoci és a menys de mitja hora de Lloret de Mar, també pot ser en persona; si ets una mica més lluny, pregunta-m’ho. Després t’emportes per escrit el que hem vist. Si reserves, m’arriba el que has marcat aquí, perquè no te l’hagi de tornar a preguntar.',
+      cta_texto: 'És una xerrada de 30 minuts, gratuïta, normalment per videotrucada. Si el teu negoci és a menys de mitja hora de Lloret de Mar, també pot ser en persona; si ets una mica més lluny, pregunta-m’ho. L’endemà t’envio un resum del que m’has explicat i el que faria jo. Si reserves, m’arriba el que has marcat aquí, perquè no te l’hagi de tornar a preguntar.',
       cta_btn: 'Reservar una xerrada gratuïta',
       cta_sub: 'Al meu calendari · 30 minuts, sense compromís',
       nota: 'A la xerrada m’expliques com ho portes avui ({como}) i mirem què s’hi passa i com. No cal que m’ensenyis dades dels teus clients.',
@@ -1640,7 +1640,7 @@ export const dictionaries = {
       panel_dia: 'Tuesday · what’s happening today',
       panel_vacio: 'Pick what you handle in your business above and it will show up here.',
       cta_titulo: 'Shall we look at your case?',
-      cta_texto: 'It’s a free 30-minute chat, usually by video call. If your business is less than half an hour from Lloret de Mar, it can also be in person; if you’re a bit further away, just ask. Afterwards you get what we saw in writing. If you book, I receive what you’ve ticked here, so I don’t have to ask you again.',
+      cta_texto: 'It’s a free 30-minute chat, usually by video call. If your business is less than half an hour from Lloret de Mar, it can also be in person; if you’re a bit further away, just ask. The next day I send you a summary of what you told me and what I would do. If you book, I receive what you’ve ticked here, so I don’t have to ask you again.',
       cta_btn: 'Book a free intro call',
       cta_sub: 'In my calendar · 30 minutes, no commitment',
       nota: 'In the chat you tell me how you handle it today ({como}) and we see what moves across and how. You don’t need to show me any customer data.',

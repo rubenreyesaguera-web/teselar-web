@@ -22,7 +22,8 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
 
 1. **Charla gratuita — 30 minutos, sin coste ni compromiso.** Es la puerta de entrada. Antes de
    la llamada se revisa el negocio por fuera (web, ficha de Google, cómo se contacta y cómo se
-   reservan hoy sus citas), así que es una conversación preparada, no una llamada comercial. Se reserva en https://reservas.teselarsoftware.com/teselarsoftware
+   reservan hoy sus citas), así que es una conversación preparada, no una llamada comercial. Al día siguiente se le envía un
+   resumen de lo que ha contado y lo que haría Rubén, contrate o no. Se reserva en https://reservas.teselarsoftware.com/teselarsoftware
 2. **Auditoría de Procesos — 150€**, solo si lo que necesita va a medida (si de la charla sale un
    producto cerrado —las citas, Web Esencial o una automatización sencilla— se pasa directo a la
    propuesta, sin auditoría), descontables del proyecto si acepta la propuesta en los 30
