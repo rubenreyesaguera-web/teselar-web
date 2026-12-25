@@ -82,7 +82,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: '¿Y la clienta de toda la vida que prefiere llamarme?',
-            a: 'La apuntas tú en el mismo programa: la cita ocupa su hueco y nadie puede reservar encima. Si te deja su correo, el recordatorio le llega igual.',
+            a: 'La apuntas tú en el mismo programa: la cita ocupa su hueco y nadie puede reservar encima. Si te deja su correo, el recordatorio le llega igual. Y si no mira el correo, con la versión con WhatsApp le llega por ahí.',
           },
           {
             q: '¿Y mis clientas de fuera?',
@@ -109,7 +109,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'I la clienta de tota la vida que prefereix trucar-me?',
-            a: 'L’apuntes tu al mateix programa: la cita ocupa el seu forat i ningú no hi pot reservar al damunt. Si et deixa el correu, el recordatori li arriba igual.',
+            a: 'L’apuntes tu al mateix programa: la cita ocupa el seu forat i ningú no hi pot reservar al damunt. Si et deixa el correu, el recordatori li arriba igual. I si no mira el correu, amb la versió amb WhatsApp li arriba per allà.',
           },
           {
             q: 'I les meves clientes de fora?',
@@ -136,7 +136,7 @@ export const GREMIOS: Gremio[] = [
           },
           {
             q: 'And the long-standing client who’d rather phone me?',
-            a: 'You add her yourself in the same system: the appointment takes its slot and nobody can book over it. If she gives you her email, she gets the reminder too.',
+            a: 'You add her yourself in the same system: the appointment takes its slot and nobody can book over it. If she gives you her email, she gets the reminder too. And if she doesn’t check her email, with the WhatsApp version she gets it there.',
           },
           {
             q: 'What about my clients from abroad?',
@@ -263,6 +263,11 @@ export const GREMIOS: Gremio[] = [
             a: 'Abres el presupuesto desde el enlace que te llega al enviarlo, cambias lo que haga falta y sale un PDF nuevo con su número de versión. No vuelves a empezar.',
           },
           {
+            // Lo que se dice de la ficha es del programa de gestion (s8, f5); el presupuesto es un formulario de Google, que se abre desde un enlace
+            q: '¿Y si en la obra no hay cobertura?',
+            a: 'La ficha de cada obra funciona igual en el móvil: guarda lo que apuntas y lo envía cuando vuelve la señal. El presupuesto sí necesita conexión.',
+          },
+          {
             q: '¿Y por qué no una app de presupuestos?',
             a: 'Puedes, y las hay buenas. La diferencia es que una app se paga cada mes mientras la uses, y eres tú quien se adapta a cómo está hecha. Esto es tuyo: va en tu cuenta de Google, con tus partidas y tu forma de presupuestar, y no pagas por usarlo: si un día dejas el mantenimiento, sigue funcionando; si dejas de pagar una app, te quedas sin ella.',
           },
@@ -304,6 +309,10 @@ export const GREMIOS: Gremio[] = [
           {
             q: 'I si el client demana canvis?',
             a: 'Obres el pressupost des de l’enllaç que t’arriba en enviar-lo, canvies el que calgui i surt un PDF nou amb el seu número de versió. No tornes a començar.',
+          },
+          {
+            q: 'I si a l’obra no hi ha cobertura?',
+            a: 'La fitxa de cada obra funciona igual al mòbil: guarda el que apuntes i ho envia quan torna el senyal. El pressupost sí que necessita connexió.',
           },
           {
             q: 'I per què no una app de pressupostos?',
@@ -602,16 +611,16 @@ export const GREMIOS: Gremio[] = [
         enlaces: ['Enlace para que tus clientes suban sus facturas, con recordatorios', 'IA que lee las facturas y avisa de las fotos que no se leen', 'Auditoría: qué haría la IA en tu despacho y cuánto costaría'],
         preguntas: [
           {
+            q: '¿Se conecta con mi programa de contabilidad?',
+            a: 'Con la automatización de 690 €, los papeles quedan en tu carpeta, ordenados por cliente y trimestre. Para que entren solos en tu programa hace falta que la IA lea cada factura, y eso ya va a medida, tras la auditoría: con los programas que tienen conexión abierta (como a3innuva o Holded) se mandan directamente, y con los que importan ficheros (como Contasol), se prepara el fichero. Si tu programa ya trae un portal para tus clientes y te funciona, úsalo.',
+          },
+          {
             q: '¿Mis clientes tienen que instalar algo?',
             a: 'No. Es un enlace que se abre en el móvil: hacen la foto o suben el PDF, y ya está. Y para darlos de alta, pegas el listado de tus clientes en la hoja (te enseño cómo) o, si lo prefieres, te los cargo yo.',
           },
           {
             q: '¿El recordatorio sale desde mi correo?',
             a: 'Sí, desde tu dirección y con tu texto, en castellano, en catalán o en el idioma que quieras, uses Google, el Outlook de empresa u otro correo, y con permiso solo para enviar, no para leer tu correo. Tú eliges qué días sale.',
-          },
-          {
-            q: '¿Se conecta con mi programa de contabilidad?',
-            a: 'Con la automatización de 690 €, los papeles quedan en tu carpeta, ordenados por cliente y trimestre. Para que entren solos en tu programa hace falta que la IA lea cada factura, y eso ya va a medida, tras la auditoría: con los programas que tienen conexión abierta (como a3innuva o Holded) se mandan directamente, y con los que importan ficheros (como Contasol), se prepara el fichero. Si tu programa ya trae un portal para tus clientes y te funciona, úsalo.',
           },
           {
             q: '¿Y los datos de mis clientes?',
@@ -634,16 +643,16 @@ export const GREMIOS: Gremio[] = [
         enlaces: ['Enllaç perquè els teus clients pugin les factures, amb recordatoris', 'IA que llegeix les factures i avisa de les fotos que no es llegeixen', 'Auditoria: què faria la IA al teu despatx i quant costaria'],
         preguntas: [
           {
+            q: 'Es connecta amb el meu programa de comptabilitat?',
+            a: 'Amb l’automatització de 690 €, els papers queden a la teva carpeta, ordenats per client i trimestre. Perquè entrin sols al teu programa cal que la IA llegeixi cada factura, i això ja va a mida, després de l’auditoria: amb els programes que tenen connexió oberta (com a3innuva o Holded) s’envien directament, i amb els que importen fitxers (com Contasol), es prepara el fitxer. Si el teu programa ja porta un portal per als teus clients i et funciona, fes-lo servir.',
+          },
+          {
             q: 'Els meus clients han d’instal·lar res?',
             a: 'No. És un enllaç que s’obre al mòbil: fan la foto o pugen el PDF, i ja està. I per donar-los d’alta, enganxes el llistat dels teus clients al full (t’ensenyo com fer-ho) o, si ho prefereixes, te’ls carrego jo.',
           },
           {
             q: 'El recordatori surt des del meu correu?',
             a: 'Sí, des de la teva adreça i amb el teu text, en català, en castellà o en l’idioma que vulguis, facis servir Google, l’Outlook d’empresa o un altre correu, i amb permís només per enviar, no per llegir el teu correu. Tu tries quins dies surt.',
-          },
-          {
-            q: 'Es connecta amb el meu programa de comptabilitat?',
-            a: 'Amb l’automatització de 690 €, els papers queden a la teva carpeta, ordenats per client i trimestre. Perquè entrin sols al teu programa cal que la IA llegeixi cada factura, i això ja va a mida, després de l’auditoria: amb els programes que tenen connexió oberta (com a3innuva o Holded) s’envien directament, i amb els que importen fitxers (com Contasol), es prepara el fitxer. Si el teu programa ja porta un portal per als teus clients i et funciona, fes-lo servir.',
           },
           {
             q: 'I les dades dels meus clients?',
@@ -685,12 +694,12 @@ export const GREMIOS: Gremio[] = [
         },
         enlaces: ['Programa de citas para fisioterapeutas y clínicas', 'Página web para tu clínica, con el botón de reservar'],
         preguntas: [
+          { q: '¿Y los datos de salud de mis pacientes?', a: 'Para reservar no hay ningún campo donde escribir: piden nombre, teléfono y, si quieren, correo. El recordatorio dice solo la fecha y la hora, y el servicio no sale en el asunto de ningún correo. El historial clínico sigue donde lo tienes. Los datos de tus pacientes se guardan en la Unión Europea, bajo sus normas; yo los trato como encargado del tratamiento, con su anexo firmado en el contrato, que dice qué empresas los guardan (también están en la política de privacidad); solo entro para configurarlo o arreglar algo, y lo que hago queda a mi nombre. En el Google Calendar de la clínica sale el nombre del paciente, pero no el servicio, y la petición de reseña en Google se puede apagar. Si lo dejas, te llevas tus pacientes y tus citas en un Excel, y a los 30 días se borran.' },
           { q: '¿Y el paciente que deja de venir porque ya está bien?', a: 'Le das el alta en su ficha. El programa te enseña los pacientes que hace tiempo que no vienen, por si quieres escribirles; los que tienen el alta no salen ahí, y si vuelven, cuentan otra vez. Las sesiones que le quedaban las anulas de una vez y esas horas vuelven a quedar libres. El recordatorio sirve para quien se olvida, no para quien ya no necesita venir: para eso está el alta.' },
           { q: '¿Puedo pedir que avisen con tiempo si no vienen?', a: 'Sí. Escribes tus normas (por ejemplo, avisar con 24 horas) y el paciente las ve antes de confirmar y otra vez en el correo. Hasta cuántas horas antes puede cambiar o anular desde el correo, lo decides tú. Cobrar la sesión perdida no lo hace el programa: si la cobras, la sigues cobrando como hoy.' },
           { q: '¿Y el paciente mayor que prefiere llamar, o que no mira el correo?', a: 'Lo apuntas tú en el mismo programa: la cita ocupa su hueco y nadie puede reservar encima. Si no mira el correo, el recordatorio por correo no le sirve; con la versión con WhatsApp, le llega por WhatsApp.' },
           { q: '¿Y si somos varios, o vendo bonos?', a: 'Cada fisio tiene su agenda y, si quieres, su propia cuenta, en la que ve solo sus citas; el paciente elige con quién o «me da igual». La cuota incluye hasta tres agendas y, desde la cuarta, cada una son 8 €/mes más. Los bonos los apuntas con sus sesiones, y cada vez que el paciente viene se descuenta una. Se apuntan, no se cobran: lo sigues cobrando como hoy. La página de reserva y los correos salen en castellano, catalán o inglés; si necesitas otro idioma, como el francés, se puede añadir: lo hablamos en la charla y te digo lo que cuesta.' },
           { q: '¿Y si hoy lo llevo todo en un Excel o en papel?', a: 'La agenda que ya tienes la pasamos al programa al empezar, con tus pacientes, una vez firmado el anexo de encargado del tratamiento. Cada servicio lleva su duración: la primera visita puede ser más larga que el seguimiento, y el programa solo ofrece los huecos donde cabe.' },
-          { q: '¿Y los datos de salud de mis pacientes?', a: 'Para reservar no hay ningún campo donde escribir: piden nombre, teléfono y, si quieren, correo. El recordatorio dice solo la fecha y la hora, y el servicio no sale en el asunto de ningún correo. El historial clínico sigue donde lo tienes. Los datos de tus pacientes se guardan en la Unión Europea, bajo sus normas; yo los trato como encargado del tratamiento, con su anexo firmado en el contrato, que dice qué empresas los guardan (también están en la política de privacidad); solo entro para configurarlo o arreglar algo, y lo que hago queda a mi nombre. En el Google Calendar de la clínica sale el nombre del paciente, pero no el servicio, y la petición de reseña en Google se puede apagar. Si lo dejas, te llevas tus pacientes y tus citas en un Excel, y a los 30 días se borran.' },
         ],
         cierre: '¿Cuántas horas se te quedaron vacías el mes pasado porque alguien no vino ni avisó?',
       },
@@ -706,12 +715,12 @@ export const GREMIOS: Gremio[] = [
         },
         enlaces: ['Programa de cites per a fisioterapeutes i clíniques', 'Pàgina web per a la teva clínica, amb el botó de reservar'],
         preguntas: [
+          { q: 'I les dades de salut dels meus pacients?', a: 'Per reservar no hi ha cap camp on escriure: es demana nom, telèfon i, si volen, correu. El recordatori diu només la data i l’hora, i el servei no surt a l’assumpte de cap correu. L’historial clínic continua on el tens. Les dades dels teus pacients es guarden a la Unió Europea, sota les seves normes; jo les tracto com a encarregat del tractament, amb el seu annex signat al contracte, que diu quines empreses les guarden (també són a la política de privacitat); només hi entro per configurar-lo o arreglar alguna cosa, i el que faig queda al meu nom. Al Google Calendar de la clínica hi surt el nom del pacient, però no el servei, i la petició de ressenya a Google es pot desactivar. Si ho deixes, t’emportes els teus pacients i les teves cites en un Excel, i al cap de 30 dies s’esborren.' },
           { q: 'I el pacient que deixa de venir perquè ja està bé?', a: 'Li dones l’alta a la seva fitxa. El programa t’ensenya els pacients que fa temps que no venen, per si els vols escriure; els que tenen l’alta no hi surten, i si tornen, tornen a comptar. Les sessions que li quedaven les anul·les d’una vegada i aquestes hores tornen a quedar lliures. El recordatori serveix per a qui s’oblida, no per a qui ja no necessita venir: per a això hi ha l’alta.' },
           { q: 'Puc demanar que avisin amb temps si no venen?', a: 'Sí. Escrius les teves normes (per exemple, avisar amb 24 hores) i el pacient les veu abans de confirmar i un altre cop al correu. Fins quantes hores abans pot canviar o anul·lar des del correu, ho decideixes tu. Cobrar la sessió perduda no ho fa el programa: si la cobres, la continues cobrant com avui.' },
           { q: 'I el pacient gran que prefereix trucar, o que no mira el correu?', a: 'L’apuntes tu al mateix programa: la cita ocupa el seu forat i ningú no hi pot reservar al damunt. Si no mira el correu, el recordatori per correu no li serveix; amb la versió amb WhatsApp, li arriba per WhatsApp.' },
           { q: 'I si som diversos, o venc bons?', a: 'Cada fisio té la seva agenda i, si vols, el seu propi compte, en el qual veu només les seves cites; el pacient tria amb qui o «m’és igual». La quota inclou fins a tres agendes i, des de la quarta, cadascuna són 8 €/mes més. Els bons els apuntes amb les seves sessions, i cada vegada que el pacient ve se’n descompta una. S’apunten, no es cobren: el continues cobrant com avui. La pàgina de reserva i els correus surten en castellà, català o anglès; si necessites un altre idioma, com el francès, es pot afegir: ho parlem a la xerrada i et dic el que costa.' },
           { q: 'I si avui ho porto tot en un Excel o en paper?', a: 'L’agenda que ja tens la passem al programa en començar, amb els teus pacients, un cop signat l’annex d’encarregat del tractament. Cada servei porta la seva durada: la primera visita pot ser més llarga que el seguiment, i el programa només ofereix els forats on cap.' },
-          { q: 'I les dades de salut dels meus pacients?', a: 'Per reservar no hi ha cap camp on escriure: es demana nom, telèfon i, si volen, correu. El recordatori diu només la data i l’hora, i el servei no surt a l’assumpte de cap correu. L’historial clínic continua on el tens. Les dades dels teus pacients es guarden a la Unió Europea, sota les seves normes; jo les tracto com a encarregat del tractament, amb el seu annex signat al contracte, que diu quines empreses les guarden (també són a la política de privacitat); només hi entro per configurar-lo o arreglar alguna cosa, i el que faig queda al meu nom. Al Google Calendar de la clínica hi surt el nom del pacient, però no el servei, i la petició de ressenya a Google es pot desactivar. Si ho deixes, t’emportes els teus pacients i les teves cites en un Excel, i al cap de 30 dies s’esborren.' },
         ],
         cierre: 'Quantes hores se’t van quedar buides el mes passat perquè algú no va venir ni va avisar?',
       },

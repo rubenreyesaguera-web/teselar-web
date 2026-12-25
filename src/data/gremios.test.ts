@@ -240,6 +240,16 @@ test('inmobiliarias: los portales con su condicion, cuatro idiomas a elegir y en
   }
 });
 
+test('la duda que mas pesa, la primera, y la cobertura en reformas solo para la ficha de obra (Ruben, 25/12, tras el ensayo)', () => {
+  const de = (id: string, l: 'es' | 'ca') => GREMIOS.find((x) => x.id === id)!.textos[l]!.preguntas;
+  expect(de('clinicas', 'es')[0].q).toContain('datos de salud');
+  expect(de('clinicas', 'ca')[0].q).toContain('dades de salut');
+  expect(de('gestorias', 'es')[0].q).toContain('programa de contabilidad');
+  expect(de('gestorias', 'ca')[0].q).toContain('programa de comptabilitat');
+  expect(de('reformas', 'es').find((p) => p.q.includes('cobertura'))!.a).toContain('El presupuesto sí necesita conexión');
+  expect(de('reformas', 'ca').some((p) => p.q.includes('cobertura'))).toBe(true);
+});
+
 test('gestorias: los recordatorios le llegan al cliente desde el correo de la gestoria, solo con permiso para enviar, y los datos segun quien de de alta a los clientes (Ruben, 17/12)', () => {
   const g = GREMIOS.find((x) => x.id === 'gestorias')!;
   const es = g.textos.es!;
