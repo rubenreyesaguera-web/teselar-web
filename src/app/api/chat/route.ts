@@ -1,3 +1,4 @@
+import { MODELOS_GEMINI, MODELO_GROQ } from '../../../lib/chat/salud';
 import { NextResponse } from 'next/server';
 import { origenDelLead } from '@/lib/chat/origen';
 import { ordenDelTurno } from '@/lib/chat/turno';
@@ -87,10 +88,6 @@ REGLA FINAL DE IDIOMA, QUE MANDA SOBRE TODO LO ANTERIOR: el visitante esta viend
 `
   );
 }
-
-// Todos gratuitos con la misma clave; cada uno tiene su propio limite por minuto (12/11).
-// gemini-2.5-flash ya no se da a proyectos nuevos: si la clave no lo tiene, falla al momento y se salta.
-const MODELOS_GEMINI = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash'];
 
 async function intentarGemini(apiKey: string, modelo: string, system: string, messages: ChatMessage[], newMsgText: string, ms: number): Promise<string | null> {
   try {
@@ -317,7 +314,7 @@ export async function POST(req: Request) {
         r = await intentarGemini(geminiKey, modelo, prompt, historial, textoUsuario, queda(12_000));
       }
     }
-    if (!r && groqKey && Date.now() < limite) r = await intentarOpenAICompatible('https://api.groq.com/openai/v1/chat/completions', groqKey, 'openai/gpt-oss-20b', prompt, historial, textoUsuario, queda(15_000));
+    if (!r && groqKey && Date.now() < limite) r = await intentarOpenAICompatible('https://api.groq.com/openai/v1/chat/completions', groqKey, MODELO_GROQ, prompt, historial, textoUsuario, queda(15_000));
     return r;
   };
   let botResponse = await generar(system);
