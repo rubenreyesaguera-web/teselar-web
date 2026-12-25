@@ -118,7 +118,7 @@ export const dictionaries = {
         corta: 'Para que la IA atienda a tus clientes o te deje trabajo preparado para que lo revises.',
         price: 'A medida, tras la auditoría',
         tag: 'Asistentes · Herramientas · Formación',
-        f1: 'Asistentes a medida en tus canales y conectados a tus programas',
+        f1: 'Asistentes a medida en tus canales y conectados al programa que ya usas, si se puede. Lo miro antes y te lo digo por escrito',
         f2: 'Implantar herramientas de IA en tu equipo (ChatGPT, Claude, Copilot…), con tu información, sus permisos y unas normas de uso',
         f3: 'Tareas que la IA prepara y una persona revisa: correos, informes, clasificar lo que entra',
         f4: 'Formación de tu equipo',
@@ -219,7 +219,7 @@ export const dictionaries = {
         title: 'Plan Básico',
         price: '60€',
         period: '/ mes',
-        desc: 'Tu web o tu programa, vigilados y al día, sin permanencia. Incluido los 3 primeros meses en las webs y la tienda online, y el primer año en los programas de gestión a medida (09); recomendado si tienes una automatización o una web inmobiliaria conectada a tu programa: sin él siguen funcionando, pero nadie las vigila. Los dos servicios con IA llevan cuota propia, aparte de esta. Las horas son tuyas, no de un producto: la del Básico y las 5 del Plus valen para tu web, tus automatizaciones, tu gestión o tu IA; no se acumulan, y si se acaban, lo que falte se presupuesta aparte.',
+        desc: 'Tu web o tu programa, vigilados y al día, sin permanencia. Incluido los 3 primeros meses en las webs y la tienda online, y el primer año en los programas de gestión a medida (08); recomendado si tienes una automatización o una web inmobiliaria conectada a tu programa: sin él siguen funcionando, pero nadie las vigila. Los dos servicios con IA llevan cuota propia, aparte de esta. Las horas son tuyas, no de un producto: la del Básico y las 5 del Plus valen para tu web, tus automatizaciones, tu gestión o tu IA; no se acumulan, y si se acaban, lo que falte se presupuesta aparte.',
         f1: 'Monitorización automática 24/7 y copias de seguridad semanales',
         f2: 'Actualizaciones de seguridad y corrección de errores',
         f3: '1h/mes de cambios de contenido y ajustes menores',
@@ -362,6 +362,11 @@ export const dictionaries = {
         a: 'Nada se renueva solo: donde el mantenimiento va incluido (los 3 primeros meses en las webs y la tienda online, y el primer año en los programas de gestión) te aviso antes de que acabe para que decidas tú, y no hay permanencia en ningún caso. A partir de ahí depende de lo que sea. Lo que es tuyo se queda: lo que te hice sigue siendo tuyo y, si es una web o un programa, sigue funcionando, con o sin mantenimiento; lo que pierdes es la red de seguridad — monitorización, copias, actualizaciones, corrección de errores y la hora de cambios al mes —, así que si un día se rompe algo te enteras tú y arreglarlo se presupuesta aparte. Lo mismo con las automatizaciones: siguen funcionando en tus cuentas, pero sin nadie que las vigile. Las excepciones son los asistentes de IA y el producto de citas, porque la IA va en mi cuenta: los asistentes se paran si cancelas su cuota, avisándote 15 días antes, y si quieres recuperarlo, o vuelves a pagarla o te presupuesto pasarlo a una IA a tu nombre. Y el producto de citas: se para si cancelas la cuota, avisándote 15 días antes, porque funciona en mis servidores y la inteligencia artificial va en mi cuenta. Y si más adelante quieres retomarlo, se mira en qué estado quedó y la puesta al día se presupuesta aparte.'
       },
       // Solo en «Programa de citas», en lugar de la q14, que empieza por lo hecho a medida (23/12).
+      // Solo en la pagina de IA en tu empresa (Ruben, 25/12, ADR-126)
+      q23: {
+        q: '¿Se conecta con el programa que ya uso?',
+        a: 'Dime cuál es y lo miro con tu programa delante. Te digo por escrito si se puede conectar o no. Si se puede, sigues trabajando en él y la IA lee de ahí. Si no, lo sabes antes de encargarme nada, y no acabas metiendo los datos dos veces.'
+      },
       q22: {
         q: '¿Dónde quedan los datos de mis clientes y quién los ve?',
         a: 'En servidores de la Unión Europea, separados de los de los demás negocios. Los ves tú, y también tu equipo si quieres: cada persona puede tener su cuenta y ver solo sus citas. Yo solo entro para configurarlo o para arreglar algo, y lo que hago queda a mi nombre. Al reservar, tu cliente deja su nombre, su teléfono y, si quiere que le llegue el recordatorio, su correo; no hay ningún campo donde contar nada de su salud. Si conectas tu Google Calendar, las citas salen también allí, con el nombre del cliente y sin el servicio. En la versión con WhatsApp, las conversaciones las tienes tú en tu WhatsApp; yo solo las miro si hay un fallo que corregir o si tú me lo pides. La inteligencia artificial que contesta es de Google, en la Unión Europea, y Google no las usa para entrenar nada. Firmamos el contrato de protección de datos que pide la ley; qué empresas guardan los datos lo dice el contrato y también la política de privacidad. Tus clientes y tus citas son siempre tuyos: si lo dejas, te los llevas en un Excel y a los 30 días se borran.'
@@ -372,7 +377,7 @@ export const dictionaries = {
       },
       q15: {
         q: '¿Y si trabajas solo y un día no estás?',
-        a: 'Hablas siempre con quien lo ha hecho, sin centralitas. Lo que monto funciona solo y lo vigilo a todas horas: si algo falla, me entero antes que tú. Y no te quedas atado: todo va a tu nombre y lo que te hago a medida es tuyo, con su código, cuando lo has pagado. Y si te hace falta que te atienda también en fines de semana y vacaciones, está el Plan Plus.'
+        a: 'Hablas siempre con quien lo ha hecho, sin centralitas. Lo que monto funciona solo y, mientras tengas mantenimiento o la cuota del servicio, un aviso automático comprueba cada cinco minutos que sigue en marcha. Si se cae, me llega al móvil. Y no te quedas atado: lo que te hago a medida va a tu nombre y es tuyo, con su código, cuando lo has pagado. El producto de citas y la IA de los asistentes van en mis cuentas, pero tus datos son siempre tuyos. Y si te hace falta que te atienda también en fines de semana y vacaciones, está el Plan Plus.'
       },
       q16: {
         q: '¿Por qué una web tuya si mi programa inmobiliario ya me da una?',
@@ -540,7 +545,7 @@ export const dictionaries = {
       faq_titulo: 'Lo que más me preguntan',
       faq: [
         { id: 'whatsapp', p: '¿Cómo entra sola una cita por WhatsApp?', r: 'Si quieres, un asistente con inteligencia artificial atiende el WhatsApp de tu negocio: mira los huecos libres, reserva la cita y la confirma. Tú ves en la agenda lo que ha entrado.' },
-        { p: '¿Quién me atiende si algo falla?', r: 'Yo, directamente: hablas siempre con quien lo ha hecho. Funciona solo y lo vigilo a todas horas, así que si algo falla me entero antes que tú. También cubro fines de semana y vacaciones, si los necesitas. Y no te quedas atado: todo va a tu nombre y el código de lo hecho a medida es tuyo.' },
+        { p: '¿Quién me atiende si algo falla?', r: 'Yo, directamente: hablas siempre con quien lo ha hecho. Funciona solo y, mientras tengas mantenimiento, un aviso automático comprueba cada cinco minutos que sigue en marcha. Si se cae, me llega al móvil. También cubro fines de semana y vacaciones, si los necesitas. Y no te quedas atado: todo va a tu nombre y el código de lo hecho a medida es tuyo.' },
         { p: '¿Es un programa hecho o a medida?', r: 'A medida y por partes: empezamos por lo que más te pesa.' },
         { id: 'datos', p: '¿Dónde se guardan mis datos?', r: 'Lo que te hago a medida (web, programa o automatización) va en cuentas a tu nombre: dominio, hosting, base de datos y tu número de WhatsApp, con los datos en servidores de la Unión Europea, y es tuyo con su código cuando lo has pagado entero: te lo entrego. El producto de citas es distinto: es el mismo para todos los negocios que lo usan y funciona en mis servidores, también en la Unión Europea, con los datos de cada negocio separados de los demás. Por eso cuesta menos. Lo usas mientras pagas la cuota, y tus clientes y tus citas son siempre tuyos: las citas las tienes también en tu Google Calendar, y si lo dejas te doy en un Excel la lista de clientes y todas sus citas. La inteligencia artificial del asistente va en mi cuenta de Google Cloud, en la UE, con su acuerdo de protección de datos y sin que Google use las conversaciones para entrenar nada. Las conversaciones del asistente de citas solo las veo yo, y solo si hay un fallo que corregir o si tú me lo pides. Las del asistente de tu web o a medida las reviso cada mes, para corregir lo que conteste mal. Y siempre firmamos el contrato de protección de datos que pide la ley. Si tu negocio trata datos de salud, el contrato lo recoge y lo vemos antes de empezar.' },
       ],
@@ -684,7 +689,7 @@ export const dictionaries = {
         corta: 'Perquè la IA atengui els teus clients o et deixi feina preparada perquè la revisis.',
         price: 'A mida, després de l’auditoria',
         tag: 'Assistents · Eines · Formació',
-        f1: 'Assistents a mida als teus canals i connectats als teus programes',
+        f1: 'Assistents a mida als teus canals i connectats al programa que ja fas servir, si es pot. Ho miro abans i t’ho dic per escrit',
         f2: 'Implantar eines d’IA al teu equip (ChatGPT, Claude, Copilot…), amb la teva informació, els seus permisos i unes normes d’ús',
         f3: 'Tasques que la IA prepara i una persona revisa: correus, informes, classificar el que entra',
         f4: 'Formació del teu equip',
@@ -783,7 +788,7 @@ export const dictionaries = {
         title: 'Plan Bàsic',
         price: '60€',
         period: '/ mes',
-        desc: 'La teva web o el teu programa, vigilats i al dia, sense permanència. Inclòs els 3 primers mesos a les webs i la botiga en línia, i el primer any als programes de gestió a mida (09); recomanat si tens una automatització o una web immobiliària connectada al teu programa: sense ell continuen funcionant, però ningú no les vigila. Els dos serveis amb IA porten quota pròpia, a part d’aquesta. Les hores són teves, no d’un producte: la del Bàsic i les 5 del Plus valen per a la teva web, les teves automatitzacions, la teva gestió o la teva IA; no s’acumulen, i si s’acaben, el que falti es pressuposta a part.',
+        desc: 'La teva web o el teu programa, vigilats i al dia, sense permanència. Inclòs els 3 primers mesos a les webs i la botiga en línia, i el primer any als programes de gestió a mida (08); recomanat si tens una automatització o una web immobiliària connectada al teu programa: sense ell continuen funcionant, però ningú no les vigila. Els dos serveis amb IA porten quota pròpia, a part d’aquesta. Les hores són teves, no d’un producte: la del Bàsic i les 5 del Plus valen per a la teva web, les teves automatitzacions, la teva gestió o la teva IA; no s’acumulen, i si s’acaben, el que falti es pressuposta a part.',
         f1: 'Monitorització automàtica 24/7 i còpies de seguretat setmanals',
         f2: 'Actualitzacions de seguretat i correcció d\'errors',
         f3: '1h/mes de canvis de contingut i ajustos menors',
@@ -926,6 +931,11 @@ export const dictionaries = {
         a: 'Res no es renova sol: on el manteniment hi va inclòs (els 3 primers mesos a les webs i la botiga en línia, i el primer any als programes de gestió) t’aviso abans que s’acabi perquè decideixis tu, i no hi ha permanència en cap cas. A partir d\'aquí depèn de què sigui. El que és teu es queda: el que et vaig fer continua sent teu i, si és una web o un programa, continua funcionant, amb manteniment o sense; el que perds és la xarxa de seguretat — monitorització, còpies, actualitzacions, correcció d\'errors i l\'hora de canvis al mes —, així que si un dia es trenca alguna cosa te n\'assabentes tu i arreglar-ho es pressuposta a part. El mateix amb les automatitzacions: continuen funcionant als teus comptes, però sense ningú que les vigili. Les excepcions són els assistents d’IA i el producte de cites, perquè la IA va al meu compte: els assistents s’aturen si canceles la seva quota, avisant-te 15 dies abans, i si el vols recuperar, o tornes a pagar-la o et pressuposto passar-lo a una IA a nom teu. I el producte de cites: s’atura si canceles la quota, avisant-te 15 dies abans, perquè funciona als meus servidors i la intel·ligència artificial va al meu compte. I si més endavant vols reprendre-ho, es mira en quin estat va quedar i la posada al dia es pressuposta a part.'
       },
       // Solo en «Programa de citas», en lugar de la q14, que empieza por lo hecho a medida (23/12).
+      // Solo en la pagina de IA en tu empresa (Ruben, 25/12, ADR-126)
+      q23: {
+        q: 'Es connecta amb el programa que ja faig servir?',
+        a: 'Digues-me quin és i ho miro amb el teu programa al davant. Et dic per escrit si es pot connectar o no. Si es pot, continues treballant-hi i la IA llegeix d’allà. Si no, ho saps abans d’encarregar-me res, i no acabes entrant les dades dues vegades.'
+      },
       q22: {
         q: 'On queden les dades dels meus clients i qui les veu?',
         a: 'En servidors de la Unió Europea, separades de les dels altres negocis. Les veus tu, i també el teu equip si vols: cada persona pot tenir el seu compte i veure només les seves cites. Jo només hi entro per configurar-ho o per arreglar alguna cosa, i el que hi faig queda a nom meu. En reservar, el teu client deixa el nom, el telèfon i, si vol que li arribi el recordatori, el correu; no hi ha cap camp on explicar res de la seva salut. Si connectes el teu Google Calendar, les cites també surten allà, amb el nom del client i sense el servei. A la versió amb WhatsApp, les converses les tens tu al teu WhatsApp; jo només les miro si hi ha una errada per corregir o si tu m’ho demanes. La intel·ligència artificial que contesta és de Google, a la Unió Europea, i Google no les fa servir per entrenar res. Signem el contracte de protecció de dades que demana la llei; quines empreses guarden les dades ho diu el contracte i també la política de privacitat. Els teus clients i les teves cites són sempre teus: si ho deixes, te’ls emportes en un Excel i al cap de 30 dies s’esborren.'
@@ -936,7 +946,7 @@ export const dictionaries = {
       },
       q15: {
         q: 'I si treballes sol i un dia no hi ets?',
-        a: 'Parles sempre amb qui ho ha fet, sense centraletes. El que munto funciona sol i ho vigilo a totes hores: si alguna cosa falla, me n’assabento abans que tu. I no et quedes lligat: tot va a nom teu i el que et faig a mida és teu, amb el seu codi, quan l’has pagat. I si et cal que t’atengui també els caps de setmana i en vacances, hi ha el Pla Plus.'
+        a: 'Parles sempre amb qui ho ha fet, sense centraletes. El que munto funciona sol i, mentre tinguis manteniment o la quota del servei, un avís automàtic comprova cada cinc minuts que continua en marxa. Si cau, m’arriba al mòbil. I no et quedes lligat: el que et faig a mida va a nom teu i és teu, amb el seu codi, quan l’has pagat. El producte de cites i la IA dels assistents van als meus comptes, però les teves dades són sempre teves. I si et cal que t’atengui també els caps de setmana i en vacances, hi ha el Pla Plus.'
       },
       q16: {
         q: 'Per què una web teva si el meu programa immobiliari ja me’n dona una?',
@@ -1090,7 +1100,7 @@ export const dictionaries = {
       faq_titulo: 'El que més em pregunten',
       faq: [
         { id: 'whatsapp', p: 'Com entra sola una cita per WhatsApp?', r: 'Si vols, un assistent amb intel·ligència artificial atén el WhatsApp del teu negoci: mira els forats lliures, reserva la cita i la confirma. Tu veus a l’agenda el que ha entrat.' },
-        { p: 'Qui m’atén si alguna cosa falla?', r: 'Jo, directament: parles sempre amb qui ho ha fet. Funciona sol i ho vigilo a totes hores, així que si alguna cosa falla me n’assabento abans que tu. També cobreixo caps de setmana i vacances, si els necessites. I no et quedes lligat: tot va a nom teu i el codi del que es fa a mida és teu.' },
+        { p: 'Qui m’atén si alguna cosa falla?', r: 'Jo, directament: parles sempre amb qui ho ha fet. Funciona sol i, mentre tinguis manteniment, un avís automàtic comprova cada cinc minuts que continua en marxa. Si cau, m’arriba al mòbil. També cobreixo caps de setmana i vacances, si els necessites. I no et quedes lligat: tot va a nom teu i el codi del que es fa a mida és teu.' },
         { p: 'És un programa fet o a mida?', r: 'A mida i per parts: comencem pel que més et pesa.' },
         { id: 'datos', p: 'On es guarden les meves dades?', r: 'El que et faig a mida (web, programa o automatització) va en comptes a nom teu: domini, hosting, base de dades i el teu número de WhatsApp, amb les dades en servidors de la Unió Europea, i és teu amb el seu codi quan l’has pagat sencer: te l’entrego. El producte de cites és diferent: és el mateix per a tots els negocis que el fan servir i funciona als meus servidors, també a la Unió Europea, amb les dades de cada negoci separades de les dels altres. Per això costa menys. El fas servir mentre pagues la quota, i els teus clients i les teves cites són sempre teus: les cites també les tens al teu Google Calendar, i si ho deixes et dono en un Excel la llista de clients i totes les seves cites. La intel·ligència artificial de l’assistent va al meu compte de Google Cloud, a la UE, amb el seu acord de protecció de dades i sense que Google faci servir les converses per entrenar res. Les converses de l’assistent de cites només les veig jo, i només si hi ha una errada per corregir o si tu m’ho demanes. Les de l’assistent de la teva web o a mida les reviso cada mes, per corregir el que respongui malament. I sempre signem el contracte de protecció de dades que demana la llei. Si el teu negoci tracta dades de salut, el contracte ho recull i ho mirem abans de començar.' },
       ],
@@ -1229,7 +1239,7 @@ export const dictionaries = {
         corta: 'So AI can answer your customers or leave work ready for you to check.',
         price: 'Custom, after the audit',
         tag: 'Assistants · Tools · Training',
-        f1: 'Custom assistants on your channels and connected to your programs',
+        f1: 'Custom assistants on your channels and connected to the software you already use, if it allows it. I check first and tell you in writing',
         f2: 'Rolling out AI tools in your team (ChatGPT, Claude, Copilot…), with your information, their permissions and usage rules',
         f3: 'Tasks that AI prepares and a person reviews: emails, reports, sorting what comes in',
         f4: 'Training for your team',
@@ -1328,7 +1338,7 @@ export const dictionaries = {
         title: 'Basic Plan',
         price: '60€',
         period: '/ month',
-        desc: 'Your website or your software, watched and up to date, no lock-in. Included for the first 3 months with the websites and the online shop, and for the first year with custom management software (09); recommended if you have an automation or a real estate website connected to your program: without it they keep working, but nobody watches them. The two AI services carry their own fee, separate from this one. The hours are yours, not a product’s: the Basic hour and the 5 Plus hours count for your website, your automations, your management software or your AI; they do not roll over, and if they run out, the rest is quoted separately.',
+        desc: 'Your website or your software, watched and up to date, no lock-in. Included for the first 3 months with the websites and the online shop, and for the first year with custom management software (08); recommended if you have an automation or a real estate website connected to your program: without it they keep working, but nobody watches them. The two AI services carry their own fee, separate from this one. The hours are yours, not a product’s: the Basic hour and the 5 Plus hours count for your website, your automations, your management software or your AI; they do not roll over, and if they run out, the rest is quoted separately.',
         f1: 'Automatic 24/7 monitoring and weekly backups',
         f2: 'Security updates and error fixing',
         f3: '1h/month of content changes and minor tweaks',
@@ -1471,6 +1481,11 @@ export const dictionaries = {
         a: 'Nothing renews on its own: where maintenance is included (the first 3 months with the websites and the online shop, and the first year with management software) I tell you before it ends so you decide, and there is never a lock-in. From there it depends on what it is. What is yours stays yours: what I built for you remains yours and, if it is a website or software, it keeps working, with or without maintenance; what you lose is the safety net — monitoring, backups, updates, bug fixing and the monthly hour of changes — so if something breaks one day, you find out yourself and fixing it is quoted separately. The same goes for automations: they keep working in your accounts, but with nobody watching them. The exceptions are AI assistants and the booking product, because the AI runs in my account: assistants stop if you cancel their fee, with 15 days notice, and if you want one back, either you pay the fee again or I quote moving it to an AI in your name. And the booking product: it stops if you cancel the fee, with 15 days notice, because it runs on my servers and the artificial intelligence is in my account. And if you want to pick it up later, we look at the state it was left in and the catch-up is quoted separately.'
       },
       // Solo en «Programa de citas», en lugar de la q14, que empieza por lo hecho a medida (23/12).
+      // Solo en la pagina de IA en tu empresa (Ruben, 25/12, ADR-126)
+      q23: {
+        q: 'Does it connect to the software I already use?',
+        a: 'Tell me which one it is and I’ll look at it with your software in front of me. I’ll tell you in writing whether it can be connected or not. If it can, you keep working in it and the AI reads from there. If it can’t, you know before you hire me for anything, and you don’t end up entering the data twice.'
+      },
       q22: {
         q: 'Where does my clients’ data stay, and who can see it?',
         a: 'On servers in the European Union, kept separate from every other business’s data. You can see it, and so can your team if you want: each person can have their own account and see only their own appointments. I only go in to set it up or fix something, and whatever I do is logged under my name. When booking, your client leaves a name, a phone number and, if they want to get the reminder, an email; there is no field for writing anything about their health. If you connect your Google Calendar, the appointments show up there too, with the client’s name and without the service. In the WhatsApp version, you have the conversations in your own WhatsApp; I only look at them if there is a fault to fix or you ask me to. The artificial intelligence that replies is Google’s, in the European Union, and Google does not use them to train anything. We sign the data protection agreement the law requires; the companies that store the data are listed in the agreement and in the privacy policy. Your clients and your appointments are always yours: if you leave, you take them with you in an Excel file, and after 30 days they are deleted.'
@@ -1481,7 +1496,7 @@ export const dictionaries = {
       },
       q15: {
         q: 'What if you work alone and one day you are not around?',
-        a: 'You always talk to the person who built it, no call centres. What I set up runs on its own and I monitor it around the clock: if something fails, I know before you do. And you are not tied to me: everything is in your name, and what I build for you is yours, source code included, once you have paid for it. And if you need me to answer at weekends and during holidays too, there is the Plus Plan.'
+        a: 'You always talk to the person who built it, no call centres. What I set up runs on its own and, while you have maintenance or pay the service’s fee, an automatic check makes sure every five minutes that it is still up. If it goes down, I get an alert on my phone. And you are not tied to me: what I build for you is in your name and it is yours, source code included, once you have paid for it. The booking product and the assistants’ AI run in my accounts, but your data is always yours. And if you need me to answer at weekends and during holidays too, there is the Plus Plan.'
       },
       q16: {
         q: 'Why a website from you if my property program already gives me one?',
@@ -1635,7 +1650,7 @@ export const dictionaries = {
       faq_titulo: 'What I get asked most',
       faq: [
         { id: 'whatsapp', p: 'How does a WhatsApp booking go in on its own?', r: 'If you want, an AI assistant handles your business WhatsApp: it checks free slots, books the appointment and confirms it. You see in the diary what has come in.' },
-        { p: 'Who helps me if something goes wrong?', r: 'Me, directly: you always talk to the person who built it. It runs on its own and I keep an eye on it around the clock, so if something goes wrong I know before you do. I also cover weekends and holidays, if you need them. And you’re never tied to me: everything is in your name and the code for anything made to measure is yours.' },
+        { p: 'Who helps me if something goes wrong?', r: 'Me, directly: you always talk to the person who built it. It runs on its own and, while you have maintenance, an automatic check makes sure every five minutes that it is still up. If it goes down, I get an alert on my phone. I also cover weekends and holidays, if you need them. And you’re never tied to me: everything is in your name and the code for anything made to measure is yours.' },
         { p: 'Is it off-the-shelf software or made to measure?', r: 'Made to measure and in stages: we start with what weighs on you most.' },
         { id: 'datos', p: 'Where is my data stored?', r: 'What I build for you (website, software or automation) goes in accounts in your name: domain, hosting, database and your WhatsApp number, with the data on servers in the European Union, and it is yours with its source code once you have paid for it in full: I hand it over. The booking product is different: it is the same for every business that uses it and runs on my servers, also in the European Union, with each business’s data kept separate from the others. That is why it costs less. You use it while you pay the fee, and your customers and your appointments are always yours: you also have the appointments in your Google Calendar, and if you leave I give you the customer list and all their appointments in an Excel file. The booking assistant’s artificial intelligence runs in my Google Cloud account, in the EU, under Google’s data protection agreement and without Google using the conversations to train anything. Only I see the booking assistant’s conversations, and only if there is a fault to fix or you ask me to. I review the ones from your website’s assistant or a custom one every month, to fix what it answers badly. And we always sign the data protection agreement the law requires. If your business handles health data, the agreement covers it and we go over it before we start.' },
       ],

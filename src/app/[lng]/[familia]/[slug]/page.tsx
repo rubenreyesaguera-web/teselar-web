@@ -177,6 +177,9 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
           {servicio.escena && (
             <p className="mt-6 text-xl md:text-2xl leading-relaxed text-claridad/90 max-w-[60ch] text-pretty">{servicio.escena[idioma]}</p>
           )}
+          {servicio.escenaDespues && (
+            <p className="mt-4 text-xl md:text-2xl leading-relaxed font-semibold max-w-[60ch] text-pretty">{servicio.escenaDespues[idioma]}</p>
+          )}
           {servicio.enlaceEscena && (
             <a
               href={`#${servicio.enlaceEscena.faq}`}

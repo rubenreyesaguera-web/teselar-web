@@ -22,6 +22,8 @@ export interface Servicio {
   faqs: ClaveFaq[];
   trabajo?: Trabajo['id'];
   escena: Record<Locale, string> | null;
+  /** Segundo parrafo, debajo de la escena (IA: seguir trabajando igual, con la IA encima; Ruben, 25/12). */
+  escenaDespues?: Record<Locale, string>;
   /** Enlace corto debajo de la escena que lleva a una de sus preguntas (la de IKEA en IA; Ruben, 15/12). */
   enlaceEscena?: { faq: ClaveFaq; texto: Record<Locale, string> };
   /** Lo que cuesta la auditoria, junto al precio de lo que va a medida (Ruben, 25/12). */
@@ -162,7 +164,7 @@ export const SERVICIOS: Servicio[] = [
   {
     // Escena (Ruben, 15/12): para quien ya quiere hacer mas con la misma gente (la idea del caso de IKEA: liberar a la gente
     // buena de lo repetitivo), con una tarea que tiene cualquier empresa y no solo la parte comercial.
-    id: 'ia', clave: 's4', numero: '09', faqs: ['q8', 'q21', 'q4', 'q11', 'q14', 'q15'], trabajo: 'asistente',
+    id: 'ia', clave: 's4', numero: '09', faqs: ['q8', 'q23', 'q21', 'q4', 'q11', 'q14', 'q15'], trabajo: 'asistente',
     notaPrecio: {
       es: 'La auditoría cuesta 150 € + IVA, que se descuentan si aceptas la propuesta en los 30 días siguientes.',
       ca: 'L’auditoria costa 150 € + IVA, que es descompten si acceptes la proposta en els 30 dies següents.',
@@ -178,9 +180,14 @@ export const SERVICIOS: Servicio[] = [
       texto: { es: 'Mira lo que hizo IKEA', ca: 'Mira què va fer IKEA', en: 'See what IKEA did' },
     },
     escena: {
-      es: 'Cada lunes, alguien de tu equipo se pasa la mañana montando el mismo informe: copiar cifras, pegarlas, cuadrarlas. Es de los que más saben de tu negocio, y lo tienes haciendo de fotocopiadora.',
-      ca: 'Cada dilluns, algú del teu equip es passa el matí muntant el mateix informe: copiar xifres, enganxar-les, quadrar-les. És dels qui més en saben, del teu negoci, i el tens fent de fotocopiadora.',
-      en: 'Every Monday, someone on your team spends the morning putting together the same report: copying figures, pasting them, making them add up. They’re one of the people who know your business best, and you’ve got them working as a photocopier.',
+      es: 'Cada semana, alguien de tu equipo pasa horas con los presupuestos: buscar lo que se habló, copiar los precios, pegarlo todo. Es de los que más saben de tu negocio, y lo tienes haciendo de fotocopiadora.',
+      ca: 'Cada setmana, algú del teu equip passa hores amb els pressupostos: buscar el que es va parlar, copiar els preus, enganxar-ho tot. És dels qui més en saben, del teu negoci, i el tens fent de fotocopiadora.',
+      en: 'Every week, someone on your team spends hours on quotes: finding what was agreed, copying the prices, pasting it all together. They’re one of the people who know your business best, and you’ve got them working as a photocopier.',
+    },
+    escenaDespues: {
+      es: 'Tu equipo sigue trabajando como ahora, con lo que ya usa. La IA va encima y le quita esa parte.',
+      ca: 'El teu equip continua treballant com ara, amb el que ja fa servir. La IA va al damunt i li treu aquesta part.',
+      en: 'Your team keeps working as it does now, with what it already uses. The AI goes on top and takes that part off their hands.',
     },
     slug: { es: 'ia-para-empresas', ca: 'ia-per-a-empreses', en: 'ai-for-business' },
     cierre: {

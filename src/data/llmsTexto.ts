@@ -110,7 +110,7 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   6 de octubre de 2028, por el Real Decreto-ley 43/2026) y llegan cumpliendo sin pagar más: con el módulo de Teselar o con un
   programa que cumpla, conectado.
 - **IA en tu empresa** (servicio 09) — a medida, siempre tras la auditoría. Asistentes a medida en sus canales y
-  conectados a sus programas; implantar herramientas de IA en su equipo (ChatGPT, Claude, Copilot…) con su información,
+  conectados al programa que ya usa, si se puede (se mira antes y se le dice por escrito); implantar herramientas de IA en su equipo (ChatGPT, Claude, Copilot…) con su información,
   permisos y normas de uso; tareas que la IA prepara y una persona revisa; formación. Las licencias de las herramientas
   del equipo van a nombre del cliente y las paga él; los asistentes que construye Teselar llevan una cuota con la IA
   incluida, calculada en la propuesta. **Acompañamiento de IA: 150€/mes, 5 horas al mes** (con el Plan Plus, sus 5 horas
@@ -174,7 +174,9 @@ nada. Las conversaciones del asistente de citas solo las ve Rubén, y solo si ha
 o si el cliente se lo pide; en los asistentes de IA, revisarlas cada mes es parte del servicio. Y
 siempre se firma el contrato de protección de datos que pide la ley. Si el negocio trata datos de
 salud, el contrato lo recoge y se ve antes de empezar. Si preguntan qué pasa si Rubén no está: lo hecho a medida va a nombre del cliente, lo que monta funciona solo
-y lo vigila a todas horas; con el Plan Plus, también fines de semana y vacaciones.
+y, mientras haya mantenimiento o cuota, un aviso automático comprueba cada cinco minutos que sigue en marcha y avisa a Rubén
+en el móvil si se cae; con el Plan Plus, también atiende en fines de semana y vacaciones. El producto de citas y la IA de los
+asistentes van en las cuentas de Rubén, con los datos siempre del cliente.
 
 ## Qué pasa si no se paga el mantenimiento o no se renueva
 
