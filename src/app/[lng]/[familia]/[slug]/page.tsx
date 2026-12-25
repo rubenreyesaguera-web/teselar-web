@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { dictionaries, type Locale } from '../../../../i18n/dictionaries';
 import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
-import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
 import { SeccionCerebro, tituloCerebro } from '../../../../components/cerebro/SeccionCerebro';
 import {
@@ -219,6 +218,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
                 <p className="mt-3 text-base leading-relaxed text-pretty">{servicio.notaPrecio[idioma]}</p>
               )}
               <a
+                data-primera-charla
                 href={RESERVA_DIAGNOSTICO}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -340,7 +340,6 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
 
       {/* TesS tambien aqui: el catalogo dice «Pruébala: es TesS, la tienes en la esquina de la pantalla». */}
       <ChatWidget lng={idioma} trasBajar />
-      <BarraContactoMovil href={RESERVA_DIAGNOSTICO} texto={t.leads.sticky_cta_long} idCierre={ID_BLOQUE_CIERRE} huecoChat />
     </div>
   );
 }

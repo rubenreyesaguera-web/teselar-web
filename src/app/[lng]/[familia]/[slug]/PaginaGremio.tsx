@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { dictionaries, type Locale } from '../../../../i18n/dictionaries';
-import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
-import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
 import { ETIQUETAS_GREMIO, type Gremio, demoDeGremio, precioExplicado, rutaGremio } from '../../../../data/gremios';
 import { ETIQUETAS_SERVICIO, SERVICIOS, contenidoServicio, rutaServicio } from '../../../../data/servicios';
@@ -201,7 +199,6 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
       <PieFamilias idioma={idioma} derechos={t.cierre.derechos} />
 
       <ChatWidget lng={idioma} trasBajar />
-      <BarraContactoMovil href={RESERVA_DIAGNOSTICO} texto={t.leads.sticky_cta_long} idCierre={ID_BLOQUE_CIERRE} huecoChat />
     </div>
   );
 }

@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { dictionaries, type Locale } from '../../../i18n/dictionaries';
-import { RESERVA_DIAGNOSTICO } from '../../../lib/reserva';
-import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../components/BloqueCierre';
-import { BarraContactoMovil } from '../../../components/BarraContactoMovil';
+import { BloqueCierre } from '../../../components/BloqueCierre';
 import { ChatWidget } from '../../../components/ChatWidget';
 import {
   ETIQUETAS_GLOSARIO, FAMILIA_GLOSARIO, GLOSARIO, GRUPOS, IDIOMAS_GLOSARIO, type IdiomaGlosario, esIdiomaGlosario,
@@ -124,7 +122,6 @@ export default async function IndiceGlosario({ params }: { params: Params }) {
       <PieFamilias idioma={idioma} derechos={t.cierre.derechos} />
 
       <ChatWidget lng={idioma} trasBajar />
-      <BarraContactoMovil href={RESERVA_DIAGNOSTICO} texto={t.leads.sticky_cta_long} idCierre={ID_BLOQUE_CIERRE} huecoChat />
     </div>
   );
 }

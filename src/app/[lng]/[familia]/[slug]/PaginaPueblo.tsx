@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { dictionaries, type Locale } from '../../../../i18n/dictionaries';
-import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
-import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
-import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
+import { BloqueCierre } from '../../../../components/BloqueCierre';
 import { ChatWidget } from '../../../../components/ChatWidget';
 import { GREMIOS, precioExplicado, rutaGremio } from '../../../../data/gremios';
 import { ETIQUETAS_PUEBLO, PRECIO_PUEBLO, PUEBLOS, type Pueblo, SERVICIOS_PUEBLO, rutaPueblo } from '../../../../data/pueblos';
@@ -170,7 +168,6 @@ export function PaginaPueblo({ pueblo, idioma }: { pueblo: Pueblo; idioma: Local
       <PieFamilias idioma={idioma} derechos={t.cierre.derechos} />
 
       <ChatWidget lng={idioma} trasBajar />
-      <BarraContactoMovil href={RESERVA_DIAGNOSTICO} texto={t.leads.sticky_cta_long} idCierre={ID_BLOQUE_CIERRE} huecoChat />
     </div>
   );
 }

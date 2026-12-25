@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ChatWidget } from '../../components/ChatWidget';
-import { BarraContactoMovil } from '../../components/BarraContactoMovil';
+import { TurnoCharla } from '../../components/TurnoCharla';
 import { FranjaPruebas } from '../../components/FranjaPruebas';
 import { TrabajosReales } from '../../components/TrabajosReales';
 import { rutaServicio, servicioDeClave, type ClaveCatalogo } from '../../data/servicios';
@@ -396,8 +396,9 @@ export default function Page({ params }: PageProps) {
           </div>
 
           {/* Navigation right controls (CTAs and Selector) */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-4">
             {/* Quick Language Selector */}
+            <TurnoCharla href={RESERVA_URL} texto={t.nav.contact} idCierre="contact">
             <div className="relative group">
               {/* El nombre accesible empieza por lo que se ve («ES»): con «Cambiar idioma» solo, Lighthouse daba label-content-name-mismatch
                   y el control por voz no encuentra el botón al decir lo que lee (26/11) */}
@@ -411,6 +412,7 @@ export default function Page({ params }: PageProps) {
                 <button onClick={() => handleLanguageChange('en')} className={`w-full text-left text-xs px-3 py-2 rounded-xl transition-colors ${currentLng === 'en' ? 'bg-innovacion/25 text-innovacion font-black' : 'hover:bg-claridad/10'}`}>English</button>
               </div>
             </div>
+            </TurnoCharla>
 
             {/* La cita, el final del recorrido. Llevaba `xs:`, que no existe en tailwind.config: no se veia en ningun ancho (18/12) */}
             <button 
@@ -503,6 +505,7 @@ export default function Page({ params }: PageProps) {
             <div className="entrada-pie">
               <div className="entrada-botones flex flex-col sm:flex-row gap-1 sm:gap-3 sm:items-center">
                 <a
+                  data-primera-charla
                   href={RESERVA_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1627,9 +1630,6 @@ export default function Page({ params }: PageProps) {
       </AnimatePresence>
 
 
-
-      {/* Barra fija del movil: comun a las paginas publicas desde la fase 1 del plan de paginas (ADR-126). */}
-      <BarraContactoMovil href={RESERVA_URL} texto={t.leads.sticky_cta_long} idCierre="contact" huecoChat />
 
       {/* LEAD CAPTURE: Exit-Intent Popup (Desktop only) */}
       <AnimatePresence>

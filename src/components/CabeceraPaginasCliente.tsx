@@ -5,6 +5,8 @@ import { Menu, X } from 'lucide-react';
 import type { Locale } from '../i18n/dictionaries';
 import { RESERVA_DIAGNOSTICO } from '../lib/reserva';
 import { MenuSectores, SectoresMovil, type Sector } from './MenuSectores';
+import { TurnoCharla } from './TurnoCharla';
+import { ID_BLOQUE_CIERRE } from './idCierre';
 import { SeccionActual, type Seccion } from './portada/SeccionActual';
 
 // La cabecera de las paginas interiores (servicio, sector, pueblo y glosario): el mismo menu que la portada, el recorrido de
@@ -61,8 +63,8 @@ export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores, fija = fa
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
-          {idiomas}
+        <div className={`flex items-center ${fija ? 'gap-2.5 sm:gap-4' : 'gap-4'}`}>
+          {fija ? <TurnoCharla href={RESERVA_DIAGNOSTICO} texto={t.nav.contact} idCierre={ID_BLOQUE_CIERRE}>{idiomas}</TurnoCharla> : idiomas}
           <a
             href={RESERVA_DIAGNOSTICO}
             target="_blank"
@@ -106,6 +108,8 @@ export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores, fija = fa
         >
           {t.hero.cta_alt}
         </a>
+        {/* Tambien aqui: al bajar, en la cabecera los idiomas dejan su sitio a la charla */}
+        {fija && <div className="idiomas-menu">{idiomas}</div>}
       </div>
     </header>
   );

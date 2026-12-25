@@ -500,13 +500,6 @@
 /* LEAD CAPTURE SYSTEM STYLES                    */
 /* ============================================= */
 
-/* Sticky Bottom CTA Bar */
-/* La barra fija ya no late: un brillo que pulsa sin motivo pide una atencion que no se ha
-   ganado (Impeccable, 20/10). */
-.sticky-cta-bar {
-  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08);
-}
-
 /* Exit Intent Popup Overlay */
 .exit-popup-overlay {
   background: rgba(3, 22, 34, 0.85);

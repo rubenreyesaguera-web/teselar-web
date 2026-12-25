@@ -6,9 +6,10 @@
 import { dictionaries, type Locale } from '../i18n/dictionaries';
 import { RESERVA_DIAGNOSTICO } from '../lib/reserva';
 import { WHATSAPP_RUBEN } from '../lib/demo/enlace';
+import { ID_BLOQUE_CIERRE } from './idCierre';
 import { Haces } from './portada/Haces';
 
-export const ID_BLOQUE_CIERRE = 'cierre';
+export { ID_BLOQUE_CIERRE };
 
 export function BloqueCierre({ idioma, pregunta, hoja = false }: { idioma: Locale; pregunta: string; hoja?: boolean }) {
   const t = dictionaries[idioma];
