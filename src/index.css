@@ -70,16 +70,6 @@
   transform: translateY(-4px);
 }
 
-/* Tarjetas y piezas de la portada (20/10, Emil Kowalski): suben un poco al pasar el raton,
-   en 180 ms y con una curva que frena al final. Solo transform y color. */
-.valor, .pieza {
-  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-@media (hover: hover) {
-  .valor:hover { transform: translateY(-4px); background-color: #0a3147; }
-  .pieza:hover { transform: translateY(-3px); }
-}
-
 /* La teselacion de la portada se monta al cargar (20/10): cada pieza entra con un pequeno
    desfase (--d) y la cian llega la ultima al hueco. fill-mode backwards: al terminar, la pieza
    vuelve a sus estilos normales y el hover sigue funcionando. Con "reducir movimiento" la regla
@@ -94,13 +84,6 @@
 }
 .pieza-entra { animation: pieza-encaja 420ms cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0ms) backwards; }
 .pieza-teselar { animation: teselar-encaja 520ms cubic-bezier(0.23, 1, 0.32, 1) 420ms backwards; }
-
-/* Lo que dice cada pieza al pasar el raton: solo donde hay raton. En movil no se ve. */
-.pieza-desc { display: none; }
-@media (hover: hover) and (min-width: 640px) {
-  .pieza-desc { display: block; opacity: 0; transform: translateY(4px); transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
-  .pieza:hover .pieza-desc { opacity: 1; transform: none; }
-}
 
 /* Gradients */
 .text-glow-cyan {
@@ -447,12 +430,36 @@
   content-visibility: visible;
 }
 
-#values { contain-intrinsic-size: auto 800px; }
-#services { contain-intrinsic-size: auto 1200px; }
-#roi-simulator { contain-intrinsic-size: auto 850px; }
-#pricing { contain-intrinsic-size: auto 950px; }
-#process { contain-intrinsic-size: auto 1100px; }
-#contact { contain-intrinsic-size: auto 800px; }
+/* Altos reales de cada seccion de la portada sin su relleno, medidos el 25/12 en los tres idiomas. Si no cuadran, la pagina cambia
+   de largo al bajar y la linea de la cabecera (ADR-131) da un paso atras. */
+#values { contain-intrinsic-size: auto 1335px; }
+#services { contain-intrinsic-size: auto 5760px; }
+#trabajos { contain-intrinsic-size: auto 1715px; }
+#pricing { contain-intrinsic-size: auto 1507px; }
+#roi-simulator { contain-intrinsic-size: auto 295px; }
+#process { contain-intrinsic-size: auto 1875px; }
+#faq { contain-intrinsic-size: auto 1012px; }
+#contact { contain-intrinsic-size: auto 1765px; }
+@media (min-width: 640px) {
+  #values { contain-intrinsic-size: auto 990px; }
+  #services { contain-intrinsic-size: auto 4513px; }
+  #trabajos { contain-intrinsic-size: auto 547px; }
+  #pricing { contain-intrinsic-size: auto 1251px; }
+  #roi-simulator { contain-intrinsic-size: auto 260px; }
+  #process { contain-intrinsic-size: auto 1067px; }
+  #faq { contain-intrinsic-size: auto 775px; }
+  #contact { contain-intrinsic-size: auto 1362px; }
+}
+@media (min-width: 1024px) {
+  #values { contain-intrinsic-size: auto 760px; }
+  #services { contain-intrinsic-size: auto 3030px; }
+  #trabajos { contain-intrinsic-size: auto 670px; }
+  #pricing { contain-intrinsic-size: auto 904px; }
+  #roi-simulator { contain-intrinsic-size: auto 305px; }
+  #process { contain-intrinsic-size: auto 645px; }
+  #faq { contain-intrinsic-size: auto 765px; }
+  #contact { contain-intrinsic-size: auto 1050px; }
+}
 
 /* ============================================= */
 /* MOBILE HERO OPTIMIZATION (dvh + auto-reveal)  */
@@ -524,24 +531,6 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-}
-
-/* Post-section CTA urgency strip */
-@keyframes urgency-shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-.urgency-strip {
-  background: linear-gradient(90deg, 
-    rgba(0, 191, 165, 0.03) 0%, 
-    rgba(0, 191, 165, 0.08) 25%, 
-    rgba(0, 191, 165, 0.03) 50%, 
-    rgba(0, 191, 165, 0.08) 75%, 
-    rgba(0, 191, 165, 0.03) 100%
-  );
-  background-size: 200% 100%;
-  animation: urgency-shimmer 8s linear infinite;
 }
 
 /* Toast notification slide-in */

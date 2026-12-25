@@ -148,7 +148,7 @@ export function ChatWidget({ lng }: { lng: string }) {
         onClick={abrirChat}
         aria-label={abierto ? t.cerrarChat : t.abrirChat}
         aria-expanded={abierto}
-        className="fixed bottom-5 right-5 z-[99998] w-16 h-16 rounded-full bg-innovacion text-teselar-dark shadow-lg shadow-black/30 flex items-center justify-center active:scale-[0.97] transition-transform cursor-pointer"
+        className="boton-tess fixed bottom-5 right-5 z-[99998] w-16 h-16 rounded-full bg-innovacion text-teselar-dark shadow-lg shadow-black/30 flex items-center justify-center active:scale-[0.97] transition-transform cursor-pointer"
       >
         {!abierto && <span className="absolute inset-0 rounded-full bg-innovacion/50 animate-ping" style={{ animationDuration: '2.5s' }} />}
         <span className="relative">{abierto ? <X size={26} /> : <Bot size={30} />}</span>

@@ -387,3 +387,16 @@ describe('hreflang de la portada', () => {
     expect(LAYOUT).not.toMatch(/'x-default': `\$\{baseUrl\}\/(es|ca|en)`/);
   });
 });
+
+// ADR-131 (25/12): la cabecera dice en que seccion estas y salta a las demas.
+describe('secciones de la cabecera', () => {
+  const ids = [...PORTADA.slice(PORTADA.indexOf('const secciones = ['), PORTADA.indexOf('return (\n    <div className="portada')).matchAll(/id: '([\w-]+)'/g)].map((m) => m[1]);
+  // Si falta una, SeccionActual no arranca: ni linea ni nombre.
+  test('cada una existe en la pagina y van en el mismo orden', () => {
+    const pagina = PORTADA.replace('<TrabajosReales', '<section id="trabajos" <TrabajosReales');
+    const sitio = ids.map((id) => pagina.indexOf(`<section id="${id}"`));
+    expect(ids.length).toBe(9);
+    expect(sitio.every((n) => n > 0)).toBe(true);
+    expect([...sitio].sort((a, b) => a - b)).toEqual(sitio);
+  });
+});

@@ -12,6 +12,11 @@ import { rutaServicio, servicioDeClave, type ClaveCatalogo } from '../../data/se
 import { ETIQUETAS_GREMIO, GREMIOS, rutaGremio } from '../../data/gremios';
 import { ETIQUETAS_PUEBLO, PUEBLOS, rutaPueblo } from '../../data/pueblos';
 import { ETIQUETAS_GLOSARIO, esIdiomaGlosario, rutaIndiceGlosario } from '../../data/glosario';
+import { Haces } from '../../components/portada/Haces';
+import { PasoTeselas } from '../../components/portada/PasoTeselas';
+import { SeccionActual } from '../../components/portada/SeccionActual';
+import '../../components/portada/portada.css';
+import { TITULO_TRABAJOS } from '../../data/trabajos';
 import { MenuSectores, SectoresMovil } from '../../components/MenuSectores';
 import type { Locale } from '../../i18n/dictionaries';
 import { dictionaries } from '../../i18n/dictionaries';
@@ -351,23 +356,40 @@ export default function Page({ params }: PageProps) {
     return href ? [{ nombre: g.textos[currentLng as Locale]!.nombre, href }] : [];
   });
 
+  const rotuloSimulador = lng === 'es' ? 'Calcular lo que te cuesta' : lng === 'ca' ? 'Calcular el que et costa' : 'Work out what it costs you';
+  // Las secciones de la cabecera (ADR-131): nombres que ya estan en la web, en el orden de la pagina
+  const secciones = [
+    { id: 'hero', nombre: 'TESELAR Software' },
+    { id: 'values', nombre: t.values.title },
+    { id: 'services', nombre: t.services.title },
+    { id: 'trabajos', nombre: TITULO_TRABAJOS[currentLng as Locale] },
+    { id: 'pricing', nombre: t.pricing.title },
+    { id: 'roi-simulator', nombre: rotuloSimulador },
+    { id: 'process', nombre: t.process.title },
+    { id: 'faq', nombre: t.faq.title },
+    { id: 'contact', nombre: t.nav.contact },
+  ];
+
   return (
-    <div className="relative min-h-screen">
-      {/* Floating Modern Header / Navbar — one-shot spring reveal, zero per-frame JS after trigger */}
-      <header className="fixed top-0 inset-x-0 z-50 px-4 py-4 md:px-8">
-        <nav className="max-w-7xl mx-auto glass-panel px-6 py-3.5 rounded-full flex justify-between items-center shadow-lg shadow-teselar-dark/20">
+    <div className="portada relative min-h-screen">
+      {/* Cabecera fija, de lado a lado y opaca (ADR-131): el texto se esconde detras al bajar */}
+      <header className="fixed top-0 inset-x-0 z-[60] px-4 md:px-8">
+        <nav className="max-w-7xl mx-auto flex justify-between items-center">
           {/* Logo & Brand name */}
           <a href="#" aria-label="TESELAR Software" className="flex items-center gap-3 hover:opacity-85 transition-opacity">
             {/* El isotipo, «la pieza que encaja» (13/11; en la web desde el 18/12, Rubén: «todo con isotipo») */}
-            <img src="/isotipo.svg" alt="" width={40} height={40} className="w-10 h-10" />
-            <span className="font-extrabold text-xl md:text-2xl tracking-tight whitespace-nowrap hidden sm:inline-block lg:hidden xl:inline-block">
+            <img src="/isotipo.svg" alt="" width={40} height={40} className="w-9 h-9 md:w-10 md:h-10" />
+            <span className="font-extrabold text-xl md:text-2xl tracking-tight whitespace-nowrap hidden xl:inline-block">
               TESELAR <span className="text-innovacion font-black">Software</span>
             </span>
           </a>
 
+          {/* Por debajo de lg, el nombre de la seccion en la que estas, que se despliega para saltar a otra */}
+          <SeccionActual secciones={secciones} alAbrir={() => setIsMenuOpen(false)} />
+
           {/* Nav links (hidden on mobile) */}
           {/* Las cuatro entradas caben en una linea desde lg; entre lg y xl el nombre de la marca se oculta y queda el logo */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap font-medium text-sm text-claridad/80">
+          <div className="menu-secciones hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap font-medium text-sm text-claridad/80">
             {/* El recorrido de venta (ADR-126, addenda del 18/12): se reconoce, ve que haces y cuanto, se convence, lo toca */}
             <MenuSectores sectores={sectoresMenu} rotulo={t.nav.sectors} />
             <a href="#services" className="hover:text-innovacion transition-colors">{t.nav.services}</a>
@@ -460,28 +482,28 @@ export default function Page({ params }: PageProps) {
       </AnimatePresence>
 
       <main>
-      {/* 1. PORTADA (20/10, skills del video: Taste, Impeccable y Emil Kowalski). La idea sale de
-          la propia marca, la teselacion: un bloque de Azul Teselar con el titular y, al lado, las
-          piezas de un negocio encajadas, con la de Teselar en el hueco. Sin animacion atada al
-          scroll: el texto se sirve legible desde el primer pintado, en movil y en escritorio. */}
-      <section className="relative z-10 px-4 md:px-8 pt-28 md:pt-32 pb-16 md:pb-24">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 lg:min-h-[620px]">
-          <div className="lg:col-span-7 bg-teselar rounded-lg px-6 py-10 sm:px-10 md:px-14 md:py-14 flex flex-col justify-between gap-10">
-            <h1 className="text-[2rem] min-[420px]:text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02] text-claridad [text-wrap:balance]">
+      {/* 1. PORTADA. La idea sigue siendo la teselacion de la marca: las piezas de un negocio y la de Teselar en el hueco. Desde el
+          25/12 (ADR-131), con luz de fondo y haces de hilos que van de cada pieza a la de Teselar y bajan hasta la reserva. En el
+          movil, dibujo y boton arriba y el texto despues (portada.css). El texto se sirve legible desde el primer pintado. */}
+      <section id="hero" className="relative z-10 px-4 md:px-8">
+        <Haces de="entrada" />
+        <div className="ancho entrada">
+          <div className="entrada-texto">
+            <h1 className="titular">
               {/* Cada frase en su linea (Ruben, 15/12): la pausa cae donde esta el golpe. */}
               {heroTitulo.split(/(?<=\.)\s+/).map((frase) => (
                 <span key={frase} className="block">{frase}</span>
               ))}
             </h1>
             {/* Subtitulo y franja de pruebas (W6) juntos: la franja va pegada a lo que resume, no a los botones. */}
-            <div className="flex flex-col gap-5">
+            <div className="entrada-sub flex flex-col gap-5">
               <p className="text-lg md:text-xl text-claridad/90 leading-relaxed max-w-2xl [text-wrap:pretty]">
                 {t.hero.subtitle}
               </p>
               <FranjaPruebas datos={t.hero.franja} />
             </div>
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <div className="entrada-pie">
+              <div className="entrada-botones flex flex-col sm:flex-row gap-1 sm:gap-3 sm:items-center">
                 <a
                   href={RESERVA_URL}
                   target="_blank"
@@ -502,7 +524,7 @@ export default function Page({ params }: PageProps) {
                 </a>
               </div>
               {/* Quien lo hace, con la foto de la tarjeta: lo pidieron 5 lectores del ensayo de la portada (24/10, doc 32). */}
-              <p className="flex items-center gap-3 text-base text-claridad/90">
+              <p className="quien flex items-center gap-3 text-base text-claridad/90">
                 <Image src={RUBEN.foto} alt="" width={40} height={40} className="h-10 w-10 flex-none rounded-full object-cover" />
                 <span className="[text-wrap:pretty]">{t.hero.quien}</span>
               </p>
@@ -526,32 +548,19 @@ export default function Page({ params }: PageProps) {
             </div>
           </div>
 
-          {/* La teselacion se monta al cargar (Emil Kowalski: el movimiento explica la marca): las
-              piezas encajan una tras otra y la de Teselar, la cian, llega la ultima al hueco. Va en
-              CSS para no esperar a React; con "reducir movimiento" no se anima. Al pasar el raton,
-              cada pieza dice en una linea que se hace con ella. */}
-          <div role="img" aria-label={t.hero.piezas_alt} className="lg:col-span-5 grid grid-cols-4 grid-rows-4 gap-2 min-h-[340px] sm:min-h-[420px]">
-            {[
-              { i: 0, clase: 'col-span-2 bg-teselar-light' },
-              { i: 1, clase: 'bg-[#0a3147]' },
-              { i: 2, clase: 'row-span-3 bg-teselar-light' },
-              { i: 3, clase: 'bg-[#0a3147]' },
-              { i: -1, clase: '' },
-              { i: 4, clase: 'bg-teselar-light' },
-              { i: 5, clase: 'col-span-3 bg-[#0a3147]' },
-            ].map(({ i, clase }, orden) => i === -1 ? (
-              <div key="teselar" className="pieza-teselar col-span-2 row-span-2 bg-innovacion rounded-md p-5 text-teselar-dark flex flex-col justify-start">
-                {/* Sin «La Pieza que Encaja» (Ruben, 15/12, tras el ensayo del titular): la frase habla del cliente, y va arriba para
-                    que se vea sin bajar en una pantalla de 1280x800. */}
-                <span className="text-xl sm:text-2xl font-bold leading-tight [text-wrap:balance]">{t.hero.pieza_texto}</span>
-              </div>
+          {/* La teselacion se monta al cargar (Emil Kowalski: el movimiento explica la marca): las piezas encajan una tras otra y
+              la de Teselar, la cian, llega la ultima al hueco. Va en CSS para no esperar a React; con "reducir movimiento" no se
+              anima. En el ordenador cada pieza dice en una linea que se hace con ella; en el movil, solo su nombre. */}
+          <div role="img" aria-label={t.hero.piezas_alt} className="piezas">
+            {[0, 1, 2, 3, -1, 4, 5].map((i, orden) => i === -1 ? (
+              // Sin «La Pieza que Encaja» (Ruben, 15/12, tras el ensayo del titular): la frase habla del cliente.
+              <div key="teselar" className="pieza-teselar">{t.hero.pieza_texto}</div>
             ) : (
-              <div key={i} style={{ '--d': `${orden * 55}ms` } as React.CSSProperties} className={`pieza pieza-entra ${clase} rounded-md p-3 sm:p-4 text-claridad/85 flex flex-col justify-end gap-1`}>
-                <span className="pieza-desc text-sm leading-snug text-claridad/80 [text-wrap:balance]">{t.hero.piezas_desc[i]}</span>
-                <span className="text-sm sm:text-base">{t.hero.piezas[i]}</span>
+              <div key={i} style={{ '--d': `${orden * 55}ms` } as React.CSSProperties} className={`pieza pieza-entra ${i > 2 ? 'pieza-abajo' : ''}`}>
+                <span className="pieza-desc">{t.hero.piezas_desc[i]}</span>
+                <span className="pieza-nombre">{t.hero.piezas[i]}</span>
               </div>
             ))}
-            <div style={{ '--d': '330ms' } as React.CSSProperties} className="pieza pieza-entra bg-teselar-light rounded-md" />
           </div>
         </div>
       </section>
@@ -559,120 +568,100 @@ export default function Page({ params }: PageProps) {
       {/* «La Pieza que Encaja» se quito (Ruben, 15/12, ADR-126): explicaba la metafora antes que al cliente, y la pieza
           verde del titular ya lleva la marca. */}
 
-      {/* 3. SECCION DE VALORES: ¿POR QUE ELEGIRNOS? Sin iconos en cuadrados, sin lineas que se
-          dibujan y sin la etiqueta encima del titulo (Impeccable, 20/10). Al pasar el raton la
-          tarjeta sube 4 px en 180 ms (Emil Kowalski): la clase .valor, en index.css. */}
-      <section id="values" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
-        <div className="max-w-7xl mx-auto flex flex-col gap-10 md:gap-14">
-          <div className="max-w-3xl flex flex-col gap-4">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-claridad [text-wrap:balance]">{t.values.title}</h2>
-            <p className="text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.values.subtitle}</p>
+      {/* 3. SECCION DE VALORES: ¿POR QUE ELEGIRNOS? Sin iconos en cuadrados y sin la
+          etiqueta encima del titulo (Impeccable, 20/10). Hojas blancas a las que llega un haz de hilos (ADR-131, portada.css). */}
+      <section id="values" className="relative px-4 md:px-8 z-10 content-visibility-auto">
+        <Haces de="motivos" />
+        <div className="ancho">
+          <div className="entradilla-caja max-w-3xl flex flex-col gap-4">
+            <h2 className="titulo">{t.values.title}</h2>
+            <p className="entradilla text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.values.subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="valor bg-teselar-light rounded-lg p-8 md:p-10 flex flex-col gap-3">
-              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad [text-wrap:balance]">{t.values.v1.title}</h3>
-              <p className="text-base md:text-lg text-claridad/80 leading-relaxed [text-wrap:pretty]">{t.values.v1.desc}</p>
+          <div className="motivos">
+            <div className="valor hoja">
+              <h3>{t.values.v1.title}</h3>
+              <p>{t.values.v1.desc}</p>
             </div>
-            <div className="valor bg-teselar-light rounded-lg p-8 md:p-10 flex flex-col gap-3">
-              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad [text-wrap:balance]">{t.values.v2.title}</h3>
-              <p className="text-base md:text-lg text-claridad/80 leading-relaxed [text-wrap:pretty]">{t.values.v2.desc}</p>
+            <div className="valor hoja">
+              <h3>{t.values.v2.title}</h3>
+              <p>{t.values.v2.desc}</p>
             </div>
-            <div className="valor bg-teselar-light rounded-lg p-8 md:p-10 flex flex-col gap-3">
-              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad [text-wrap:balance]">{t.values.v3.title}</h3>
-              <p className="text-base md:text-lg text-claridad/80 leading-relaxed [text-wrap:pretty]">{t.values.v3.desc}</p>
+            <div className="valor hoja">
+              <h3>{t.values.v3.title}</h3>
+              <p>{t.values.v3.desc}</p>
             </div>
-            <div className="valor bg-teselar-light rounded-lg p-8 md:p-10 flex flex-col gap-3">
-              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad [text-wrap:balance]">{t.values.v4.title}</h3>
-              <p className="text-base md:text-lg text-claridad/80 leading-relaxed [text-wrap:pretty]">{t.values.v4.desc}</p>
+            <div className="valor hoja">
+              <h3>{t.values.v4.title}</h3>
+              <p>{t.values.v4.desc}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 4. CATALOGO INTERACTIVO DE SERVICIOS */}
-      <section id="services" className="relative py-28 px-4 md:px-8 z-10 overflow-hidden content-visibility-auto">
-        <div className="max-w-7xl mx-auto">
+      <section id="services" className="relative px-4 md:px-8 z-10 content-visibility-auto">
+        <Haces de="catalogo" />
+        <div className="ancho">
           
-          {/* Header section */}
-          <div className="text-center max-w-4xl mx-auto mb-20">
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight mt-3 mb-8 text-glow-cyan">{t.services.title}</h2>
-            <p className="text-claridad/85 font-light text-lg md:text-xl max-w-3xl mx-auto">{t.services.subtitle}</p>
-            
-            {/* Free adjustments callout alert banner */}
-            <div className="mt-10 inline-flex items-center gap-4 bg-innovacion/10 border border-innovacion/35 px-7 py-4.5 rounded-[1.5rem] text-innovacion text-sm font-extrabold text-left max-w-3xl">
-              <Info size={24} className="flex-shrink-0" />
+          <div className="junto-al-carril max-w-3xl mb-10">
+            <h2 className="titulo">{t.services.title}</h2>
+            <p className="mt-4.5 text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.services.subtitle}</p>
+            <p className="mt-6 flex items-center gap-4 text-innovacion font-semibold">
+              <Info size={24} aria-hidden="true" className="flex-shrink-0" />
               <span>{t.services.live_adjustments}</span>
-            </div>
-
+            </p>
           </div>
 
-          {/* Interactive Category Selector Tabs */}
-          <div className="flex justify-center mb-20">
-            <div className="glass-panel p-2 rounded-2xl sm:rounded-full grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 max-w-4xl w-full sm:w-auto">
-              <button 
-                onClick={() => setActiveCategory('all')}
-                className={`px-7 py-3.5 rounded-full text-sm font-black transition-all duration-300 cursor-pointer ${activeCategory === 'all' ? 'bg-innovacion text-teselar-dark shadow-md' : 'text-claridad/75 hover:bg-claridad/10'}`}
-              >
-                {lng === 'es' ? 'Todos' : lng === 'ca' ? 'Tots' : 'All'}
+          <div className="junto-al-carril mb-10 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+            {([
+              ['all', lng === 'es' ? 'Todos' : lng === 'ca' ? 'Tots' : 'All'],
+              ['web', t.services.categories.web],
+              ['automation', t.services.categories.automation],
+              ['systems', t.services.categories.systems],
+            ] as const).map(([categoria, nombre]) => (
+              <button key={categoria} type="button" onClick={() => setActiveCategory(categoria)} aria-pressed={activeCategory === categoria} className="filtro">
+                {nombre}
               </button>
-              <button 
-                onClick={() => setActiveCategory('web')}
-                className={`px-7 py-3.5 rounded-full text-sm font-black transition-all duration-300 cursor-pointer ${activeCategory === 'web' ? 'bg-innovacion text-teselar-dark shadow-md' : 'text-claridad/75 hover:bg-claridad/10'}`}
-              >
-                {t.services.categories.web}
-              </button>
-              <button 
-                onClick={() => setActiveCategory('automation')}
-                className={`px-7 py-3.5 rounded-full text-sm font-black transition-all duration-300 cursor-pointer ${activeCategory === 'automation' ? 'bg-innovacion text-teselar-dark shadow-md' : 'text-claridad/75 hover:bg-claridad/10'}`}
-              >
-                {t.services.categories.automation}
-              </button>
-              <button 
-                onClick={() => setActiveCategory('systems')}
-                className={`px-7 py-3.5 rounded-full text-sm font-black transition-all duration-300 cursor-pointer ${activeCategory === 'systems' ? 'bg-innovacion text-teselar-dark shadow-md' : 'text-claridad/75 hover:bg-claridad/10'}`}
-              >
-                {t.services.categories.systems}
-              </button>
-            </div>
+            ))}
           </div>
 
           {/* Catalogo en lista (20/10, Taste + Impeccable + Emil Kowalski): una fila por servicio con lo que decide (para
               quien, precio y la accion). Desde la fase 1 del plan de paginas (ADR-126, W9), «Ver qué incluye» lleva a la pagina
               del servicio, que tiene el detalle entero; antes se desplegaba aqui y la portada cargaba con todo. */}
-          <ul className="border-t border-claridad/10">
+          <ul className="catalogo lista-hoja hoja junto-al-carril">
             {filteredServices.map((service) => (
-                <li key={service.id} className="fila-servicio border-b border-claridad/10">
+                <li key={service.id} className="fila-servicio">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-4 py-7 md:py-8">
                     <div className="lg:col-span-6 flex flex-col gap-2">
-                      <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad [text-wrap:balance]">{service.title}</h3>
-                      <p className="text-base text-claridad/80 leading-relaxed max-w-[62ch] [text-wrap:pretty]">{t.services[service.id as ClaveCatalogo].corta}</p>
+                      <h3 className="text-xl md:text-2xl font-bold tracking-tight [text-wrap:balance]">{service.title}</h3>
+                      <p className="flojo text-base leading-relaxed max-w-[62ch] [text-wrap:pretty]">{t.services[service.id as ClaveCatalogo].corta}</p>
                       {service.id === 's8' && (
                         <a
                           href={`/${currentLng}/demo`}
-                          className="self-start text-base font-semibold text-innovacion underline underline-offset-[6px] decoration-innovacion/50 hover:decoration-innovacion transition-colors duration-150 inline-flex items-center gap-1"
+                          className="self-start text-base font-semibold enlace underline underline-offset-[6px] transition-colors duration-150 inline-flex items-center gap-1"
                         >
                           {t.demo.portada_link}
                           <ArrowRight size={16} aria-hidden="true" />
                         </a>
                       )}
-                      {service.id === 's8' && <span className="text-sm text-claridad/70">{t.demo.portada_nota}</span>}
+                      {service.id === 's8' && <span className="flojo text-sm">{t.demo.portada_nota}</span>}
                       {/* La auditoria antes del 09 (ADR-086), dicha aqui y no descubierta en la reunion (25/10). */}
-                      {service.id === 's8' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s8.paso_corto}</span>}
+                      {service.id === 's8' && <span className="flojo text-sm max-w-[62ch] [text-wrap:pretty]">{t.services.s8.paso_corto}</span>}
                       {/* Las dos versiones de citas (ADR-120): una horquilla sola se leia como un solo producto (25/10). */}
-                      {service.id === 's9' && <span className="text-sm text-claridad/70 max-w-[62ch] [text-wrap:pretty]">{t.services.s9.planes_corto}</span>}
+                      {service.id === 's9' && <span className="flojo text-sm max-w-[62ch] [text-wrap:pretty]">{t.services.s9.planes_corto}</span>}
                     </div>
                     {/* Precio y «+ IVA» en la misma linea en el movil: antes el IVA se partia en dos al lado de un precio largo. */}
                     <div className="lg:col-span-3 flex flex-wrap items-baseline gap-x-2 lg:flex-col lg:items-end lg:gap-1">
-                      <span className="text-xl md:text-2xl font-bold text-innovacion lg:text-right">{service.price}</span>
-                      <span className="text-sm text-claridad/70 whitespace-nowrap">{t.services.vat}</span>
+                      <span className="text-xl md:text-2xl precio font-bold lg:text-right">{service.price}</span>
+                      <span className="flojo text-sm whitespace-nowrap">{t.services.vat}</span>
                     </div>
                     {/* Sin «Me interesa este servicio» (Ruben, 15/12, opcion B): llevaba al mismo formulario que el contacto final,
                         y en un mes no entro ningun contacto por el; en la pagina de cada servicio esta su boton de reserva. */}
                     <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col gap-2 lg:items-stretch">
                       <a
                         href={rutaServicio(servicioDeClave(service.id as ClaveCatalogo), currentLng as 'es' | 'ca' | 'en')}
-                        className="flex-1 lg:flex-none py-3 px-4 rounded-md border border-claridad/15 text-base font-semibold text-claridad hover:border-claridad/40 active:scale-[0.97] transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center justify-center gap-2"
+                        className="flex-1 lg:flex-none py-3 px-4 boton-hoja text-base font-semibold flex items-center justify-center gap-2"
                       >
                         {lng === 'es' ? 'Ver qué incluye' : lng === 'ca' ? 'Veure què inclou' : 'See what\'s included'}
                         <ArrowRight size={18} aria-hidden="true" />
@@ -685,60 +674,56 @@ export default function Page({ params }: PageProps) {
 
           {/* Los tres servicios que hablan por WhatsApp y se confunden entre si. Despues de las tarjetas (25/10): delante,
               quien no busca WhatsApp leia «esto va de chatbots» antes de ver el catalogo. */}
-          <div className="max-w-4xl mx-auto mt-16 glass-panel rounded-[2rem] border border-claridad/10 p-8 md:p-10 text-left">
-            <h3 className="text-lg md:text-xl font-black text-claridad mb-8 text-center tracking-tight">{t.services.tres_ia.title}</h3>
+          <div className="mt-20">
+            <h3 className="text-[1.75rem] leading-tight font-bold tracking-tight mb-8 [text-wrap:balance]">{t.services.tres_ia.title}</h3>
             <div className="grid md:grid-cols-3 gap-8">
               <div>
                 <div className="flex items-center gap-3 mb-3">
                   <Zap size={20} className="text-innovacion flex-shrink-0" />
-                  <span className="text-sm font-black text-innovacion uppercase tracking-wider">{t.services.tres_ia.c1_title}</span>
+                  <span className="text-[1.0625rem] font-bold text-innovacion">{t.services.tres_ia.c1_title}</span>
                 </div>
-                <p className="text-sm text-claridad/80 font-light leading-relaxed">{t.services.tres_ia.c1_desc}</p>
+                <p className="text-claridad/80 leading-relaxed [text-wrap:pretty]">{t.services.tres_ia.c1_desc}</p>
               </div>
               <div className="md:border-l md:border-claridad/10 md:pl-8">
                 <div className="flex items-center gap-3 mb-3">
                   <Brain size={20} className="text-innovacion flex-shrink-0" />
-                  <span className="text-sm font-black text-innovacion uppercase tracking-wider">{t.services.tres_ia.c2_title}</span>
+                  <span className="text-[1.0625rem] font-bold text-innovacion">{t.services.tres_ia.c2_title}</span>
                 </div>
-                <p className="text-sm text-claridad/80 font-light leading-relaxed">{t.services.tres_ia.c2_desc}</p>
+                <p className="text-claridad/80 leading-relaxed [text-wrap:pretty]">{t.services.tres_ia.c2_desc}</p>
               </div>
               <div className="md:border-l md:border-claridad/10 md:pl-8">
                 <div className="flex items-center gap-3 mb-3">
                   <Calendar size={20} className="text-innovacion flex-shrink-0" />
-                  <span className="text-sm font-black text-innovacion uppercase tracking-wider">{t.services.tres_ia.c3_title}</span>
+                  <span className="text-[1.0625rem] font-bold text-innovacion">{t.services.tres_ia.c3_title}</span>
                 </div>
-                <p className="text-sm text-claridad/80 font-light leading-relaxed">{t.services.tres_ia.c3_desc}</p>
+                <p className="text-claridad/80 leading-relaxed [text-wrap:pretty]">{t.services.tres_ia.c3_desc}</p>
               </div>
             </div>
-            <p className="mt-8 pt-6 border-t border-claridad/10 text-base text-claridad font-semibold text-center">{t.services.tres_ia.nota}</p>
+            <p className="mt-8 pt-6 border-t border-claridad/10 max-w-[60ch] [text-wrap:pretty]">{t.services.tres_ia.nota}</p>
           </div>
 
           {/* Service Conditions: Not included & Payment terms */}
-          <div className="max-w-7xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-2 gap-6.5">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12">
             
             {/* What is NOT included */}
-            <div className="glass-panel p-6 rounded-2xl border border-claridad/5 text-xs font-light leading-relaxed text-claridad/75">
-              <div className="flex items-center gap-2 mb-3 text-claridad font-bold">
-                <AlertCircle size={15} className="text-innovacion" />
+            <div className="border-t border-claridad/17 pt-6 text-[0.9375rem] leading-relaxed text-claridad/75">
+              <div className="flex items-center gap-2 mb-3 text-lg text-claridad font-bold">
+                <AlertCircle size={18} aria-hidden="true" className="text-innovacion" />
                 <span>{t.pricing.not_included.title}</span>
               </div>
               <p>{t.pricing.not_included.desc}</p>
             </div>
 
             {/* Payment Terms & Conditions note */}
-            <div className="glass-panel p-6 rounded-2xl border border-innovacion/20 text-xs font-light leading-relaxed text-claridad/85 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-16 h-16 bg-innovacion/5 rounded-bl-full pointer-events-none" />
-              <div className="flex items-center gap-2 mb-3 text-innovacion font-bold">
-                <CreditCard size={15} />
+            <div className="border-t border-claridad/17 pt-6 text-[0.9375rem] leading-relaxed text-claridad/85">
+              <div className="flex items-center gap-2 mb-3 text-lg text-claridad font-bold">
+                <CreditCard size={18} aria-hidden="true" className="text-innovacion" />
                 <span>{t.pricing.payment.title}</span>
               </div>
               <div className="space-y-2">
                 <p><strong>{lng === 'es' ? 'Métodos: ' : lng === 'ca' ? 'Mètodes: ' : 'Methods: '}</strong>{t.pricing.payment.methods}</p>
                 
-                {/* 50% entry, 3 months free installment callout alert */}
-                <div className="mt-2.5 bg-innovacion/10 border border-innovacion/35 px-4 py-2.5 rounded-xl text-innovacion font-bold shadow-sm">
-                  {t.pricing.payment.conditions}
-                </div>
+                <p className="[text-wrap:pretty]">{t.pricing.payment.conditions}</p>
               </div>
             </div>
 
@@ -747,8 +732,8 @@ export default function Page({ params }: PageProps) {
       </section>
 
       {/* POST-SERVICES URGENCY STRIP */}
-      <div className="urgency-strip py-8 px-4 md:px-8 z-10 relative border-t border-b border-claridad/5">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div className="py-8 px-4 md:px-8 z-10 relative">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div className="flex items-center gap-4">
             <p className="text-lg text-claridad/85 leading-relaxed max-w-lg [text-wrap:pretty]">
               {t.leads.post_services}
@@ -771,17 +756,17 @@ export default function Page({ params }: PageProps) {
 
       {/* 5. PRECIOS: MANTENIMIENTO, SOPORTE Y METODOS DE PAGO */}
       <section id="pricing" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
-        <div className="max-w-7xl mx-auto flex flex-col gap-10">
+        <div className="ancho flex flex-col gap-10">
 
           {/* Mantenimiento y cuotas en lista (20/10), como el catalogo: una fila por plan con lo
               que decide y el detalle desplegable. Antes eran cuatro tarjetas grandes: el 11 % de la
               pagina en escritorio y el 14 % en movil. */}
           <div className="max-w-3xl flex flex-col gap-4">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-claridad [text-wrap:balance]">{t.pricing.title}</h2>
+            <h2 className="titulo">{t.pricing.title}</h2>
             <p className="text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.pricing.subtitle}</p>
           </div>
 
-          <ul className="border-t border-claridad/10">
+          <ul className="lista-hoja hoja">
             {[
               { id: 'basic', plan: t.pricing.basic, items: [t.pricing.basic.f1, t.pricing.basic.f2, t.pricing.basic.f3, t.pricing.basic.f4], nota: null,
                 cta: lng === 'es' ? 'Contratar Plan Básico' : lng === 'ca' ? 'Contractar Pla Bàsic' : 'Hire Basic Plan', accion: () => handleScrollToContact('info'), href: null },
@@ -794,18 +779,18 @@ export default function Page({ params }: PageProps) {
             ].map(({ id, plan, items, nota, cta, accion, href }) => {
               const abierto = planAbierto === id;
               const idDetalle = `plan-${id}`;
-              const claseCta = 'flex-1 lg:flex-none py-3 px-4 rounded-md bg-innovacion text-teselar-dark text-base font-bold text-center hover:bg-[#2fd4bc] active:scale-[0.97] transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center justify-center gap-2';
+              const claseCta = 'flex-1 lg:flex-none py-3 px-4 boton-hoja lleno text-base font-bold text-center cursor-pointer flex items-center justify-center gap-2';
               return (
-                <li key={id} className="fila-servicio border-b border-claridad/10">
+                <li key={id} className="fila-servicio">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-4 py-7 md:py-8">
                     <div className="lg:col-span-6 flex flex-col gap-2">
                       {/* Sin etiqueta «Recomendado» en el Plus (24/10): hacia creer que el Basico incluido no bastaba. */}
-                      <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad">{plan.title}</h3>
-                      <p className={`text-base text-claridad/80 leading-relaxed max-w-[62ch] [text-wrap:pretty] ${abierto ? '' : 'line-clamp-2'}`}>{plan.desc}</p>
+                      <h3 className="text-xl md:text-2xl font-bold tracking-tight">{plan.title}</h3>
+                      <p className={`flojo text-base leading-relaxed max-w-[62ch] [text-wrap:pretty] ${abierto ? '' : 'line-clamp-2'}`}>{plan.desc}</p>
                     </div>
                     <div className="lg:col-span-3 flex lg:flex-col lg:items-end justify-between lg:justify-start gap-1">
-                      <span className="text-xl md:text-2xl font-bold text-innovacion lg:text-right">{plan.price}</span>
-                      <span className="text-sm text-claridad/70">{plan.period} {t.services.vat}</span>
+                      <span className="text-xl md:text-2xl precio font-bold lg:text-right">{plan.price}</span>
+                      <span className="flojo text-sm">{plan.period} {t.services.vat}</span>
                     </div>
                     <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col gap-2 lg:items-stretch">
                       <button
@@ -813,7 +798,7 @@ export default function Page({ params }: PageProps) {
                         onClick={() => setPlanAbierto(abierto ? null : id)}
                         aria-expanded={abierto}
                         aria-controls={idDetalle}
-                        className="flex-1 lg:flex-none py-3 px-4 rounded-md border border-claridad/15 text-base font-semibold text-claridad hover:border-claridad/40 active:scale-[0.97] transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center justify-center gap-2"
+                        className="flex-1 lg:flex-none py-3 px-4 boton-hoja text-base font-semibold cursor-pointer flex items-center justify-center gap-2"
                       >
                         {lng === 'es' ? 'Ver qué incluye' : lng === 'ca' ? 'Veure què inclou' : 'See what\'s included'}
                         <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${abierto ? 'rotate-180' : ''}`} />
@@ -830,14 +815,14 @@ export default function Page({ params }: PageProps) {
                     <div className="overflow-hidden" inert={!abierto}>
                       <ul className="pb-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3">
                         {items.map((item, k) => (
-                          <li key={k} className="flex items-start gap-3 text-base text-claridad/85 leading-relaxed">
-                            <CheckCircle2 size={17} aria-hidden="true" className="text-innovacion flex-shrink-0 mt-1" />
+                          <li key={k} className="flex items-start gap-3 text-base leading-relaxed">
+                            <CheckCircle2 size={17} aria-hidden="true" className="enlace flex-shrink-0 mt-1" />
                             <span>{item}</span>
                           </li>
                         ))}
                         {nota && (
-                          <li className="flex items-start gap-3 text-base text-claridad/75 leading-relaxed md:col-span-2">
-                            <Info size={17} aria-hidden="true" className="text-claridad/70 flex-shrink-0 mt-1" />
+                          <li className="flex items-start gap-3 flojo text-base leading-relaxed md:col-span-2">
+                            <Info size={17} aria-hidden="true" className="flex-shrink-0 mt-1" />
                             <span>{nota}</span>
                           </li>
                         )}
@@ -853,8 +838,8 @@ export default function Page({ params }: PageProps) {
       </section>
 
       {/* POST-PRICING URGENCY STRIP */}
-      <div className="urgency-strip py-8 px-4 md:px-8 z-10 relative border-t border-b border-claridad/5">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div className="py-8 px-4 md:px-8 z-10 relative">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div className="flex items-center gap-4">
             <p className="text-lg text-claridad/85 leading-relaxed max-w-lg [text-wrap:pretty]">
               {t.leads.post_pricing}
@@ -874,12 +859,12 @@ export default function Page({ params }: PageProps) {
 
       {/* 5.5. SIMULADOR DE AHORRO Y PRESUPUESTO INTERACTIVO (ROI Slider Estimator) */}
       <section id="roi-simulator" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
-        <div className="max-w-7xl mx-auto">
+        <div className="ancho">
           {/* El simulador queda plegado tras un boton (20/10): era el 6 % de la pagina y solo lo usa
               quien ya esta echando cuentas. No va a pagina propia porque su boton pasa el resultado
               al formulario de contacto de esta misma pagina. */}
           <div className="max-w-3xl flex flex-col gap-4 mb-8">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-claridad [text-wrap:balance]">
+            <h2 className="titulo">
               {t.simulator.title}
             </h2>
             <p className="text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">
@@ -894,7 +879,7 @@ export default function Page({ params }: PageProps) {
             >
               {simuladorAbierto
                 ? (lng === 'es' ? 'Cerrar el simulador' : lng === 'ca' ? 'Tancar el simulador' : 'Close the simulator')
-                : (lng === 'es' ? 'Calcular lo que te cuesta' : lng === 'ca' ? 'Calcular el que et costa' : 'Work out what it costs you')}
+                : rotuloSimulador}
               <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${simuladorAbierto ? 'rotate-180' : ''}`} />
             </button>
           </div>
@@ -1134,12 +1119,13 @@ export default function Page({ params }: PageProps) {
 
       {/* 6. EL PROCESO, en una fila (20/10): los cuatro pasos uno al lado del otro en escritorio y en
           lista en movil. Antes era una linea de tiempo en zigzag (cada paso, una fila entera) con
-          nodos, una linea que se dibujaba y los pasos 2 a 4 en gris, como desactivados. El primero
+          nodos, una linea que se dibujaba y los pasos 2 a 4 en gris, como desactivados. Desde el 25/12, con
+          las cuatro teselas y el hilo que falta (ADR-131, PasoTeselas). El primero
           lleva su boton porque es el paso que da quien esta leyendo. */}
-      <section id="process" className="relative py-16 md:py-24 px-4 md:px-8 z-10 bg-teselar content-visibility-auto">
-        <div className="max-w-7xl mx-auto flex flex-col gap-10 md:gap-14">
+      <section id="process" className="relative px-4 md:px-8 z-10 content-visibility-auto">
+        <div className="ancho flex flex-col gap-10 md:gap-14">
           <div className="max-w-3xl flex flex-col gap-4">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-claridad [text-wrap:balance]">{t.process.title}</h2>
+            <h2 className="titulo">{t.process.title}</h2>
             <p className="text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.process.subtitle}</p>
           </div>
 
@@ -1149,11 +1135,12 @@ export default function Page({ params }: PageProps) {
               { paso: t.process.p2, extra: null, primero: false },
               { paso: t.process.p3, extra: null, primero: false },
               { paso: t.process.p4, extra: lng === 'es' ? 'Semana de ajustes incluida' : lng === 'ca' ? 'Setmana d\'ajustaments inclosa' : 'Adjustment week included', primero: false },
-            ].map(({ paso, extra, primero }) => {
+            ].map(({ paso, extra, primero }, orden) => {
               const [numero, ...resto] = paso.title.split('. ');
               return (
-                <li key={numero} className={`flex flex-col gap-3 pt-6 border-t-2 ${primero ? 'border-innovacion' : 'border-claridad/25'}`}>
-                  <span className={`text-4xl md:text-5xl font-bold tracking-tight ${primero ? 'text-innovacion' : 'text-claridad/75'}`} aria-hidden="true">{numero}</span>
+                <li key={numero} className="flex flex-col gap-3">
+                  <PasoTeselas paso={orden} />
+                  <span className="paso-numero" aria-hidden="true">{numero}</span>
                   <h3 className="text-xl md:text-2xl font-bold tracking-tight text-claridad [text-wrap:balance]">
                     <span className="sr-only">{numero}. </span>{resto.join('. ')}
                   </h3>
@@ -1178,9 +1165,9 @@ export default function Page({ params }: PageProps) {
       </section>
 
       <section id="faq" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
-        <div className="max-w-4xl mx-auto flex flex-col gap-10">
+        <div className="ancho flex flex-col gap-10">
           <div className="flex flex-col gap-4">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-claridad [text-wrap:balance]">{t.faq.title}</h2>
+            <h2 className="titulo">{t.faq.title}</h2>
             <p className="text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.faq.subtitle}</p>
           </div>
 
@@ -1212,7 +1199,7 @@ export default function Page({ params }: PageProps) {
                     style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                   >
                     <div className="overflow-hidden" inert={!isOpen}>
-                      <p className="pb-6 text-base text-claridad/80 leading-relaxed max-w-[70ch] [text-wrap:pretty]">{item.a}</p>
+                      <p className="pb-6 text-base text-claridad/80 leading-relaxed max-w-[60ch] [text-wrap:pretty]">{item.a}</p>
                     </div>
                   </div>
                 </li>
@@ -1238,24 +1225,25 @@ export default function Page({ params }: PageProps) {
 
       {/* 7. FORMULARIO DE CONVERSION: SOPORTE, AGENDA & CONTACTO */}
       <section id="contact" className="relative py-16 md:py-24 px-4 md:px-8 z-10 content-visibility-auto">
-        <div className="max-w-7xl mx-auto flex flex-col gap-10">
+        <Haces de="reserva" />
+        <div className="ancho flex flex-col gap-10">
 
           <div className="max-w-3xl flex flex-col gap-4">
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.0] text-claridad [text-wrap:balance]">{t.contact.title}</h2>
-            <p className="text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.contact.subtitle}</p>
+            <h2 className="titulo">{t.contact.title}</h2>
+            <p className="entradilla text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.contact.subtitle}</p>
           </div>
 
           {/* Contacto en dos columnas (20/10): a la izquierda las vias rapidas (reserva, WhatsApp y
               correo), a la derecha el formulario para contar el caso con calma. Presupuesto y
               urgencia siguen, pero opcionales dentro de "Anadir mas detalles": se envian en el lead
               y el simulador rellena el presupuesto (y abre el desplegable). */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="contacto-rejilla grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
 
             <div className="lg:col-span-5 flex flex-col gap-8">
               {/* First step of the ladder: book the free diagnosis without filling in the form */}
-              <div className="bg-teselar rounded-lg p-8 flex flex-col gap-5">
-                <h3 className="text-xl md:text-2xl font-bold text-claridad leading-tight [text-wrap:balance]">{t.contact.calendly_title}</h3>
-                <p className="text-base text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.contact.calendly_desc}</p>
+              <div className="hoja hoja-reserva p-8 flex flex-col gap-5">
+                <h3 className="text-xl md:text-2xl font-bold leading-tight [text-wrap:balance]">{t.contact.calendly_title}</h3>
+                <p className="text-base leading-relaxed [text-wrap:pretty]">{t.contact.calendly_desc}</p>
                 <a
                   href={RESERVA_URL}
                   target="_blank"
@@ -1705,7 +1693,7 @@ export default function Page({ params }: PageProps) {
             exit={{ opacity: 0, x: -50, y: 20 }}
             className="hidden md:block fixed bottom-6 left-6 z-40 max-w-sm"
           >
-            <div className="glass-card p-5 rounded-2xl border border-innovacion/40 shadow-lg shadow-black/30 flex items-start gap-4">
+            <div className="aviso-ayuda p-5 rounded-2xl border border-innovacion/40 shadow-lg shadow-black/30 flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-innovacion/20 flex items-center justify-center text-innovacion flex-shrink-0 mt-1">
                 <Info size={20} />
               </div>
