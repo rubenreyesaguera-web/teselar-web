@@ -22,7 +22,7 @@ export interface Servicio {
   faqs: ClaveFaq[];
   trabajo?: Trabajo['id'];
   escena: Record<Locale, string> | null;
-  /** Segundo parrafo, debajo de la escena (IA: seguir trabajando igual, con la IA encima; Ruben, 25/12). */
+  /** Segundo parrafo, debajo de la escena (IA: que se queda y que cambia; Ruben, 25/12). */
   escenaDespues?: Record<Locale, string>;
   /** Enlace corto debajo de la escena que lleva a una de sus preguntas (la de IKEA en IA; Ruben, 15/12). */
   enlaceEscena?: { faq: ClaveFaq; texto: Record<Locale, string> };
@@ -185,9 +185,9 @@ export const SERVICIOS: Servicio[] = [
       en: 'Every week, someone on your team spends hours on quotes: finding what was agreed, copying the prices, pasting it all together. They’re one of the people who know your business best, and you’ve got them working as a photocopier.',
     },
     escenaDespues: {
-      es: 'Tu equipo sigue trabajando como ahora, con lo que ya usa. La IA va encima y le quita esa parte.',
-      ca: 'El teu equip continua treballant com ara, amb el que ja fa servir. La IA va al damunt i li treu aquesta part.',
-      en: 'Your team keeps working as it does now, with what it already uses. The AI goes on top and takes that part off their hands.',
+      es: 'Tu equipo sigue con lo que ya usa, aunque sea un Excel. Lo que cambia es que, en vez de buscarlo y copiarlo, se lo pide a la IA y lo revisa.',
+      ca: 'El teu equip continua amb el que ja fa servir, encara que sigui un Excel. El que canvia és que, en comptes de buscar-ho i copiar-ho, ho demana a la IA i ho revisa.',
+      en: 'Your team keeps what it already uses, even if it’s an Excel file. What changes is that, instead of looking things up and copying them, they ask the AI and check the result.',
     },
     slug: { es: 'ia-para-empresas', ca: 'ia-per-a-empreses', en: 'ai-for-business' },
     cierre: {

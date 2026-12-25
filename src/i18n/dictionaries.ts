@@ -365,7 +365,7 @@ export const dictionaries = {
       // Solo en la pagina de IA en tu empresa (Ruben, 25/12, ADR-126)
       q23: {
         q: '¿Se conecta con el programa que ya uso?',
-        a: 'Dime cuál es y lo miro con tu programa delante. Te digo por escrito si se puede conectar o no. Si se puede, sigues trabajando en él y la IA lee de ahí. Si no, lo sabes antes de encargarme nada, y no acabas metiendo los datos dos veces.'
+        a: 'Dime cuál es, aunque sea un Excel, y lo miro con tu programa delante. Te digo por escrito si se puede conectar o no. Si se puede, sigues trabajando en él y la IA lee de ahí. Si no, lo sabes antes de encargarme nada, y no acabas metiendo los datos dos veces.'
       },
       q22: {
         q: '¿Dónde quedan los datos de mis clientes y quién los ve?',
@@ -934,7 +934,7 @@ export const dictionaries = {
       // Solo en la pagina de IA en tu empresa (Ruben, 25/12, ADR-126)
       q23: {
         q: 'Es connecta amb el programa que ja faig servir?',
-        a: 'Digues-me quin és i ho miro amb el teu programa al davant. Et dic per escrit si es pot connectar o no. Si es pot, continues treballant-hi i la IA llegeix d’allà. Si no, ho saps abans d’encarregar-me res, i no acabes entrant les dades dues vegades.'
+        a: 'Digues-me quin és, encara que sigui un Excel, i ho miro amb el teu programa al davant. Et dic per escrit si es pot connectar o no. Si es pot, continues treballant-hi i la IA llegeix d’allà. Si no, ho saps abans d’encarregar-me res, i no acabes entrant les dades dues vegades.'
       },
       q22: {
         q: 'On queden les dades dels meus clients i qui les veu?',
@@ -1484,7 +1484,7 @@ export const dictionaries = {
       // Solo en la pagina de IA en tu empresa (Ruben, 25/12, ADR-126)
       q23: {
         q: 'Does it connect to the software I already use?',
-        a: 'Tell me which one it is and I’ll look at it with your software in front of me. I’ll tell you in writing whether it can be connected or not. If it can, you keep working in it and the AI reads from there. If it can’t, you know before you hire me for anything, and you don’t end up entering the data twice.'
+        a: 'Tell me which one it is, even if it’s an Excel file, and I’ll look at it with your software in front of me. I’ll tell you in writing whether it can be connected or not. If it can, you keep working in it and the AI reads from there. If it can’t, you know before you hire me for anything, and you don’t end up entering the data twice.'
       },
       q22: {
         q: 'Where does my clients’ data stay, and who can see it?',
