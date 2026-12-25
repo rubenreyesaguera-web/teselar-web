@@ -51,7 +51,8 @@ describe('simulador', () => {
 describe('datos', () => {
   test('la pregunta de los datos esta en la portada y en el FAQPage', () => {
     for (const lng of LNGS) expect(dictionaries[lng].faq.q14.a).toMatch(/Google Cloud/);
-    expect(PORTADA).toContain('t.faq.q14');
+    // De las cinco que se ven (Ruben, 25/12, tras el ensayo)
+    expect(PORTADA).toContain('t.faq.q1, t.faq.q20, t.faq.q14,');
     expect(LAYOUT).toContain("'q14'");
   });
 

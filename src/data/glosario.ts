@@ -324,24 +324,24 @@ export const GLOSARIO: Termino[] = [
       es: {
         nombre: 'Auditoría de procesos',
         titulo: 'Auditoría de procesos: qué es y cuándo vale la pena',
-        entradilla: 'Una auditoría de procesos es mirar contigo, con tus datos delante, dónde se te van las horas o el dinero, antes de gastarte nada. Te llevas por escrito qué cambiaría y por dónde empezar.',
+        entradilla: 'Una auditoría de procesos es repasar lo que haces, tarea por tarea, para medir dónde se te van las horas o el dinero antes de invertir. Te llevas por escrito qué cambiaría y por dónde empezar.',
         apartados: [
           { q: '¿Cuándo vale la pena?', a: 'Cuando lo que necesitas va a medida: un programa de gestión, una automatización compleja o IA. Si es algo cerrado, como una agenda de citas o una web sencilla, no hace falta.' },
           { q: '¿Qué te llevas?', a: 'Por escrito: qué procesos te cuestan más horas, qué cambiaría y por dónde empezar.' },
         ],
         ejemplo: 'Imagina un taller de Lloret que llega al viernes con la sensación de que la semana se le ha ido en papeles. La auditoría le dice cuántas horas son, en qué, y qué arreglar primero.',
-        mio: 'La mía es una sesión de 60 a 90 minutos con tus datos delante y el mapa de hasta tres procesos. Cuesta 150€ + IVA, que se descuentan del proyecto si aceptas la propuesta en los 30 días siguientes. Si lo tuyo es algo cerrado, como las citas o una web, pasas directamente a la propuesta.',
+        mio: 'La mía es una sesión de 60 a 90 minutos, con el mapa de hasta tres procesos y un informe que es tuyo, sigas o no. Cuesta 150€ + IVA, que se descuentan del proyecto si aceptas la propuesta en los 30 días siguientes. Si lo tuyo es algo cerrado, como las citas o una web, pasas directamente a la propuesta.',
       },
       ca: {
         nombre: 'Auditoria de processos',
         titulo: 'Auditoria de processos: què és i quan val la pena',
-        entradilla: 'Una auditoria de processos és mirar amb tu, amb les teves dades al davant, on se te’n van les hores o els diners, abans de gastar res. T’emportes per escrit què canviaria i per on començar.',
+        entradilla: 'Una auditoria de processos és repassar el que fas, tasca per tasca, per mesurar on se te’n van les hores o els diners abans d’invertir. T’emportes per escrit què canviaria i per on començar.',
         apartados: [
           { q: 'Quan val la pena?', a: 'Quan el que necessites va a mida: un programa de gestió, una automatització complexa o IA. Si és una cosa tancada, com una agenda de cites o una web senzilla, no cal.' },
           { q: 'Què t’emportes?', a: 'Per escrit: quins processos et costen més hores, què canviaria i per on començar.' },
         ],
         ejemplo: 'Imagina un taller de Lloret que arriba a divendres amb la sensació que la setmana se li n’ha anat en papers. L’auditoria li diu quantes hores són, en què, i què ha d’arreglar primer.',
-        mio: 'La meva és una sessió de 60 a 90 minuts amb les teves dades al davant i el mapa de fins a tres processos. Costa 150€ + IVA, que es descompten del projecte si acceptes la proposta en els 30 dies següents. Si el teu cas és una cosa tancada, com les cites o una web, passes directament a la proposta.',
+        mio: 'La meva és una sessió de 60 a 90 minuts, amb el mapa de fins a tres processos i un informe que és teu, tant si segueixes com si no. Costa 150€ + IVA, que es descompten del projecte si acceptes la proposta en els 30 dies següents. Si el teu cas és una cosa tancada, com les cites o una web, passes directament a la proposta.',
       },
     },
   },

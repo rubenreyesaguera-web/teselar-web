@@ -68,12 +68,12 @@ export const dictionaries = {
       vat: '+ IVA',
       s1: {
         title: '01. Auditoría de procesos',
-        ideal: 'Negocios que sospechan que pierden tiempo o dinero en su operativa y quieren saber dónde, por escrito, antes de invertir. Es el segundo paso cuando lo que necesitas va a medida: la puerta de entrada es la charla gratuita de 30 minutos, y si de ahí sale algo cerrado —las citas, una web, una tienda online o una automatización pequeña— pasas directamente a la propuesta, sin auditoría. Estos 150€ se descuentan del proyecto si aceptas la propuesta en los 30 días siguientes: cuentan como parte de la señal.',
+        ideal: 'Negocios que sospechan que pierden tiempo o dinero en su operativa y quieren saber dónde, por escrito, antes de invertir. Es el segundo paso cuando lo que necesitas va a medida. El primero es la charla gratuita de 30 minutos: me cuentas qué te quita tiempo y, si de ahí sale algo cerrado —las citas, una web, una tienda online o una automatización pequeña— pasas directamente a la propuesta, sin auditoría. Estos 150€ se descuentan del proyecto si aceptas la propuesta en los 30 días siguientes: cuentan como parte de la señal.',
         // Frase corta para la fila del catalogo de la portada (Ruben, 15/12); la larga, en la pagina del servicio.
         corta: 'Para saber dónde pierdes tiempo o dinero antes de gastarte nada.',
         price: '150€ (descontable de tu proyecto)',
         tag: 'Procesos y costes',
-        f1: 'Sesión de 60-90 minutos revisando tu operativa con tus datos delante. Antes te digo qué tienes que traer, que es poco y depende de tu negocio',
+        f1: 'Sesión de 60-90 minutos en la que repasamos lo que haces, tarea por tarea. Antes te digo qué tienes que traer, que es poco y depende de tu negocio',
         f2: 'Mapeo de hasta tres procesos: quién hace qué, cuándo y con qué herramienta',
         f3: 'Dónde se generan esperas, errores o trabajo repetido',
         f4: 'Tus números: cuántas veces haces una tarea, cuánto tiempo te lleva y cuánto te cuesta',
@@ -291,11 +291,12 @@ export const dictionaries = {
       subtitle: 'Una hoja de ruta clara para dar forma a tu solución digital de principio a fin.',
       p1: {
         title: '01. Charla gratis',
-        desc: '30 minutos para ver cómo trabajas y qué te quita tiempo. Si lo tuyo va a medida, después viene la auditoría.'
+        desc: '30 minutos: me cuentas qué te quita tiempo y te digo si puedo ayudarte, y si lo tuyo tiene precio cerrado o va a medida.'
       },
       p2: {
         title: '02. Propuesta por escrito',
-        desc: 'El precio, qué entra, qué no y los plazos, por escrito. Si el servicio tiene precio cerrado, es el de la web; si va a medida, sale de la auditoría. Pagas una señal y el resto contra entrega.'
+        // Cada linea es un parrafo (la portada los separa)
+        desc: 'El precio, qué entra, qué no y los plazos, por escrito. Si tiene precio cerrado, es el de la web.\nSi va a medida, antes hay que medir, y eso es la auditoría: repasamos lo que haces, tarea por tarea, y te llevas un informe con las horas o el dinero que se te va en cada una, qué se puede automatizar y en qué orden. Antes te digo qué traer, que es poco. Son 60-90 minutos y cuesta 150€ + IVA, que se descuentan de la señal si aceptas en 30 días. El informe es tuyo, sigas o no.\nPagas una señal del 10% (mínimo 150€) y el resto en cuotas, cada una contra una entrega.'
       },
       p3: {
         title: '03. Lo construyo por partes',
@@ -339,7 +340,7 @@ export const dictionaries = {
       },
       q8: {
         q: '¿Qué es la Auditoría de Procesos y para qué sirve?',
-        a: 'Es una sesión de 60-90 minutos revisando tu operativa contigo y con tus datos delante —antes te digo qué tienes que traer, que es poco y depende de tu negocio—, y un informe escrito de 2-3 páginas: qué procesos te están costando tiempo o dinero, cuánto, y qué se puede automatizar y en qué orden. Con el informe te mando la propuesta con el precio de lo que saldría de ahí, y tú decides si la aceptas; si no veo nada que te compense, te lo digo y no hay propuesta. Cuesta 150€ y se descuentan del proyecto si aceptas la propuesta en los 30 días siguientes. Incluye también un repaso de tu web y tus redes. Antes de la auditoría está la charla gratuita de 30 minutos: si de momento solo quieres la conversación, no tienes que pagar nada.'
+        a: 'Es medir lo que en la charla me has contado: una sesión de 60-90 minutos en la que repasamos lo que haces, tarea por tarea —antes te digo qué tienes que traer, que es poco y depende de tu negocio—, y un informe escrito de 2-3 páginas: qué procesos te están costando tiempo o dinero, cuánto, y qué se puede automatizar y en qué orden. Con el informe te mando la propuesta con el precio de lo que saldría de ahí, y tú decides si la aceptas; si no veo nada que te compense, te lo digo y no hay propuesta. Cuesta 150€ y se descuentan del proyecto si aceptas la propuesta en los 30 días siguientes. Incluye también un repaso de tu web y tus redes. El informe es tuyo, sigas o no. Antes de la auditoría está la charla gratuita de 30 minutos, en la que me cuentas qué te quita tiempo y te digo si puedo ayudarte: si de momento solo quieres eso, no tienes que pagar nada.'
       },
       q9: {
         q: '¿Qué NO está incluido en el precio de un proyecto?',
@@ -393,12 +394,12 @@ export const dictionaries = {
       },
       q19: {
         q: '¿Cómo calculas el precio de lo que va a medida?',
-        a: 'En la auditoría veo contigo cuánto trabajo lleva lo que necesitas y te doy un precio cerrado por escrito, con lo que entra y lo que no. Si no veo nada que te compense, te lo digo y no hay propuesta. Y lo pagas por partes, contra lo que ves funcionando.'
+        a: 'En la auditoría repasamos lo que haces, tarea por tarea. Con eso calculo cuánto trabajo lleva lo que necesitas y te doy un precio cerrado por escrito, con lo que entra y lo que no. Si no veo nada que te compense, te lo digo y no hay propuesta. Y lo pagas por partes, contra lo que ves funcionando.'
       },
       // La objecion que dice gente de verdad (banco de frases, doc 39; Ruben, 15/12, ADR-126).
       q20: {
         q: 'Mi forma de trabajar ya funciona, ¿para qué voy a cambiarla?',
-        a: 'Si funciona, no te voy a pedir que la cambies. En la charla miramos cuánto te cuesta que funcione: las horas, las llamadas, lo que depende de que estés tú. Si no veo nada que te compense, te lo digo y no hay propuesta.'
+        a: 'Si funciona, no te voy a pedir que la cambies. En la charla me cuentas qué te cuesta que funcione: las horas, las llamadas, lo que depende de que estés tú. Si no veo nada que te compense, te lo digo y no hay propuesta.'
       },
       // Caso de IKEA (Ruben, 15/12), como lo cuenta Jon Hernandez, con las cifras de la prensa de 2023.
       q21: {
@@ -525,7 +526,7 @@ export const dictionaries = {
       panel_dia: 'Martes · lo que pasa hoy',
       panel_vacio: 'Marca arriba lo que llevas en tu empresa y aparecerá aquí.',
       cta_titulo: '¿Lo vemos con tu caso?',
-      cta_texto: 'Es una charla de 30 minutos, gratis, normalmente por videollamada. Si tu negocio está a menos de media hora de Lloret de Mar, también puede ser en persona; si estás algo más lejos, pregúntame. Después te llevas por escrito lo que vimos. Si reservas, me llega lo que has marcado aquí, para no preguntártelo otra vez.',
+      cta_texto: 'Es una charla de 30 minutos, gratis, normalmente por videollamada. Si tu negocio está a menos de media hora de Lloret de Mar, también puede ser en persona; si estás algo más lejos, pregúntame. Al día siguiente te mando un resumen de lo que me has contado y lo que haría yo. Si reservas, me llega lo que has marcado aquí, para no preguntártelo otra vez.',
       // En la demo no se dice «diagnostico» (segunda pasada del ensayo, 24/10): a una peluqueria le sonaba a medico, a
       // un taller a algo que se cobra y a otros a gancho comercial. En el resto de la web y en la página de reservas sigue el nombre.
       cta_btn: 'Reservar una charla gratis',
@@ -639,11 +640,11 @@ export const dictionaries = {
       vat: '+ IVA',
       s1: {
         title: '01. Auditoria de processos',
-        ideal: 'Negocis que sospiten que perden temps o diners en la seva operativa i volen saber on, per escrit, abans d\'invertir. És el segon pas quan el que necessites va a mida: la porta d\'entrada és la xerrada gratuïta de 30 minuts, i si d\'allà en surt una cosa tancada —les cites, una web, una botiga en línia o una automatització petita— passes directament a la proposta, sense auditoria. Aquests 150€ es descompten del projecte si acceptes la proposta en els 30 dies següents: compten com a part del senyal.',
+        ideal: 'Negocis que sospiten que perden temps o diners en la seva operativa i volen saber on, per escrit, abans d\'invertir. És el segon pas quan el que necessites va a mida. El primer és la xerrada gratuïta de 30 minuts: m\'expliques què et fa perdre temps i, si d\'allà en surt una cosa tancada —les cites, una web, una botiga en línia o una automatització petita— passes directament a la proposta, sense auditoria. Aquests 150€ es descompten del projecte si acceptes la proposta en els 30 dies següents: compten com a part del senyal.',
         corta: 'Per saber on perds temps o diners abans de gastar-te res.',
         price: '150€ (descomptable del teu projecte)',
         tag: 'Processos i costos',
-        f1: 'Sessió de 60-90 minuts revisant la teva operativa amb les teves dades al davant. Abans et dic què has de portar, que és poc i depèn del teu negoci',
+        f1: 'Sessió de 60-90 minuts en què repassem el que fas, tasca per tasca. Abans et dic què has de portar, que és poc i depèn del teu negoci',
         f2: 'Mapatge de fins a tres processos: qui fa què, quan i amb quina eina',
         f3: 'On es generen esperes, errors o feina repetida',
         f4: 'Els teus números: quantes vegades fas una tasca, quant temps et porta i quant et costa',
@@ -859,11 +860,11 @@ export const dictionaries = {
       subtitle: 'Un full de ruta clar per donar forma a la teva solució digital de principi a fi.',
       p1: {
         title: '01. Xerrada gratis',
-        desc: '30 minuts per veure com treballes i què et fa perdre temps. Si el teu cas va a mida, després ve l’auditoria.'
+        desc: '30 minuts: m’expliques què et fa perdre temps i et dic si et puc ajudar, i si el teu cas té preu tancat o va a mida.'
       },
       p2: {
         title: '02. Proposta per escrit',
-        desc: 'El preu, què hi entra, què no i els terminis, per escrit. Si el servei té preu tancat, és el de la web; si va a mida, surt de l’auditoria. Pagues una paga i senyal i la resta contra lliurament.'
+        desc: 'El preu, què hi entra, què no i els terminis, per escrit. Si té preu tancat, és el de la web.\nSi va a mida, abans s’ha de mesurar, i això és l’auditoria: repassem el que fas, tasca per tasca, i t’emportes un informe amb les hores o els diners que se te’n van en cadascuna, què es pot automatitzar i en quin ordre. Abans et dic què has de portar, que és poc. Són 60-90 minuts i costa 150€ + IVA, que es descompten de la paga i senyal si acceptes en 30 dies. L’informe és teu, tant si segueixes com si no.\nPagues una paga i senyal del 10% (mínim 150€) i la resta en quotes, cadascuna contra un lliurament.'
       },
       p3: {
         title: '03. Ho construeixo per parts',
@@ -907,7 +908,7 @@ export const dictionaries = {
       },
       q8: {
         q: 'Què és l\'Auditoria de Processos i per a què serveix?',
-        a: 'És una sessió de 60-90 minuts revisant la teva operativa amb tu i amb les teves dades al davant —abans et dic què has de portar, que és poc i depèn del teu negoci—, i un informe escrit de 2-3 pàgines: quins processos et costen temps o diners, quant, i què es pot automatitzar i en quin ordre. Amb l\'informe t\'envio la proposta amb el preu del que en sortiria, i tu decideixes si l\'acceptes; si no veig res que et compensi, t\'ho dic i no hi ha proposta. Costa 150€ i es descompten del projecte si acceptes la proposta en els 30 dies següents. Inclou també un repàs de la teva web i les teves xarxes. Abans de l\'auditoria hi ha la xerrada gratuïta de 30 minuts: si de moment només vols la conversa, no has de pagar res.'
+        a: 'És mesurar el que a la xerrada m\'has explicat: una sessió de 60-90 minuts en què repassem el que fas, tasca per tasca —abans et dic què has de portar, que és poc i depèn del teu negoci—, i un informe escrit de 2-3 pàgines: quins processos et costen temps o diners, quant, i què es pot automatitzar i en quin ordre. Amb l\'informe t\'envio la proposta amb el preu del que en sortiria, i tu decideixes si l\'acceptes; si no veig res que et compensi, t\'ho dic i no hi ha proposta. Costa 150€ i es descompten del projecte si acceptes la proposta en els 30 dies següents. Inclou també un repàs de la teva web i les teves xarxes. L\'informe és teu, tant si segueixes com si no. Abans de l\'auditoria hi ha la xerrada gratuïta de 30 minuts, en què m\'expliques què et fa perdre temps i et dic si et puc ajudar: si de moment només vols això, no has de pagar res.'
       },
       q9: {
         q: 'Què NO està inclòs en el preu d\'un projecte?',
@@ -961,11 +962,11 @@ export const dictionaries = {
       },
       q19: {
         q: 'Com calcules el preu del que va a mida?',
-        a: 'A l’auditoria miro amb tu quanta feina porta el que necessites i et dono un preu tancat per escrit, amb el que hi entra i el que no. Si no veig res que et compensi, t’ho dic i no hi ha proposta. I el pagues per parts, contra el que veus funcionant.'
+        a: 'A l’auditoria repassem el que fas, tasca per tasca. Amb això calculo quanta feina porta el que necessites i et dono un preu tancat per escrit, amb el que hi entra i el que no. Si no veig res que et compensi, t’ho dic i no hi ha proposta. I el pagues per parts, contra el que veus funcionant.'
       },
       q20: {
         q: 'La meva manera de treballar ja funciona, per què l’hauria de canviar?',
-        a: 'Si funciona, no et demanaré que la canviïs. A la xerrada mirem quant et costa que funcioni: les hores, les trucades, el que depèn que hi siguis tu. Si no hi veig res que et compensi, t’ho dic i no hi ha proposta.'
+        a: 'Si funciona, no et demanaré que la canviïs. A la xerrada m’expliques què et costa que funcioni: les hores, les trucades, el que depèn que hi siguis tu. Si no hi veig res que et compensi, t’ho dic i no hi ha proposta.'
       },
       // Caso de IKEA (Ruben, 15/12), como lo cuenta Jon Hernandez, con las cifras de la prensa de 2023.
       q21: {
@@ -1090,7 +1091,7 @@ export const dictionaries = {
       panel_dia: 'Dimarts · el que passa avui',
       panel_vacio: 'Marca a dalt el que portes a la teva empresa i apareixerà aquí.',
       cta_titulo: 'Ho mirem amb el teu cas?',
-      cta_texto: 'És una xerrada de 30 minuts, gratuïta, normalment per videotrucada. Si el teu negoci és a menys de mitja hora de Lloret de Mar, també pot ser en persona; si ets una mica més lluny, pregunta-m’ho. Després t’emportes per escrit el que hem vist. Si reserves, m’arriba el que has marcat aquí, perquè no te l’hagi de tornar a preguntar.',
+      cta_texto: 'És una xerrada de 30 minuts, gratuïta, normalment per videotrucada. Si el teu negoci és a menys de mitja hora de Lloret de Mar, també pot ser en persona; si ets una mica més lluny, pregunta-m’ho. L’endemà t’envio un resum del que m’has explicat i el que faria jo. Si reserves, m’arriba el que has marcat aquí, perquè no te l’hagi de tornar a preguntar.',
       cta_btn: 'Reservar una xerrada gratuïta',
       cta_sub: 'Al meu calendari · 30 minuts, sense compromís',
       nota: 'A la xerrada m’expliques com ho portes avui ({como}) i mirem què s’hi passa i com. No cal que m’ensenyis dades dels teus clients.',
@@ -1188,11 +1189,11 @@ export const dictionaries = {
       vat: '+ VAT',
       s1: {
         title: '01. Process Audit',
-        ideal: 'Businesses that suspect they are losing time or money in their day-to-day operations and want to know where, in writing, before investing. It is the second step when what you need is custom-built: the way in is the free 30-minute intro call, and if what comes out of it is a closed product —appointments, a website, an online shop or a small automation— you go straight to the proposal, with no audit. These 150€ are deducted from the project if you accept the proposal within the following 30 days: they count as part of the deposit.',
+        ideal: 'Businesses that suspect they are losing time or money in their day-to-day operations and want to know where, in writing, before investing. It is the second step when what you need is custom-built. The first is the free 30-minute intro call: you tell me what eats up your time and, if what comes out of it is a closed product —appointments, a website, an online shop or a small automation— you go straight to the proposal, with no audit. These 150€ are deducted from the project if you accept the proposal within the following 30 days: they count as part of the deposit.',
         corta: 'To find out where you lose time or money before you spend anything.',
         price: '150€ (deducted from your project)',
         tag: 'Processes and costs',
-        f1: '60-90 minute session going through your operations with your own figures in front of us. Beforehand I tell you what to bring, which is not much and depends on your business',
+        f1: '60-90 minute session in which we go through what you do, task by task. Beforehand I tell you what to bring, which is not much and depends on your business',
         f2: 'Mapping of up to three processes: who does what, when, and with which tool',
         f3: 'Where waiting, errors, or repeated work are created',
         f4: 'Your numbers: how many times you do a task, how long it takes and what it costs you',
@@ -1408,11 +1409,11 @@ export const dictionaries = {
       subtitle: 'A clear roadmap to shape your digital solution from start to finish.',
       p1: {
         title: '01. Free intro call',
-        desc: '30 minutes to see how you work and what eats up your time. If what you need is custom, the audit comes next.'
+        desc: '30 minutes: you tell me what eats up your time, and I tell you whether I can help and whether what you need has a fixed price or is custom.'
       },
       p2: {
         title: '02. Written proposal',
-        desc: 'The price, what’s in, what’s not and the timeline, in writing. If the service has a fixed price, it’s the one on the website; if it’s custom, it comes out of the audit. You pay a deposit and the rest on delivery.'
+        desc: 'The price, what’s in, what’s not and the timeline, in writing. If it has a fixed price, it’s the one on the website.\nIf it’s custom, we need to measure first, and that’s the audit: we go through what you do, task by task, and you get a report with the hours or money each task takes, what can be automated and in what order. I tell you beforehand what to bring, and it isn’t much. It takes 60-90 minutes and costs 150€ + VAT, which comes off your deposit if you accept within 30 days. The report is yours whether you go ahead or not.\nYou pay a 10% deposit (150€ minimum) and the rest in instalments, each one tied to a delivery.'
       },
       p3: {
         title: '03. I build it in parts',
@@ -1456,7 +1457,7 @@ export const dictionaries = {
       },
       q8: {
         q: 'What is the Process Audit and what is it for?',
-        a: 'It is a 60-90 minute session going through your operations with you and your own figures in front of us —beforehand I tell you what to bring, which is not much and depends on your business—, plus a written 2-3 page report: which processes are costing you time or money, how much, and what can be automated and in what order. With the report I send you the proposal with the price of what would come out of it, and you decide whether to accept it; if I see nothing worth your while, I tell you so and there is no proposal. It costs 150€, deducted from the project if you accept the proposal within the following 30 days. It also includes a look over your website and social media. Before the audit there is the free 30-minute intro call: if for now you only want the conversation, you do not have to pay anything.'
+        a: 'It means measuring what you told me in the call: a 60-90 minute session in which we go through what you do, task by task —beforehand I tell you what to bring, which is not much and depends on your business—, plus a written 2-3 page report: which processes are costing you time or money, how much, and what can be automated and in what order. With the report I send you the proposal with the price of what would come out of it, and you decide whether to accept it; if I see nothing worth your while, I tell you so and there is no proposal. It costs 150€, deducted from the project if you accept the proposal within the following 30 days. It also includes a look over your website and social media. The report is yours whether you go ahead or not. Before the audit there is the free 30-minute intro call, in which you tell me what eats up your time and I tell you whether I can help: if for now that is all you want, you do not have to pay anything.'
       },
       q9: {
         q: 'What is NOT included in a project price?',
@@ -1510,11 +1511,11 @@ export const dictionaries = {
       },
       q19: {
         q: 'How do you price what is custom?',
-        a: 'In the audit I look with you at how much work what you need takes, and I give you a closed price in writing, with what is in and what is not. If I see nothing worth it for you, I tell you and there is no proposal. And you pay in stages, against what you see working.'
+        a: 'In the audit we go through what you do, task by task. With that I work out how much work what you need takes, and I give you a closed price in writing, with what is in and what is not. If I see nothing worth it for you, I tell you and there is no proposal. And you pay in stages, against what you see working.'
       },
       q20: {
         q: 'The way I work already works. Why would I change it?',
-        a: 'If it works, I won’t ask you to change it. In the call we look at what it costs you to keep it working: the hours, the phone calls, what depends on you being there. If I don’t see anything worth it for you, I’ll tell you and there’s no proposal.'
+        a: 'If it works, I won’t ask you to change it. In the call you tell me what it costs you to keep it working: the hours, the phone calls, what depends on you being there. If I don’t see anything worth it for you, I’ll tell you and there’s no proposal.'
       },
       // Caso de IKEA (Ruben, 15/12), como lo cuenta Jon Hernandez, con las cifras de la prensa de 2023.
       q21: {
@@ -1639,7 +1640,7 @@ export const dictionaries = {
       panel_dia: 'Tuesday · what’s happening today',
       panel_vacio: 'Pick what you handle in your business above and it will show up here.',
       cta_titulo: 'Shall we look at your case?',
-      cta_texto: 'It’s a free 30-minute chat, usually by video call. If your business is less than half an hour from Lloret de Mar, it can also be in person; if you’re a bit further away, just ask. Afterwards you get what we saw in writing. If you book, I receive what you’ve ticked here, so I don’t have to ask you again.',
+      cta_texto: 'It’s a free 30-minute chat, usually by video call. If your business is less than half an hour from Lloret de Mar, it can also be in person; if you’re a bit further away, just ask. The next day I send you a summary of what you told me and what I would do. If you book, I receive what you’ve ticked here, so I don’t have to ask you again.',
       cta_btn: 'Book a free intro call',
       cta_sub: 'In my calendar · 30 minutes, no commitment',
       nota: 'In the chat you tell me how you handle it today ({como}) and we see what moves across and how. You don’t need to show me any customer data.',

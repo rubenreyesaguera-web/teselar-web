@@ -345,7 +345,7 @@ export default function Page({ params }: PageProps) {
   // Build the list of FAQ entries mapping to dictionary entries (used for the visible
   // accordion AND to feed the FAQPage JSON-LD generated in the layout)
   const faqList = [
-    t.faq.q1, t.faq.q20, t.faq.q2, t.faq.q3, t.faq.q16, t.faq.q17, t.faq.q18, t.faq.q19, t.faq.q4, t.faq.q21, t.faq.q5, t.faq.q6, t.faq.q7, t.faq.q8, t.faq.q9, t.faq.q10, t.faq.q11, t.faq.q12, t.faq.q13, t.faq.q14, t.faq.q15
+    t.faq.q1, t.faq.q20, t.faq.q14, t.faq.q2, t.faq.q3, t.faq.q16, t.faq.q17, t.faq.q18, t.faq.q19, t.faq.q4, t.faq.q21, t.faq.q5, t.faq.q6, t.faq.q7, t.faq.q8, t.faq.q9, t.faq.q10, t.faq.q11, t.faq.q12, t.faq.q13, t.faq.q15
   ];
 
   // Los sectores del menu (ADR-126, addenda del 18/12): solo los que existen en este idioma
@@ -1130,7 +1130,8 @@ export default function Page({ params }: PageProps) {
             <p className="text-lg md:text-xl text-claridad/85 leading-relaxed [text-wrap:pretty]">{t.process.subtitle}</p>
           </div>
 
-          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+          {/* El paso 2 explica la auditoria y es mas largo: su columna es mas ancha (Ruben, 25/12) */}
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1.75fr_1fr_1fr] gap-x-6 gap-y-10">
             {[
               { paso: t.process.p1, extra: null, primero: true },
               { paso: t.process.p2, extra: null, primero: false },
@@ -1146,7 +1147,9 @@ export default function Page({ params }: PageProps) {
                     <span className="sr-only">{numero}. </span>{resto.join('. ')}
                   </h3>
                   {extra && <p className="text-base font-semibold text-innovacion">{extra}</p>}
-                  <p className="text-base text-claridad/80 leading-relaxed [text-wrap:pretty]">{paso.desc}</p>
+                  {paso.desc.split('\n').map((parrafo) => (
+                    <p key={parrafo.slice(0, 24)} className="text-base text-claridad/80 leading-relaxed [text-wrap:pretty]">{parrafo}</p>
+                  ))}
                   {primero && (
                     <a
                       href={RESERVA_URL}
