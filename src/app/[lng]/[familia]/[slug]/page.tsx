@@ -6,6 +6,7 @@ import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
 import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
+import { SeccionCerebro } from '../../../../components/cerebro/SeccionCerebro';
 import {
   ETIQUETAS_SERVICIO, FAMILIA_SERVICIOS, SERVICIOS, contenidoServicio, rutaServicio, servicioPorSlug,
 } from '../../../../data/servicios';
@@ -177,6 +178,9 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
           {servicio.escena && (
             <p className="mt-6 text-xl md:text-2xl leading-relaxed text-claridad/90 max-w-[60ch] text-pretty">{servicio.escena[idioma]}</p>
           )}
+          {servicio.escenaDespues && (
+            <p className="mt-4 text-xl md:text-2xl leading-relaxed font-semibold max-w-[60ch] text-pretty">{servicio.escenaDespues[idioma]}</p>
+          )}
           {servicio.enlaceEscena && (
             <a
               href={`#${servicio.enlaceEscena.faq}`}
@@ -194,6 +198,9 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
               <h2 className="text-sm font-bold text-claridad/80 mb-2">{e.precio}</h2>
               <p className="text-2xl md:text-3xl font-bold leading-tight text-claridad">{c.precio}</p>
               <p className="mt-1 text-sm text-claridad/75">{e.iva}</p>
+              {servicio.notaPrecio && (
+                <p className="mt-3 text-base leading-relaxed text-claridad/90 text-pretty">{servicio.notaPrecio[idioma]}</p>
+              )}
               <a
                 href={RESERVA_DIAGNOSTICO}
                 target="_blank"
@@ -206,7 +213,9 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
           </div>
         </section>
 
-        <section aria-labelledby="incluye" className="py-12 md:py-16 border-t border-claridad/10">
+        {servicio.id === 'ia' && <SeccionCerebro idioma={idioma} />}
+
+        <section aria-labelledby="incluye" className={`py-12 md:py-16 ${servicio.id === 'ia' ? '' : 'border-t border-claridad/10'}`}>
           <h2 id="incluye" className="text-3xl md:text-4xl font-bold tracking-tight mb-8">{e.incluye}</h2>
           {c.notas.map((n) => (
             <p key={n} className="mb-6 text-base md:text-lg leading-relaxed text-claridad/90 max-w-[58ch] text-pretty">{n}</p>
@@ -233,7 +242,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
 
         <section aria-labelledby="no-entra" className="py-12 md:py-16 border-t border-claridad/10">
           <h2 id="no-entra" className="text-2xl md:text-3xl font-bold tracking-tight mb-5">{e.noEntra}</h2>
-          <p className="text-base leading-relaxed text-claridad/80 max-w-[58ch] text-pretty">{t.pricing.not_included.desc}</p>
+          <p className="text-base leading-relaxed text-claridad/80 max-w-[58ch] text-pretty">{servicio.noEntra?.[idioma] ?? t.pricing.not_included.desc}</p>
         </section>
 
         {trabajo && (
@@ -283,7 +292,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
           <h2 id="preguntas" className="text-3xl md:text-4xl font-bold tracking-tight mb-8">{e.preguntas}</h2>
           <div className="flex flex-col divide-y divide-claridad/10 border-y border-claridad/10">
             {servicio.faqs.map((q) => (
-              <details key={q} id={q} className="group py-5 scroll-mt-6">
+              <details key={q} id={q} className="group py-5 scroll-mt-28">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold leading-snug text-claridad [&::-webkit-details-marker]:hidden">
                   {t.faq[q].q}
                   <span aria-hidden="true" className="text-innovacion text-2xl leading-none transition-transform duration-200 ease-out group-open:rotate-45">+</span>

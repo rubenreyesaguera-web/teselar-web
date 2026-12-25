@@ -1,0 +1,1117 @@
+/* Seccion «como trabaja la IA en tu empresa» (ADR-126, 25/12). Todo cuelga de .cerebro-ia para no tocar el resto de la web. */
+.cerebro-ia {
+  --dark: #031622;
+  --teselar: #083c58;
+  --inn: #00bfa5;
+  --tinta: #0f2533;
+  --suave: #4a5d6a;
+  --linea: #dbe3e8;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  line-height: 1.6;
+  color: #fff;
+}
+.cerebro-ia h2,
+.cerebro-ia h3 {
+  font-weight: 700;
+}
+.cerebro-ia b,
+.cerebro-ia strong {
+  font-weight: 700;
+}
+.cerebro-ia p {
+  text-wrap: pretty;
+}
+.cerebro-ia button {
+  cursor: pointer;
+}
+.cerebro-ia h2,
+.cerebro-ia h3,
+.cerebro-ia p {
+  margin: 0;
+}
+.cerebro-ia p {
+  text-wrap: pretty;
+}
+.cerebro-ia button {
+  font: inherit;
+  color: inherit;
+}
+.cerebro-ia .escena {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.cerebro-ia [data-c='red'],
+.cerebro-ia [data-c='cables'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.cerebro-ia [data-c='cables'] {
+  z-index: 0;
+  pointer-events: none;
+}
+.cerebro-ia .escena {
+  background: radial-gradient(60rem 38rem at 71% 27rem, #07344d 0, #04202f 48%, transparent 78%);
+}
+.cerebro-ia .zona {
+  position: absolute;
+  inset: 0 0 5.25rem;
+  pointer-events: none;
+}
+.cerebro-ia .fija {
+  position: sticky;
+  top: 0;
+  height: min(100vh, 54rem);
+}
+.cerebro-ia .dentro > :not(.zona) {
+  position: relative;
+  z-index: 1;
+}
+.cerebro-ia .dentro {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 4.5rem 3rem 5rem;
+  min-height: 64rem;
+}
+.cerebro-ia h2 {
+  font-size: 3.5rem;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  width: 36rem;
+  max-width: 100%;
+  text-wrap: balance;
+}
+.cerebro-ia .entrada {
+  margin-top: 1.4rem;
+  font-size: 1.0625rem;
+  max-width: 30rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+.cerebro-ia .dentro > .pie {
+  position: absolute;
+  right: max(3rem, calc(50vw - 39rem));
+  bottom: 1.5rem;
+  max-width: 27rem;
+  text-align: right;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cerebro-ia .nota {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+.cerebro-ia .nota.fuerte {
+  color: #fff;
+  font-weight: 600;
+}
+@keyframes cerebro-sube {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.cerebro-ia button:focus-visible {
+  outline: 2px solid var(--inn);
+  outline-offset: 3px;
+}
+/* Las preguntas */
+.cerebro-ia .lista {
+  list-style: none;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  width: 29rem;
+  max-width: 100%;
+}
+.cerebro-ia .lista li {
+  border-top: 1px solid rgba(255, 255, 255, 0.17);
+}
+.cerebro-ia .lista li > button {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.82);
+}
+.cerebro-ia .lista li > [aria-expanded='true'] {
+  color: var(--inn);
+}
+.cerebro-ia .lista .r {
+  padding-bottom: 1.3rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  animation: cerebro-sube 260ms var(--ease);
+}
+
+/* Lo que el cerebro conecta */
+.cerebro-ia .cosas {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.cerebro-ia .cosa {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  position: absolute;
+  width: 13.5rem;
+  transform: translate(-50%, -50%);
+  padding: 0.7rem 0.75rem 0.65rem;
+  border-radius: 12px;
+  background: rgba(4, 30, 45, 0.9);
+  border: 1px solid rgba(146, 196, 220, 0.28);
+  
+  transition:
+    border-color 320ms ease,
+    background-color 200ms ease;
+}
+@media (hover: hover) {
+  .cerebro-ia .cosa:hover {
+    background: #07364c;
+  }
+}
+.cerebro-ia .cosa:active {
+  background: var(--teselar);
+}
+.cerebro-ia .cosa.une {
+  border-color: rgba(0, 191, 165, 0.75);
+}
+.cerebro-ia .cosa svg {
+  float: left;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-right: 0.5rem;
+  fill: none;
+  stroke: #8fc6de;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 320ms ease;
+}
+.cerebro-ia .cosa b {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.35rem;
+}
+.cerebro-ia .cosa span {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0.16rem 0.45rem;
+  margin: 0 -0.1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.76);
+  transition:
+    background-color 260ms ease,
+    color 260ms ease,
+    opacity 260ms ease;
+}
+.cerebro-ia .cosa em {
+  display: none;
+  font-style: normal;
+}
+.cerebro-ia .cosa.busca span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 214, 185, 0.38), transparent);
+  transform: translateX(-100%);
+  animation: cerebro-lee 520ms ease-in-out 2;
+}
+.cerebro-ia .cosa.busca span:nth-of-type(2)::after {
+  animation-delay: 90ms;
+}
+.cerebro-ia .cosa.busca span:nth-of-type(3)::after {
+  animation-delay: 180ms;
+}
+@keyframes cerebro-lee {
+  to {
+    transform: translateX(100%);
+  }
+}
+.cerebro-ia .cosa.on {
+  border-color: var(--inn);
+}
+.cerebro-ia .cosa.on svg {
+  stroke: var(--inn);
+}
+.cerebro-ia .cosa .si {
+  background: var(--inn);
+  color: var(--dark);
+  font-weight: 600;
+}
+/* La hoja de trabajo: se rellena con lo que llega del cerebro */
+.cerebro-ia .hoja5 {
+  margin: 0.1rem 0 1rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+  font-size: 1rem;
+  line-height: 1.4;
+  box-shadow: 0 18px 40px rgba(0, 8, 14, 0.45);
+}
+.cerebro-ia .paso {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 1.4rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #0b5c4f;
+}
+.cerebro-ia .paso::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.69rem;
+  background: var(--inn);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.cerebro-ia .hoja5.va .paso::before {
+  animation: cerebro-late 420ms ease-in-out infinite alternate;
+}
+@keyframes cerebro-late {
+  from {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+}
+.cerebro-ia .fila {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: 0.8rem;
+  align-items: baseline;
+  min-height: 2.6rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--linea);
+}
+.cerebro-ia .paso + .fila {
+  margin-top: 0.6rem;
+}
+.cerebro-ia .fila dt {
+  font-size: 0.9375rem;
+  color: var(--suave);
+}
+.cerebro-ia .fila dd {
+  margin: 0;
+  font-weight: 600;
+}
+.cerebro-ia .fila dd:empty {
+  height: 0.6rem;
+  align-self: center;
+  border-radius: 4px;
+  background: #e9eff3;
+  max-width: 70%;
+}
+.cerebro-ia .llega dd {
+  animation: cerebro-llega 900ms var(--ease);
+}
+@keyframes cerebro-llega {
+  from {
+    background: #5fe3cf;
+    box-shadow: 0 0 0 0.3rem #5fe3cf;
+  }
+}
+.cerebro-ia .fila.hueca {
+  margin: 0.35rem -0.5rem;
+  padding: 0.55rem 0.5rem;
+  border: 1.5px dashed #b45309;
+  border-radius: 7px;
+  background: #fff7e8;
+}
+.cerebro-ia .hueca dd {
+  color: #8a3f06;
+}
+.cerebro-ia .toca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  animation: cerebro-sube 300ms var(--ease);
+}
+.cerebro-ia .toca button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--teselar);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--teselar);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease),
+    background-color 150ms ease;
+}
+.cerebro-ia .toca .si5 {
+  background: var(--teselar);
+  color: #fff;
+}
+.cerebro-ia .toca button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .cerebro-ia .toca button:hover {
+    background: #e6f1f5;
+  }
+  .cerebro-ia .toca .si5:hover {
+    background: #0c4d70;
+  }
+}
+.cerebro-ia .hoja5 button:focus-visible {
+  outline-color: var(--teselar);
+}
+.cerebro-ia .precio {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0.7rem 0 0.8rem;
+}
+.cerebro-ia .precio b {
+  min-width: 5.2rem;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 2.1rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.cerebro-ia .precio span {
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  color: var(--suave);
+}
+.cerebro-ia .precio .toca {
+  margin: 0;
+}
+.cerebro-ia .precio button {
+  width: 2.9rem;
+  padding: 0;
+  font-size: 1.5rem;
+}
+.cerebro-ia .dos dl,
+.cerebro-ia .hoja5 dl {
+  margin: 0;
+}
+.cerebro-ia .hueca {
+  align-items: center !important;
+}
+.cerebro-ia .hueca .toca {
+  margin: 0;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+}
+.cerebro-ia .hueca .toca button {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+  white-space: nowrap;
+  border-color: #8a3f06;
+  color: #8a3f06;
+}
+.cerebro-ia .hoja5 s {
+  font-weight: 400;
+  color: var(--suave);
+  margin-right: 0.3rem;
+}
+.cerebro-ia .vuelo {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  padding: 0.28rem 0.7rem;
+  border-radius: 99px;
+  background: var(--inn);
+  color: var(--dark);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+/* En tu empresa: del cerebro bajan las fibras a tres hojas que se pueden tocar */
+.cerebro-ia .voz5 .onda {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 2.4rem;
+  margin: 0.6rem 0 0.5rem;
+}
+.cerebro-ia .voz5 i {
+  flex: 1;
+  max-width: 6px;
+  border-radius: 3px;
+  background: #c3d2da;
+}
+.cerebro-ia .voz5.suena i {
+  background: var(--inn);
+  animation: cerebro-onda 300ms var(--ease) backwards;
+}
+@keyframes cerebro-onda {
+  from {
+    background: #c3d2da;
+    transform: scaleY(0.35);
+  }
+}
+.cerebro-ia .voz5 p {
+  margin: 0 0 0.3rem;
+  color: var(--suave);
+  animation: cerebro-sube 400ms var(--ease);
+}
+.cerebro-ia .voz5.leida p {
+  display: none;
+}
+.cerebro-ia .voz5.leida .onda {
+  height: 1.2rem;
+  margin: 0.4rem 0;
+}
+.cerebro-ia .quien5 {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: #fff;
+}
+.cerebro-ia .dentro .quien5 {
+  margin: 2rem 0 -1rem;
+  max-width: 29rem;
+}
+.cerebro-ia .tuya .quien5 {
+  margin-top: 1.2rem;
+  color: var(--inn);
+}
+.cerebro-ia .tess5 {
+  margin-top: 4rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: #fff;
+  max-width: 44rem;
+}
+.cerebro-ia .tess5 button {
+  border: 0;
+  padding: 0.3rem 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #19e6cb;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.cerebro-ia .tess5 span:not(:empty) {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.cerebro-ia .sectores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  max-width: 29rem;
+  margin: 1.9rem 0 -0.9rem;
+}
+.cerebro-ia .sectores button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.5rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms var(--ease);
+}
+.cerebro-ia .sectores button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .cerebro-ia .sectores button:hover {
+    border-color: #fff;
+  }
+}
+.cerebro-ia .sectores [aria-pressed='true'] {
+  background: #fff;
+  border-color: #fff;
+  color: var(--tinta);
+}
+@media (max-width: 1180px) {
+  .cerebro-ia .sectores {
+    margin-bottom: 0.75rem;
+  }
+}
+@media (max-width: 480px) {
+  .cerebro-ia .sectores {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cerebro-ia .fila.ojo dd {
+  color: #0b5c4f;
+}
+.cerebro-ia .grande {
+  background: #031622;
+  color: #fff;
+}
+.cerebro-ia .grande > div {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 6rem 3rem 5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  gap: 4.5rem;
+  align-items: center;
+}
+.cerebro-ia .grande h3 {
+  font-size: 2.75rem;
+}
+.cerebro-ia .grande p {
+  margin: 1.3rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+.cerebro-ia .grande a {
+  border: 0;
+  padding: 0.6rem 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #19e6cb;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.cerebro-ia .grande [data-c='diIkea']:not(:empty) {
+  display: block;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.cerebro-ia .grande canvas {
+  display: block;
+  width: 100%;
+  height: 26rem;
+  margin: 0.7rem 0;
+}
+.cerebro-ia .grande .uno,
+.cerebro-ia .grande .miles {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+.cerebro-ia .uno {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.cerebro-ia .uno i {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #fff;
+}
+.cerebro-ia .grande .miles {
+  color: #19e6cb;
+}
+@media (max-width: 1180px) {
+  .cerebro-ia .grande > div {
+    padding-inline: 2rem;
+    gap: 2.5rem;
+  }
+}
+@media (max-width: 900px) {
+  .cerebro-ia .grande > div {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4rem 1.25rem 2rem;
+  }
+  .cerebro-ia .grande h3 {
+    font-size: 2.1rem;
+  }
+  .cerebro-ia .grande canvas {
+    height: 23rem;
+  }
+}
+.cerebro-ia .tuya {
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(#031622, #05283a 24rem, #052638);
+}
+.cerebro-ia .tuya > div {
+  position: relative;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 5.5rem 3rem 6rem;
+}
+.cerebro-ia [data-c='fibras'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 6rem);
+  mask-image: linear-gradient(transparent, #000 6rem);
+}
+.cerebro-ia [data-c='fibras'] path {
+  fill: none;
+  stroke: rgba(96, 170, 205, 0.3);
+  stroke-width: 1;
+}
+.cerebro-ia [data-c='fibras'] .luz5 {
+  stroke: #19e6cb;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.035 0.965;
+  animation: cerebro-baja linear infinite;
+}
+@keyframes cerebro-baja {
+  from {
+    stroke-dashoffset: 0.035;
+  }
+  to {
+    stroke-dashoffset: -0.965;
+  }
+}
+.cerebro-ia h3 {
+  font-size: 2.75rem;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.cerebro-ia .tres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+  margin-top: 6.5rem;
+}
+.cerebro-ia .tres p {
+  margin-top: 1.4rem;
+  font-size: 1.0625rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+@media (min-width: 1181px) {
+  .cerebro-ia .tres {
+    row-gap: 0;
+  }
+  .cerebro-ia .tres > div {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+  }
+}
+.cerebro-ia .h6 {
+  min-height: 20.5rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+  font-size: 1rem;
+  line-height: 1.4;
+  box-shadow: 0 18px 40px rgba(0, 8, 14, 0.45);
+}
+.cerebro-ia .h6 .paso {
+  margin-bottom: 0.55rem;
+}
+.cerebro-ia .h6 button {
+  cursor: pointer;
+}
+.cerebro-ia .h6 button:focus-visible {
+  outline-color: var(--teselar);
+}
+.cerebro-ia .duda {
+  border-top: 1px solid var(--linea);
+}
+.cerebro-ia .duda > button {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.cerebro-ia .duda > button[aria-expanded='true'] {
+  color: #0b5c4f;
+}
+.cerebro-ia .duda div {
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.8rem;
+  border-radius: 7px;
+  background: #d5f5ef;
+  animation: cerebro-sube 260ms var(--ease);
+}
+.cerebro-ia .h6 .toca {
+  margin: 0 0 0.9rem;
+}
+.cerebro-ia [data-c='ayudas'] {
+  gap: 0.4rem;
+}
+.cerebro-ia [data-c='ayudas'] button {
+  flex: 1;
+  padding: 0.4rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.cerebro-ia .h6 .toca button[aria-pressed='true'] {
+  background: var(--teselar);
+  color: #fff;
+}
+.cerebro-ia .nota6 {
+  padding: 0.8rem 0.9rem;
+  border-radius: 7px;
+  background: #eef3f6;
+  color: var(--tinta);
+  line-height: 1.5;
+}
+.cerebro-ia .nota6 mark {
+  background: none;
+  color: inherit;
+  border-radius: 3px;
+  transition: background-color 300ms ease;
+}
+.cerebro-ia .nota6.lee mark {
+  background: #5fe3cf;
+}
+.cerebro-ia .sale {
+  display: grid;
+  grid-template-columns: 4.4rem 1fr;
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--linea);
+  animation: cerebro-sube 340ms var(--ease) both;
+}
+.cerebro-ia .sale b {
+  font-weight: 600;
+}
+.cerebro-ia .sale span {
+  color: var(--suave);
+}
+.cerebro-ia .lamina {
+  aspect-ratio: 16/9.6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 7px;
+  background: var(--dark);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: cerebro-sube 340ms var(--ease);
+}
+.cerebro-ia .lamina b {
+  font-size: 1.4rem;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 13ch;
+}
+.cerebro-ia .lamina div {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.85);
+}
+.cerebro-ia .lamina strong {
+  color: #19e6cb;
+  font-size: 1.6rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cerebro-ia .per {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.3rem 0;
+  border: 0;
+  border-top: 1px solid var(--linea);
+  background: none;
+  text-align: left;
+}
+.cerebro-ia .sw {
+  flex: none;
+  width: 2.7rem;
+  height: 1.55rem;
+  border-radius: 1rem;
+  background: #7b8c98;
+  position: relative;
+  transition: background-color 200ms ease;
+}
+.cerebro-ia .sw::after {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 200ms var(--ease);
+}
+.cerebro-ia [aria-checked='true'] .sw {
+  background: #007f6e;
+}
+.cerebro-ia [aria-checked='true'] .sw::after {
+  transform: translateX(1.15rem);
+}
+.cerebro-ia .ve {
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 7px;
+  background: #eef3f6;
+  font-size: 0.9375rem;
+}
+@media (max-width: 1180px) {
+  .cerebro-ia .tuya > div {
+    padding-inline: 2rem;
+  }
+  .cerebro-ia .tres {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4rem;
+    margin-top: 5rem;
+  }
+  .cerebro-ia .tres > div {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .cerebro-ia .tres p {
+    margin: 0;
+  }
+  .cerebro-ia .h6 {
+    min-height: 0;
+  }
+}
+@media (max-width: 767px) {
+  .cerebro-ia .tuya > div {
+    padding: 4rem 1.25rem 4rem;
+  }
+  .cerebro-ia h3 {
+    font-size: 2.1rem;
+  }
+  .cerebro-ia .tres {
+    gap: 4.5rem;
+    margin-top: 4.5rem;
+  }
+  .cerebro-ia .tres > div {
+    display: block;
+  }
+  .cerebro-ia .tres p {
+    margin-top: 1.2rem;
+  }
+  .cerebro-ia .h6 {
+    min-height: 0;
+    padding: 1rem;
+  }
+}
+@media (max-width: 1180px) and (min-width: 768px) {
+  .cerebro-ia .dentro {
+    padding-inline: 2rem;
+  }
+  .cerebro-ia h2 {
+    font-size: 2.6rem;
+    width: 25rem;
+  }
+  .cerebro-ia .lista,
+  .cerebro-ia .entrada {
+    width: 22rem;
+  }
+  .cerebro-ia .cosa {
+    width: 11.4rem;
+    padding-inline: 0.55rem;
+  }
+  .cerebro-ia .cosa span {
+    font-size: 0.8125rem;
+    padding-inline: 0.3rem;
+  }
+  .cerebro-ia .cosa b {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767px) {
+  .cerebro-ia .dentro {
+    padding: 3rem 1.25rem 2.5rem;
+    min-height: 0;
+  }
+  .cerebro-ia h2 {
+    font-size: 2.5rem;
+  }
+  .cerebro-ia .dentro > .pie {
+    position: static;
+    text-align: left;
+    margin-top: 1.25rem;
+    max-width: none;
+  }
+  .cerebro-ia .lista {
+    margin-top: 0.75rem;
+  }
+  .cerebro-ia .dentro .quien5 {
+    margin: 1.25rem 0 0;
+  }
+  .cerebro-ia .zona {
+    position: sticky;
+    top: 0;
+    inset: auto;
+    top: 0;
+    z-index: 3;
+    height: 20.5rem;
+    margin: 1.5rem -1.25rem 0;
+    background: linear-gradient(#04202f, #05283a 55%, #031622);
+  }
+  .cerebro-ia .fija {
+    position: relative;
+    height: 100%;
+  }
+  .cerebro-ia .fila {
+    grid-template-columns: 6.8rem 1fr;
+    gap: 0.5rem;
+    min-height: 0;
+    padding: 0.42rem 0;
+  }
+  .cerebro-ia .hoja5 {
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+  .cerebro-ia .cosa {
+    height: 3.7rem !important;
+  }
+  .cerebro-ia .lista .r {
+    padding-top: 0;
+  }
+  .cerebro-ia .precio {
+    gap: 0.6rem;
+    margin: 0.5rem 0;
+  }
+  .cerebro-ia .precio b {
+    min-width: 4.8rem;
+    font-size: 1.65rem;
+  }
+  .cerebro-ia .cosa {
+    width: calc((100vw - 2.6rem) / 3);
+    height: 4.4rem;
+    padding: 0.4rem 0.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .cerebro-ia .cosa svg {
+    float: none;
+    margin: 0 0 0.15rem;
+  }
+  .cerebro-ia .cosa b {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .cerebro-ia .cosa span {
+    display: none;
+  }
+  .cerebro-ia .cosa.on {
+    background: var(--inn);
+    color: var(--dark);
+  }
+  .cerebro-ia .cosa.on svg {
+    display: none;
+  }
+  .cerebro-ia .cosa.on em {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .cerebro-ia .lista {
+    margin-top: 0;
+  }
+  .cerebro-ia .pie {
+    position: static;
+    text-align: left;
+    margin-top: 1.25rem;
+  }
+}
+@media (max-width: 1180px) {
+  .cerebro-ia .fila.hueca {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+    padding: 0.5rem 0.6rem 0.6rem;
+  }
+}
+@media (max-width: 767px) and (max-height: 680px) {
+  .cerebro-ia .zona {
+    position: relative;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cerebro-ia *,
+  .cerebro-ia *::before,
+  .cerebro-ia *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Lo que cambia respecto a la maqueta al ir dentro de la pagina */
+.cerebro-ia { margin-block: 2rem 1rem; }
+.cerebro-ia [data-c='red'] { opacity: 0; transition: opacity 700ms ease; }
+.cerebro-ia[data-listo] [data-c='red'] { opacity: 1; }
+.cerebro-ia .hoja5.alta { min-height: 19rem; }
+.cerebro-ia [data-c='quien'] { margin: 0.8rem 0 0.9rem; }
+.cerebro-ia .toca button:disabled { opacity: 0.45; cursor: default; }
+.cerebro-ia .grande a { display: inline-block; }
+.cerebro-ia a:focus-visible { outline: 2px solid var(--inn); outline-offset: 3px; }
+@media (min-width: 768px) {
+  /* La barra de la web es fija: el cerebro se queda debajo */
+  .cerebro-ia .fija { top: 5.5rem; height: min(calc(100vh - 6rem), 48rem); }
+  .cerebro-ia .escena, .cerebro-ia .grande { scroll-margin-top: 5.5rem; }
+}
+/* Mientras se usa el cerebro, el boton de TesS se aparta (taparia una ficha) y, en el movil, tambien la barra de arriba */
+[data-flota] { transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 220ms ease, visibility 0s; }
+[data-cerebro] [data-flota='abajo'] { transform: translateY(40%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease, visibility 0s 180ms; }
+@media (max-width: 767px) {
+  [data-cerebro] [data-flota='arriba'] { transform: translateY(-100%); opacity: 0; visibility: hidden; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease, visibility 0s 180ms; }
+  .cerebro-ia .hoja5.alta { min-height: 20rem; }
+  .cerebro-ia .lamina strong { font-size: 1.25rem; white-space: normal; text-align: right; }
+}
+@media (max-width: 1180px) {
+  .cerebro-ia .hueca .toca { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  /* Lo que sube por detras del cerebro se funde con el fondo, sin corte */
+  .cerebro-ia .zona::after { content: ''; position: absolute; inset: 100% 0 auto; height: 0.9rem; background: linear-gradient(var(--dark), transparent); }
+}

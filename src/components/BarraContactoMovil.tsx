@@ -41,6 +41,7 @@ export function BarraContactoMovil({
   const visible = pasado && !cierreVisible;
   return (
     <div
+      data-flota="abajo"
       aria-hidden={!visible}
       className={`md:hidden fixed bottom-6 left-0 right-0 z-50 pl-4 ${huecoChat ? 'pr-24' : 'pr-4'} pointer-events-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
         visible ? 'translate-y-0 opacity-100' : 'translate-y-[calc(100%+1.5rem)] opacity-0'

@@ -69,6 +69,16 @@ export function ChatWidget({ lng }: { lng: string }) {
     return () => clearTimeout(t);
   }, []);
 
+  // Un enlace de la pagina puede abrir el chat (la seccion del cerebro de «IA en tu empresa», 25/12)
+  useEffect(() => {
+    const abre = () => {
+      setTeaser(false);
+      setAbierto(true);
+    };
+    window.addEventListener('abre-tess', abre);
+    return () => window.removeEventListener('abre-tess', abre);
+  }, []);
+
   // La etiqueta de la campaña (`?origen=meta-tess`) se guarda al llegar: si va a otra página y vuelve, la URL ya no la
   // lleva. Solo dura lo que la pestaña; la limpia el servidor.
   useEffect(() => {
@@ -118,7 +128,7 @@ export function ChatWidget({ lng }: { lng: string }) {
     <>
       {/* Burbuja de invitación */}
       {teaser && !abierto && (
-        <div className="fixed bottom-24 right-5 z-[99998] max-w-[280px] bg-teselar-dark border border-innovacion/40 rounded-2xl rounded-br-md shadow-lg shadow-black/30 p-4 animate-[fadeIn_.4s_ease]">
+        <div data-flota="abajo" className="fixed bottom-24 right-5 z-[99998] max-w-[280px] bg-teselar-dark border border-innovacion/40 rounded-2xl rounded-br-md shadow-lg shadow-black/30 p-4 animate-[fadeIn_.4s_ease]">
           <button onClick={cerrarTeaser} aria-label={t.cerrar} className="absolute top-2 right-2 text-claridad/40 hover:text-claridad cursor-pointer">
             <X size={14} />
           </button>
@@ -134,6 +144,7 @@ export function ChatWidget({ lng }: { lng: string }) {
 
       {/* Botón flotante */}
       <button
+        data-flota={abierto ? undefined : 'abajo'}
         onClick={abrirChat}
         aria-label={abierto ? t.cerrarChat : t.abrirChat}
         aria-expanded={abierto}

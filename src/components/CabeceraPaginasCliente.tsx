@@ -37,7 +37,7 @@ export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores }: { idiom
   ];
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4 md:px-8">
+    <header data-flota="arriba" className="sticky top-0 z-50 px-4 pt-4 md:px-8">
       <nav className="max-w-7xl mx-auto glass-panel px-5 md:px-6 py-3 rounded-full flex justify-between items-center gap-4 shadow-lg shadow-teselar-dark/20">
         {/* Nombre accesible igual al texto que se ve: en movil el texto se oculta y queda solo el logo (Lighthouse, link-name) */}
         <a href={`/${idioma}`} aria-label="TESELAR Software" className="flex items-center gap-3 hover:opacity-85 transition-opacity">
