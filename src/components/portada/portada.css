@@ -215,6 +215,9 @@
     font-size: 1.25rem;
   }
 }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .piezas { margin-block: 2.25rem; }
+}
 @media (min-width: 1024px) {
   #hero { padding-top: 8rem; padding-bottom: 7rem; }
   .entrada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 3.5rem; min-height: 620px; }
