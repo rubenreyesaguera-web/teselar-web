@@ -1,0 +1,200 @@
+/* Lo comun al estilo de «IA en tu empresa» (ADR-131, 25/12): colores, cabecera fija, saber donde estas, hojas blancas y haces de
+   hilos. Lo usan la portada (portada.css) y las paginas interiores (paginas.css). Todo cuelga de .portada; las legales y la demo, no. */
+.portada {
+  --dark: #031622;
+  --teselar: #083c58;
+  --inn: #00bfa5;
+  --luz: #19e6cb;
+  --tinta: #0f2533;
+  --suave: #4a5d6a;
+  --hondo: #0b5c4f;
+  --linea: #dbe3e8;
+  --borde: rgba(146, 196, 220, 0.28);
+  --sombra: 0 18px 40px rgba(0, 8, 14, 0.45);
+  --hexagono: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --cabecera: 4rem;
+}
+@media (min-width: 768px) {
+  .portada { --cabecera: 4.5rem; }
+}
+
+/* ---------- Cabecera fija, de lado a lado y opaca ---------- */
+.portada > header {
+  background: var(--dark);
+  border-bottom: 1px solid #1b3c4d;
+  box-shadow: 0 10px 24px -14px rgba(0, 8, 14, 0.9);
+}
+.portada > header > nav { height: var(--cabecera); }
+.portada > header .glass-panel {
+  background: rgba(3, 22, 34, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.charla-cabecera {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0 0.8rem;
+  border-radius: 8px;
+  background: var(--inn);
+  color: var(--dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  animation: aqui-entra 0.16s ease;
+  transition: transform 150ms var(--ease);
+}
+.charla-cabecera:active { transform: scale(0.97); }
+@media (min-width: 640px) { .charla-cabecera { display: none; } }
+@media (max-width: 374px) { .charla-cabecera { padding: 0 0.6rem; font-size: 0.8125rem; } }
+.idiomas-menu { display: flex; justify-content: center; margin-top: 2rem; }
+.idiomas-menu a { padding: 0.75rem; font-size: 1rem; }
+.menu-secciones a[aria-current] { color: var(--luz); }
+.raya {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--luz);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.aqui {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0 0.5rem 0 0.25rem;
+  padding: 0 0.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.aqui svg { flex: none; color: var(--luz); transition: transform 0.2s var(--ease); }
+.aqui[aria-expanded='true'] svg { transform: rotate(180deg); }
+.aqui:active, .salto a:active { background: #0b3044; }
+.aqui:focus-visible, .salto a:focus-visible { outline: 2px solid var(--luz); outline-offset: -2px; }
+.aqui-nombre { animation: aqui-entra 0.16s ease; }
+@keyframes aqui-entra { from { opacity: 0; } }
+.salto {
+  position: absolute;
+  inset: calc(100% + 1px) 0 auto;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+  background: #052638;
+  border-bottom: 1px solid #1b3c4d;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 24px 40px rgba(0, 8, 14, 0.55);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.14s ease, transform 0.14s var(--ease), visibility 0s 0.14s;
+}
+.salto[data-abierto] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.16s ease, transform 0.2s var(--ease), visibility 0s;
+}
+.salto a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 48px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: #dbe8ee;
+  -webkit-tap-highlight-color: transparent;
+}
+.salto a::before {
+  content: '';
+  flex: none;
+  width: 0.65rem;
+  height: 0.75rem;
+  background: #3d6f88;
+  clip-path: var(--hexagono);
+}
+.salto a[aria-current] { color: #fff; font-weight: 700; background: #0b3044; }
+.salto a[aria-current]::before { background: var(--luz); }
+.velo {
+  position: fixed;
+  inset: var(--cabecera) 0 0;
+  z-index: -1;
+  background: rgba(1, 12, 20, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.velo[data-abierto] { opacity: 1; pointer-events: auto; }
+@media (max-width: 1023px) {
+  .aqui { display: flex; }
+}
+@media (max-width: 374px) {
+  .aqui { font-size: 0.8125rem; margin: 0 0.25rem 0 0; padding: 0 0.35rem; }
+}
+
+/* ---------- Lo comun a las secciones ---------- */
+.hoja { background: #fff; color: var(--tinta); border-radius: 12px; box-shadow: var(--sombra); }
+
+.haz {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.haz path { fill: none; stroke: rgba(96, 170, 205, 0.3); stroke-width: 1; }
+.haz .luz {
+  stroke: var(--luz);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.05 0.95;
+  animation: haz-baja linear infinite;
+}
+.haz[data-quieto] .luz { animation-play-state: paused; }
+@keyframes haz-baja {
+  from { stroke-dashoffset: 0.05; }
+  to { stroke-dashoffset: -0.95; }
+}
+
+/* Lo que flota pasa por encima de las hojas blancas y del boton de la entrada: opaco, y TesS con un borde que lo separe. */
+.aviso-ayuda { background: #052638; }
+/* Las dos invitaciones a la vez se montarian: manda la de TesS */
+body:has(.tess-invita) .aviso-caja { display: none; }
+.portada .boton-tess { box-shadow: 0 0 0 3px var(--dark), 0 10px 20px rgba(0, 0, 0, 0.35); }
+@media (max-width: 639px) {
+  /* Al empezar a bajar. Con visibility, mientras no se ve tampoco se puede pulsar ni enfocar. */
+  .portada .boton-tess { transition: transform 200ms var(--ease), opacity 200ms ease, visibility 0s; }
+  .portada .tess-espera { visibility: hidden; opacity: 0; transform: scale(0.9); transition: transform 150ms var(--ease), opacity 150ms ease, visibility 0s 150ms; }
+}
+
+/* ---------- Botones sobre hoja blanca ---------- */
+.boton-hoja {
+  border: 1.5px solid var(--teselar);
+  color: var(--teselar);
+  border-radius: 8px;
+  transition: transform 150ms var(--ease), background-color 150ms ease;
+}
+.boton-hoja.lleno { background: var(--teselar); color: #fff; }
+.boton-hoja:active { transform: scale(0.97); }
+.portada .hoja :focus-visible { outline: 2px solid var(--teselar); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .boton-hoja:hover { background: #e6f1f5; }
+  .boton-hoja.lleno:hover { background: #0d5074; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haz .luz { display: none; }
+}

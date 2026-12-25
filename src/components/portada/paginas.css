@@ -1,0 +1,141 @@
+/* Las paginas interiores en la linea de la portada (ADR-131, punto 7; maqueta en bocetos/2026-12-25_paginas-estilo/).
+   .familia: servicios, sectores y pueblos (hojas blancas y, en la entrada y el cierre, hilos).
+   .lectura: glosario y «Cuando algo falla» (solo cabecera, colores y luz de fondo). */
+.portada .cabecera-paginas nav[aria-label='Idioma'] { gap: 0.7rem; }
+@media (min-width: 640px) {
+  .portada .cabecera-paginas nav[aria-label='Idioma'] { gap: 0.75rem; }
+}
+
+.lectura { background: radial-gradient(56rem 40rem at 78% 16rem, #07344d 0, #04202f 48%, transparent 78%) no-repeat #031622; }
+
+/* ---------- Secciones de lado a lado, con el contenido en 76rem ---------- */
+.familia { --lado: max(1.25rem, calc((100% - 76rem) / 2)); }
+.familia main > :not(.cerebro-ia) { position: relative; isolation: isolate; overflow: clip; padding-inline: var(--lado); }
+.familia main > * > :not(.haz) { position: relative; z-index: 1; }
+.familia main > .cerebro-ia { width: 100%; margin-left: 0; }
+.familia main [id] { scroll-margin-top: calc(var(--cabecera) + 2rem); }
+.familia main > [id] { scroll-margin-top: calc(var(--cabecera) - 1px); }
+.familia footer > div { max-width: none; padding-inline: var(--lado); }
+.familia .titulo { font-size: clamp(2.1rem, 4vw, 3.25rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.familia .seccion { padding-block: 4.5rem; }
+.familia .enlaces { padding-block: 2.5rem 3rem; }
+.familia .con-luz { padding-block: 4rem 5rem; background: linear-gradient(#031622, #05283a 24rem, #052638 75%, #031622); }
+
+/* ---------- Hojas blancas ---------- */
+.familia .hoja p, .familia .hoja li { color: #33485a; }
+.familia .hoja h2, .familia .hoja .rotulo { color: var(--hondo); }
+.familia .hoja h3 { color: var(--tinta); }
+.familia .hoja h3 span { color: var(--suave); }
+.familia .hoja a:not(.boton-hoja) { color: var(--teselar); text-decoration-color: var(--inn); }
+.familia .hoja a:not(.boton-hoja):hover { text-decoration-color: var(--teselar); }
+.familia .boton-hoja { padding: 0.9rem 1.4rem; font-weight: 700; }
+
+/* ---------- Entrada ---------- */
+#entrada {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  background: linear-gradient(transparent 45%, #031622), radial-gradient(56rem 40rem at 78% 18rem, #07344d 0, #04202f 48%, transparent 78%);
+}
+#entrada h1 { margin-top: 2.5rem; font-weight: 700; letter-spacing: -0.036em; text-wrap: balance; }
+.titular-corto { max-width: 15ch; font-size: clamp(2.6rem, 5.6vw, 4.75rem); line-height: 1.02; }
+.titular-frase { font-size: clamp(2.15rem, 4vw, 3.4rem); line-height: 1.06; }
+.hoja-precio { margin-top: 5.5rem; padding: 1.6rem 1.5rem 1.7rem; }
+.familia .hoja-precio .cifra { color: var(--tinta); letter-spacing: -0.03em; text-wrap: balance; }
+.hoja-precio .boton-hoja { width: 100%; justify-content: center; }
+
+/* ---------- Que incluye ---------- */
+#s-incluye { background: linear-gradient(#031622, #05283a 24rem, #052638); padding-block: 3.5rem 5rem; }
+/* En «IA en tu empresa» viene detras del cerebro, que acaba en este color */
+.cerebro-ia + #s-incluye { background: #052638; }
+.hoja-lista { margin-top: 2.25rem; padding: 1.6rem 1.25rem 1.8rem; }
+.familia .hoja-lista .nota { margin-bottom: 1.5rem; font-size: 1.0625rem; line-height: 1.6; color: var(--tinta); text-wrap: pretty; }
+.bloques { display: grid; gap: 2.5rem; }
+.lista-incluye li { position: relative; padding: 1rem 0 1rem 1.7rem; border-top: 1px solid var(--linea); line-height: 1.6; text-wrap: pretty; }
+.lista-incluye li::before, .lista-sirve li::before { content: ''; position: absolute; left: 0; background: var(--inn); clip-path: var(--hexagono); }
+.lista-incluye li::before { top: 1.4rem; width: 0.7rem; height: 0.8rem; }
+#s-no-entra { background: linear-gradient(#052638, #031622); }
+#s-funcionando img { border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 8, 14, 0.6); }
+.familia .preguntas, .familia .preguntas > * { border-color: rgba(146, 196, 220, 0.22); }
+
+/* ---------- Sector y pueblo: el texto y su hoja, y lo que te sirve ---------- */
+.con-destino { padding-bottom: 3.5rem; }
+.hoja-destino { margin-top: 5.5rem; padding: 1.6rem 1.4rem 1.8rem; }
+.lista-sirve { margin-top: 2.25rem; padding: 0.4rem 1.25rem; }
+.lista-sirve li { position: relative; padding: 1.4rem 0 1.4rem 1.9rem; border-bottom: 1px solid var(--linea); }
+.lista-sirve li:last-child { border-bottom: 0; }
+.lista-sirve li::before { top: 1.95rem; width: 0.9rem; height: 1.05rem; }
+.hoja-doble { display: grid; gap: 2.5rem; margin-top: 2.25rem; padding: 1.6rem 1.25rem 1.8rem; }
+
+/* ---------- Cierre ---------- */
+.familia #cierre {
+  padding-block: 5rem 6rem;
+  background: linear-gradient(#031622, transparent 12rem), radial-gradient(50rem 34rem at 76% 26rem, #07344d, #04202f 50%, transparent 78%);
+}
+.familia #cierre h2 { font-size: clamp(2.3rem, 4.6vw, 3.75rem); letter-spacing: -0.035em; line-height: 1.03; }
+.hoja-cierre { margin-top: 6rem; padding: 1.7rem 1.4rem 1.6rem; }
+.familia .hoja-cierre > .quien { margin: 0; font-size: 1.1875rem; font-weight: 600; color: var(--tinta); }
+.hoja-cierre .boton-hoja { margin-top: 1.4rem; }
+
+/* En el movil, TesS pisaba el final de la letra pequena de la hoja (ensayo del 25/12) */
+@media (max-width: 639px) {
+  /* Menos aire entre apartados: eran hasta un 21 % mas largas que las de antes (ensayo completo, 25/12) */
+  #entrada { padding-top: 1.5rem; padding-bottom: 2.25rem; }
+  #entrada h1 { margin-top: 1.6rem; }
+  .hoja-precio, .hoja-destino { margin-top: 4rem; }
+  .familia .seccion { padding-block: 2.5rem; }
+  .familia .enlaces { padding-block: 1.25rem 1.75rem; }
+  .familia .con-luz { padding-block: 2.25rem 2.75rem; }
+  .con-destino { padding-bottom: 2rem; }
+  #s-incluye { padding-block: 2rem 2.75rem; }
+  .hoja-lista, .lista-sirve, .hoja-doble { margin-top: 1.4rem; }
+  .hoja-lista, .hoja-doble { padding-block: 1.25rem 1rem; }
+  .hoja-doble { gap: 1.75rem; padding-bottom: 1.4rem; }
+  .lista-incluye li { padding-block: 0.75rem; }
+  .lista-incluye li::before { top: 1.15rem; }
+  .lista-sirve li { padding-block: 1.1rem; }
+  .lista-sirve li::before { top: 1.6rem; }
+  .familia #cierre { padding-block: 3rem 3.5rem; }
+  .hoja-cierre { margin-top: 4.5rem; }
+  .hoja-cierre > p:not(.quien) { padding-right: 3.25rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .familia { --lado: 2.5rem; }
+  .hoja-precio, .hoja-lista, .hoja-destino, .hoja-doble, .hoja-cierre { padding: 2rem; }
+  .hoja-precio .boton-hoja { width: auto; }
+}
+@media (min-width: 768px) {
+  .hoja-doble, .bloques.varios { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  #entrada { padding-top: 2.5rem; }
+  #entrada h1 { margin-top: 3.25rem; }
+  .titular-frase { max-width: 44rem; }
+  .titular-frase + p { max-width: 38rem; }
+  /* Servicio: el precio, a la vista desde el principio, junto al titular */
+  .entrada-servicio { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; column-gap: 5rem; padding-bottom: 6rem; }
+  .entrada-servicio > :not(.haz) { grid-column: 1; justify-self: start; }
+  .entrada-servicio > .hoja-precio { grid-column: 2; grid-row: 1 / span 7; align-self: center; justify-self: stretch; margin: 5rem 0 0; padding: 2rem 2rem 2.1rem; }
+  #s-incluye { padding-block: 4rem 7rem; }
+  .hoja-lista { margin-top: 5rem; padding: 2.75rem 3rem; }
+  .hoja-lista.con-nota { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 4rem; }
+  /* La nota acompana a la lista al bajar: debajo quedaba un hueco vacio */
+  .familia .hoja-lista.con-nota .nota { position: sticky; top: calc(var(--cabecera) + 2rem); align-self: start; margin: 0; font-size: 1.1875rem; }
+  .con-nota .lista-incluye li:first-child { border-top: 0; padding-top: 0; }
+  .con-nota .lista-incluye li:first-child::before { top: 0.4rem; }
+  /* Se lee hacia abajo y luego la otra columna, sin saltar de lado a lado */
+  .bloques.solo .lista-incluye { columns: 2; column-gap: 3.5rem; }
+  .bloques.solo li { break-inside: avoid; }
+  .bloques.varios { column-gap: 3.5rem; }
+  .partida { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 4rem; align-items: start; }
+  .partida p { max-width: 58ch; }
+  .familia .con-destino { display: grid; grid-template-columns: 1fr 1.15fr; gap: 6rem; align-items: center; padding-bottom: 4rem; }
+  /* Pueblos: la pregunta empieza a la altura de su respuesta y baja con ella */
+  .familia #como { position: sticky; top: calc(var(--cabecera) + 2rem); align-self: start; padding-top: 2.25rem; }
+  .hoja-destino { margin-top: 0; padding: 2.25rem 2.25rem 2.4rem; }
+  .familia .con-luz { padding-block: 5rem 7rem; }
+  .lista-sirve { margin-top: 3rem; padding: 0.75rem 2.5rem; }
+  .hoja-doble { margin-top: 3rem; padding: 2.5rem 3rem; gap: 4rem; }
+  .familia #cierre { padding-block: 7rem 8rem; }
+  .cierre-rejilla { display: grid; grid-template-columns: minmax(0, 1.25fr) 27rem; gap: 5rem; align-items: center; }
+  .hoja-cierre { margin-top: 7rem; padding: 2.2rem; }
+}

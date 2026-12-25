@@ -460,7 +460,6 @@ export const dictionaries = {
     },
     leads: {
       sticky_cta: 'Consulta gratuita',
-      sticky_cta_long: 'Reserva tu consulta gratuita',
       exit_title: '¡Espera! Tu primera consulta es GRATIS',
       exit_subtitle: 'Déjame tu contacto y te llamo sin compromiso para ver tu proyecto.',
       exit_name: 'Tu nombre',
@@ -1026,7 +1025,6 @@ export const dictionaries = {
     },
     leads: {
       sticky_cta: 'Consulta gratuïta',
-      sticky_cta_long: 'Reserva la teva consulta gratuïta',
       exit_title: 'Espera! La teva primera consulta és GRATIS',
       exit_subtitle: 'Deixa\'m el teu contacte i et truco sense compromís per veure el teu projecte.',
       exit_name: 'El teu nom',
@@ -1576,7 +1574,6 @@ export const dictionaries = {
     },
     leads: {
       sticky_cta: 'Free consultation',
-      sticky_cta_long: 'Book your free consultation',
       exit_title: 'Wait! Your first consultation is FREE',
       exit_subtitle: 'Leave me your contact details and I\'ll call you with no commitment to look at your project.',
       exit_name: 'Your name',

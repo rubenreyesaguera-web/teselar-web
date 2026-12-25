@@ -1,0 +1,177 @@
+/* La portada, en la linea de «IA en tu empresa» (ADR-131, 25/12): haces de hilos que bajan de seccion en seccion hasta la reserva
+   y hojas blancas para lo que se lee. Lo comun con las demas paginas esta en base.css. */
+
+/* ---------- Lo comun a las secciones ---------- */
+.portada main > section { overflow: clip; isolation: isolate; scroll-margin-top: calc(var(--cabecera) - 1px); }
+.portada main > section > .ancho { position: relative; z-index: 1; max-width: 80rem; margin-inline: auto; }
+.portada .titulo {
+  font-size: clamp(2.3rem, 4.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.portada #contact .titulo { font-size: clamp(2.6rem, 5.4vw, 4.5rem); }
+.portada .form-input { border-radius: 10px; border-color: var(--borde); }
+.portada .form-input:focus { border-color: var(--inn); }
+.portada .form-input::placeholder { color: #9cc3d6; opacity: 1; }
+
+/* ---------- 1. Entrada ---------- */
+#hero {
+  padding-top: 6.25rem;
+  padding-bottom: 4rem;
+  background: radial-gradient(56rem 40rem at 74% 23rem, #07344d 0, #04202f 48%, transparent 78%);
+}
+/* Los hilos salen cuando las piezas ya han encajado */
+#hero .haz { animation: haz-entra 0.4s ease 0.55s backwards; }
+@keyframes haz-entra { from { opacity: 0; } }
+.titular { font-size: clamp(2.6rem, 5.6vw, 4.75rem); font-weight: 700; letter-spacing: -0.038em; line-height: 1; text-wrap: balance; }
+
+.piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pieza, .pieza-teselar { display: flex; flex-direction: column; border-radius: 12px; }
+.pieza { background: rgba(4, 30, 45, 0.94); border: 1px solid var(--borde); }
+.pieza-nombre { font-weight: 700; }
+.pieza-teselar {
+  background: var(--inn);
+  color: var(--dark);
+  box-shadow: 0 18px 60px rgba(0, 8, 14, 0.5);
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (max-width: 1023px) {
+  /* En el movil: titular, que hago, botones y despues el dibujo (Ruben, 25/12, tras el ensayo: 5 de 7 querian leer que hago sin
+     bajar; antes iban el dibujo y el boton primero). El orden es solo visual. */
+  .entrada { display: flex; flex-direction: column; }
+  .entrada-texto, .entrada-pie, .entrada-sub { display: contents; }
+  .entrada-sub > p { order: 1; margin-top: 1.1rem; }
+  .entrada-botones { order: 2; margin-top: 1.4rem; }
+  .piezas { order: 4; margin: 1.1rem 0 1.8rem; grid-template-rows: 2.75rem 2.1rem minmax(5.25rem, auto) 2.1rem 2.75rem; column-gap: 0.55rem; }
+  /* «Precio cerrado» y «Sin permanencia», en la primera pantalla (ensayo completo, 25/12) */
+  .entrada-sub > :not(p) { order: 3; margin-top: 0.9rem; }
+  .entrada-pie > p { order: 5; margin-top: 1.25rem; }
+  .entrada-pie > p.quien { margin-top: 2rem; }
+  .pieza { grid-row: 1; padding: 0 0.25rem; border-radius: 10px; align-items: center; justify-content: center; text-align: center; }
+  .pieza-abajo { grid-row: 5; }
+  .pieza-desc { display: none; }
+  .pieza-nombre { font-size: clamp(0.875rem, 4vw, 1rem); }
+  .pieza-teselar {
+    grid-area: 3 / 1 / auto / -1;
+    justify-self: center;
+    align-items: center;
+    text-align: center;
+    width: min(100%, 17.5rem);
+    padding: 0.5rem 1rem;
+    font-size: 1.25rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .piezas { margin-block: 2.25rem; }
+}
+@media (min-width: 1024px) {
+  #hero { padding-top: 8rem; padding-bottom: 7rem; }
+  .entrada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 3.5rem; min-height: 620px; }
+  .entrada-texto { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+  .entrada-pie { display: flex; flex-direction: column; gap: 1.25rem; }
+  .piezas { grid-template-rows: auto 1fr auto; column-gap: 0.8rem; padding-block: 1rem 2rem; }
+  .pieza { flex-direction: column-reverse; justify-content: flex-end; gap: 0.25rem; padding: 0.8rem 0.9rem; }
+  .pieza-abajo { grid-row: 3; }
+  .pieza-nombre { font-size: 1.0625rem; }
+  .pieza-desc { font-size: 0.875rem; line-height: 1.375; color: rgba(255, 255, 255, 0.76); text-wrap: pretty; }
+  .pieza-teselar { grid-area: 2 / 1 / auto / -1; place-self: center; width: 15.5rem; height: 13rem; padding: 1.25rem; font-size: 1.5rem; }
+}
+.pieza { transition: transform 180ms var(--ease), background-color 180ms ease, border-color 180ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .pieza:hover { transform: translateY(-3px); background: #07364c; border-color: var(--inn); }
+}
+
+/* ---------- 2. Por que elegirme ---------- */
+#values { padding-block: 5rem 7rem; background: linear-gradient(#031622, #05283a 24rem, #052638); }
+.motivos { display: grid; gap: 2.6rem; margin-top: 5.5rem; }
+/* Sombra recogida: con la de las demas hojas, cada una oscurecia el borde de la de al lado */
+.valor { padding: 1.5rem 1.4rem 1.7rem; border-radius: 10px; box-shadow: 0 24px 32px -20px rgba(0, 8, 14, 0.7); transition: transform 180ms var(--ease); }
+.valor h3 { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; font-size: 1.3rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.025em; }
+.valor h3::before { content: ''; flex: none; width: 0.7rem; height: 0.8rem; background: var(--inn); clip-path: var(--hexagono); }
+.valor p { color: #33485a; line-height: 1.55; text-wrap: pretty; }
+@media (min-width: 1024px) {
+  #values .entradilla-caja { max-width: 31rem; }
+  .motivos { grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin-top: 10.5rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .valor:hover { transform: translateY(-4px); }
+}
+
+/* ---------- 3. Catalogo ---------- */
+#services { padding-block: 4rem; background: linear-gradient(#052638, #031622 30rem); }
+.junto-al-carril { margin-left: 2rem; }
+.filtro {
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 150ms var(--ease), background-color 150ms ease, border-color 150ms ease;
+}
+.filtro[aria-pressed='true'] { background: #fff; border-color: #fff; color: var(--teselar); }
+.filtro:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .filtro[aria-pressed='false']:hover { background: rgba(255, 255, 255, 0.1); }
+}
+.lista-hoja { padding: 0.3rem 1.1rem; box-shadow: 0 30px 70px rgba(0, 8, 14, 0.5); }
+.fila-servicio { position: relative; border-bottom: 1px solid var(--linea); }
+.fila-servicio:last-child { border-bottom: 0; }
+.catalogo .fila-servicio::before {
+  content: '';
+  position: absolute;
+  left: -3.1rem;
+  top: 2.35rem;
+  width: 0.9rem;
+  height: 1.05rem;
+  background: var(--inn);
+  clip-path: var(--hexagono);
+}
+.fila-servicio .flojo { color: var(--suave); }
+.fila-servicio .precio { color: var(--teselar); }
+.fila-servicio .enlace { color: var(--hondo); }
+@media (min-width: 768px) {
+  #services { padding-block: 6rem; }
+}
+@media (min-width: 1024px) {
+  .junto-al-carril { margin-left: 5rem; }
+  .lista-hoja { padding: 1rem 2.5rem; }
+  .catalogo .fila-servicio::before { left: -6.1rem; width: 1.1rem; height: 1.25rem; }
+}
+
+/* ---------- 4. Trabajos reales ---------- */
+#trabajos .titulo { margin-bottom: 3rem; }
+#trabajos img { border: 0; box-shadow: 0 24px 60px rgba(0, 8, 14, 0.6); }
+
+#roi-simulator .glass-card { border-radius: 12px; }
+
+/* ---------- 5. Como trabajo ---------- */
+#process { padding-block: 7rem; background: linear-gradient(#031622, #05283a 24rem, #052638 80%, #031622); }
+.paso-numero { font-size: 1.25rem; font-weight: 700; line-height: 1; color: var(--luz); }
+.paso-dibujo { position: relative; height: 12rem; margin: 0 -1rem 1rem; }
+.paso-hilos { display: block; width: 100%; height: 100%; }
+.paso-hilos path { fill: none; vector-effect: non-scaling-stroke; }
+.paso-teselas { position: absolute; left: 50%; top: 50%; width: 8.5rem; height: 8.5rem; transform: translate(-50%, -50%); overflow: visible; }
+.paso-teselas .hojita { filter: drop-shadow(0 4px 7px rgba(0, 8, 14, 0.5)); }
+@media (min-width: 1024px) {
+  .paso-dibujo { height: 13.5rem; margin: 0 -1.5rem 1rem 0; }
+  .paso-teselas { width: 8.75rem; height: 8.75rem; }
+}
+
+/* ---------- 6. Contacto ---------- */
+#contact { background: radial-gradient(50rem 34rem at 24% 30rem, #07344d, #04202f 50%, transparent 78%); }
+.contacto-rejilla { margin-top: 4rem; }
+.hoja-reserva { border-radius: 10px; }
+.hoja-reserva p { color: #33485a; }
+@media (min-width: 1024px) {
+  .contacto-rejilla { margin-top: 5rem; }
+  .contacto-rejilla > :first-child { order: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada .pieza:hover, .portada .valor:hover { transform: none; }
+}

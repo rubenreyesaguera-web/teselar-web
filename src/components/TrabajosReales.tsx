@@ -8,8 +8,8 @@ import { ALTO_CAPTURA, ANCHO_CAPTURA, TITULO_TRABAJOS, TRABAJOS } from '../data/
 export function TrabajosReales({ idioma }: { idioma: Locale }) {
   return (
     <section id="trabajos" aria-labelledby="trabajos-titulo" className="relative z-10 px-4 md:px-8 py-16 md:py-24 content-visibility-auto">
-      <div className="max-w-7xl mx-auto">
-        <h2 id="trabajos-titulo" className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.02] text-claridad mb-10 md:mb-14 [text-wrap:balance]">
+      <div className="ancho">
+        <h2 id="trabajos-titulo" className="titulo">
           {TITULO_TRABAJOS[idioma]}
         </h2>
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">

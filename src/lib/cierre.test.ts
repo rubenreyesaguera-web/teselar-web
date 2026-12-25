@@ -45,11 +45,13 @@ describe('bloque de cierre', () => {
   });
 });
 
-describe('barra fija del movil', () => {
-  test('una sola, comun: la portada y el recurso usan el componente', () => {
-    expect(PORTADA).toContain('<BarraContactoMovil');
-    expect(PORTADA).not.toContain('showStickyBar');
-    expect(RECURSO).toContain('<BarraContactoMovil');
+describe('la charla en la cabecera del movil', () => {
+  test('la portada y la cabecera comun la turnan con los idiomas, y no queda barra fija abajo', () => {
+    const CABECERA = leer('../components/CabeceraPaginasCliente.tsx');
+    expect(PORTADA).toContain('<TurnoCharla');
+    expect(PORTADA).toContain('data-primera-charla');
+    expect(CABECERA).toContain('<TurnoCharla');
+    expect(PORTADA + RECURSO + CABECERA).not.toMatch(/BarraContactoMovil|sticky-cta-bar/);
   });
 });
 
