@@ -78,6 +78,24 @@
 
 /* En el movil, TesS pisaba el final de la letra pequena de la hoja (ensayo del 25/12) */
 @media (max-width: 639px) {
+  /* Menos aire entre apartados: eran hasta un 21 % mas largas que las de antes (ensayo completo, 25/12) */
+  #entrada { padding-top: 1.5rem; padding-bottom: 2.25rem; }
+  #entrada h1 { margin-top: 1.6rem; }
+  .hoja-precio, .hoja-destino { margin-top: 4rem; }
+  .familia .seccion { padding-block: 2.5rem; }
+  .familia .enlaces { padding-block: 1.25rem 1.75rem; }
+  .familia .con-luz { padding-block: 2.25rem 2.75rem; }
+  .con-destino { padding-bottom: 2rem; }
+  #s-incluye { padding-block: 2rem 2.75rem; }
+  .hoja-lista, .lista-sirve, .hoja-doble { margin-top: 1.4rem; }
+  .hoja-lista, .hoja-doble { padding-block: 1.25rem 1rem; }
+  .hoja-doble { gap: 1.75rem; padding-bottom: 1.4rem; }
+  .lista-incluye li { padding-block: 0.75rem; }
+  .lista-incluye li::before { top: 1.15rem; }
+  .lista-sirve li { padding-block: 1.1rem; }
+  .lista-sirve li::before { top: 1.6rem; }
+  .familia #cierre { padding-block: 3rem 3.5rem; }
+  .hoja-cierre { margin-top: 4.5rem; }
   .hoja-cierre > p:not(.quien) { padding-right: 3.25rem; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -100,16 +118,19 @@
   #s-incluye { padding-block: 4rem 7rem; }
   .hoja-lista { margin-top: 5rem; padding: 2.75rem 3rem; }
   .hoja-lista.con-nota { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 4rem; }
-  .familia .hoja-lista.con-nota .nota { font-size: 1.1875rem; }
+  /* La nota acompana a la lista al bajar: debajo quedaba un hueco vacio */
+  .familia .hoja-lista.con-nota .nota { position: sticky; top: calc(var(--cabecera) + 2rem); align-self: start; margin: 0; font-size: 1.1875rem; }
   .con-nota .lista-incluye li:first-child { border-top: 0; padding-top: 0; }
   .con-nota .lista-incluye li:first-child::before { top: 0.4rem; }
-  .bloques.solo .lista-incluye { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
-  .bloques.solo li:nth-child(-n + 2) { border-top: 0; padding-top: 0; }
-  .bloques.solo li:nth-child(-n + 2)::before { top: 0.4rem; }
+  /* Se lee hacia abajo y luego la otra columna, sin saltar de lado a lado */
+  .bloques.solo .lista-incluye { columns: 2; column-gap: 3.5rem; }
+  .bloques.solo li { break-inside: avoid; }
   .bloques.varios { column-gap: 3.5rem; }
   .partida { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 4rem; align-items: start; }
   .partida p { max-width: 58ch; }
   .familia .con-destino { display: grid; grid-template-columns: 1fr 1.15fr; gap: 6rem; align-items: center; padding-bottom: 4rem; }
+  /* Pueblos: la pregunta empieza a la altura de su respuesta y baja con ella */
+  .familia #como { position: sticky; top: calc(var(--cabecera) + 2rem); align-self: start; padding-top: 2.25rem; }
   .hoja-destino { margin-top: 0; padding: 2.25rem 2.25rem 2.4rem; }
   .familia .con-luz { padding-block: 5rem 7rem; }
   .lista-sirve { margin-top: 3rem; padding: 0.75rem 2.5rem; }

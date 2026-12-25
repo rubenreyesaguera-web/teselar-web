@@ -120,7 +120,6 @@ export default function Page({ params }: PageProps) {
   const [showExitPopup, setShowExitPopup] = useState(false);
   const [exitPopupShown, setExitPopupShown] = useState(false);
   const [showScrollToast, setShowScrollToast] = useState(false);
-  const [scrollToastShown, setScrollToastShown] = useState(false);
 
   // La cabecera se ve desde el principio (20/10). Antes esperaba a que el rotulo central
   // saliera de pantalla, y en la portada no habia navegacion.
@@ -149,29 +148,27 @@ export default function Page({ params }: PageProps) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     
-    // Check if scroll toast was already shown this session
-    if (sessionStorage.getItem('teselar_toast_shown') === 'true') {
-      setScrollToastShown(true);
-    }
-
+    // En las preguntas, a la derecha, que es donde hay hueco: antes salia al 60 % de la pagina y tapaba texto (ensayo, 25/12)
+    const faq = document.getElementById('faq');
+    let oculta = 0;
     const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-
-      // Show scroll toast at 60% scroll depth (once per session)
-      if (scrollPercent > 60 && !scrollToastShown && sessionStorage.getItem('teselar_toast_shown') !== 'true') {
-        setShowScrollToast(true);
-        setScrollToastShown(true);
+      if (!faq) return;
+      const { top, bottom } = faq.getBoundingClientRect();
+      if (top > window.innerHeight * 0.4 || bottom < window.innerHeight) {
+        setShowScrollToast(false);
+      } else if (window.scrollY > 0 && sessionStorage.getItem('teselar_toast_shown') !== 'true') {
         sessionStorage.setItem('teselar_toast_shown', 'true');
-        // Auto-hide after 8 seconds
-        setTimeout(() => setShowScrollToast(false), 8000);
+        setShowScrollToast(true);
+        oculta = window.setTimeout(() => setShowScrollToast(false), 8000);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [scrollToastShown]);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(oculta);
+    };
+  }, []);
 
 
   // Exit-intent mini form handler
@@ -789,7 +786,7 @@ export default function Page({ params }: PageProps) {
                       <h3 className="text-xl md:text-2xl font-bold tracking-tight">{plan.title}</h3>
                       <p className={`flojo text-base leading-relaxed max-w-[62ch] [text-wrap:pretty] ${abierto ? '' : 'line-clamp-2'}`}>{plan.desc}</p>
                     </div>
-                    <div className="lg:col-span-3 flex lg:flex-col lg:items-end justify-between lg:justify-start gap-1">
+                    <div className="pr-16 lg:pr-0 lg:col-span-3 flex flex-wrap items-baseline lg:flex-col lg:items-end gap-x-2 gap-y-1">
                       <span className="text-xl md:text-2xl precio font-bold lg:text-right">{plan.price}</span>
                       <span className="flojo text-sm">{plan.period} {t.services.vat}</span>
                     </div>
@@ -1185,13 +1182,13 @@ export default function Page({ params }: PageProps) {
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                     aria-expanded={isOpen}
                     aria-controls={`respuesta-${idx}`}
-                    className="w-full flex items-center justify-between gap-4 text-left py-5 cursor-pointer group"
+                    className="w-full flex items-center gap-4 text-left py-5 cursor-pointer group"
                   >
                     <span className="text-base md:text-lg font-semibold text-claridad group-hover:text-innovacion transition-colors duration-150">{item.q}</span>
                     <ChevronDown
                       size={20}
                       aria-hidden="true"
-                      className={`flex-shrink-0 text-innovacion transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${isOpen ? 'rotate-180' : ''}`}
+                      className={`order-first flex-shrink-0 text-innovacion transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${isOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
                   <div
@@ -1200,7 +1197,7 @@ export default function Page({ params }: PageProps) {
                     style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                   >
                     <div className="overflow-hidden" inert={!isOpen}>
-                      <p className="pb-6 text-base text-claridad/80 leading-relaxed max-w-[60ch] [text-wrap:pretty]">{item.a}</p>
+                      <p className="pl-9 pb-6 text-base text-claridad/80 leading-relaxed max-w-[60ch] [text-wrap:pretty]">{item.a}</p>
                     </div>
                   </div>
                 </li>
@@ -1684,15 +1681,15 @@ export default function Page({ params }: PageProps) {
         )}
       </AnimatePresence>
 
-      {/* LEAD CAPTURE: Scroll-Triggered Toast (Bottom Left). Solo en escritorio desde el 20/10: en
+      {/* LEAD CAPTURE: el aviso de ayuda, en las preguntas y a la derecha, junto a TesS. Solo en escritorio desde el 20/10: en
           movil se amontonaba con la barra fija y el boton de TesS y tapaba el texto. */}
       <AnimatePresence>
         {showScrollToast && !isMobile && (
           <motion.div
-            initial={{ opacity: 0, x: -50, y: 20 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
-            exit={{ opacity: 0, x: -50, y: 20 }}
-            className="hidden md:block fixed bottom-6 left-6 z-40 max-w-sm"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="aviso-caja hidden lg:block fixed bottom-6 right-28 z-40 max-w-sm"
           >
             <div className="aviso-ayuda p-5 rounded-2xl border border-innovacion/40 shadow-lg shadow-black/30 flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-innovacion/20 flex items-center justify-center text-innovacion flex-shrink-0 mt-1">

@@ -159,7 +159,7 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
         </nav>
 
         {trabajo && (
-          <section id="s-funcionando" aria-labelledby="funcionando" className="seccion grid gap-8 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr] lg:gap-20 md:items-center">
+          <section id="s-funcionando" aria-labelledby="funcionando" className="seccion grid gap-8 md:grid-cols-2 lg:grid-cols-[28rem_1fr] lg:gap-20 md:items-center">
             <Image
               src={trabajo.imagen}
               alt={trabajo.alt}
@@ -185,11 +185,11 @@ export function PaginaGremio({ gremio, idioma }: { gremio: Gremio; idioma: Local
           <div className="preguntas flex flex-col divide-y border-y">
             {[...tx.preguntas, ...gremio.faqs.map((q) => t.faq[q])].map((p) => (
               <details key={p.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold leading-snug text-claridad [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-start gap-4 text-lg font-semibold leading-snug text-claridad [&::-webkit-details-marker]:hidden">
                   {p.q}
-                  <span aria-hidden="true" className="text-innovacion text-2xl leading-none transition-transform duration-200 ease-out group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="order-first w-4 flex-none text-center text-innovacion text-2xl leading-none transition-transform duration-200 ease-out group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-4 text-base leading-relaxed text-claridad/85 text-pretty">{p.a}</p>
+                <p className="mt-4 pl-8 text-base leading-relaxed text-claridad/85 text-pretty">{p.a}</p>
               </details>
             ))}
           </div>

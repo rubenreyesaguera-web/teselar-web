@@ -47,8 +47,9 @@
   .entrada-texto, .entrada-pie, .entrada-sub { display: contents; }
   .entrada-sub > p { order: 1; margin-top: 1.1rem; }
   .entrada-botones { order: 2; margin-top: 1.4rem; }
-  .piezas { order: 3; margin: 1.1rem 0 1.8rem; grid-template-rows: 2.75rem 2.1rem minmax(5.25rem, auto) 2.1rem 2.75rem; column-gap: 0.55rem; }
-  .entrada-sub > :not(p) { order: 4; }
+  .piezas { order: 4; margin: 1.1rem 0 1.8rem; grid-template-rows: 2.75rem 2.1rem minmax(5.25rem, auto) 2.1rem 2.75rem; column-gap: 0.55rem; }
+  /* «Precio cerrado» y «Sin permanencia», en la primera pantalla (ensayo completo, 25/12) */
+  .entrada-sub > :not(p) { order: 3; margin-top: 0.9rem; }
   .entrada-pie > p { order: 5; margin-top: 1.25rem; }
   .entrada-pie > p.quien { margin-top: 2rem; }
   .pieza { grid-row: 1; padding: 0 0.25rem; border-radius: 10px; align-items: center; justify-content: center; text-align: center; }

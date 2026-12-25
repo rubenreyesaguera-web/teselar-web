@@ -263,7 +263,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
         </section>
 
         {trabajo && (
-          <section id="s-funcionando" aria-labelledby="funcionando" className="seccion grid gap-8 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr] lg:gap-20 md:items-center">
+          <section id="s-funcionando" aria-labelledby="funcionando" className="seccion grid gap-8 md:grid-cols-2 lg:grid-cols-[28rem_1fr] lg:gap-20 md:items-center">
             <Image
               src={trabajo.imagen(idioma)}
               alt={trabajo.textos[idioma].alt}
@@ -310,11 +310,11 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
           <div className="preguntas flex flex-col divide-y border-y">
             {servicio.faqs.map((q) => (
               <details key={q} id={q} className="group py-5 scroll-mt-28">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold leading-snug text-claridad [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-start gap-4 text-lg font-semibold leading-snug text-claridad [&::-webkit-details-marker]:hidden">
                   {t.faq[q].q}
-                  <span aria-hidden="true" className="text-innovacion text-2xl leading-none transition-transform duration-200 ease-out group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="order-first w-4 flex-none text-center text-innovacion text-2xl leading-none transition-transform duration-200 ease-out group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-4 text-base leading-relaxed text-claridad/85 text-pretty">{t.faq[q].a}</p>
+                <p className="mt-4 pl-8 text-base leading-relaxed text-claridad/85 text-pretty">{t.faq[q].a}</p>
               </details>
             ))}
           </div>

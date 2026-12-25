@@ -138,7 +138,7 @@ export function ChatWidget({ lng, trasBajar = false }: { lng: string; trasBajar?
     <>
       {/* Burbuja de invitación */}
       {teaser && !abierto && (
-        <div data-flota="abajo" className="fixed bottom-24 right-5 z-[99998] max-w-[280px] bg-teselar-dark border border-innovacion/40 rounded-2xl rounded-br-md shadow-lg shadow-black/30 p-4 animate-[fadeIn_.4s_ease]">
+        <div data-flota="abajo" className="tess-invita fixed bottom-24 right-5 z-[99998] max-w-[280px] bg-teselar-dark border border-innovacion/40 rounded-2xl rounded-br-md shadow-lg shadow-black/30 p-4 animate-[fadeIn_.4s_ease]">
           <button onClick={cerrarTeaser} aria-label={t.cerrar} className="absolute top-2 right-2 text-claridad/40 hover:text-claridad cursor-pointer">
             <X size={14} />
           </button>

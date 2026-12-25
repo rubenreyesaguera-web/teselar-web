@@ -151,6 +151,8 @@
 
 /* Lo que flota pasa por encima de las hojas blancas y del boton de la entrada: opaco, y TesS con un borde que lo separe. */
 .aviso-ayuda { background: #052638; }
+/* Las dos invitaciones a la vez se montarian: manda la de TesS */
+body:has(.tess-invita) .aviso-caja { display: none; }
 .portada .boton-tess { box-shadow: 0 0 0 3px var(--dark), 0 10px 20px rgba(0, 0, 0, 0.35); }
 @media (max-width: 639px) {
   /* Al empezar a bajar. Con visibility, mientras no se ve tampoco se puede pulsar ni enfocar. */
