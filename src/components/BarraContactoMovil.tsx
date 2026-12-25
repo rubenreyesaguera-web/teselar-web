@@ -1,8 +1,9 @@
 'use client';
 // La barra fija de contacto del movil, comun a las paginas publicas (ADR-126, fase 1; antes vivia solo en la portada).
-// Sale pasados 500 px y se esconde mientras el cierre de la pagina (el bloque de cierre o el contacto de la portada) esta
+// Pasados 500 px, sale al subir un poco y se quita al bajar, para no tapar lo que se lee (Ruben, 25/12, tras el ensayo; ADR-131).
+// Se esconde tambien mientras el cierre de la pagina (el bloque de cierre o el contacto de la portada) esta
 // a la vista, para no ofrecer dos veces lo mismo. Antes, en la portada, el siguiente gesto de scroll la volvia a sacar
-// encima del contacto: ahora cuentan las dos condiciones a la vez.
+// encima del contacto: ahora cuentan todas las condiciones a la vez.
 // Movimiento (Emil, ADR-111): solo transform y opacidad, 200 ms con ease-out, y nada si se pide reducir movimiento.
 import { useEffect, useState } from 'react';
 import { Calendar } from 'lucide-react';
@@ -20,12 +21,24 @@ export function BarraContactoMovil({
   /** La portada lleva el boton de TesS abajo a la derecha: la barra le deja sitio. */
   huecoChat?: boolean;
 }) {
-  const [pasado, setPasado] = useState(false);
+  const [subiendo, setSubiendo] = useState(false);
   const [cierreVisible, setCierreVisible] = useState(false);
 
   useEffect(() => {
-    const alMover = () => setPasado(window.scrollY > 500);
-    alMover();
+    let ultimo = window.scrollY;
+    let sube = false;
+    const alMover = () => {
+      // Recortado al alto de la pagina: el rebote de iOS al llegar abajo no cuenta como subir.
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+      // 24 px para salir y 8 para quitarse: un temblor del dedo no la mueve.
+      if (sube ? y > ultimo + 8 : y < ultimo - 24) {
+        sube = !sube;
+        ultimo = y;
+      } else {
+        ultimo = sube ? Math.min(ultimo, y) : Math.max(ultimo, y);
+      }
+      setSubiendo(sube && y > 500);
+    };
     window.addEventListener('scroll', alMover, { passive: true });
     return () => window.removeEventListener('scroll', alMover);
   }, []);
@@ -38,7 +51,7 @@ export function BarraContactoMovil({
     return () => observador.disconnect();
   }, [idCierre]);
 
-  const visible = pasado && !cierreVisible;
+  const visible = subiendo && !cierreVisible;
   return (
     <div
       data-flota="abajo"
