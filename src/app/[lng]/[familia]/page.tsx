@@ -12,6 +12,8 @@ import {
 import { ETIQUETAS_SERVICIO } from '../../../data/servicios';
 import { PieFamilias } from './[slug]/PieFamilias';
 import { CabeceraPaginas } from '../../../components/CabeceraPaginas';
+import '../../../components/portada/base.css';
+import '../../../components/portada/paginas.css';
 
 // El indice del glosario (UX/UI, «Glosario»): los terminos agrupados por para que sirven, cada uno con su entradilla. Es la
 // unica pagina de familia sin slug: cualquier otra combinacion da 404 (`dynamicParams = false`).
@@ -62,11 +64,12 @@ export default async function IndiceGlosario({ params }: { params: Params }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
+    <div className="portada lectura min-h-screen text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* El menu de la web, como en la portada (ADR-126, addenda del 18/12, A) */}
       <CabeceraPaginas
         idioma={idioma}
+        fija
         idiomas={
             <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
               {(['es', 'ca', 'en'] as const).map((l) => (

@@ -6,6 +6,8 @@ import { dictionaries } from '../../../../i18n/dictionaries';
 import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { TEXTOS, SLUG, idiomaValido } from '../../../../data/cuandoAlgoFalla';
 import { CabeceraPaginas } from '../../../../components/CabeceraPaginas';
+import '../../../../components/portada/base.css';
+import '../../../../components/portada/paginas.css';
 import { IdiomasMismaRuta } from '../../../../components/IdiomasMismaRuta';
 
 const BASE_URL = 'https://www.teselarsoftware.com';
@@ -51,9 +53,9 @@ export default async function CuandoAlgoFallaPage({ params }: { params: Promise<
   const t = TEXTOS[idioma];
 
   return (
-    <div className="min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
+    <div className="portada lectura min-h-screen text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
       {/* El menu de la web, como en el resto de paginas publicas (ADR-126, addenda del 18/12) */}
-      <CabeceraPaginas idioma={idioma} idiomas={<IdiomasMismaRuta idioma={idioma} />} />
+      <CabeceraPaginas idioma={idioma} fija idiomas={<IdiomasMismaRuta idioma={idioma} />} />
 
       <main className="mx-auto max-w-5xl px-5 md:px-8">
         <section className="pt-14 md:pt-20 pb-10 md:pb-14 grid gap-8 md:grid-cols-[1.35fr_1fr] md:items-end">

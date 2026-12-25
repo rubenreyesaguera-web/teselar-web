@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react';
 import type { Locale } from '../i18n/dictionaries';
 import { RESERVA_DIAGNOSTICO } from '../lib/reserva';
 import { MenuSectores, SectoresMovil, type Sector } from './MenuSectores';
+import { SeccionActual, type Seccion } from './portada/SeccionActual';
 
 // La cabecera de las paginas interiores (servicio, sector, pueblo y glosario): el mismo menu que la portada, el recorrido de
 // venta (ADR-126, addenda del 18/12, A). Los idiomas llegan ya montados desde cada pagina, porque cada una sabe a donde lleva
@@ -16,7 +17,9 @@ export type TextosCabecera = {
   hero: { cta_alt: string };
 };
 
-export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores }: { idioma: Locale; idiomas: ReactNode; t: TextosCabecera; sectores: Sector[] }) {
+export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores, fija = false, secciones, enServicios = false }: {
+  idioma: Locale; idiomas: ReactNode; t: TextosCabecera; sectores: Sector[]; fija?: boolean; secciones?: Seccion[]; enServicios?: boolean;
+}) {
   const [abierto, setAbierto] = useState(false);
 
   useEffect(() => {
@@ -31,14 +34,14 @@ export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores }: { idiom
   }, [abierto]);
 
   const enlaces = [
-    { href: `/${idioma}#services`, texto: t.nav.services },
+    { href: `/${idioma}#services`, texto: t.nav.services, aqui: enServicios },
     { href: `/${idioma}#trabajos`, texto: t.nav.work },
     { href: `/${idioma}/demo`, texto: t.nav.demo },
   ];
 
   return (
-    <header data-flota="arriba" className="sticky top-0 z-50 px-4 pt-4 md:px-8">
-      <nav className="max-w-7xl mx-auto glass-panel px-5 md:px-6 py-3 rounded-full flex justify-between items-center gap-4 shadow-lg shadow-teselar-dark/20">
+    <header data-flota="arriba" className={fija ? 'cabecera-paginas sticky top-0 z-[60] px-4 md:px-8' : 'sticky top-0 z-50 px-4 pt-4 md:px-8'}>
+      <nav className={`max-w-7xl mx-auto flex justify-between items-center ${fija ? 'gap-2 lg:gap-4' : 'gap-4 glass-panel px-5 md:px-6 py-3 rounded-full shadow-lg shadow-teselar-dark/20'}`}>
         {/* Nombre accesible igual al texto que se ve: en movil el texto se oculta y queda solo el logo (Lighthouse, link-name) */}
         <a href={`/${idioma}`} aria-label="TESELAR Software" className="flex items-center gap-3 hover:opacity-85 transition-opacity">
           <img src="/isotipo.svg" alt="" width={36} height={36} className="w-9 h-9" />
@@ -47,10 +50,12 @@ export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores }: { idiom
           </span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap font-medium text-sm text-claridad/80">
+        {secciones && <SeccionActual secciones={secciones} alAbrir={() => setAbierto(false)} />}
+
+        <div className="menu-secciones hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap font-medium text-sm text-claridad/80">
           <MenuSectores sectores={sectores} rotulo={t.nav.sectors} />
           {enlaces.map((e) => (
-            <a key={e.href} href={e.href} className="hover:text-innovacion transition-colors">
+            <a key={e.href} href={e.href} aria-current={e.aqui ? 'true' : undefined} className="hover:text-innovacion transition-colors">
               {e.texto}
             </a>
           ))}
@@ -82,7 +87,7 @@ export function CabeceraPaginasCliente({ idioma, idiomas, t, sectores }: { idiom
       <div
         id="menu-paginas"
         hidden={!abierto}
-        className="fixed inset-x-0 bottom-0 top-[5.5rem] z-40 overflow-y-auto bg-[#031622]/97 backdrop-blur-xl px-8 pt-6 pb-10 lg:hidden"
+        className={`fixed inset-x-0 bottom-0 ${fija ? 'top-[var(--cabecera)]' : 'top-[5.5rem]'} z-40 overflow-y-auto bg-[#031622]/97 backdrop-blur-xl px-8 pt-6 pb-10 lg:hidden`}
       >
         <div className="flex flex-col gap-5 text-xl font-bold text-claridad/90 border-b border-claridad/10 pb-8">
           <SectoresMovil sectores={sectores} rotulo={t.nav.sectors} alElegir={() => setAbierto(false)} />

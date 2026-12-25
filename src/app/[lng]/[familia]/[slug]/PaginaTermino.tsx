@@ -13,6 +13,8 @@ import { precioExplicado } from '../../../../data/gremios';
 import { PRECIO_PUEBLO } from '../../../../data/pueblos';
 import { PieFamilias } from './PieFamilias';
 import { CabeceraPaginas } from '../../../../components/CabeceraPaginas';
+import '../../../../components/portada/base.css';
+import '../../../../components/portada/paginas.css';
 
 // La pagina de un termino del glosario (PRD, «Plantillas fijas»: articulo): titulo «X: que es y para que sirve», entradilla
 // que ya contesta, apartados que son preguntas (h2), un ejemplo de un negocio de aqui, sus servicios, dos terminos mas, las
@@ -74,11 +76,12 @@ export function PaginaTermino({ termino, idioma }: { termino: Termino; idioma: I
   const enlace = 'text-lg md:text-xl font-semibold text-claridad underline underline-offset-[6px] decoration-innovacion/50 hover:decoration-innovacion';
 
   return (
-    <div className="min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
+    <div className="portada lectura min-h-screen text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* El menu de la web, como en la portada (ADR-126, addenda del 18/12, A) */}
       <CabeceraPaginas
         idioma={idioma}
+        fija
         idiomas={
             <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
               {(['es', 'ca', 'en'] as const).map((l) => (

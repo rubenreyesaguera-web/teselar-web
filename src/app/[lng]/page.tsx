@@ -15,6 +15,7 @@ import { ETIQUETAS_GLOSARIO, esIdiomaGlosario, rutaIndiceGlosario } from '../../
 import { Haces } from '../../components/portada/Haces';
 import { PasoTeselas } from '../../components/portada/PasoTeselas';
 import { SeccionActual } from '../../components/portada/SeccionActual';
+import '../../components/portada/base.css';
 import '../../components/portada/portada.css';
 import { TITULO_TRABAJOS } from '../../data/trabajos';
 import { MenuSectores, SectoresMovil } from '../../components/MenuSectores';

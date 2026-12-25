@@ -63,6 +63,40 @@ const DIBUJOS = {
     const w = ancho ? 26 : 12;
     return [{ a: [x, 0], b: [x, caja(uno(s, '.catalogo'), s).abajo - 40], n: ancho ? 12 : 7, wa: w, wb: w, luces: 4 }];
   },
+  // Paginas de servicio: a la hoja del precio y, en el ordenador, de esta a la de lo que incluye si es la seccion siguiente.
+  precio: (s, ancho) => {
+    const p = caja(uno(s, '.hoja-precio'), s);
+    if (!ancho) return [{ a: [p.cx, caja(uno(s, '.para'), s).abajo + 14], b: [p.cx, p.y + 2], n: 12, wa: 200, wb: 90 }];
+    const haces: Haz[] = [{ a: [p.cx + 60, 0], b: [p.cx, p.y + 2], n: 16, wa: 260, wb: 130, luces: 5 }];
+    if (s.nextElementSibling?.querySelector('.hoja-lista'))
+      haces.push({ a: [p.cx, p.abajo - 2], b: [p.cx, s.offsetHeight], n: 14, wa: 90, wb: 110 });
+    return haces;
+  },
+  incluye: (s, ancho) => {
+    const entrada = s.previousElementSibling as HTMLElement | null;
+    const precio = entrada?.querySelector<HTMLElement>('.hoja-precio');
+    if (!ancho || !entrada || !precio) return [];
+    const x = caja(precio, entrada).cx;
+    return [{ a: [x, 0], b: [x, caja(uno(s, '.hoja-lista'), s).y + 2], n: 14, wa: 110, wb: 190 }];
+  },
+  // Sectores y pueblos: bajan junto al titular hasta la hoja de la seccion siguiente; en el movil, solo el tramo corto entre el
+  // texto y la hoja, para no pasar por detras de lo que se lee.
+  llega: (s, ancho) => {
+    const sigue = s.nextElementSibling as HTMLElement | null;
+    if (!ancho || !sigue) return [];
+    const x = caja(uno(sigue, '.hoja-destino'), sigue).cx;
+    return [{ a: [Math.min(s.offsetWidth / 2 + 470, s.offsetWidth - 140), 0], b: [x, s.offsetHeight], n: 18, wa: 240, wb: 170, luces: 6, k: 0.75, k2: 0.35 }];
+  },
+  destino: (s, ancho) => {
+    const h = caja(uno(s, '.hoja-destino'), s);
+    if (ancho) return [{ a: [h.cx, 0], b: [h.cx, h.y + 2], n: 18, wa: 170, wb: 150 }];
+    return [{ a: [h.cx, caja(uno(s, '.antes'), s).abajo + 14], b: [h.cx, h.y + 2], n: 12, wa: 200, wb: 90 }];
+  },
+  cierre: (s, ancho) => {
+    const h = caja(uno(s, '.hoja-cierre'), s);
+    const a: Punto = ancho ? [h.cx + 90, 0] : [h.cx, caja(uno(s, 'h2'), s).abajo + 14];
+    return [{ a, b: [h.cx, h.y + 2], n: 18, wa: ancho ? 260 : 140, wb: 120, luces: 6, k: 0.6 }];
+  },
   // El ultimo tramo, hasta la hoja de la reserva.
   reserva: (s, ancho) => {
     const r = caja(uno(s, '.hoja-reserva'), s);
@@ -119,7 +153,7 @@ export function Haces({ de }: { de: keyof typeof DIBUJOS }) {
     const medidas = new ResizeObserver(dibuja);
     medidas.observe(seccion);
     // La tipografia y el filtro del catalogo mueven las piezas sin cambiar siempre el alto de la seccion.
-    seccion.querySelectorAll('.pieza-teselar, .valor, .catalogo, .hoja-reserva').forEach((e) => medidas.observe(e));
+    seccion.querySelectorAll('.pieza-teselar, .valor, .catalogo, .hoja').forEach((e) => medidas.observe(e));
     const vista = new IntersectionObserver(([e]) => svg.toggleAttribute('data-quieto', !e.isIntersecting));
     vista.observe(seccion);
     return () => {

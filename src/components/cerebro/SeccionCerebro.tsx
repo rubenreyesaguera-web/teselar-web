@@ -11,6 +11,8 @@ import './cerebro.css';
 
 const TEXTOS: Record<Locale, Textos> = { es, ca, en };
 
+export const tituloCerebro = (idioma: Locale) => TEXTOS[idioma].titulo;
+
 export function SeccionCerebro({ idioma }: { idioma: Locale }) {
   const t = TEXTOS[idioma];
   const n = t.negocios[NEGOCIOS[0].id];

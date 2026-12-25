@@ -6,7 +6,7 @@ import { RESERVA_DIAGNOSTICO } from '../../../../lib/reserva';
 import { BloqueCierre, ID_BLOQUE_CIERRE } from '../../../../components/BloqueCierre';
 import { BarraContactoMovil } from '../../../../components/BarraContactoMovil';
 import { ChatWidget } from '../../../../components/ChatWidget';
-import { SeccionCerebro } from '../../../../components/cerebro/SeccionCerebro';
+import { SeccionCerebro, tituloCerebro } from '../../../../components/cerebro/SeccionCerebro';
 import {
   ETIQUETAS_SERVICIO, FAMILIA_SERVICIOS, SERVICIOS, contenidoServicio, rutaServicio, servicioPorSlug,
 } from '../../../../data/servicios';
@@ -19,6 +19,9 @@ import { GLOSARIO, IDIOMAS_GLOSARIO, rutaTermino, terminoPorSlug } from '../../.
 import { PaginaTermino, metadatosTermino } from './PaginaTermino';
 import { PieFamilias } from './PieFamilias';
 import { CabeceraPaginas } from '../../../../components/CabeceraPaginas';
+import { Haces } from '../../../../components/portada/Haces';
+import '../../../../components/portada/base.css';
+import '../../../../components/portada/paginas.css';
 
 // Las paginas de servicio (ADR-126, W9, fase 1, tramo 4): una ruta para las familias de paginas (servicios ahora; gremios
 // y pueblos en las fases 2 a 5), con el segmento de la familia traducido (`/es/servicios`, `/ca/serveis`,
@@ -104,6 +107,18 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
   const vecinos = [SERVICIOS[(i + SERVICIOS.length - 1) % SERVICIOS.length], SERVICIOS[(i + 1) % SERVICIOS.length]];
   const url = `${BASE_URL}${rutaServicio(servicio, idioma)}`;
 
+  // Los titulos que ya tiene la pagina, para la linea y el desplegable de la cabecera (ADR-131)
+  const secciones = [
+    { id: 'entrada', nombre: c.titulo },
+    { id: 'precio', nombre: e.precio },
+    ...(servicio.id === 'ia' ? [{ id: 'cerebro', nombre: tituloCerebro(idioma) }] : []),
+    { id: 'incluye', nombre: e.incluye },
+    { id: 'no-entra', nombre: e.noEntra },
+    ...(trabajo ? [{ id: 'funcionando', nombre: e.funcionando }] : []),
+    { id: 'preguntas', nombre: e.preguntas },
+    { id: ID_BLOQUE_CIERRE, nombre: t.nav.contact },
+  ];
+
   // Service con su Offer, enlazado por @id a la Organization del layout, y las migas (SAD, «Metadatos y schema»).
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -134,7 +149,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
+    <div className="portada familia min-h-screen bg-[#031622] text-claridad font-sans antialiased selection:bg-innovacion selection:text-[#031622]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script
         dangerouslySetInnerHTML={{
@@ -145,6 +160,9 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
       {/* El menu de la web, como en la portada (ADR-126, addenda del 18/12, A) */}
       <CabeceraPaginas
         idioma={idioma}
+        fija
+        secciones={secciones}
+        enServicios
         idiomas={
             <nav aria-label="Idioma" className="flex gap-3 text-sm font-semibold">
               {IDIOMAS.map((l) => (
@@ -162,17 +180,17 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
         }
       />
 
-      <main className="mx-auto max-w-5xl px-5 md:px-8">
-        <nav aria-label={e.servicios} className="pt-10 md:pt-14 text-sm text-claridad/70">
-          <ol className="flex flex-wrap gap-x-2">
-            <li><a href={`/${idioma}`} className="hover:text-innovacion">{e.inicio}</a> ›</li>
-            <li><a href={`/${idioma}#services`} className="hover:text-innovacion">{e.servicios}</a> ›</li>
-            <li aria-current="page" className="text-claridad/90">{c.titulo}</li>
-          </ol>
-        </nav>
-
-        <section className="pt-6 md:pt-8 pb-12 md:pb-16">
-          <h1 className="text-[2.35rem] leading-[1.05] md:text-6xl md:leading-[1.02] font-bold tracking-tight text-balance max-w-[18ch]">
+      <main>
+        <section id="entrada" className="entrada-servicio">
+          <Haces de="precio" />
+          <nav aria-label={e.servicios} className="text-sm text-claridad/70">
+            <ol className="flex flex-wrap gap-x-2">
+              <li><a href={`/${idioma}`} className="hover:text-innovacion">{e.inicio}</a> ›</li>
+              <li><a href={`/${idioma}#services`} className="hover:text-innovacion">{e.servicios}</a> ›</li>
+              <li aria-current="page" className="text-claridad/90">{c.titulo}</li>
+            </ol>
+          </nav>
+          <h1 className="titular-corto">
             {c.titulo}
           </h1>
           {servicio.escena && (
@@ -189,64 +207,63 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
               {servicio.enlaceEscena.texto[idioma]} ↓
             </a>
           )}
-          <div className="mt-10 grid gap-8 md:grid-cols-[1.6fr_1fr] md:items-start">
-            <div>
+          <div className="para mt-10">
               <h2 className="text-sm font-bold text-innovacion mb-3">{e.paraQuien}</h2>
               <p className="text-lg leading-relaxed text-claridad/90 max-w-[58ch] text-pretty">{c.ideal}</p>
             </div>
-            <div className="rounded-lg bg-teselar p-6">
-              <h2 className="text-sm font-bold text-claridad/80 mb-2">{e.precio}</h2>
-              <p className="text-2xl md:text-3xl font-bold leading-tight text-claridad">{c.precio}</p>
-              <p className="mt-1 text-sm text-claridad/75">{e.iva}</p>
+          <div id="precio" className="hoja hoja-precio">
+              <h2 className="text-sm font-bold mb-2">{e.precio}</h2>
+              <p className="cifra text-2xl md:text-3xl font-bold leading-tight">{c.precio}</p>
+              <p className="mt-1 text-sm">{e.iva}</p>
               {servicio.notaPrecio && (
-                <p className="mt-3 text-base leading-relaxed text-claridad/90 text-pretty">{servicio.notaPrecio[idioma]}</p>
+                <p className="mt-3 text-base leading-relaxed text-pretty">{servicio.notaPrecio[idioma]}</p>
               )}
               <a
                 href={RESERVA_DIAGNOSTICO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex bg-innovacion text-teselar-dark font-bold text-base px-5 py-3 rounded-md hover:bg-[#2fd4bc] active:scale-[0.97] transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                className="boton-hoja lleno mt-5 inline-flex"
               >
                 {t.hero.cta_alt}
               </a>
-            </div>
           </div>
         </section>
 
         {servicio.id === 'ia' && <SeccionCerebro idioma={idioma} />}
 
-        <section aria-labelledby="incluye" className={`py-12 md:py-16 ${servicio.id === 'ia' ? '' : 'border-t border-claridad/10'}`}>
-          <h2 id="incluye" className="text-3xl md:text-4xl font-bold tracking-tight mb-8">{e.incluye}</h2>
+        <section id="s-incluye" aria-labelledby="incluye">
+          <Haces de="incluye" />
+          <h2 id="incluye" className="titulo">{e.incluye}</h2>
+          <div className={`hoja hoja-lista ${c.notas.length === 1 && c.bloques.length === 1 ? 'con-nota' : ''}`}>
           {c.notas.map((n) => (
-            <p key={n} className="mb-6 text-base md:text-lg leading-relaxed text-claridad/90 max-w-[58ch] text-pretty">{n}</p>
+            <p key={n} className="nota">{n}</p>
           ))}
-          <div className={c.bloques.length > 1 ? 'grid gap-10 md:grid-cols-2' : ''}>
+          <div className={`bloques ${c.bloques.length > 1 ? 'varios' : c.notas.length !== 1 ? 'solo' : ''}`}>
             {c.bloques.map((b, n) => (
               <div key={b.titulo ?? n}>
                 {b.titulo && (
                   <h3 className="text-xl font-bold mb-1">
-                    {b.titulo} <span className="text-claridad/75 font-medium">· {b.precio}</span>
+                    {b.titulo} <span className="font-medium">· {b.precio}</span>
                   </h3>
                 )}
-                <ul className="mt-3 flex flex-col gap-3 max-w-[58ch]">
+                <ul className={`lista-incluye ${b.titulo ? 'mt-4' : ''}`}>
                   {b.items.map((it) => (
-                    <li key={it} className="relative pl-5 text-base md:text-[1.0625rem] leading-relaxed text-claridad/85 text-pretty before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-innovacion">
-                      {it}
-                    </li>
+                    <li key={it}>{it}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
+          </div>
         </section>
 
-        <section aria-labelledby="no-entra" className="py-12 md:py-16 border-t border-claridad/10">
-          <h2 id="no-entra" className="text-2xl md:text-3xl font-bold tracking-tight mb-5">{e.noEntra}</h2>
-          <p className="text-base leading-relaxed text-claridad/80 max-w-[58ch] text-pretty">{servicio.noEntra?.[idioma] ?? t.pricing.not_included.desc}</p>
+        <section id="s-no-entra" aria-labelledby="no-entra" className="seccion partida">
+          <h2 id="no-entra" className="titulo mb-5 lg:mb-0">{e.noEntra}</h2>
+          <p className="text-base leading-relaxed text-claridad/80 text-pretty">{servicio.noEntra?.[idioma] ?? t.pricing.not_included.desc}</p>
         </section>
 
         {trabajo && (
-          <section aria-labelledby="funcionando" className="py-12 md:py-16 border-t border-claridad/10 grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center">
+          <section id="s-funcionando" aria-labelledby="funcionando" className="seccion grid gap-8 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr] lg:gap-20 md:items-center">
             <Image
               src={trabajo.imagen(idioma)}
               alt={trabajo.textos[idioma].alt}
@@ -255,10 +272,10 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
               loading="lazy"
               unoptimized
               sizes="(min-width: 768px) 40vw, 100vw"
-              className="w-full h-auto rounded-lg border border-claridad/10"
+              className="w-full h-auto"
             />
             <div>
-              <h2 id="funcionando" className="text-2xl md:text-3xl font-bold tracking-tight mb-4">{e.funcionando}</h2>
+              <h2 id="funcionando" className="titulo mb-4">{e.funcionando}</h2>
               <p className="text-lg leading-relaxed text-claridad/90 text-pretty">{trabajo.textos[idioma].linea}</p>
               {trabajo.textos[idioma].linea2 && (
                 <p className="mt-4 text-lg leading-relaxed text-claridad/90 text-pretty">{trabajo.textos[idioma].linea2}</p>
@@ -274,7 +291,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
         )}
 
         {gremiosDeServicio(servicio.id, idioma).length > 0 && (
-          <nav aria-labelledby="sectores" className="py-12 md:py-16 border-t border-claridad/10">
+          <nav aria-labelledby="sectores" className="enlaces">
             <h2 id="sectores" className="text-sm font-bold text-innovacion mb-4">{e.sectores}</h2>
             <ul className="flex flex-col sm:flex-row gap-3 sm:gap-8">
               {gremiosDeServicio(servicio.id, idioma).map((g) => (
@@ -288,22 +305,22 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
           </nav>
         )}
 
-        <section aria-labelledby="preguntas" className="py-12 md:py-16 border-t border-claridad/10">
-          <h2 id="preguntas" className="text-3xl md:text-4xl font-bold tracking-tight mb-8">{e.preguntas}</h2>
-          <div className="flex flex-col divide-y divide-claridad/10 border-y border-claridad/10">
+        <section aria-labelledby="preguntas" className="seccion partida">
+          <h2 id="preguntas" className="titulo mb-8 lg:mb-0">{e.preguntas}</h2>
+          <div className="preguntas flex flex-col divide-y border-y">
             {servicio.faqs.map((q) => (
               <details key={q} id={q} className="group py-5 scroll-mt-28">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold leading-snug text-claridad [&::-webkit-details-marker]:hidden">
                   {t.faq[q].q}
                   <span aria-hidden="true" className="text-innovacion text-2xl leading-none transition-transform duration-200 ease-out group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-4 text-base leading-relaxed text-claridad/85 max-w-[58ch] text-pretty">{t.faq[q].a}</p>
+                <p className="mt-4 text-base leading-relaxed text-claridad/85 text-pretty">{t.faq[q].a}</p>
               </details>
             ))}
           </div>
         </section>
 
-        <nav aria-labelledby="otros" className="py-12 md:py-16 border-t border-claridad/10">
+        <nav aria-labelledby="otros" className="enlaces">
           <h2 id="otros" className="text-sm font-bold text-innovacion mb-4">{e.otros}</h2>
           <ul className="flex flex-col sm:flex-row gap-3 sm:gap-8">
             {vecinos.map((v) => (
@@ -316,13 +333,13 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
           </ul>
         </nav>
 
-        <BloqueCierre idioma={idioma} pregunta={servicio.cierre[idioma]} />
+        <BloqueCierre idioma={idioma} pregunta={servicio.cierre[idioma]} hoja />
       </main>
 
       <PieFamilias idioma={idioma} derechos={t.cierre.derechos} />
 
       {/* TesS tambien aqui: el catalogo dice «Pruébala: es TesS, la tienes en la esquina de la pantalla». */}
-      <ChatWidget lng={idioma} />
+      <ChatWidget lng={idioma} trasBajar />
       <BarraContactoMovil href={RESERVA_DIAGNOSTICO} texto={t.leads.sticky_cta_long} idCierre={ID_BLOQUE_CIERRE} huecoChat />
     </div>
   );
