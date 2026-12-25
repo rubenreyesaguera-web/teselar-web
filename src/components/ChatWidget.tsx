@@ -47,7 +47,7 @@ function leerOrigen(): string | null {
   }
 }
 
-// trasBajar (portada, servicios y sectores): en el movil el boton sale al empezar a bajar, para no tapar la primera pantalla (Ruben, 25/12, ADR-131)
+// trasBajar (portada, servicios, sectores, pueblos y glosario): en el movil el boton sale al empezar a bajar, para no tapar la primera pantalla (Ruben, 25/12, ADR-131)
 export function ChatWidget({ lng, trasBajar = false }: { lng: string; trasBajar?: boolean }) {
   const t = TEXTOS[lng] || TEXTOS.es;
   const [abierto, setAbierto] = useState(false);

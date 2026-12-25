@@ -123,7 +123,7 @@ export default async function IndiceGlosario({ params }: { params: Params }) {
 
       <PieFamilias idioma={idioma} derechos={t.cierre.derechos} />
 
-      <ChatWidget lng={idioma} />
+      <ChatWidget lng={idioma} trasBajar />
       <BarraContactoMovil href={RESERVA_DIAGNOSTICO} texto={t.leads.sticky_cta_long} idCierre={ID_BLOQUE_CIERRE} huecoChat />
     </div>
   );
