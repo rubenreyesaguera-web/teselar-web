@@ -1570,7 +1570,7 @@ export default function Page({ params }: PageProps) {
       </footer>
 
       {/* Asistente IA — demo en vivo del servicio de Integración de IA */}
-      <ChatWidget lng={currentLng} />
+      <ChatWidget lng={currentLng} trasBajar />
 
       {/* Dynamic Glassmorphic Legal Modal Popup */}
       <AnimatePresence>

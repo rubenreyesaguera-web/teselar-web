@@ -47,7 +47,8 @@ function leerOrigen(): string | null {
   }
 }
 
-export function ChatWidget({ lng }: { lng: string }) {
+// trasBajar (portada): en el movil el boton sale al empezar a bajar, para no tapar la primera pantalla (Ruben, 25/12, ADR-131)
+export function ChatWidget({ lng, trasBajar = false }: { lng: string; trasBajar?: boolean }) {
   const t = TEXTOS[lng] || TEXTOS.es;
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState<Msg[]>([{ sender: 'bot', text: t.saludo }]);
@@ -55,6 +56,7 @@ export function ChatWidget({ lng }: { lng: string }) {
   const [cargando, setCargando] = useState(false);
   const [leadCaptured, setLeadCaptured] = useState(false);
   const [teaser, setTeaser] = useState(false);
+  const [arriba, setArriba] = useState(trasBajar);
   const finRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -68,6 +70,14 @@ export function ChatWidget({ lng }: { lng: string }) {
     const t = setTimeout(() => setTeaser(true), 30000);
     return () => clearTimeout(t);
   }, []);
+
+  useEffect(() => {
+    if (!trasBajar) return;
+    const mira = () => setArriba(window.scrollY < 80);
+    mira();
+    window.addEventListener('scroll', mira, { passive: true });
+    return () => window.removeEventListener('scroll', mira);
+  }, [trasBajar]);
 
   // Un enlace de la pagina puede abrir el chat (la seccion del cerebro de «IA en tu empresa», 25/12)
   useEffect(() => {
@@ -148,7 +158,7 @@ export function ChatWidget({ lng }: { lng: string }) {
         onClick={abrirChat}
         aria-label={abierto ? t.cerrarChat : t.abrirChat}
         aria-expanded={abierto}
-        className="boton-tess fixed bottom-5 right-5 z-[99998] w-16 h-16 rounded-full bg-innovacion text-teselar-dark shadow-lg shadow-black/30 flex items-center justify-center active:scale-[0.97] transition-transform cursor-pointer"
+        className={`boton-tess ${arriba && !abierto && !teaser ? 'tess-espera' : ''} fixed bottom-5 right-5 z-[99998] w-16 h-16 rounded-full bg-innovacion text-teselar-dark shadow-lg shadow-black/30 flex items-center justify-center active:scale-[0.97] transition-transform cursor-pointer`}
       >
         {!abierto && <span className="absolute inset-0 rounded-full bg-innovacion/50 animate-ping" style={{ animationDuration: '2.5s' }} />}
         <span className="relative">{abierto ? <X size={26} /> : <Bot size={30} />}</span>
