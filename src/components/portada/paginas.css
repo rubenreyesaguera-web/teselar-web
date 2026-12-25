@@ -76,6 +76,10 @@
 .familia .hoja-cierre > .quien { margin: 0; font-size: 1.1875rem; font-weight: 600; color: var(--tinta); }
 .hoja-cierre .boton-hoja { margin-top: 1.4rem; }
 
+/* En el movil, TesS pisaba el final de la letra pequena de la hoja (ensayo del 25/12) */
+@media (max-width: 639px) {
+  .hoja-cierre > p:not(.quien) { padding-right: 3.25rem; }
+}
 @media (min-width: 640px) and (max-width: 1023px) {
   .familia { --lado: 2.5rem; }
   .hoja-precio, .hoja-lista, .hoja-destino, .hoja-doble, .hoja-cierre { padding: 2rem; }
