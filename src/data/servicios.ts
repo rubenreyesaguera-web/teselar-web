@@ -24,6 +24,10 @@ export interface Servicio {
   escena: Record<Locale, string> | null;
   /** Enlace corto debajo de la escena que lleva a una de sus preguntas (la de IKEA en IA; Ruben, 15/12). */
   enlaceEscena?: { faq: ClaveFaq; texto: Record<Locale, string> };
+  /** Lo que cuesta la auditoria, junto al precio de lo que va a medida (Ruben, 25/12). */
+  notaPrecio?: Record<Locale, string>;
+  /** Lo que no entra en este servicio; sin el, la lista comun de `pricing.not_included` (Ruben, 25/12). */
+  noEntra?: Record<Locale, string>;
 }
 
 export const FAMILIA_SERVICIOS: Record<Locale, string> = { es: 'servicios', ca: 'serveis', en: 'services' };
@@ -158,10 +162,20 @@ export const SERVICIOS: Servicio[] = [
   {
     // Escena (Ruben, 15/12): para quien ya quiere hacer mas con la misma gente (la idea del caso de IKEA: liberar a la gente
     // buena de lo repetitivo), con una tarea que tiene cualquier empresa y no solo la parte comercial.
-    id: 'ia', clave: 's4', numero: '09', faqs: ['q21', 'q4', 'q11', 'q14'], trabajo: 'asistente',
+    id: 'ia', clave: 's4', numero: '09', faqs: ['q8', 'q21', 'q4', 'q11', 'q14', 'q15'], trabajo: 'asistente',
+    notaPrecio: {
+      es: 'La auditoría cuesta 150 € + IVA, que se descuentan si aceptas la propuesta en los 30 días siguientes.',
+      ca: 'L’auditoria costa 150 € + IVA, que es descompten si acceptes la proposta en els 30 dies següents.',
+      en: 'The audit costs €150 + VAT, deducted if you accept the proposal within the following 30 days.',
+    },
+    noEntra: {
+      es: 'Las licencias de IA de tu equipo (ChatGPT, Claude, Copilot…): van a tu nombre y las pagas tú. La IA de los asistentes que construyo sí va incluida en su cuota, hasta 500 conversaciones al mes. Lo que pidas fuera de lo acordado se presupuesta aparte.',
+      ca: 'Les llicències d’IA del teu equip (ChatGPT, Claude, Copilot…): van a nom teu i les pagues tu. La IA dels assistents que construeixo sí que va inclosa en la seva quota, fins a 500 converses al mes. El que demanis fora del que hem acordat es pressuposta a part.',
+      en: 'Your team’s AI licences (ChatGPT, Claude, Copilot…): they are in your name and you pay for them. The AI in the assistants I build is included in their fee, up to 500 conversations a month. Anything you ask for beyond what we agreed is quoted separately.',
+    },
     enlaceEscena: {
       faq: 'q21',
-      texto: { es: 'Mira un caso real, a lo grande', ca: 'Mira un cas real, a gran escala', en: 'See a real example, on a big scale' },
+      texto: { es: 'Mira lo que hizo IKEA', ca: 'Mira què va fer IKEA', en: 'See what IKEA did' },
     },
     escena: {
       es: 'Cada lunes, alguien de tu equipo se pasa la mañana montando el mismo informe: copiar cifras, pegarlas, cuadrarlas. Es de los que más saben de tu negocio, y lo tienes haciendo de fotocopiadora.',

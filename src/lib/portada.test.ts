@@ -174,7 +174,10 @@ describe('textos de la cuarta pasada', () => {
     for (const lng of LNGS) {
       const datos = dictionaries[lng].demo.faq.find((f) => 'id' in f && f.id === 'datos')!.r;
       for (const t of [dictionaries[lng].faq.q14.a, datos]) {
-        expect(t).toMatch(/\(09\)/);
+        // Sin numeros del catalogo («(09)» no lo entendia nadie; Ruben, 25/12): las de citas, solo si falla; las demas, cada mes
+        expect(t).not.toMatch(/\(09\)/);
+        expect(t).toMatch(/asistente de citas solo|assistent de cites només|booking assistant’s conversations/);
+        expect(t).toMatch(/las reviso cada mes|les reviso cada mes|every month/);
         expect(t).toMatch(/agenda|[Cc]alendar/);
       }
     }

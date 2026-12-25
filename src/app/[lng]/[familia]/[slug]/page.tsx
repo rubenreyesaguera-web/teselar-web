@@ -194,6 +194,9 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
               <h2 className="text-sm font-bold text-claridad/80 mb-2">{e.precio}</h2>
               <p className="text-2xl md:text-3xl font-bold leading-tight text-claridad">{c.precio}</p>
               <p className="mt-1 text-sm text-claridad/75">{e.iva}</p>
+              {servicio.notaPrecio && (
+                <p className="mt-3 text-base leading-relaxed text-claridad/90 text-pretty">{servicio.notaPrecio[idioma]}</p>
+              )}
               <a
                 href={RESERVA_DIAGNOSTICO}
                 target="_blank"
@@ -233,7 +236,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
 
         <section aria-labelledby="no-entra" className="py-12 md:py-16 border-t border-claridad/10">
           <h2 id="no-entra" className="text-2xl md:text-3xl font-bold tracking-tight mb-5">{e.noEntra}</h2>
-          <p className="text-base leading-relaxed text-claridad/80 max-w-[58ch] text-pretty">{t.pricing.not_included.desc}</p>
+          <p className="text-base leading-relaxed text-claridad/80 max-w-[58ch] text-pretty">{servicio.noEntra?.[idioma] ?? t.pricing.not_included.desc}</p>
         </section>
 
         {trabajo && (
