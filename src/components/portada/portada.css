@@ -191,14 +191,15 @@
   text-wrap: balance;
 }
 @media (max-width: 1023px) {
-  /* En el movil: titular, dibujo, botones y despues el texto (Ruben, 25/12, la entrada «boton»). El orden es solo visual: con
-     un lector de pantalla y con el teclado se sigue leyendo la explicacion antes del boton. */
+  /* En el movil: titular, que hago, botones y despues el dibujo (Ruben, 25/12, tras el ensayo: 5 de 7 querian leer que hago sin
+     bajar; antes iban el dibujo y el boton primero). El orden es solo visual. */
   .entrada { display: flex; flex-direction: column; }
-  .entrada-texto, .entrada-pie { display: contents; }
-  .piezas { order: 1; margin: 1.6rem 0 1.4rem; grid-template-rows: 2.75rem 2.1rem minmax(5.25rem, auto) 2.1rem 2.75rem; column-gap: 0.55rem; }
-  .entrada-botones { order: 2; margin-bottom: 1.5rem; }
-  .entrada-sub { order: 3; }
-  .entrada-pie > p { order: 4; margin-top: 1.25rem; }
+  .entrada-texto, .entrada-pie, .entrada-sub { display: contents; }
+  .entrada-sub > p { order: 1; margin-top: 1.1rem; }
+  .entrada-botones { order: 2; margin-top: 1.4rem; }
+  .piezas { order: 3; margin: 1.1rem 0 1.8rem; grid-template-rows: 2.75rem 2.1rem minmax(5.25rem, auto) 2.1rem 2.75rem; column-gap: 0.55rem; }
+  .entrada-sub > :not(p) { order: 4; }
+  .entrada-pie > p { order: 5; margin-top: 1.25rem; }
   .entrada-pie > p.quien { margin-top: 2rem; }
   .pieza { grid-row: 1; padding: 0 0.25rem; border-radius: 10px; align-items: center; justify-content: center; text-align: center; }
   .pieza-abajo { grid-row: 5; }

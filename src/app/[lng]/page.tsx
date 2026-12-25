@@ -484,7 +484,7 @@ export default function Page({ params }: PageProps) {
       <main>
       {/* 1. PORTADA. La idea sigue siendo la teselacion de la marca: las piezas de un negocio y la de Teselar en el hueco. Desde el
           25/12 (ADR-131), con luz de fondo y haces de hilos que van de cada pieza a la de Teselar y bajan hasta la reserva. En el
-          movil, dibujo y boton arriba y el texto despues (portada.css). El texto se sirve legible desde el primer pintado. */}
+          movil, que hago y el boton arriba y el dibujo despues (portada.css). El texto se sirve legible desde el primer pintado. */}
       <section id="hero" className="relative z-10 px-4 md:px-8">
         <Haces de="entrada" />
         <div className="ancho entrada">
