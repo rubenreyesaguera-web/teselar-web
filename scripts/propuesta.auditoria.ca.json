@@ -56,7 +56,7 @@
     {
       "tramo": "L'informe",
       "depende_de": "Teselar",
-      "plazo": "[FALTA: dies després de la sessió]"
+      "plazo": "Com a màxim, 3 dies laborables després de la sessió"
     }
   ],
   "precio": {
