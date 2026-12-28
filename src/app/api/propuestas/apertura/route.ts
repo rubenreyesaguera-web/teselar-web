@@ -7,6 +7,7 @@ import { COOKIE, sesionValida } from '@/lib/panel/sesion';
 import { origenPermitido } from '@/lib/propuestas/origen';
 
 export const dynamic = 'force-dynamic';
+
 const vacio = () => new NextResponse(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 
 export async function POST(req: NextRequest) {

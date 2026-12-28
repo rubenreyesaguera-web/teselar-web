@@ -12,6 +12,7 @@ import { generarPdf } from '@/lib/propuestas/pdf';
 const DOMICILIO = process.env.TESELAR_DOMICILIO ?? 'Lloret de Mar (Girona)';
 
 export const dynamic = 'force-dynamic';
+
 const noStore = { 'Cache-Control': 'no-store' };
 
 export async function POST(req: NextRequest) {
