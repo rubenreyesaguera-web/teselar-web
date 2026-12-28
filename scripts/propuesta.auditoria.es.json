@@ -56,7 +56,7 @@
     {
       "tramo": "El informe",
       "depende_de": "Teselar",
-      "plazo": "[FALTA: días después de la sesión]"
+      "plazo": "Como máximo, 3 días laborables después de la sesión"
     }
   ],
   "precio": {
