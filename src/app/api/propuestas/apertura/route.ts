@@ -7,6 +7,9 @@ import { COOKIE, sesionValida } from '@/lib/panel/sesion';
 import { origenPermitido } from '@/lib/propuestas/origen';
 
 export const dynamic = 'force-dynamic';
+// Se ejecuta en Francfort, al lado de la base: aqui pasan datos personales (DNI, domicilio, contactos) y por defecto Vercel
+// lo haria en Washington (28/12). Lo dice el apartado 7 de la politica de privacidad: si se cambia, se cambian los dos.
+export const preferredRegion = 'fra1';
 
 const vacio = () => new NextResponse(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 
