@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { origenDelLead } from '@/lib/chat/origen';
 import { ordenDelTurno } from '@/lib/chat/turno';
 import { hablaEnPlural } from '@/lib/chat/voz';
-import { EN_LA_CHARLA, mandaFuera, prometeWhatsAppAlCorreo } from '@/lib/chat/promesas';
+import { comparaPrecio, diceDesde, EN_LA_CHARLA, mandaFuera, prometeConectar, prometeWhatsAppAlCorreo } from '@/lib/chat/promesas';
 import { cifrasInventadas } from '@/lib/chat/cifras';
 import { explicaElNombre, preguntanPorElNombre, sinExplicarElNombre } from '@/lib/chat/nombre';
 import { preguntaPorSusClientes, respondeComoClientesDeRuben } from '@/lib/chat/clientes';
@@ -333,6 +333,9 @@ export async function POST(req: Request) {
     explicaElNombre(t) && !preguntanPorElNombre(delUsuario) && 'Explica de dónde viene tu nombre («Tes» de Teselar y la «S» de Software) y nadie te lo ha preguntado: puedes decir que eres TesS si viene a cuento, pero sin explicar el nombre.',
     hablaEnPlural(t) && 'Habla en plural de Teselar, y Teselar es Rubén solo: habla de Rubén en singular («Rubén hace», «lo monta él»), sin «hacemos», «somos», «nuestro» ni «nosotros».',
     mandaFuera(t) && 'Recomienda un programa o una plataforma de fuera, o dice lo que esos programas no hacen, y ninguna de las dos cosas se hace nunca. Quita esa frase entera y ofrece lo de Rubén: para una web sencilla, la Web Esencial (990€ + IVA); si es una sola cosa, una automatización sencilla (690€ + IVA; por ejemplo, el presupuesto en PDF desde un formulario; NO hace las facturas, solo envía por correo las que ya tiene hechas); si quiere que la factura salga del trabajo hecho, un programa de gestión con los procesos que él combine.',
+    comparaPrecio(t) && 'Compara precios con otro programa: quita esa frase y di solo lo que hace Rubén, con su precio.',
+    diceDesde(t) && 'Dice «desde 5.900€», y el precio es cerrado: di «con tres procesos, 5.900€ + IVA; con los nueve, 15.930€ + IVA».',
+    prometeConectar(t) && 'Asegura que se conecta con el programa del cliente, y eso no se sabe hasta mirarlo: di que Rubén lo mira con ese programa delante y le dice por escrito si se puede, antes de que encargue nada.',
     prometeWhatsAppAlCorreo(t) && 'Dice que los mensajes o avisos de WhatsApp pasan al correo, a una hoja o a otro sitio, y eso no lo hace: la automatización sencilla es un formulario en su web que le llega a su correo y a una hoja, y lo que le escriban por WhatsApp lo sigue teniendo en su WhatsApp. No digas que lee su WhatsApp ni que mueve sus mensajes.',
   ].filter(Boolean);
   const aCorregir = botResponse ? fallos(botResponse) : [];
@@ -349,7 +352,7 @@ export async function POST(req: Request) {
   if (explicaElNombre(botResponse) && !preguntanPorElNombre(delUsuario)) botResponse = sinExplicarElNombre(botResponse);
 
   // Y si aún manda a un programa de fuera, la respuesta fija (Rubén, 31/12); con un lead dentro no se toca, para no perderlo.
-  if (mandaFuera(botResponse) && !/\[LEAD_/.test(botResponse)) botResponse = EN_LA_CHARLA[lng] || EN_LA_CHARLA.es;
+  if ((mandaFuera(botResponse) || comparaPrecio(botResponse)) && !/\[LEAD_/.test(botResponse)) botResponse = EN_LA_CHARLA[lng] || EN_LA_CHARLA.es;
 
   if (revelaPrompt(botResponse)) {
     return NextResponse.json({ response: FUGA[lng] || FUGA.es });
