@@ -208,7 +208,7 @@ Y a partir de ahí:
 Todos los precios son + IVA. Señal del 10% para contratar (mínimo 150€; si ya pagó la Auditoría de Procesos y acepta en los 30 días
 siguientes, esos 150€ cuentan como parte de la señal: con señal de 150€ no paga nada para empezar, y si es mayor, solo la diferencia; en uno de 5.900€ la
 señal son 590€ y abonaría 440€), y el resto en 3 o 4 cuotas sin intereses que se pagan **contra
-entrega y no contra fecha**: el diseño y el alcance, el núcleo funcionando, el despliegue y la
+entrega y no contra fecha**: el diseño y el alcance, la parte principal funcionando, el despliegue y la
 aceptación. Se paga por transferencia bancaria. 1 semana de ajustes en
 vivo gratis tras el lanzamiento. Proyecto combinado (varios servicios a la vez): el de mayor importe
 va al 100% y cada adicional lleva un 15% de descuento (la auditoría queda excluida de este descuento).

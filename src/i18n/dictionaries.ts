@@ -184,13 +184,13 @@ export const dictionaries = {
         price: '5.900€ — 15.930€',
         tag: 'Clientes · Trabajo · Dinero',
         f1: 'Ficha de cada cliente con su historial y sus documentos, agenda, tareas y un panel con las cifras del negocio. Cada uno ve lo que le toca',
-        f2: 'Si además de los procesos que elijas solo necesitas apuntar horas y material de cada trabajo, basta un formulario en el móvil: 690€, con un 15 % menos al ir con el programa',
+        f2: '¿Solo te falta apuntar las horas y el material de cada trabajo? No te hace falta otro proceso: basta un formulario en el móvil, 690€, con un 15 % menos al ir con el programa',
         f3: 'Si eliges facturas y cobros, las facturas salen en PDF hasta que Verifactu sea obligatorio para ti; llegas cumpliendo sin pagar más: con mi módulo o, si no está a tiempo, con un programa que cumpla, conectado',
         f4: 'Sin límite de usuarios, en cuentas a tu nombre (la base de datos, unos 22€/mes, la pagas tú directamente)',
         f5: 'Funciona en el móvil, la tablet y el ordenador. En el móvil, también sin cobertura: guarda lo que se apunta y lo envía al volver la señal.',
         f6: 'Lo que no esté en tus procesos se presupuesta aparte, antes de empezar. Traer los datos que ya tienes lo miramos en la auditoría y sale en la propuesta con su precio',
         f7: 'El programa es tuyo con su código cuando lo has pagado entero',
-        f8: 'Pagas por partes, contra lo que ves funcionando: señal del 10% y 4 cuotas, cuando apruebas el diseño, cuando pruebas el núcleo, cuando tu equipo ya trabaja con él y tras unas semanas de uso real',
+        f8: 'Pagas por partes, contra lo que ves funcionando: señal del 10% y 4 cuotas, cuando apruebas el diseño, cuando pruebas la parte principal, cuando tu equipo ya trabaja con él y tras unas semanas de uso real',
         f9: 'Formación de tu equipo en persona, 1 semana de ajustes en vivo y el primer año de mantenimiento incluido; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, sin permanencia'
       },
       s9: {
@@ -263,7 +263,7 @@ export const dictionaries = {
       payment: {
         title: 'Formas de pago y condiciones',
         methods: 'Transferencia bancaria.',
-        conditions: 'Condiciones: Para contratar solo se pide una señal del 10% (mínimo 150€). El resto se reparte sin intereses en 3 o 4 cuotas, y cada una se paga contra una entrega —el diseño, el núcleo funcionando, el despliegue y la aceptación—, no contra una fecha del calendario. Y si ya has pagado la Auditoría de Procesos y aceptas la propuesta en los 30 días siguientes, esos 150€ cuentan como parte de la señal: si la señal es de 150€, no pagas nada para empezar, y si es mayor, solo la diferencia (con una señal de 200€, pagas 50€). Todos los precios son + IVA.'
+        conditions: 'Condiciones: Para contratar solo se pide una señal del 10% (mínimo 150€). El resto se reparte sin intereses en 3 o 4 cuotas, y cada una se paga contra una entrega —el diseño, la parte principal funcionando, el despliegue y la aceptación—, no contra una fecha del calendario. Y si ya has pagado la Auditoría de Procesos y aceptas la propuesta en los 30 días siguientes, esos 150€ cuentan como parte de la señal: si la señal es de 150€, no pagas nada para empezar, y si es mayor, solo la diferencia (con una señal de 200€, pagas 50€). Todos los precios son + IVA.'
       }
     },
     values: {
@@ -336,7 +336,7 @@ export const dictionaries = {
       },
       q7: {
         q: '¿Cómo se paga un proyecto?',
-        a: 'Una señal del 10% para contratar, con un mínimo de 150€, y el resto en 3 o 4 cuotas sin intereses. Lo importante: cada cuota se paga contra una entrega —el diseño y el alcance, el núcleo funcionando, el despliegue y la aceptación—, no contra una fecha. Así no pagas por adelantado un trabajo que todavía no has visto. Y si ya pagaste la Auditoría de Procesos y aceptas en los 30 días siguientes, esos 150€ se descuentan de la señal: en un proyecto de 5.900€ la señal son 590€, así que pagarías 440€. Se paga por transferencia bancaria.'
+        a: 'Una señal del 10% para contratar, con un mínimo de 150€, y el resto en 3 o 4 cuotas sin intereses, según el proyecto (un programa de gestión, siempre 4). Lo importante: cada cuota se paga contra una entrega —el diseño y el alcance, la parte principal funcionando, el despliegue y la aceptación—, no contra una fecha. Así no pagas por adelantado un trabajo que todavía no has visto. Y si ya pagaste la Auditoría de Procesos y aceptas en los 30 días siguientes, esos 150€ se descuentan de la señal: en un proyecto de 5.900€ la señal son 590€, así que pagarías 440€. Se paga por transferencia bancaria.'
       },
       q8: {
         q: '¿Qué es la Auditoría de Procesos y para qué sirve?',
@@ -754,13 +754,13 @@ export const dictionaries = {
         price: '5.900€ — 15.930€',
         tag: 'Clients · Feina · Diners',
         f1: 'Fitxa de cada client amb el seu historial i els seus documents, agenda, tasques i un panell amb les xifres del negoci. Cadascú veu el que li toca',
-        f2: 'Si a més dels processos que triïs només necessites apuntar hores i material de cada feina, n’hi ha prou amb un formulari al mòbil: 690€, amb un 15 % menys en anar amb el programa',
+        f2: 'Només et falta apuntar les hores i el material de cada feina? No et cal un altre procés: n’hi ha prou amb un formulari al mòbil, 690€, amb un 15 % menys en anar amb el programa',
         f3: 'Si tries factures i cobraments, les factures surten en PDF fins que Verifactu sigui obligatori per a tu; hi arribes complint sense pagar més: amb el meu mòdul o, si no és a temps, amb un programa que compleixi, connectat',
         f4: 'Sense límit d’usuaris, en comptes a nom teu (la base de dades, uns 22€/mes, la pagues tu directament)',
         f5: 'Funciona al mòbil, la tauleta i l’ordinador. Al mòbil, també sense cobertura: desa el que s’apunta i ho envia quan torna el senyal.',
         f6: 'El que no sigui als teus processos es pressuposta a part, abans de començar. Portar-hi les dades que ja tens ho mirem a l’auditoria i surt a la proposta amb el seu preu',
         f7: 'El programa és teu amb el seu codi quan l’has pagat sencer',
-        f8: 'Pagues per parts, contra el que veus funcionant: senyal del 10% i 4 quotes, quan aproves el disseny, quan proves el nucli, quan el teu equip ja hi treballa i després d’unes setmanes d’ús real',
+        f8: 'Pagues per parts, contra el que veus funcionant: senyal del 10% i 4 quotes, quan aproves el disseny, quan proves la part principal, quan el teu equip ja hi treballa i després d’unes setmanes d’ús real',
         f9: 'Formació del teu equip en persona, 1 setmana d’ajustaments en viu i el primer any de manteniment inclòs; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, sense permanència'
       },
       s9: {
@@ -832,7 +832,7 @@ export const dictionaries = {
       payment: {
         title: 'Formes de pagament i condicions',
         methods: 'Transferència bancària.',
-        conditions: 'Condicions: Per contractar només es demana un senyal del 10% (mínim 150€). La resta es reparteix sense interessos en 3 o 4 quotes, i cada una es paga contra una entrega —el disseny, el nucli funcionant, el desplegament i l\'acceptació—, no contra una data del calendari. I si ja has pagat l’Auditoria de Processos i acceptes la proposta en els 30 dies següents, aquests 150€ compten com a part del senyal: si el senyal és de 150€, no pagues res per començar, i si és més alt, només la diferència (amb un senyal de 200€, pagues 50€). Tots els preus són + IVA.'
+        conditions: 'Condicions: Per contractar només es demana un senyal del 10% (mínim 150€). La resta es reparteix sense interessos en 3 o 4 quotes, i cada una es paga contra una entrega —el disseny, la part principal funcionant, el desplegament i l\'acceptació—, no contra una data del calendari. I si ja has pagat l’Auditoria de Processos i acceptes la proposta en els 30 dies següents, aquests 150€ compten com a part del senyal: si el senyal és de 150€, no pagues res per començar, i si és més alt, només la diferència (amb un senyal de 200€, pagues 50€). Tots els preus són + IVA.'
       }
     },
     values: {
@@ -904,7 +904,7 @@ export const dictionaries = {
       },
       q7: {
         q: 'Com es paga un projecte?',
-        a: 'Un senyal del 10% per contractar, amb un mínim de 150€, i la resta en 3 o 4 quotes sense interessos. El que importa: cada quota es paga contra una entrega —el disseny i l\'abast, el nucli funcionant, el desplegament i l\'acceptació—, no contra una data. Així no pagues per avançat una feina que encara no has vist. I si ja vas pagar l\'Auditoria de Processos i acceptes en els 30 dies següents, aquests 150€ es descompten del senyal: en un projecte de 5.900€ el senyal són 590€, així que pagaries 440€. Es paga per transferència bancària.'
+        a: 'Un senyal del 10% per contractar, amb un mínim de 150€, i la resta en 3 o 4 quotes sense interessos, segons el projecte (un programa de gestió, sempre 4). El que importa: cada quota es paga contra una entrega —el disseny i l\'abast, la part principal funcionant, el desplegament i l\'acceptació—, no contra una data. Així no pagues per avançat una feina que encara no has vist. I si ja vas pagar l\'Auditoria de Processos i acceptes en els 30 dies següents, aquests 150€ es descompten del senyal: en un projecte de 5.900€ el senyal són 590€, així que pagaries 440€. Es paga per transferència bancària.'
       },
       q8: {
         q: 'Què és l\'Auditoria de Processos i per a què serveix?',
@@ -1303,7 +1303,7 @@ export const dictionaries = {
         price: '5,900€ — 15,930€',
         tag: 'Customers · Work · Money',
         f1: 'A record for each customer with their history and documents, calendar, tasks and a dashboard with the business figures. Everyone sees what concerns them',
-        f2: 'If on top of the processes you choose you only need to record hours and materials for each job, a form on the phone is enough: 690€, 15% less when it goes with the software',
+        f2: 'Only missing a way to record the hours and materials for each job? You don’t need another process: a form on the phone is enough, 690€, 15% less when it goes with the software',
         f3: 'If you choose invoices and payments, invoices come out in PDF until Verifactu becomes mandatory for you; you get there compliant at no extra cost: with my module or, if it is not ready in time, with a compliant program, connected',
         f4: 'No user limit, in accounts in your name (the database, about 22€/month, is paid by you directly)',
         f5: 'Works on phone, tablet and computer. On the phone, even with no signal: it keeps what you record and sends it when the signal comes back.',
@@ -1381,7 +1381,7 @@ export const dictionaries = {
       payment: {
         title: 'Payment terms and methods',
         methods: 'Bank transfer.',
-        conditions: 'Terms: A 10% deposit (minimum 150€) is all that is needed to start. The rest is split interest-free into 3 or 4 instalments, and each one is paid against a delivery —the design, the working core, the deployment and the acceptance—, not against a calendar date. And if you have already paid for the Process Audit and accept the proposal within the following 30 days, those 150€ count as part of the deposit: if the deposit is 150€, you pay nothing to start, and if it is higher, only the difference (with a 200€ deposit, you pay 50€). All prices are + VAT.'
+        conditions: 'Terms: A 10% deposit (minimum 150€) is all that is needed to start. The rest is split interest-free into 3 or 4 instalments, and each one is paid against a delivery —the design, the main part working, the deployment and the acceptance—, not against a calendar date. And if you have already paid for the Process Audit and accept the proposal within the following 30 days, those 150€ count as part of the deposit: if the deposit is 150€, you pay nothing to start, and if it is higher, only the difference (with a 200€ deposit, you pay 50€). All prices are + VAT.'
       }
     },
     values: {
@@ -1453,7 +1453,7 @@ export const dictionaries = {
       },
       q7: {
         q: 'How do I pay for a project?',
-        a: 'A 10% deposit to start, with a minimum of 150€, and the rest in 3 or 4 interest-free instalments. What matters: each instalment is paid against a delivery —the design and scope, the working core, the deployment and the acceptance—, not against a date. So you never pay in advance for work you have not seen. And if you already paid for the Process Audit and accept within the following 30 days, those 150€ come off the deposit: on a 5,900€ project the deposit is 590€, so you would pay 440€. Payment is by bank transfer.'
+        a: 'A 10% deposit to start, with a minimum of 150€, and the rest in 3 or 4 interest-free instalments, depending on the project (management software, always 4). What matters: each instalment is paid against a delivery —the design and scope, the main part working, the deployment and the acceptance—, not against a date. So you never pay in advance for work you have not seen. And if you already paid for the Process Audit and accept within the following 30 days, those 150€ come off the deposit: on a 5,900€ project the deposit is 590€, so you would pay 440€. Payment is by bank transfer.'
       },
       q8: {
         q: 'What is the Process Audit and what is it for?',

@@ -20,12 +20,12 @@ export const PROCESOS: Record<Locale, {
     intro: 'Lo que hoy llevas entre Excel, papel y WhatsApp, en un solo sitio. Hasta nueve procesos, combinados como quieras, a partir de tres.',
     grupos: [
       { nombre: 'Tus clientes', procesos: [
-        { nombre: 'Contratos y vencimientos', hace: 'Te avisa antes de que caduque o toque renovar.', acaba: 'Acaba cuando queda renovado o de baja. No firma digitalmente ni cobra las cuotas.' },
+        { nombre: 'Contratos y vencimientos', hace: 'Te avisa antes de la fecha: un contrato que caduca, una cuota que se renueva o una revisión que toca.', acaba: 'Acaba cuando queda renovado o de baja. No firma digitalmente ni cobra las cuotas.' },
         { nombre: 'Seguimiento de clientes', hace: 'Quién no te ha contestado a un presupuesto y quién hace tiempo que no viene.', acaba: 'Acaba cuando apuntas qué te ha contestado o lo cierras. Los mensajes los envías tú.' },
       ] },
       { nombre: 'El trabajo', procesos: [
-        { nombre: 'Trabajos y partes', hace: 'Entra el aviso, se lo asignas a alguien y se cierra en el móvil con fotos y firma.', acaba: 'Acaba con el parte cerrado, aunque hagan falta varias visitas. No sigue a nadie por GPS.' },
-        { nombre: 'Obras y proyectos', hace: 'Horas, materiales y extras firmados de un encargo largo.', acaba: 'Acaba con la obra terminada. No hace certificaciones oficiales ni planos.' },
+        { nombre: 'Trabajos y partes', hace: 'Entra el aviso, se lo asignas a alguien y se cierra en el móvil con fotos y firma. Para lo que se hace en un día o en varios sueltos.', acaba: 'Acaba con el parte cerrado, aunque hagan falta varias visitas. No sigue a nadie por GPS.' },
+        { nombre: 'Obras y proyectos', hace: 'Horas, materiales y extras firmados de un encargo largo, con varias personas y pagos por fases.', acaba: 'Acaba con la obra terminada. No hace certificaciones oficiales ni planos.' },
         { nombre: 'Fichajes', hace: 'Entradas, salidas y las horas del mes ya sumadas.', acaba: 'Acaba con las horas del mes listas para descargar. No hace nóminas ni turnos, ni usa lectores de huella.' },
         { nombre: 'Stock y pedidos', hace: 'Lo que te queda, un aviso antes de que se acabe y el pedido preparado.', acaba: 'Acaba cuando sumas lo que ha llegado. El pedido lo envías tú, y lleva un solo almacén.' },
       ] },
@@ -47,12 +47,12 @@ export const PROCESOS: Record<Locale, {
     intro: 'El que avui portes entre Excel, paper i WhatsApp, en un sol lloc. Fins a nou processos, combinats com vulguis, a partir de tres.',
     grupos: [
       { nombre: 'Els teus clients', procesos: [
-        { nombre: 'Contractes i venciments', hace: 'T’avisa abans que caduqui o toqui renovar.', acaba: 'Acaba quan queda renovat o de baixa. No signa digitalment ni cobra les quotes.' },
+        { nombre: 'Contractes i venciments', hace: 'T’avisa abans de la data: un contracte que caduca, una quota que es renova o una revisió que toca.', acaba: 'Acaba quan queda renovat o de baixa. No signa digitalment ni cobra les quotes.' },
         { nombre: 'Seguiment de clients', hace: 'Qui no t’ha contestat un pressupost i qui fa temps que no ve.', acaba: 'Acaba quan apuntes què t’ha contestat o ho tanques. Els missatges els envies tu.' },
       ] },
       { nombre: 'La feina', procesos: [
-        { nombre: 'Feines i parts', hace: 'Entra l’avís, l’assignes a algú i es tanca al mòbil amb fotos i signatura.', acaba: 'Acaba amb el part tancat, encara que calguin diverses visites. No segueix ningú per GPS.' },
-        { nombre: 'Obres i projectes', hace: 'Hores, materials i extres signats d’un encàrrec llarg.', acaba: 'Acaba amb l’obra acabada. No fa certificacions oficials ni plànols.' },
+        { nombre: 'Feines i parts', hace: 'Entra l’avís, l’assignes a algú i es tanca al mòbil amb fotos i signatura. Per al que es fa en un dia o en uns quants de solts.', acaba: 'Acaba amb el part tancat, encara que calguin diverses visites. No segueix ningú per GPS.' },
+        { nombre: 'Obres i projectes', hace: 'Hores, materials i extres signats d’un encàrrec llarg, amb diverses persones i pagaments per fases.', acaba: 'Acaba amb l’obra acabada. No fa certificacions oficials ni plànols.' },
         { nombre: 'Fitxatges', hace: 'Entrades, sortides i les hores del mes ja sumades.', acaba: 'Acaba amb les hores del mes a punt per descarregar. No fa nòmines ni torns, ni fa servir lectors d’empremta.' },
         { nombre: 'Estoc i comandes', hace: 'El que et queda, un avís abans que s’acabi i la comanda preparada.', acaba: 'Acaba quan sumes el que ha arribat. La comanda l’envies tu, i porta un sol magatzem.' },
       ] },
@@ -74,12 +74,12 @@ export const PROCESOS: Record<Locale, {
     intro: 'What you now keep between spreadsheets, paper and WhatsApp, in one place. Up to nine processes, combined however you like, from three upwards.',
     grupos: [
       { nombre: 'Your customers', procesos: [
-        { nombre: 'Contracts and renewals', hace: 'It tells you before something expires or is due for renewal.', acaba: 'It ends when it is renewed or cancelled. It doesn’t handle digital signatures or collect the fees.' },
+        { nombre: 'Contracts and renewals', hace: 'It tells you before the date: a contract about to expire, a fee up for renewal or a service check that’s due.', acaba: 'It ends when it is renewed or cancelled. It doesn’t handle digital signatures or collect the fees.' },
         { nombre: 'Customer follow-up', hace: 'Who hasn’t replied to a quote and who hasn’t been in for a while.', acaba: 'It ends when you note down their answer or close it. You send the messages yourself.' },
       ] },
       { nombre: 'The work', procesos: [
-        { nombre: 'Jobs and job sheets', hace: 'The call comes in, you assign it to someone and it’s closed on the phone with photos and a signature.', acaba: 'It ends with the job sheet closed, even if it takes several visits. It doesn’t track anyone by GPS.' },
-        { nombre: 'Building work and projects', hace: 'Hours, materials and signed-off extras on a long job.', acaba: 'It ends with the project finished. It doesn’t produce official certificates or plans.' },
+        { nombre: 'Jobs and job sheets', hace: 'The call comes in, you assign it to someone and it’s closed on the phone with photos and a signature. For work done in a day or over a few separate visits.', acaba: 'It ends with the job sheet closed, even if it takes several visits. It doesn’t track anyone by GPS.' },
+        { nombre: 'Building work and projects', hace: 'Hours, materials and signed-off extras on a long job, with several people and staged payments.', acaba: 'It ends with the project finished. It doesn’t produce official certificates or plans.' },
         { nombre: 'Clocking in', hace: 'Start and finish times, with the month’s hours already added up.', acaba: 'It ends with the month’s hours ready to download. It doesn’t do payroll or shifts, or use fingerprint readers.' },
         { nombre: 'Stock and orders', hace: 'What you have left, a warning before it runs out and the order ready to go.', acaba: 'It ends when you add what has arrived. You send the order yourself, and it covers a single warehouse.' },
       ] },
