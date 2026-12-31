@@ -3,6 +3,7 @@
 //
 // Solo servidor: el navegador recibe nombres y rutas, nunca el texto de los productos que no contrata.
 import V1 from '@/data/particulares-v1.json';
+import V2 from '@/data/particulares-v2.json';
 import { jsonCanonico, sha256Hex } from './canonico';
 import type { Lengua } from './condiciones';
 
@@ -31,10 +32,12 @@ export interface Particulares {
 
 const VERSIONES: Record<number, Particulares> = {
   1: { version: 1, enVigor: '2026-12-24', texto: V1 },
+  // La 08, por procesos (ADR-134): 8.1, 8.6, 8.9 y 8.10.
+  2: { version: 2, enVigor: '2026-12-31', texto: V2 },
 };
 
 /** Las que lleva una propuesta nueva. */
-export const PARTICULARES: Particulares = VERSIONES[1];
+export const PARTICULARES: Particulares = VERSIONES[2];
 
 export function particularesVersion(version: number): Particulares | null {
   return Object.hasOwn(VERSIONES, version) ? VERSIONES[version] : null;

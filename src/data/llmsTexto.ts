@@ -99,14 +99,16 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   comisión), unos 87€ con IVA los cuatro primeros años y después unos 100€ al año, y el dominio unos 12-21€ al año; el
   cliente puede elegir otro proveedor. Por qué una web propia y no la del programa: se hace para su agencia y no sale de
   un catálogo de plantillas, es suya y no depende del programa, y lleva SEO e idiomas hechos a mano para la Costa Brava.
-- **Programas de gestión a medida (ERP/CRM)** — tres piezas que se combinan, **5.900€ cada una** (dos juntas,
-  10.915€; las tres, 15.930€), sin pagar por usuario: clientes y contratos (historial, documentos, lo contratado con
-  vencimientos y avisos), técnicos y avisos (asignación, horas y materiales por obra, partes con fotos y firma,
-  fichajes; si solo hace falta apuntar horas y material, un formulario en el móvil la sustituye: 690€, con un 15% menos
-  al ir con otra pieza) y facturación y stock (presupuestos y facturas desde lo hecho, cobros pendientes, stock con avisos). En el
+- **Programas de gestión a medida (ERP/CRM)** — hasta nueve procesos, combinados como quiera el cliente, a partir de tres: **3 procesos,
+  5.900€**; 4, 7.570€; 5, 9.245€; 6, 10.915€; 7, 12.590€; 8, 14.260€; los 9, 15.930€, sin pagar por usuario. Los nueve:
+  contratos y vencimientos, seguimiento de clientes, trabajos y partes (con fotos y firma), obras y proyectos, fichajes,
+  facturas y cobros, stock y pedidos, gastos, y lo que deja cada trabajo (este necesita facturas y cobros y otro que diga lo
+  que cuesta: trabajos, obras, stock o gastos). Siempre incluidos: ficha de cada cliente, agenda, tareas y panel. Para una sola
+  cosa, una automatización (690€ la sencilla); y si con el programa solo falta apuntar horas y material, un formulario en el
+  móvil, 690€ con un 15% menos. En el
   móvil, la tablet y el ordenador, también sin cobertura; en cuentas a nombre del cliente (la base de datos, unos 25$/mes,
-  la paga él); el código es suyo cuando lo ha pagado. Siempre empieza por la auditoría (150€, se descuentan); lo que se
-  añada se presupuesta tras ella. Señal del 10% y 4 cuotas contra entregas. Formación, 1 semana de ajustes y el primer
+  la paga él); el código es suyo cuando lo ha pagado. Siempre empieza por la auditoría (150€, se descuentan); lo que no
+  esté en los procesos elegidos se presupuesta tras ella. Señal del 10% y 4 cuotas contra entregas. Formación, 1 semana de ajustes y el primer
   año de mantenimiento incluidos. Las facturas salen en PDF hasta que Verifactu sea obligatorio para ese cliente (antes del
   6 de octubre de 2028, por el Real Decreto-ley 43/2026) y llegan cumpliendo sin pagar más: con el módulo de Teselar o con un
   programa que cumpla, conectado.
@@ -251,8 +253,8 @@ and +8€/mo for each one from the fourth,
 Google Calendar sync and Google review requests included, with a three-month guarantee), simple
 automations (690€ each; custom ones after the audit), essential websites (990€), complete
 websites (2,490€), online shops on Shopify (1,490€), real-estate websites connected to the agency's property program
-(2,990€), and custom management software in three pieces (customers and contracts, technicians and jobs, invoicing and
-stock) at 5,900€ each (two 10,915€, three 15,930€), always starting with the audit, and AI in your business (custom, after the
+(2,990€), and custom management software with up to nine processes, combined however the customer likes (three 5,900€,
+six 10,915€, all nine 15,930€), always starting with the audit, and AI in your business (custom, after the
 audit; a website assistant like TesS, 990€ + 49€/mo with AI included; AI support 150€/mo for 5 hours). No-lock-in maintenance plans
 from 60€/mo. Contact:
 info@teselarsoftware.com, WhatsApp +34 653 232 735.`;

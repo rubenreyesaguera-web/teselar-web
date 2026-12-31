@@ -106,7 +106,7 @@ test('el precio explicado sale del catalogo: las mismas cifras que el diccionari
     const s9 = dictionaries[lng].services.s9;
     expect(precioExplicado('citas', lng)).toContain(s9.planes_corto);
     const s8 = dictionaries[lng].services.s8 as Record<string, string>;
-    for (const cifra of s8.paso.match(/\d[\d.,]*€/g)!) expect(precioExplicado('gestion', lng)).toContain(cifra);
+    for (const cifra of s8.paso_corto.match(/\d[\d.,]*€/g)!) expect(precioExplicado('gestion', lng)).toContain(cifra);
     expect(s8.f9).toContain('60€/m');
   }
 });
@@ -119,16 +119,16 @@ test('el enlace a la web de instaladores no promete que el aviso entre solo en e
 
 test('instaladores: un solo mantenimiento y la conexion de la web incluida si tiene el programa (ADR-121; Ruben, 16/12)', () => {
   expect(precioExplicado('gestion', 'es')).toContain('uno solo de 60€/mes para todo');
-  expect(precioExplicado('gestion', 'es')).toContain('técnicos y avisos');
+  expect(precioExplicado('gestion', 'es')).toContain('trabajos y partes');
   const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
   for (const lng of inst.idiomas) expect(inst.textos[lng]!.precios?.['web-esencial']).toMatch(/^990€ \+ IVA\. /);
   expect(GREMIOS.find((g) => g.id === 'peluqueria')!.textos.es!.precios).toBeUndefined();
 });
 
-test('instaladores: la factura sale del parte con la pieza de facturacion, no con la de tecnicos sola (Ruben, 16/12)', () => {
+test('instaladores: la factura sale del parte con facturas y cobros, no con trabajos y partes solo (Ruben, 16/12 y ADR-134)', () => {
   const inst = GREMIOS.find((g) => g.id === 'instaladores')!;
-  expect(inst.textos.es!.ejemplo.con).toContain('con la pieza de facturación');
-  expect(inst.textos.ca!.ejemplo.con).toContain('amb la peça de facturació');
+  expect(inst.textos.es!.ejemplo.con).toContain('si eliges también facturas y cobros');
+  expect(inst.textos.ca!.ejemplo.con).toContain('si tries també factures i cobraments');
 });
 
 test('la demo propia de un gremio: su captura existe, entra con su sector y no cuenta como enlace de Ruben (16/12)', () => {
@@ -170,14 +170,14 @@ test('reformas: el presupuesto y su aviso, una sola automatizacion al precio del
   expect(ref.textos.ca!.preguntas[0].a).toContain('ho marques al full');
 });
 
-test('reformas: las piezas de la gestion con el nombre del catalogo y lo que son en una obra; las mismas cifras (Ruben, 16/12: la C)', () => {
+test('reformas: los procesos de la gestion con el nombre del catalogo y lo que son en una obra; las mismas cifras (Ruben, 16/12: la C)', () => {
   const ref = GREMIOS.find((g) => g.id === 'reformas')!;
   for (const lng of ref.idiomas) {
     const propio = ref.textos[lng]!.precios!.gestion;
     const comun = precioExplicado('gestion', lng)!;
-    // Lo que va despues de las piezas (cifras y mantenimiento), igual que la frase comun.
+    // Lo que va despues de los procesos (cifras y mantenimiento), igual que la frase comun.
     expect(propio.slice(propio.indexOf('5.900€'))).toBe(comun.slice(comun.indexOf('5.900€')));
-    for (const nombre of lng === 'es' ? ['clientes y contratos', 'técnicos y avisos', 'facturación y stock'] : ['clients i contractes', 'tècnics i avisos', 'facturació i estoc'])
+    for (const nombre of lng === 'es' ? ['obras y proyectos', 'fichajes', 'facturas y cobros'] : ['obres i projectes', 'fitxatges', 'factures i cobraments'])
       expect(propio).toContain(nombre);
   }
 });
@@ -209,17 +209,15 @@ test('talleres: el aviso de revision le llega al dueno, como en la demo y en lo 
   }
 });
 
-test('talleres: la pieza mas un formulario, con el 15 % del proyecto combinado bien calculado, y la base de datos del catalogo (Ruben, 16/12)', () => {
+test('talleres: presupuestos, una automatizacion; factura desde la orden, el programa; y no manda a un programa de fuera (Ruben, 31/12)', () => {
   const tal = GREMIOS.find((g) => g.id === 'talleres')!;
-  const piezas = tal.textos.es!.preguntas.find((p) => p.q.includes('tres piezas'))!.a;
-  expect((690 * 0.85).toFixed(2).replace('.', ',')).toBe('586,50');
-  // Sin total ni desglose: una cifra y el 15 % dicho (ensayo, pasada 3: «tengo que pararme a hacer cuentas»).
-  expect(piezas).toContain('690 €, con un 15 % menos por ir con la pieza');
-  expect(piezas).not.toContain('6.486,50');
+  const procesos = tal.textos.es!.preguntas.find((p) => p.q.includes('programa entero'))!.a;
+  expect(procesos).toMatch(/automatización.*690 € \+ IVA.*hasta nueve.*5\.900 € \+ IVA\.$/);
   const cuota = tal.textos.es!.preguntas.find((p) => p.q.includes('cuota'))!.a;
   expect(dictionaries.es.services.s8.f4).toContain('22€/mes');
   expect(cuota).toContain('22 € al mes');
-  expect(cuota).toContain('igual te basta');
+  expect(cuota).not.toMatch(/los hay buenos|te basta/);
+  expect(cuota).toContain('automatización: 690 € + IVA');
 });
 
 test('inmobiliarias: los portales con su condicion, cuatro idiomas a elegir y en catalan «la web» en femenino (Ruben, 16/12)', () => {

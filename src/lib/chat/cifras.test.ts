@@ -29,7 +29,7 @@ describe('TesS no inventa cifras de clientes ni de dinero', () => {
     expect(cifrasInventadas('La versión sin WhatsApp son 150€ de puesta en marcha y 29€/mes, más IVA; con WhatsApp, 450€ + 59€/mes.', PROMPT, [TALLER])).toEqual([]);
     expect(cifrasInventadas('Each extra calendar is +8€/month, and the website starts at €990 + VAT.', PROMPT, [])).toEqual([]);
     expect(cifrasInventadas('Los mensajes salen entre 1,7 y 3,3 céntimos por cita.', PROMPT, [])).toEqual([]);
-    expect(cifrasInventadas('Dos piezas juntas son 10.915€ y las tres, 15.930€.', PROMPT, [])).toEqual([]);
+    expect(cifrasInventadas('Seis procesos son 10.915€ y los nueve, 15.930€.', PROMPT, [])).toEqual([]);
     expect(cifrasInventadas('La señal es del 10% con un mínimo de 150 euros.', PROMPT, [])).toEqual([]);
     expect(cifrasInventadas('Respuesta en 48h laborables como máximo.', PROMPT, [])).toEqual([]);
     expect(cifrasInventadas('Con 10 llamadas a la semana, la libreta se llena rápido.', PROMPT, [TALLER])).toEqual([]);

@@ -58,7 +58,7 @@ describe('la propuesta queda atada a sus condiciones', () => {
 
   test('versión, huella y productos van en la instantánea y cambian su huella', () => {
     expect(p.condiciones?.generales.version).toBe(2);
-    expect(p.condiciones?.particulares).toEqual({ version: 1, huella: huellaParticulares(['web_completa'], 'es') });
+    expect(p.condiciones?.particulares).toEqual({ version: 2, huella: huellaParticulares(['web_completa'], 'es') });
     expect('productos' in p).toBe(false);
     const otra = construirInstantanea(validarContenido(con({ productos: ['web_esencial'] })), META);
     expect(hashOferta(otra)).not.toBe(hashOferta(p));

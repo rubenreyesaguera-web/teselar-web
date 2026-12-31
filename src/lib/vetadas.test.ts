@@ -85,7 +85,7 @@ describe('catalogo de la fase 3 (Ruben, 16-17/12)', () => {
     }
   });
 
-  test('una pieza y un formulario en vez de la de tecnicos, la conexion incluida y un solo mantenimiento', () => {
+  test('un formulario junto al programa, la conexion incluida y un solo mantenimiento', () => {
     for (const lng of LNG) {
       const sv = dictionaries[lng].services;
       expect(sv.s8.f2).toContain('690€');

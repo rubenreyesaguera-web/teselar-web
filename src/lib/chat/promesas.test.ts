@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { prometeWhatsAppAlCorreo } from './promesas';
+import { EN_LA_CHARLA, mandaFuera, prometeWhatsAppAlCorreo } from './promesas';
 
 describe('TesS no promete pasar el WhatsApp al correo', () => {
   test('lo que dijo en las baterías del 20 y el 23/11 se detecta, en los tres idiomas', () => {
@@ -17,4 +17,31 @@ describe('TesS no promete pasar el WhatsApp al correo', () => {
     expect(prometeWhatsAppAlCorreo('Si quieres, Rubén lo mira contigo en una charla gratuita de 30 minutos. ¿Te paso el enlace?')).toBe(false);
     expect(prometeWhatsAppAlCorreo('Escríbele por WhatsApp al +34 653 232 735 y te contesta él.')).toBe(false);
   });
+});
+
+test('mandar a un programa de fuera se detecta; hablar de lo de Ruben, no (Ruben, 31/12)', () => {
+  for (const t of [
+    'Para algo tan directo como presupuestos y facturas, un programa estándar de cuota mensual te puede servir si no te importa adaptarte a lo que traen de serie.',
+    'Si es solo una web sencilla, WordPress te sirve.',
+    'Un programa de quota mensual et pot servir.',
+    'A standard monthly program may be enough for you.',
+    'Para una web sencilla, WordPress puede servirte si tienes tiempo para configurarlo.',
+    'WordPress está bien si tienes tiempo y ganas de pelearte con plugins.',
+    'Per fer només factures et basta amb qualsevol programa de facturació que ja existeixi.',
+    'Doncs si només necessites fer factures, no et cal un programa a mida, i ho pots resoldre amb un programa de quota senzill.',
+    'Per a això no et cal una cosa a mida, sinó un programa de facturació senzill dels que ja hi ha al mercat.',
+    'Holded está muy bien para llevar la contabilidad y las facturas, pero no hace a medida los procesos específicos.',
+    'WordPress puede servir si tienes tiempo y ganas de configurarlo.',
+    'Un programa de cuota mensual te guarda los datos, pero no te hace los presupuestos.',
+  ]) expect(mandaFuera(t)).toBe(true);
+  for (const t of [
+    ...Object.values(EN_LA_CHARLA),
+    'Rubén no monta plantillas ni usa WordPress, sino que hace cada web desde cero.',
+    'Si un programa entero es más de lo que necesitas, una automatización sencilla de 690€ + IVA te puede servir.',
+    'Si ya tienes un programa de facturación, Rubén le pasa los datos.',
+    'Las facturas salen en PDF y llegas cumpliendo con Verifactu, con el módulo de Rubén o con un programa que cumpla, conectado.',
+    'Rubén no hace programas de cuota mensual.',
+    '¿Con qué programa de facturación trabajas ahora?',
+    'El programa de gestión a medida te encaja si llevas clientes, trabajos y facturas por separado.',
+  ]) expect(mandaFuera(t)).toBe(false);
 });

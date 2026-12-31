@@ -217,10 +217,10 @@ export const GLOSARIO: Termino[] = [
         entradilla: 'Un programa de gestión, o ERP, es el sitio donde llevas tu negocio: clientes, trabajos, facturas o stock, en vez de repartidos entre Excel, papel y WhatsApp. Uno a medida hace lo que tú haces, en el orden en que lo haces.',
         apartados: [
           { q: '¿A medida o de serie?', a: 'Uno de serie te obliga a trabajar como lo pensó otro, y muchos cobran por cada usuario. Uno a medida se hace sobre tu forma de trabajar y no pagas por usuario.' },
-          { q: '¿Qué partes tiene?', a: 'Depende del negocio, pero casi siempre tres: los clientes y lo que tienen contratado, el trabajo de los técnicos, y las facturas y el stock.' },
+          { q: '¿Qué partes tiene?', a: 'Depende del negocio. Las más habituales: los clientes y lo que tienen contratado, el trabajo de cada día, el stock, y las facturas y los gastos.' },
         ],
         ejemplo: 'Imagina una empresa de instalaciones de Blanes con cinco técnicos. Hoy los avisos llegan por WhatsApp, el parte se rellena en papel y la factura sale días después. Con un programa de gestión, el aviso entra, el técnico lo ve en el móvil, cierra el parte allí mismo y la factura sale de ese parte.',
-        mio: 'Lo hago en tres piezas que se combinan: clientes y contratos, técnicos y trabajos, y facturas y stock. 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA, y sin pagar por usuario. Se empieza por la auditoría, de 150€, que se descuentan del proyecto.',
+        mio: 'Lo hago por procesos, hasta nueve, combinados como quieras: trabajos y partes, facturas y cobros, stock y pedidos… Con tres, 5.900€; cada uno más, unos 1.670€; los nueve, 15.930€, + IVA, y sin pagar por usuario. Se empieza por la auditoría, de 150€, que se descuentan del proyecto.',
       },
       ca: {
         nombre: 'Programa de gestió (ERP)',
@@ -228,10 +228,10 @@ export const GLOSARIO: Termino[] = [
         entradilla: 'Un programa de gestió, o ERP, és el lloc on portes el teu negoci: clients, feines, factures o estoc, en lloc de repartits entre Excel, paper i WhatsApp. Un a mida fa el que fas tu, en l’ordre en què ho fas.',
         apartados: [
           { q: 'A mida o de sèrie?', a: 'Un de sèrie t’obliga a treballar com ho va pensar un altre, i molts cobren per cada usuari. Un a mida es fa sobre la teva manera de treballar i no pagues per usuari.' },
-          { q: 'Quines parts té?', a: 'Depèn del negoci, però gairebé sempre tres: els clients i el que tenen contractat, la feina dels tècnics, i les factures i l’estoc.' },
+          { q: 'Quines parts té?', a: 'Depèn del negoci. Les més habituals: els clients i el que tenen contractat, la feina de cada dia, l’estoc, i les factures i les despeses.' },
         ],
         ejemplo: 'Imagina una empresa d’instal·lacions de Blanes amb cinc tècnics. Avui els avisos arriben per WhatsApp, el full de treball s’omple en paper i la factura surt dies després. Amb un programa de gestió, l’avís entra, el tècnic el veu al mòbil, tanca el full allà mateix i la factura surt d’aquest full.',
-        mio: 'El faig en tres peces que es combinen: clients i contractes, tècnics i feines, i factures i estoc. 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA, i sense pagar per usuari. Es comença per l’auditoria, de 150€, que es descompten del projecte.',
+        mio: 'El faig per processos, fins a nou, combinats com vulguis: feines i parts, factures i cobraments, estoc i comandes… Amb tres, 5.900€; cadascun de més, uns 1.670€; tots nou, 15.930€, + IVA, i sense pagar per usuari. Es comença per l’auditoria, de 150€, que es descompten del projecte.',
       },
     },
   },
@@ -248,7 +248,7 @@ export const GLOSARIO: Termino[] = [
           { q: '¿Es lo mismo que un programa de gestión?', a: 'Es una parte: la de los clientes. Un programa de gestión lleva, además, los trabajos, las facturas o el stock.' },
         ],
         ejemplo: 'Imagina una inmobiliaria de Lloret: cada comercial apunta a sus compradores en su libreta. Con un CRM, quien coge el teléfono ve qué buscaba ese comprador y qué pisos se le enseñaron.',
-        mio: 'En el programa de gestión que hago, la pieza de clientes y contratos hace de CRM, y se puede juntar con las de técnicos y facturas.',
+        mio: 'En el programa de gestión que hago, la ficha de cada cliente va siempre incluida. Si eliges también contratos y vencimientos, y seguimiento de clientes, tienes tu CRM, y lo combinas con lo que necesites, como trabajos o facturas.',
       },
       ca: {
         nombre: 'CRM',
@@ -259,7 +259,7 @@ export const GLOSARIO: Termino[] = [
           { q: 'És el mateix que un programa de gestió?', a: 'És una part: la dels clients. Un programa de gestió porta, a més, les feines, les factures o l’estoc.' },
         ],
         ejemplo: 'Imagina una immobiliària de Lloret: cada comercial apunta els seus compradors a la seva llibreta. Amb un CRM, qui agafa el telèfon veu què buscava aquell comprador i quins pisos se li van ensenyar.',
-        mio: 'Al programa de gestió que faig, la peça de clients i contractes fa de CRM, i es pot ajuntar amb les de tècnics i factures.',
+        mio: 'Al programa de gestió que faig, la fitxa de cada client hi va sempre inclosa. Si tries també contractes i venciments, i seguiment de clients, tens el teu CRM, i el combines amb el que necessitis, com feines o factures.',
       },
     },
   },
