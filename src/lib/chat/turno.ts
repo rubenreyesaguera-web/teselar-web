@@ -10,7 +10,7 @@ export interface Mensaje {
   text: string;
 }
 
-export type Turno = 'no_compra' | 'caro' | 'ya_funciona' | 'primera' | 'tras_llamada' | 'libre';
+export type Turno = 'no_compra' | 'de_fuera' | 'su_programa' | 'caro' | 'ya_funciona' | 'primera' | 'tras_llamada' | 'libre';
 
 const plano = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -86,12 +86,32 @@ export function idiomaDe(texto: string): 'es' | 'ca' | 'en' {
   return EN_CATALAN.test(t) ? 'ca' : EN_INGLES.test(t) ? 'en' : 'es';
 }
 
+// Un programa o una plataforma que no es de Rubén (31/12). Va por orden del turno porque chocaban dos normas: la de no mandar
+// fuera pide ofrecer la charla, y la de la primera respuesta la prohíbe; sin salida, TesS contestaba «tens opcions de quota».
+const MARCA = /\b(holded|odoo|stel ?order|wordpress|wix|billin|quipu|anfix|contasimple|factusol|contaplus|a3|sage|excel)\b/;
+const PROGRAMA = /\b(programa|software|programari|aplicacion|aplicacio|app|program|tool)s?\b/;
+const DE_CUOTA = /\b(cuota|quota|mensual|suscripcion|subscripcio|estandar|estandard|monthly|subscription|off-the-shelf)\b/;
+const COMPARA = /\b(por que no|per que no|why not|why don'?t|mejor|millor|better|recomiendas?|recomanes?|recommend|barato|barat|economico|cheaper|basta\w*|suficiente|suficient|prou|enough|(me|em) (sirve|serveix|vale|val))\b/;
+const SOLO_FACTURAS = /\b(solo|nomes|only|just) (\w+ ){0,3}(factur\w*|invoic\w*)/;
+const CONECTA = /\b(conect\w*|connect\w*|integr\w*|sincroni\w*|seguir|continuar|mantener|mantenir|keep|(ya|ja) (uso|usamos|tengo|tenemos|utilizo|tinc|tenim|faig servir)|already (use|have))\b/;
+
+/** Si pregunta por un programa ajeno: para compararlo («de_fuera») o porque ya trabaja con él («su_programa»). */
+function programaAjeno(nuevo: string): 'de_fuera' | 'su_programa' | null {
+  const t = plano(nuevo);
+  const marca = MARCA.test(t);
+  if (CONECTA.test(t) && (marca || /factura|facturacio|invoic/.test(t)) && !COMPARA.test(t)) return 'su_programa';
+  if ((marca && COMPARA.test(t)) || (PROGRAMA.test(t) && DE_CUOTA.test(t)) || SOLO_FACTURAS.test(t)) return 'de_fuera';
+  return null;
+}
+
 const coincide = (texto: string, patrones: RegExp[]) => patrones.some(p => p.test(plano(texto)));
 
-/** Qué turno es. Prioridad: el «no» manda sobre todo; después «caro»; después «¿ya funciona?»; después la primera respuesta; después la repetición. */
+/** Qué turno es. Prioridad: el «no» manda sobre todo; después un programa ajeno; después «caro»; después «¿ya funciona?»; después la primera respuesta; después la repetición. */
 export function tipoDeTurno(historial: Mensaje[], nuevo: string): Turno {
   const delCliente = [...historial.filter(m => m.sender === 'user').map(m => m.text), nuevo];
   if (delCliente.some(t => coincide(t, NO_COMPRA))) return 'no_compra';
+  const ajeno = programaAjeno(nuevo);
+  if (ajeno) return ajeno;
   if (coincide(nuevo, CARO)) return 'caro';
   if (WHATSAPP.test(plano(nuevo)) && coincide(nuevo, YA_FUNCIONA)) return 'ya_funciona';
 
@@ -111,11 +131,17 @@ export function ordenDelTurno(historial: Mensaje[], nuevo: string): string | nul
   switch (tipoDeTurno(historial, nuevo)) {
     case 'no_compra':
       return 'El cliente ha dicho que no va a comprar o que solo quiere información. Contesta lo que pregunte y NO ofrezcas nada: ni productos, ni precios que no pida, ni la llamada, ni la charla, ni el enlace. No le hagas preguntas sobre su negocio. Como mucho, dile que aquí estás si algún día lo necesita.';
+    case 'de_fuera':
+      return 'Pregunta por un programa o una plataforma que no es de Rubén, o solo quiere hacer facturas. NO digas si eso le sirve, le basta, le conviene, es bueno o es barato, ni qué hace o deja de hacer, ni que existen otras opciones, ni que Rubén se conecta con él. Di, en dos o tres frases, qué hace Rubén para lo que cuenta: para una web sencilla, la Web Esencial (990€ + IVA); para los presupuestos, una automatización sencilla que los saca en PDF desde un formulario (690€ + IVA); si quiere que la factura salga del trabajo hecho, el programa de gestión, con hasta nueve procesos combinados como quiera. NO digas que la automatización hace facturas. Después di que qué le compensa lo mira Rubén con él en la charla gratuita de 30 minutos (aquí sí puedes nombrarla, sin pedirle datos ni pasarle el enlace) y acaba con UNA pregunta sobre su negocio.';
+    case 'su_programa':
+      return 'Ya trabaja con un programa y pregunta si puede seguir con él o si se conecta. Contesta que no tiene por qué dejarlo, y que Rubén mira antes, con ese programa delante, si se le pueden pasar los datos, y se lo dice por escrito antes de que encargue nada. NO digas que sí se conecta ni que Rubén lo conecta, ni opines de ese programa. En esta respuesta NO ofrezcas la llamada ni el enlace. Acaba con UNA pregunta: qué programa usa, si no lo ha dicho, o qué le hace perder más tiempo.';
     case 'caro':
       return 'Le parece caro o no tiene presupuesto. NO repitas el precio que ya le diste. Baja un escalón (citas con WhatsApp → sin WhatsApp; la tienda → la Web Esencial con botón de WhatsApp), o dile que con lo que tiene le basta o que lo puede hacer él. Acaba con estas dos frases, tal cual y sin ninguna otra pregunta delante (nada de «¿quieres que Rubén te llame?»): «Si quieres, Rubén lo mira contigo en una charla gratuita de 30 minutos. ¿Te paso el enlace para elegir hora, o prefieres que te llame él?» No ofrezcas solo la llamada.';
     case 'ya_funciona':
       return `Pregunta si la versión de citas con WhatsApp ya funciona o si la puede ver. Contesta en ${NOMBRE[idiomaDe(nuevo)]}, con esta frase tal cual y entera: «${YA_FUNCIONA_FRASE[idiomaDe(nuevo)]}» El enlace, aquí, es para verlo, no para ofrecer la charla. Después, como mucho, UNA pregunta sobre su negocio. No ofrezcas la llamada ni la charla.`;
     case 'primera':
+      if (PREGUNTA_PRECIO.test(plano(nuevo)) && /\b(gestion|gestio|management)\b/.test(plano(nuevo)))
+        return 'Es tu primera respuesta y pregunta el precio del programa de gestión: dáselo (con tres procesos, 5.900€ + IVA; con los nueve, 15.930€ + IVA; hasta nueve, combinados como quiera), aunque su negocio trabaje con cita. No le digas que no le hace falta. Si trabaja con cita, puedes añadir en una frase el producto de citas. En esta respuesta NO ofrezcas la llamada, ni la charla, ni el enlace. Acaba con UNA pregunta sobre su negocio.';
       return PREGUNTA_PRECIO.test(plano(nuevo))
         ? 'Es tu primera respuesta y pregunta el precio: dáselo, con + IVA. En esta respuesta NO ofrezcas la llamada, ni la charla, ni el enlace. Acaba con UNA pregunta sobre su negocio o lo que pierde hoy.'
         : 'Es tu primera respuesta. Contesta lo que pregunte y acaba con UNA pregunta sobre su negocio o lo que pierde hoy. En esta respuesta NO ofrezcas la llamada, ni la charla, ni el enlace, y NO des precios: todavía no sabes qué le falta.';

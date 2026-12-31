@@ -177,20 +177,20 @@ export const dictionaries = {
       s8: {
         title: '08. Programas de gestión a medida',
         // Version corta para la fila de la portada (15/12); la entera, en la pagina del servicio.
-        paso_corto: 'Tres piezas que se combinan: 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€. Empieza por la auditoría.',
-        paso: 'Tres piezas que se combinan: 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€. Sin pagar por usuario. Empieza por la auditoría (150 €, se descuentan): en ella confirmamos que te sirve y vemos qué hay que añadir para tu negocio, que se presupuesta aparte. Si no veo nada que te compense, te lo digo y no hay propuesta.',
-        ideal: 'Negocios que quieren llevar en un solo sitio lo que hoy tienen repartido entre Excel, papel y WhatsApp: sus clientes y lo que tiene contratado cada uno, el trabajo de sus técnicos o sus facturas y su stock.',
-        corta: 'Clientes, técnicos y facturas en un solo sitio, en vez de en Excel, papel y WhatsApp.',
-        price: '5.900€ por pieza',
-        tag: 'Clientes · Técnicos · Facturación',
-        f1: 'Clientes y contratos: historial, documentos y lo que tiene contratado cada uno, con vencimientos y avisos de renovación o revisión',
-        f2: 'Técnicos y avisos: asignación, horas y materiales por obra, partes con fotos y firma del cliente, y fichajes. Si solo necesitas apuntar horas y material de cada trabajo, un formulario en el móvil la sustituye: 690€, con un 15 % menos al ir con otra pieza',
-        f3: 'Facturación y stock: presupuestos y facturas que salen de lo hecho, lo que te deben, y tu stock con aviso antes de que se acabe. Las facturas, en PDF hasta que Verifactu sea obligatorio para ti; llegas cumpliendo sin pagar más: con mi módulo o, si no está a tiempo, con un programa que cumpla, conectado',
+        paso_corto: 'Hasta nueve procesos, combinados como quieras: con tres, 5.900€; con los nueve, 15.930€. Empieza por la auditoría.',
+        paso: 'En la auditoría (150 €, que se descuentan) medimos dónde se te va el tiempo y eliges con eso delante. Si no veo nada que te compense, te lo digo y no hay propuesta.',
+        ideal: 'Negocios que quieren llevar en un solo sitio lo que hoy tienen repartido entre Excel, papel y WhatsApp: sus clientes, el trabajo de cada día, sus facturas o su stock.',
+        corta: 'Clientes, trabajos y facturas en un solo sitio, en vez de en Excel, papel y WhatsApp.',
+        price: '5.900€ — 15.930€',
+        tag: 'Clientes · Trabajo · Dinero',
+        f1: 'Ficha de cada cliente con su historial y sus documentos, agenda, tareas y un panel con las cifras del negocio. Cada uno ve lo que le toca',
+        f2: '¿No coges «Trabajos y partes» ni «Obras y proyectos», pero quieres apuntar las horas y el material? Basta un formulario en el móvil: 690€, con un 15 % menos al ir con el programa',
+        f3: 'Si eliges facturas y cobros, las facturas salen en PDF hasta que Verifactu sea obligatorio para ti; llegas cumpliendo sin pagar más: con mi módulo o, si no está a tiempo, con un programa que cumpla, conectado, y esa cuota la pago yo',
         f4: 'Sin límite de usuarios, en cuentas a tu nombre (la base de datos, unos 22€/mes, la pagas tú directamente)',
         f5: 'Funciona en el móvil, la tablet y el ordenador. En el móvil, también sin cobertura: guarda lo que se apunta y lo envía al volver la señal.',
-        f6: 'Panel con las cifras del negocio, agenda, tareas y roles: cada uno ve lo que le toca',
+        f6: 'Lo que no esté en tus procesos se presupuesta aparte, antes de empezar. Traer los datos que ya tienes lo miramos en la auditoría y sale en la propuesta con su precio',
         f7: 'El programa es tuyo con su código cuando lo has pagado entero',
-        f8: 'Pagas por partes, contra lo que ves funcionando: señal del 10% y 4 cuotas, cuando apruebas el diseño, cuando pruebas el núcleo, cuando tu equipo ya trabaja con él y tras unas semanas de uso real',
+        f8: 'Pagas por partes, contra lo que ves funcionando: señal del 10% y 4 cuotas, cuando apruebas el diseño, cuando pruebas la parte principal, cuando tu equipo ya trabaja con él y tras unas semanas de uso real',
         f9: 'Formación de tu equipo en persona, 1 semana de ajustes en vivo y el primer año de mantenimiento incluido; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, sin permanencia'
       },
       s9: {
@@ -263,7 +263,7 @@ export const dictionaries = {
       payment: {
         title: 'Formas de pago y condiciones',
         methods: 'Transferencia bancaria.',
-        conditions: 'Condiciones: Para contratar solo se pide una señal del 10% (mínimo 150€). El resto se reparte sin intereses en 3 o 4 cuotas, y cada una se paga contra una entrega —el diseño, el núcleo funcionando, el despliegue y la aceptación—, no contra una fecha del calendario. Y si ya has pagado la Auditoría de Procesos y aceptas la propuesta en los 30 días siguientes, esos 150€ cuentan como parte de la señal: si la señal es de 150€, no pagas nada para empezar, y si es mayor, solo la diferencia (con una señal de 200€, pagas 50€). Todos los precios son + IVA.'
+        conditions: 'Condiciones: Para contratar solo se pide una señal del 10% (mínimo 150€). El resto se reparte sin intereses en 3 o 4 cuotas, y cada una se paga contra una entrega —el diseño, la parte principal funcionando, el despliegue y la aceptación—, no contra una fecha del calendario. Y si ya has pagado la Auditoría de Procesos y aceptas la propuesta en los 30 días siguientes, esos 150€ cuentan como parte de la señal: si la señal es de 150€, no pagas nada para empezar, y si es mayor, solo la diferencia (con una señal de 200€, pagas 50€). Todos los precios son + IVA.'
       }
     },
     values: {
@@ -275,7 +275,7 @@ export const dictionaries = {
       },
       v2: {
         title: 'Hecho a mano',
-        desc: 'Las webs y los programas los hago a medida y de cero, sin veinte plugins de autores distintos que tengan que llevarse bien. Por eso va rápido y, si algo falla, sabes a quién llamar. Y si para lo tuyo te basta con WordPress, te lo digo. La tienda online es la excepción: va sobre Shopify, y en las preguntas te explico por qué.'
+        desc: 'Las webs y los programas los hago a medida y de cero, sin veinte plugins de autores distintos que tengan que llevarse bien. Por eso va rápido y, si algo falla, sabes a quién llamar. La tienda online es la excepción: va sobre Shopify, y en las preguntas te explico por qué.'
       },
       v3: {
         title: 'Cerca de ti',
@@ -336,7 +336,7 @@ export const dictionaries = {
       },
       q7: {
         q: '¿Cómo se paga un proyecto?',
-        a: 'Una señal del 10% para contratar, con un mínimo de 150€, y el resto en 3 o 4 cuotas sin intereses. Lo importante: cada cuota se paga contra una entrega —el diseño y el alcance, el núcleo funcionando, el despliegue y la aceptación—, no contra una fecha. Así no pagas por adelantado un trabajo que todavía no has visto. Y si ya pagaste la Auditoría de Procesos y aceptas en los 30 días siguientes, esos 150€ se descuentan de la señal: en un proyecto de 5.900€ la señal son 590€, así que pagarías 440€. Se paga por transferencia bancaria.'
+        a: 'Una señal del 10% para contratar, con un mínimo de 150€, y el resto en 3 o 4 cuotas sin intereses, según el proyecto (un programa de gestión, siempre 4). Lo importante: cada cuota se paga contra una entrega —el diseño y el alcance, la parte principal funcionando, el despliegue y la aceptación—, no contra una fecha. Así no pagas por adelantado un trabajo que todavía no has visto. Y si ya pagaste la Auditoría de Procesos y aceptas en los 30 días siguientes, esos 150€ se descuentan de la señal: en un proyecto de 5.900€ la señal son 590€, así que pagarías 440€. Se paga por transferencia bancaria.'
       },
       q8: {
         q: '¿Qué es la Auditoría de Procesos y para qué sirve?',
@@ -356,7 +356,7 @@ export const dictionaries = {
       },
       q12: {
         q: '¿Por qué no me haces la web en WordPress, que sale más barata?',
-        a: 'Porque no siempre te conviene, y prefiero decírtelo antes de cobrarte. Si lo que necesitas es una web de tres páginas que vas a mirar poco, WordPress te sirve y habrá quien te la haga por menos que yo: no te voy a vender lo contrario. Donde la cosa cambia es cuando la web tiene que hacer algo además de estar bonita — hablar con tu agenda, con tu programa de gestión o con tu WhatsApp, o quitarte de encima algo que hoy haces a mano. Ahí una web de plantilla se resuelve añadiendo plugins de terceros, y cada plugin es una actualización que puede romper otra cosa, a veces una licencia anual, y siempre alguien a quien llamar que no eres tú. Lo hago a medida y de cero, así que no hay veinte piezas de veinte autores distintos que tengan que llevarse bien. Y el mantenimiento lo hago yo, que es la diferencia que de verdad se nota al segundo año. Si aun así WordPress es lo que te encaja, te lo digo en la charla y no te cobro por descubrirlo.'
+        a: 'Porque se nota cuando la web tiene que hacer algo además de estar bonita — hablar con tu agenda, con tu programa de gestión o con tu WhatsApp, o quitarte de encima algo que hoy haces a mano. Ahí una web de plantilla se resuelve añadiendo plugins de terceros, y cada plugin es una actualización que puede romper otra cosa, a veces una licencia anual, y siempre alguien a quien llamar que no eres tú. Lo hago a medida y de cero, así que no hay veinte piezas de veinte autores distintos que tengan que llevarse bien. Y el mantenimiento lo hago yo, que es la diferencia que de verdad se nota al segundo año. Si lo que necesitas es sencillo, la Web Esencial cuesta 990€ + IVA.'
       },
       q13: {
         q: '¿Y si no pago el mantenimiento, o no lo renuevo cuando acabe el año incluido?',
@@ -382,7 +382,7 @@ export const dictionaries = {
       },
       q16: {
         q: '¿Por qué una web tuya si mi programa inmobiliario ya me da una?',
-        a: 'Si la que te da tu programa te basta, quédate con ella: no te voy a vender lo contrario. La diferencia está en tres cosas. La primera, que sea tuya de verdad: la del programa suele salir de su catálogo de plantillas, con la misma base que usan otras agencias, y esta se hace para ti, con tu marca, tus zonas y cómo quieres que el comprador extranjero vea tus pisos. La segunda, que no dependa del programa: si un día cambias de programa, tu web se queda y solo hay que conectarla al nuevo; con la del programa, si te vas, te quedas sin web. Y la tercera, que te encuentren por tu zona y en cada idioma: el SEO y los idiomas se hacen a mano para la Costa Brava, para que te busquen a ti y no solo te vean en un portal al lado de todas las demás. He medido en el móvil las webs que dan los programas a dos agencias de Lloret: tardan entre 8 y 16 segundos en enseñar lo principal, y Google considera bueno menos de 2,5. La tuya se hace para que cargue rápido, y te enseño la medida antes de que pagues la última parte.'
+        a: 'Por tres cosas. La primera, que sea tuya de verdad: la del programa suele salir de su catálogo de plantillas, con la misma base que usan otras agencias, y esta se hace para ti, con tu marca, tus zonas y cómo quieres que el comprador extranjero vea tus pisos. La segunda, que no dependa del programa: si un día cambias de programa, tu web se queda y solo hay que conectarla al nuevo; con la del programa, si te vas, te quedas sin web. Y la tercera, que te encuentren por tu zona y en cada idioma: el SEO y los idiomas se hacen a mano para la Costa Brava, para que te busquen a ti y no solo te vean en un portal al lado de todas las demás. He medido en el móvil las webs que dan los programas a dos agencias de Lloret: tardan entre 8 y 16 segundos en enseñar lo principal, y Google considera bueno menos de 2,5. La tuya se hace para que cargue rápido, y te enseño la medida antes de que pagues la última parte.'
       },
       q17: {
         q: '¿Por qué la tienda va sobre Shopify si tus webs las haces a mano?',
@@ -747,20 +747,20 @@ export const dictionaries = {
       },
       s8: {
         title: '08. Programes de gestió a mida',
-        paso_corto: 'Tres peces que es combinen: 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€. Comença per l’auditoria.',
-        paso: 'Tres peces que es combinen: 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€. Sense pagar per usuari. Comença per l’auditoria (150 €, es descompten): hi confirmem que et serveix i veiem què cal afegir per al teu negoci, que es pressuposta a part. Si no veig res que et compensi, t’ho dic i no hi ha proposta.',
-        ideal: 'Negocis que volen portar en un sol lloc el que avui tenen repartit entre Excel, paper i WhatsApp: els seus clients i el que té contractat cadascun, la feina dels seus tècnics o les seves factures i el seu estoc.',
-        corta: 'Clients, tècnics i factures en un sol lloc, i no en Excel, paper i WhatsApp.',
-        price: '5.900€ per peça',
-        tag: 'Clients · Tècnics · Facturació',
-        f1: 'Clients i contractes: historial, documents i el que té contractat cadascun, amb venciments i avisos de renovació o revisió',
-        f2: 'Tècnics i avisos: assignació, hores i materials per obra, parts amb fotos i signatura del client, i fitxatges. Si només necessites apuntar hores i material de cada feina, un formulari al mòbil la substitueix: 690€, amb un 15 % menys en anar amb una altra peça',
-        f3: 'Facturació i estoc: pressupostos i factures que surten de la feina feta, el que et deuen, i el teu estoc amb avís abans que s’acabi. Les factures, en PDF fins que Verifactu sigui obligatori per a tu; hi arribes complint sense pagar més: amb el meu mòdul o, si no és a temps, amb un programa que compleixi, connectat',
+        paso_corto: 'Fins a nou processos, combinats com vulguis: amb tres, 5.900€; amb tots nou, 15.930€. Comença per l’auditoria.',
+        paso: 'A l’auditoria (150 €, que es descompten) mesurem on se te’n va el temps i tries amb això al davant. Si no veig res que et compensi, t’ho dic i no hi ha proposta.',
+        ideal: 'Negocis que volen portar en un sol lloc el que avui tenen repartit entre Excel, paper i WhatsApp: els seus clients, la feina de cada dia, les seves factures o el seu estoc.',
+        corta: 'Clients, feines i factures en un sol lloc, i no en Excel, paper i WhatsApp.',
+        price: '5.900€ — 15.930€',
+        tag: 'Clients · Feina · Diners',
+        f1: 'Fitxa de cada client amb el seu historial i els seus documents, agenda, tasques i un panell amb les xifres del negoci. Cadascú veu el que li toca',
+        f2: 'No agafes «Feines i parts» ni «Obres i projectes», però vols apuntar les hores i el material? N’hi ha prou amb un formulari al mòbil: 690€, amb un 15 % menys en anar amb el programa',
+        f3: 'Si tries factures i cobraments, les factures surten en PDF fins que Verifactu sigui obligatori per a tu; hi arribes complint sense pagar més: amb el meu mòdul o, si no és a temps, amb un programa que compleixi, connectat, i aquesta quota la pago jo',
         f4: 'Sense límit d’usuaris, en comptes a nom teu (la base de dades, uns 22€/mes, la pagues tu directament)',
         f5: 'Funciona al mòbil, la tauleta i l’ordinador. Al mòbil, també sense cobertura: desa el que s’apunta i ho envia quan torna el senyal.',
-        f6: 'Panell amb les xifres del negoci, agenda, tasques i rols: cadascú veu el que li toca',
+        f6: 'El que no sigui als teus processos es pressuposta a part, abans de començar. Portar-hi les dades que ja tens ho mirem a l’auditoria i surt a la proposta amb el seu preu',
         f7: 'El programa és teu amb el seu codi quan l’has pagat sencer',
-        f8: 'Pagues per parts, contra el que veus funcionant: senyal del 10% i 4 quotes, quan aproves el disseny, quan proves el nucli, quan el teu equip ja hi treballa i després d’unes setmanes d’ús real',
+        f8: 'Pagues per parts, contra el que veus funcionant: senyal del 10% i 4 quotes, quan aproves el disseny, quan proves la part principal, quan el teu equip ja hi treballa i després d’unes setmanes d’ús real',
         f9: 'Formació del teu equip en persona, 1 setmana d’ajustaments en viu i el primer any de manteniment inclòs; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, sense permanència'
       },
       s9: {
@@ -832,7 +832,7 @@ export const dictionaries = {
       payment: {
         title: 'Formes de pagament i condicions',
         methods: 'Transferència bancària.',
-        conditions: 'Condicions: Per contractar només es demana un senyal del 10% (mínim 150€). La resta es reparteix sense interessos en 3 o 4 quotes, i cada una es paga contra una entrega —el disseny, el nucli funcionant, el desplegament i l\'acceptació—, no contra una data del calendari. I si ja has pagat l’Auditoria de Processos i acceptes la proposta en els 30 dies següents, aquests 150€ compten com a part del senyal: si el senyal és de 150€, no pagues res per començar, i si és més alt, només la diferència (amb un senyal de 200€, pagues 50€). Tots els preus són + IVA.'
+        conditions: 'Condicions: Per contractar només es demana un senyal del 10% (mínim 150€). La resta es reparteix sense interessos en 3 o 4 quotes, i cada una es paga contra una entrega —el disseny, la part principal funcionant, el desplegament i l\'acceptació—, no contra una data del calendari. I si ja has pagat l’Auditoria de Processos i acceptes la proposta en els 30 dies següents, aquests 150€ compten com a part del senyal: si el senyal és de 150€, no pagues res per començar, i si és més alt, només la diferència (amb un senyal de 200€, pagues 50€). Tots els preus són + IVA.'
       }
     },
     values: {
@@ -844,7 +844,7 @@ export const dictionaries = {
       },
       v2: {
         title: 'Fet a mà',
-        desc: 'Les webs i els programes els faig a mida i de zero, sense vint plugins d’autors diferents que s’hagin d’entendre. Per això va ràpid i, si alguna cosa falla, saps a qui trucar. I si per al teu cas en tens prou amb WordPress, t’ho dic. La botiga en línia és l’excepció: va sobre Shopify, i a les preguntes t’explico per què.'
+        desc: 'Les webs i els programes els faig a mida i de zero, sense vint plugins d’autors diferents que s’hagin d’entendre. Per això va ràpid i, si alguna cosa falla, saps a qui trucar. La botiga en línia és l’excepció: va sobre Shopify, i a les preguntes t’explico per què.'
       },
       v3: {
         title: 'A prop teu',
@@ -904,7 +904,7 @@ export const dictionaries = {
       },
       q7: {
         q: 'Com es paga un projecte?',
-        a: 'Un senyal del 10% per contractar, amb un mínim de 150€, i la resta en 3 o 4 quotes sense interessos. El que importa: cada quota es paga contra una entrega —el disseny i l\'abast, el nucli funcionant, el desplegament i l\'acceptació—, no contra una data. Així no pagues per avançat una feina que encara no has vist. I si ja vas pagar l\'Auditoria de Processos i acceptes en els 30 dies següents, aquests 150€ es descompten del senyal: en un projecte de 5.900€ el senyal són 590€, així que pagaries 440€. Es paga per transferència bancària.'
+        a: 'Un senyal del 10% per contractar, amb un mínim de 150€, i la resta en 3 o 4 quotes sense interessos, segons el projecte (un programa de gestió, sempre 4). El que importa: cada quota es paga contra una entrega —el disseny i l\'abast, la part principal funcionant, el desplegament i l\'acceptació—, no contra una data. Així no pagues per avançat una feina que encara no has vist. I si ja vas pagar l\'Auditoria de Processos i acceptes en els 30 dies següents, aquests 150€ es descompten del senyal: en un projecte de 5.900€ el senyal són 590€, així que pagaries 440€. Es paga per transferència bancària.'
       },
       q8: {
         q: 'Què és l\'Auditoria de Processos i per a què serveix?',
@@ -924,7 +924,7 @@ export const dictionaries = {
       },
       q12: {
         q: 'Per què no em fas la web en WordPress, que surt més barat?',
-        a: 'Perquè no sempre et convé, i prefereixo dir-t\'ho abans de cobrar-te. Si el que necessites és una web de tres pàgines que miraràs poc, WordPress et serveix i hi haurà qui te la faci per menys que jo: no et vendré el contrari. On la cosa canvia és quan la web ha de fer alguna cosa a més d\'estar bonica — parlar amb la teva agenda, amb el teu programa de gestió o amb el teu WhatsApp, o treure\'t de sobre alguna cosa que avui fas a mà. Allà una web de plantilla es resol afegint plugins de tercers, i cada plugin és una actualització que pot trencar una altra cosa, de vegades una llicència anual, i sempre algú a qui trucar que no ets tu. Ho faig a mida i de zero, així que no hi ha vint peces de vint autors diferents que s\'hagin d\'entendre. I el manteniment el faig jo, que és la diferència que de debò es nota el segon any. Si tot i així WordPress és el que t\'encaixa, t\'ho dic a la xerrada i no et cobro per descobrir-ho.'
+        a: 'Perquè es nota quan la web ha de fer alguna cosa a més d\'estar bonica — parlar amb la teva agenda, amb el teu programa de gestió o amb el teu WhatsApp, o treure\'t de sobre alguna cosa que avui fas a mà. Allà una web de plantilla es resol afegint plugins de tercers, i cada plugin és una actualització que pot trencar una altra cosa, de vegades una llicència anual, i sempre algú a qui trucar que no ets tu. Ho faig a mida i de zero, així que no hi ha vint peces de vint autors diferents que s\'hagin d\'entendre. I el manteniment el faig jo, que és la diferència que de debò es nota el segon any. Si el que necessites és senzill, la Web Essencial costa 990€ + IVA.'
       },
       q13: {
         q: 'I si no pago el manteniment, o no el renovo quan acabi l\'any inclòs?',
@@ -950,7 +950,7 @@ export const dictionaries = {
       },
       q16: {
         q: 'Per què una web teva si el meu programa immobiliari ja me’n dona una?',
-        a: 'Si el que et dona el teu programa et basta, queda-te’l: no et vendré el contrari. La diferència és en tres coses. La primera, que sigui teva de debò: la del programa sol sortir del seu catàleg de plantilles, amb la mateixa base que fan servir altres agències, i aquesta es fa per a tu, amb la teva marca, les teves zones i com vols que el comprador estranger vegi els teus pisos. La segona, que no depengui del programa: si un dia canvies de programa, la teva web es queda i només cal connectar-la al nou; amb la del programa, si te’n vas, et quedes sense web. I la tercera, que et trobin per la teva zona i en cada idioma: el SEO i els idiomes es fan a mà per a la Costa Brava, perquè et busquin a tu i no només et vegin en un portal al costat de totes les altres. He mesurat al mòbil les webs que donen els programes a dues agències de Lloret: triguen entre 8 i 16 segons a ensenyar el principal, i Google considera bo menys de 2,5. La teva es fa perquè carregui ràpid, i t’ensenyo la mesura abans que paguis l’última part.'
+        a: 'Per tres coses. La primera, que sigui teva de debò: la del programa sol sortir del seu catàleg de plantilles, amb la mateixa base que fan servir altres agències, i aquesta es fa per a tu, amb la teva marca, les teves zones i com vols que el comprador estranger vegi els teus pisos. La segona, que no depengui del programa: si un dia canvies de programa, la teva web es queda i només cal connectar-la al nou; amb la del programa, si te’n vas, et quedes sense web. I la tercera, que et trobin per la teva zona i en cada idioma: el SEO i els idiomes es fan a mà per a la Costa Brava, perquè et busquin a tu i no només et vegin en un portal al costat de totes les altres. He mesurat al mòbil les webs que donen els programes a dues agències de Lloret: triguen entre 8 i 16 segons a ensenyar el principal, i Google considera bo menys de 2,5. La teva es fa perquè carregui ràpid, i t’ensenyo la mesura abans que paguis l’última part.'
       },
       q17: {
         q: 'Per què la botiga va sobre Shopify si els teus webs els fas a mà?',
@@ -1296,18 +1296,18 @@ export const dictionaries = {
       },
       s8: {
         title: '08. Custom management software',
-        paso_corto: 'Three modules you can combine: 5,900€ each; two together, 10,915€; all three, 15,930€. It starts with the audit.',
-        paso: 'Three modules you can combine: 5,900€ each; two together, 10,915€; all three, 15,930€. No paying per user. It starts with the audit (150 €, deducted): there we confirm it suits you and see what needs adding for your business, which is quoted separately. If I see nothing worth it for you, I tell you and there is no proposal.',
-        ideal: 'Businesses that want to keep in one place what is now spread across Excel, paper and WhatsApp: their customers and what each one has contracted, the work of their technicians, or their invoices and stock.',
-        corta: 'Customers, technicians and invoices in one place, instead of spreadsheets, paper and WhatsApp.',
-        price: '5,900€ per piece',
-        tag: 'Customers · Technicians · Invoicing',
-        f1: 'Customers and contracts: history, documents and what each one has contracted, with expiry dates and renewal or service reminders',
-        f2: 'Technicians and jobs: assignment, hours and materials per job, job sheets with photos and customer signature, and clock-ins. If you only need to record hours and materials for each job, a form on the phone replaces it: 690€, 15% less when it goes with another piece',
-        f3: 'Invoicing and stock: quotes and invoices generated from the work done, what you are owed, and your stock with a warning before it runs out. Invoices in PDF until Verifactu becomes mandatory for you; you get there compliant at no extra cost: with my module or, if it is not ready in time, with a compliant program, connected',
+        paso_corto: 'Up to nine processes, combined however you like: with three, 5,900€; with all nine, 15,930€. It starts with the audit.',
+        paso: 'In the audit (150 €, deducted) we measure where your time goes and you choose with that in front of you. If I see nothing worth it for you, I tell you and there is no proposal.',
+        ideal: 'Businesses that want to keep in one place what is now spread across spreadsheets, paper and WhatsApp: their customers, the day-to-day work, their invoices or their stock.',
+        corta: 'Customers, jobs and invoices in one place, instead of spreadsheets, paper and WhatsApp.',
+        price: '5,900€ — 15,930€',
+        tag: 'Customers · Work · Money',
+        f1: 'A record for each customer with their history and documents, calendar, tasks and a dashboard with the business figures. Everyone sees what concerns them',
+        f2: 'Not choosing “Jobs and job sheets” or “Building work and projects”, but want to record hours and materials? A form on the phone is enough: 690€, 15% less when it goes with the software',
+        f3: 'If you choose invoices and payments, invoices come out in PDF until Verifactu becomes mandatory for you; you get there compliant at no extra cost: with my module or, if it is not ready in time, with a compliant program, connected, and I pay that fee',
         f4: 'No user limit, in accounts in your name (the database, about 22€/month, is paid by you directly)',
         f5: 'Works on phone, tablet and computer. On the phone, even with no signal: it keeps what you record and sends it when the signal comes back.',
-        f6: 'Dashboard with the business figures, calendar, tasks and roles: everyone sees what concerns them',
+        f6: 'Anything outside your processes is quoted separately, before we start. Bringing in the data you already have is something we look at in the audit, and it goes in the proposal with its price',
         f7: 'The software is yours, source code included, once you have paid for it in full',
         f8: 'You pay in stages, against what you see working: a 10% deposit and 4 instalments, when you approve the design, when you test the core, when your team is already working with it and after a few weeks of real use',
         f9: 'In-person training for your team, 1 week of live adjustments and the first year of maintenance included; after that, a single 60€/month Basic Plan for everything you have with me, with no lock-in'
@@ -1381,7 +1381,7 @@ export const dictionaries = {
       payment: {
         title: 'Payment terms and methods',
         methods: 'Bank transfer.',
-        conditions: 'Terms: A 10% deposit (minimum 150€) is all that is needed to start. The rest is split interest-free into 3 or 4 instalments, and each one is paid against a delivery —the design, the working core, the deployment and the acceptance—, not against a calendar date. And if you have already paid for the Process Audit and accept the proposal within the following 30 days, those 150€ count as part of the deposit: if the deposit is 150€, you pay nothing to start, and if it is higher, only the difference (with a 200€ deposit, you pay 50€). All prices are + VAT.'
+        conditions: 'Terms: A 10% deposit (minimum 150€) is all that is needed to start. The rest is split interest-free into 3 or 4 instalments, and each one is paid against a delivery —the design, the main part working, the deployment and the acceptance—, not against a calendar date. And if you have already paid for the Process Audit and accept the proposal within the following 30 days, those 150€ count as part of the deposit: if the deposit is 150€, you pay nothing to start, and if it is higher, only the difference (with a 200€ deposit, you pay 50€). All prices are + VAT.'
       }
     },
     values: {
@@ -1393,7 +1393,7 @@ export const dictionaries = {
       },
       v2: {
         title: 'Handmade',
-        desc: 'I build websites and software to measure and from scratch, not twenty plugins from different authors that all have to get along. That’s why it’s fast and, if something breaks, you know who to call. And if WordPress is enough for you, I will tell you. The online store is the exception: it runs on Shopify, and the questions below explain why.'
+        desc: 'I build websites and software to measure and from scratch, not twenty plugins from different authors that all have to get along. That’s why it’s fast and, if something breaks, you know who to call. The online store is the exception: it runs on Shopify, and the questions below explain why.'
       },
       v3: {
         title: 'Close to you',
@@ -1453,7 +1453,7 @@ export const dictionaries = {
       },
       q7: {
         q: 'How do I pay for a project?',
-        a: 'A 10% deposit to start, with a minimum of 150€, and the rest in 3 or 4 interest-free instalments. What matters: each instalment is paid against a delivery —the design and scope, the working core, the deployment and the acceptance—, not against a date. So you never pay in advance for work you have not seen. And if you already paid for the Process Audit and accept within the following 30 days, those 150€ come off the deposit: on a 5,900€ project the deposit is 590€, so you would pay 440€. Payment is by bank transfer.'
+        a: 'A 10% deposit to start, with a minimum of 150€, and the rest in 3 or 4 interest-free instalments, depending on the project (management software, always 4). What matters: each instalment is paid against a delivery —the design and scope, the main part working, the deployment and the acceptance—, not against a date. So you never pay in advance for work you have not seen. And if you already paid for the Process Audit and accept within the following 30 days, those 150€ come off the deposit: on a 5,900€ project the deposit is 590€, so you would pay 440€. Payment is by bank transfer.'
       },
       q8: {
         q: 'What is the Process Audit and what is it for?',
@@ -1473,7 +1473,7 @@ export const dictionaries = {
       },
       q12: {
         q: 'Why not build my site in WordPress? It is cheaper.',
-        a: 'Because it is not always the right call for you, and I would rather say so before charging you. If what you need is a three-page site you will barely touch, WordPress will do the job and someone will build it for less than I will: I am not going to pretend otherwise. What changes things is when the site has to do something besides look good — talk to your calendar, your management software or your WhatsApp, or take over something you do by hand today. On a template site that gets solved by adding third-party plugins, and every plugin is an update that can break something else, sometimes a yearly licence, and always someone to call who is not you. I build it to measure from scratch, so there are no twenty pieces from twenty different authors that have to get along. And I do the maintenance, which is the difference you actually notice in year two. If WordPress still turns out to be your best fit, I will tell you so in the intro call and I will not charge you for finding out.'
+        a: 'Because you notice it when the site has to do something besides look good — talk to your calendar, your management software or your WhatsApp, or take over something you do by hand today. On a template site that gets solved by adding third-party plugins, and every plugin is an update that can break something else, sometimes a yearly licence, and always someone to call who is not you. I build it to measure from scratch, so there are no twenty pieces from twenty different authors that have to get along. And I do the maintenance, which is the difference you actually notice in year two. If what you need is simple, the Essential Website costs 990€ + VAT.'
       },
       q13: {
         q: 'What if I stop paying for maintenance, or do not renew it when the included year ends?',
@@ -1499,7 +1499,7 @@ export const dictionaries = {
       },
       q16: {
         q: 'Why a website from you if my property program already gives me one?',
-        a: 'If the one your program gives you is enough, keep it: I will not sell you otherwise. The difference comes down to three things. First, that it is really yours: the program’s one usually comes from its template catalogue, on the same base other agencies use, while this one is built for you, with your brand, your areas and how you want foreign buyers to see your properties. Second, that it does not depend on the program: if one day you switch programs, your website stays and only needs connecting to the new one; with the program’s one, if you leave, you are left without a website. And third, that people find you by your area and in every language: SEO and languages are done by hand for the Costa Brava, so they search for you and do not just see you on a portal next to everyone else. I measured on mobile the websites that the programs give two agencies in Lloret: they take between 8 and 16 seconds to show the main content, and Google considers under 2.5 good. Yours is built to load fast, and I show you the measurement before you pay the last instalment.'
+        a: 'For three reasons. First, that it is really yours: the program’s one usually comes from its template catalogue, on the same base other agencies use, while this one is built for you, with your brand, your areas and how you want foreign buyers to see your properties. Second, that it does not depend on the program: if one day you switch programs, your website stays and only needs connecting to the new one; with the program’s one, if you leave, you are left without a website. And third, that people find you by your area and in every language: SEO and languages are done by hand for the Costa Brava, so they search for you and do not just see you on a portal next to everyone else. I measured on mobile the websites that the programs give two agencies in Lloret: they take between 8 and 16 seconds to show the main content, and Google considers under 2.5 good. Yours is built to load fast, and I show you the measurement before you pay the last instalment.'
       },
       q17: {
         q: 'Why is the shop on Shopify if you build your websites by hand?',

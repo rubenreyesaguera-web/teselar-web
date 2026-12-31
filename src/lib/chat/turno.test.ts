@@ -102,3 +102,12 @@ describe('orden del turno de TesS', () => {
     expect(ordenDelTurno(h, 'Inmovilla')).toBeNull();
   });
 });
+
+test('un programa ajeno tiene su orden, aunque sea la primera respuesta (Ruben, 31/12)', () => {
+  for (const t of ['¿Y por qué no uso Holded, que es más barato?', 'Només vull fer factures, no en tinc prou amb un programa de quota?', '¿Me recomiendas WordPress para una web sencilla?', '¿No me iría mejor un programa de cuota mensual?', 'Solo quiero hacer facturas'])
+    expect(tipoDeTurno([], t)).toBe('de_fuera');
+  for (const t of ['Ya uso un programa de facturación, ¿puedo seguir con él?', '¿Se conecta con Holded?'])
+    expect(tipoDeTurno([], t)).toBe('su_programa');
+  for (const t of ['¿Cuánto cuesta un programa de gestión para mi peluquería?', '¿Cuánto cuesta una web?', 'Pierdo facturas y presupuestos', '¿Hay cuota mensual?'])
+    expect(tipoDeTurno([], t)).toBe('primera');
+});

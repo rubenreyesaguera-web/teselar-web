@@ -18,6 +18,8 @@ import { GLOSARIO, IDIOMAS_GLOSARIO, rutaTermino, terminoPorSlug } from '../../.
 import { PaginaTermino, metadatosTermino } from './PaginaTermino';
 import { PieFamilias } from './PieFamilias';
 import { CabeceraPaginas } from '../../../../components/CabeceraPaginas';
+import { SeccionProcesos } from '../../../../components/SeccionProcesos';
+import { PROCESOS } from '../../../../data/procesos';
 import { Haces } from '../../../../components/portada/Haces';
 import '../../../../components/portada/base.css';
 import '../../../../components/portada/paginas.css';
@@ -111,6 +113,7 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
     { id: 'entrada', nombre: c.titulo },
     { id: 'precio', nombre: e.precio },
     ...(servicio.id === 'ia' ? [{ id: 'cerebro', nombre: tituloCerebro(idioma) }] : []),
+    ...(servicio.id === 'gestion' ? [{ id: 'procesos', nombre: PROCESOS[idioma].corto }] : []),
     { id: 'incluye', nombre: e.incluye },
     { id: 'no-entra', nombre: e.noEntra },
     ...(trabajo ? [{ id: 'funcionando', nombre: e.funcionando }] : []),
@@ -230,6 +233,8 @@ export default async function PaginaFamilia({ params }: { params: Params }) {
         </section>
 
         {servicio.id === 'ia' && <SeccionCerebro idioma={idioma} />}
+
+        {servicio.id === 'gestion' && <SeccionProcesos idioma={idioma} />}
 
         <section id="s-incluye" aria-labelledby="incluye">
           <Haces de="incluye" />

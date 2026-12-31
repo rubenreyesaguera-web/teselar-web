@@ -165,7 +165,7 @@ export const GREMIOS: Gremio[] = [
         ejemplo: {
           etiquetaCon: 'Con tu programa',
           sin: 'Lunes a primera hora. En el grupo hay sesenta mensajes del fin de semana: fotos de una caldera, alguien que pide un codo de 20, las horas del viernes de uno de tus técnicos y, en medio, el aviso de una comunidad que se ha quedado sin agua caliente. A fin de mes cuadras las horas a mano, porque nadie empieza ni acaba la jornada en el taller. Y la factura la haces copiando lo que encuentras en el grupo.',
-          con: 'El aviso entra con su dirección y se lo asignas a un técnico, que lo ve en el móvil. Allí apunta las horas, el material y las fotos, y el cliente firma el parte en la pantalla; si en el sótano no hay cobertura, se guarda y se envía al salir. Ficha desde la obra, no desde el taller. Y con la pieza de facturación, la factura sale del parte, sin volver a escribir nada.',
+          con: 'El aviso entra con su dirección y se lo asignas a un técnico, que lo ve en el móvil. Allí apunta las horas, el material y las fotos, y el cliente firma el parte en la pantalla; si en el sótano no hay cobertura, se guarda y se envía al salir. Ficha desde la obra, no desde el taller. Y si eliges también facturas y cobros, la factura sale del parte, sin volver a escribir nada.',
         },
         enlaces: ['Programa para gestionar avisos, técnicos y partes', 'Auditoría: cuántas horas se te van en papeles', 'Página web con un formulario para pedir avisos'],
         preguntas: [
@@ -190,7 +190,7 @@ export const GREMIOS: Gremio[] = [
         ejemplo: {
           etiquetaCon: 'Amb el teu programa',
           sin: 'Dilluns a primera hora. Al grup hi ha seixanta missatges del cap de setmana: fotos d’una caldera, algú que demana un colze de 20, les hores del divendres d’un dels teus tècnics i, enmig, l’avís d’una comunitat que s’ha quedat sense aigua calenta. A final de mes quadres les hores a mà, perquè ningú no comença ni acaba la jornada al taller. I la factura la fas copiant el que trobes al grup.',
-          con: 'L’avís entra amb la seva adreça i l’assignes a un tècnic, que el veu al mòbil. Allà apunta les hores, el material i les fotos, i el client signa el part a la pantalla; si al soterrani no hi ha cobertura, es desa i s’envia en sortir. Fitxa des de l’obra, no des del taller. I amb la peça de facturació, la factura surt del part, sense tornar a escriure res.',
+          con: 'L’avís entra amb la seva adreça i l’assignes a un tècnic, que el veu al mòbil. Allà apunta les hores, el material i les fotos, i el client signa el part a la pantalla; si al soterrani no hi ha cobertura, es desa i s’envia en sortir. Fitxa des de l’obra, no des del taller. I si tries també factures i cobraments, la factura surt del part, sense tornar a escriure res.',
         },
         enlaces: ['Programa per gestionar avisos, tècnics i parts', 'Auditoria: quantes hores se te’n van en papers', 'Pàgina web amb un formulari per demanar avisos'],
         preguntas: [
@@ -278,7 +278,7 @@ export const GREMIOS: Gremio[] = [
           alt: 'Demo de un programa de gestión para una empresa de reformas: dónde trabaja hoy cada equipo, uno en una obra de Lloret y otro en Blanes, con lo que toca a cada hora',
         },
         precios: { automatizaciones: '690€ + IVA, el presupuesto en PDF con su aviso. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él, la automatización sigue funcionando, pero nadie la vigila: si un día falla, te enteras cuando la necesitas. Con él, la vigilo yo y arreglo lo que falle, sin permanencia.',
-          gestion: 'Tres piezas: clientes y contratos (en tu caso, cada cliente con su obra y sus presupuestos); técnicos y avisos (los equipos de cada obra, con partes y fichajes); facturación y stock (las facturas de cada fase y el material de cada obra). 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
+          gestion: 'Hasta nueve procesos, combinados como quieras. En una reforma, por ejemplo: obras y proyectos (horas, materiales y extras firmados de cada obra), fichajes, y facturas y cobros (las de cada fase). 5.900€ con tres; cada uno más, unos 1.670€; los nueve, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
         },
       },
       ca: {
@@ -325,7 +325,7 @@ export const GREMIOS: Gremio[] = [
           alt: 'Demo d’un programa de gestió per a una empresa de reformes: on treballa avui cada equip, un en una obra de Lloret i l’altre a Blanes, amb el que toca a cada hora',
         },
         precios: { automatizaciones: '690€ + IVA, el pressupost en PDF amb el seu avís. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell, l’automatització continua funcionant, però ningú no la vigila: si un dia falla, te n’assabentes quan la necessites. Amb ell, la vigilo jo i arreglo el que falli, sense permanència.',
-          gestion: 'Tres peces: clients i contractes (en el teu cas, cada client amb la seva obra i els seus pressupostos); tècnics i avisos (els equips de cada obra, amb parts i fitxatges); facturació i estoc (les factures de cada fase i el material de cada obra). 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
+          gestion: 'Fins a nou processos, combinats com vulguis. En una reforma, per exemple: obres i projectes (hores, materials i extres signats de cada obra), fitxatges, i factures i cobraments (les de cada fase). 5.900€ amb tres; cadascun de més, uns 1.670€; tots nou, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
         },
       },
     },
@@ -345,6 +345,8 @@ export const GREMIOS: Gremio[] = [
     // revisiones «e ITV»; el listado de otro programa si deja exportarlo (Ruben: «es darle a un boton»); Verifactu en la pieza.
     // Tras la tercera: el formulario sin total, «690 €, con un 15 % menos» (B); «las ITV que se acercan» (la ITV no la hace el taller).
     // Tras la cuarta: «las dos, 10.915 €» y la fecha de la ITV, «que ves en la pegatina cuando entra».
+    // El 31/12 (Ruben): por procesos (ADR-134), y la web no manda a nadie a un programa de fuera, como mucho a una automatizacion;
+    // eso se dice en la charla. Sustituye a la C de «¿Y por que no un programa de cuota?» y a la de las piezas mas un formulario.
     id: 'talleres', idiomas: ['es', 'ca'],
     slug: { es: 'talleres-mecanicos', ca: 'tallers-mecanics' },
     servicios: ['automatizaciones', 'gestion', 'auditoria'], faqs: ['q20'], trabajo: 'demo', demo: { sector: 'tal', lleva: ['cli', 'fac', 'mat'] },
@@ -374,12 +376,12 @@ export const GREMIOS: Gremio[] = [
             a: 'El aviso va por fecha. Los kilómetros no los sabes hasta que el coche entra; si el cliente te cuenta que hace muchos, adelantas tú la fecha en la hoja.',
           },
           {
-            q: 'Solo quiero quitarme los presupuestos y las facturas. ¿Tengo que coger las tres piezas?',
-            a: 'No. Para presupuestos y facturas con tus precios y tus recambios, la pieza de facturación: 5.900 €. Si quieres que salgan solos de las horas y piezas que apuntan tus mecánicos en el móvil, se añade un formulario en el móvil: 690 €, con un 15 % menos por ir con la pieza. Si además quieres repartir el trabajo, fichajes y la firma del cliente, la pieza de técnicos: las dos, 10.915 €. Todo, + IVA.',
+            q: 'Solo quiero quitarme los presupuestos y las facturas. ¿Tengo que coger el programa entero?',
+            a: 'Si lo que te llevas a casa son los presupuestos, empieza por una automatización: apuntas las horas y las piezas en un formulario y te sale el presupuesto en PDF. 690 € + IVA. Si además quieres que la factura salga de la orden de trabajo, sin volver a escribirla, eso ya es el programa, con los procesos que tú elijas, hasta nueve. Por ejemplo, trabajos y partes, facturas y cobros, y stock y pedidos: 5.900 € + IVA.',
           },
           {
             q: '¿Y por qué no un programa de talleres de cuota?',
-            a: 'Puedes, y los hay buenos. Se pagan cada mes, muchas veces por usuario, y te adaptas a cómo están hechos. Este es tuyo, con su código, cuando lo has pagado; sin pagar por usuario y hecho a tu forma de trabajar. Solo pagas la base de datos, unos 22 € al mes, directamente y a tu nombre. Si solo quieres facturar y te adaptas a uno de esos, igual te basta: en la charla te lo digo.',
+            a: 'Porque esos se pagan cada mes, muchas veces por usuario, y eres tú quien se adapta a cómo están hechos. Este se hace a tu forma de trabajar y es tuyo, con su código, cuando lo has pagado. No pagas por usuario: solo la base de datos, unos 22 € al mes, directamente y a tu nombre. Y si un programa entero es más de lo que necesitas, empieza por una automatización: 690 € + IVA.',
           },
         ],
         cierre: '¿Cuántas noches de este mes has acabado con presupuestos y facturas?',
@@ -389,7 +391,7 @@ export const GREMIOS: Gremio[] = [
         },
         precios: {
           automatizaciones: '690€ + IVA. Los 3 primeros meses de mantenimiento, incluidos; después, un solo Plan Básico de 60€/mes para todo lo que tengas conmigo, si lo quieres. Sin él, la automatización sigue funcionando, pero nadie la vigila: si un día falla, te enteras cuando la necesitas. Con él, la vigilo yo y arreglo lo que falle, sin permanencia.',
-          gestion: 'Tres piezas: clientes y contratos (en tu caso, cada cliente con sus coches y sus revisiones); técnicos y avisos (las órdenes de trabajo de cada coche, con horas y piezas); facturación y stock (presupuestos, facturas que cumplen Verifactu y los recambios, con aviso antes de que se acaben). 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
+          gestion: 'Hasta nueve procesos, combinados como quieras. En un taller, por ejemplo: trabajos y partes (la orden de cada coche, con horas y piezas), facturas y cobros, y stock y pedidos (los recambios, con aviso antes de que se acaben). 5.900€ con tres; cada uno más, unos 1.670€; los nueve, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
         },
       },
       ca: {
@@ -417,12 +419,12 @@ export const GREMIOS: Gremio[] = [
             a: 'L’avís va per data. Els quilòmetres no els saps fins que el cotxe entra; si el client t’explica que en fa molts, avances tu la data al full.',
           },
           {
-            q: 'Només vull treure’m de sobre els pressupostos i les factures. He d’agafar les tres peces?',
-            a: 'No. Per a pressupostos i factures amb els teus preus i els teus recanvis, la peça de facturació: 5.900 €. Si vols que surtin sols de les hores i peces que apunten els teus mecànics al mòbil, s’hi afegeix un formulari al mòbil: 690 €, amb un 15 % menys per anar amb la peça. Si a més vols repartir la feina, fitxatges i la signatura del client, la peça de tècnics: les dues, 10.915 €. Tot, + IVA.',
+            q: 'Només vull treure’m de sobre els pressupostos i les factures. He d’agafar el programa sencer?',
+            a: 'Si el que t’emportes a casa són els pressupostos, comença per una automatització: apuntes les hores i les peces en un formulari i et surt el pressupost en PDF. 690 € + IVA. Si a més vols que la factura surti de l’ordre de treball, sense tornar-la a escriure, això ja és el programa, amb els processos que tu triïs, fins a nou. Per exemple, feines i parts, factures i cobraments, i estoc i comandes: 5.900 € + IVA.',
           },
           {
             q: 'I per què no un programa de tallers de quota?',
-            a: 'Pots, i n’hi ha de bons. Es paguen cada mes, sovint per usuari, i t’adaptes a com estan fets. Aquest és teu, amb el seu codi, quan l’has pagat; sense pagar per usuari i fet a la teva manera de treballar. Només pagues la base de dades, uns 22 € al mes, directament i al teu nom. Si només vols facturar i t’adaptes a un d’aquests, potser en tens prou: a la xerrada t’ho dic.',
+            a: 'Perquè aquells es paguen cada mes, sovint per usuari, i ets tu qui s’adapta a com estan fets. Aquest es fa a la teva manera de treballar i és teu, amb el seu codi, quan l’has pagat. No pagues per usuari: només la base de dades, uns 22 € al mes, directament i al teu nom. I si un programa sencer és més del que necessites, comença per una automatització: 690 € + IVA.',
           },
         ],
         cierre: 'Quantes nits d’aquest mes has acabat amb pressupostos i factures?',
@@ -432,7 +434,7 @@ export const GREMIOS: Gremio[] = [
         },
         precios: {
           automatizaciones: '690€ + IVA. Els 3 primers mesos de manteniment, inclosos; després, un sol Pla Bàsic de 60€/mes per a tot el que tinguis amb mi, si el vols. Sense ell, l’automatització continua funcionant, però ningú no la vigila: si un dia falla, te n’assabentes quan la necessites. Amb ell, la vigilo jo i arreglo el que falli, sense permanència.',
-          gestion: 'Tres peces: clients i contractes (en el teu cas, cada client amb els seus cotxes i les seves revisions); tècnics i avisos (les ordres de treball de cada cotxe, amb hores i peces); facturació i estoc (pressupostos, factures que compleixen Verifactu i els recanvis, amb avís abans que s’acabin). 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
+          gestion: 'Fins a nou processos, combinats com vulguis. En un taller, per exemple: feines i parts (l’ordre de cada cotxe, amb hores i peces), factures i cobraments, i estoc i comandes (els recanvis, amb avís abans que s’acabin). 5.900€ amb tres; cadascun de més, uns 1.670€; tots nou, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
         },
       },
     },
@@ -738,10 +740,10 @@ const PRECIO_EXPLICADO: Record<string, Record<Locale, string>> = {
     en: `${dictionaries.en.services.s9.planes_corto} All + VAT.`,
   },
   gestion: {
-    // Las piezas con su nombre del catalogo y un solo mantenimiento por cliente (ADR-121, 12/11; Ruben, 16/12: la A).
-    es: 'Tres piezas: clientes y contratos; técnicos y avisos (con partes y fichajes); facturación y stock. 5.900€ cada una; dos juntas, 10.915€; las tres, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
-    ca: 'Tres peces: clients i contractes; tècnics i avisos (amb parts i fitxatges); facturació i estoc. 5.900€ cadascuna; dues juntes, 10.915€; les tres, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
-    en: 'Three modules: customers and contracts; technicians and call-outs (with job sheets and clocking in); invoicing and stock. 5,900€ each; two together, 10,915€; all three, 15,930€, + VAT. The first year of maintenance included; after that, a single 60€/month plan for everything I set up.',
+    // Por procesos (ADR-134) y un solo mantenimiento por cliente (ADR-121, 12/11; Ruben, 16/12: la A).
+    es: 'Hasta nueve procesos, combinados como quieras: trabajos y partes, fichajes, facturas y cobros… 5.900€ con tres; cada uno más, unos 1.670€; los nueve, 15.930€, + IVA. El primer año de mantenimiento, incluido; después, uno solo de 60€/mes para todo lo que te monte.',
+    ca: 'Fins a nou processos, combinats com vulguis: feines i parts, fitxatges, factures i cobraments… 5.900€ amb tres; cadascun de més, uns 1.670€; tots nou, 15.930€, + IVA. El primer any de manteniment, inclòs; després, un de sol de 60€/mes per a tot el que et munti.',
+    en: 'Up to nine processes, combined however you like: jobs and job sheets, clocking in, invoices and payments… 5,900€ with three; each extra one, about 1,670€; all nine, 15,930€, + VAT. The first year of maintenance included; after that, a single 60€/month plan for everything I set up.',
   },
 };
 

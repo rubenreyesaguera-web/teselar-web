@@ -57,6 +57,46 @@
 #s-funcionando img { border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 8, 14, 0.6); }
 .familia .preguntas, .familia .preguntas > * { border-color: rgba(146, 196, 220, 0.22); }
 
+/* ---------- Programa de gestion: los nueve procesos y su precio (ADR-134) ---------- */
+#s-procesos { background: linear-gradient(#031622, #05283a 24rem, #052638); padding-block: 4rem 3.5rem; }
+#s-procesos + #s-incluye { background: #052638; }
+#s-procesos .entradilla { margin-top: 1.25rem; max-width: 52ch; font-size: 1.1875rem; line-height: 1.6; text-wrap: pretty; }
+.hoja-procesos { margin-top: 2.25rem; padding: 1.6rem 1.25rem 1.8rem; }
+.grupos { display: grid; gap: 2.25rem; }
+.grupos h3, .hoja-procesos .cuanto { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.grupos dl { margin-top: 0.75rem; }
+.grupos dl > div { padding-block: 0.85rem; border-top: 1px solid var(--linea); }
+.hoja-procesos dt { font-weight: 700; color: var(--tinta); }
+.hoja-procesos dd { margin: 0.15rem 0 0; line-height: 1.55; color: #33485a; text-wrap: pretty; }
+.hoja-procesos .siempre { padding-top: 1.1rem; border-top: 1px solid var(--linea); line-height: 1.6; }
+.hoja-procesos details { margin-top: 0.75rem; }
+.hoja-procesos summary { display: inline-flex; gap: 0.6rem; align-items: center; min-height: 2.75rem; cursor: pointer; list-style: none; font-weight: 700; color: var(--teselar); }
+.hoja-procesos summary::-webkit-details-marker { display: none; }
+.hoja-procesos summary span { font-size: 1.5rem; line-height: 1; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hoja-procesos details[open] summary span { transform: rotate(45deg); }
+.hoja-procesos details dl { display: grid; gap: 1.1rem 3rem; padding-block: 0.75rem 0.5rem; }
+.hoja-procesos .cuanto { margin-top: 2.25rem; }
+.precios { margin-top: 0.75rem; }
+.precios > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.65rem; border-top: 1px solid var(--linea); }
+.hoja-procesos .precios dt { font-weight: 500; color: var(--suave); }
+.hoja-procesos .precios dd { margin: 0; font-size: 1.1875rem; font-weight: 700; color: var(--tinta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hoja-procesos .iva { margin-top: 0.75rem; padding-top: 0.9rem; border-top: 1px solid var(--linea); }
+.tras-procesos { display: grid; gap: 1.5rem; margin-top: 2.25rem; font-size: 1.0625rem; line-height: 1.65; }
+.tras-procesos p { max-width: 58ch; text-wrap: pretty; }
+.tras-procesos a { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--inn); }
+@media (max-width: 639px) { #s-procesos { padding-block: 2.5rem 1.5rem; } .hoja-procesos { margin-top: 1.5rem; } }
+@media (min-width: 640px) { .hoja-procesos { padding: 2rem; } .hoja-procesos details dl { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  #s-procesos { padding-block: 6rem 3rem; }
+  .hoja-procesos { margin-top: 3rem; padding: 2.75rem 3rem; }
+  .grupos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; margin-bottom: 1.25rem; }
+  .precios { display: grid; grid-template-columns: repeat(7, auto); border-top: 1px solid var(--linea); }
+  .precios > div { flex-direction: column; justify-content: flex-start; gap: 0.1rem; border-top: 0; padding-block: 1rem; }
+  .hoja-procesos .iva { margin-top: 0; }
+  .tras-procesos { grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hoja-procesos summary span { transition: none; } }
+
 /* ---------- Sector y pueblo: el texto y su hoja, y lo que te sirve ---------- */
 .con-destino { padding-bottom: 3.5rem; }
 .hoja-destino { margin-top: 5.5rem; padding: 1.6rem 1.4rem 1.8rem; }

@@ -149,6 +149,11 @@ export const SERVICIOS: Servicio[] = [
     // Escena y pregunta de cierre (Ruben, 15/12): dos lectores, quien lo lleva a mano y quien paga un programa generico por
     // usuario que no le encaja. Sin partes ni tecnicos: tambien es para una gestoria, un despacho o una fabrica.
     id: 'gestion', clave: 's8', numero: '08', faqs: ['q7', 'q19', 'q14', 'q15'], trabajo: 'demo',
+    notaPrecio: {
+      es: 'Según cuántos procesos elijas: de tres a nueve, combinados como quieras.',
+      ca: 'Segons quants processos triïs: de tres a nou, combinats com vulguis.',
+      en: 'Depending on how many processes you choose: three to nine, combined however you like.',
+    },
     escena: {
       es: 'O lo llevas entre el WhatsApp, un par de Excel y la libreta, y cuando un cliente pregunta cómo va lo suyo, te toca buscarlo en todos. O pagas cada mes un programa por usuario, con la mitad de cosas que no usas, y lo que no hace a tu manera lo sigues apuntando en un Excel aparte.',
       ca: 'O ho portes entre el WhatsApp, un parell d’Excels i la llibreta, i quan un client et pregunta com va el que t’ha encarregat, ho has de buscar a tot arreu. O pagues cada mes un programa per usuari, amb la meitat de coses que no fas servir, i el que no fa a la teva manera ho continues apuntant en un Excel a part.',
@@ -250,7 +255,8 @@ export function contenidoServicio(s: Servicio, lng: Locale) {
     };
   }
   const d = t.services[s.clave] as Record<string, string>;
-  const notas = ['paso', 'planes', 'hereda'].map((k) => d[k]).filter(Boolean);
+  // En la gestion, el «paso» va en la seccion de los procesos (ADR-134), no como nota de lo que incluye.
+  const notas = (s.id === 'gestion' ? [] : ['paso', 'planes', 'hereda']).map((k) => d[k]).filter(Boolean);
   const items = Object.keys(d)
     .filter((k) => /^f\d+$/.test(k))
     .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
