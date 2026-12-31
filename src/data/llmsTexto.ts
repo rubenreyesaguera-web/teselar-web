@@ -101,12 +101,11 @@ Tres peldaños, en este orden, aunque el segundo solo es para lo que va a medida
   un catálogo de plantillas, es suya y no depende del programa, y lleva SEO e idiomas hechos a mano para la Costa Brava.
 - **Programas de gestión a medida (ERP/CRM)** — hasta nueve procesos, combinados como quiera el cliente, a partir de tres: **3 procesos,
   5.900€**; 4, 7.570€; 5, 9.245€; 6, 10.915€; 7, 12.590€; 8, 14.260€; los 9, 15.930€, sin pagar por usuario. Los nueve:
-  contratos y vencimientos, seguimiento de clientes, trabajos y partes (con fotos y firma), obras y proyectos, fichajes,
+  contratos y vencimientos, seguimiento de clientes, trabajos y partes (con horas, material, fotos y firma), obras y proyectos, fichajes,
   facturas y cobros, stock y pedidos, gastos, y lo que deja cada trabajo (este necesita facturas y cobros y otro que diga lo
   que cuesta: trabajos, obras, stock o gastos). Siempre incluidos: ficha de cada cliente, agenda, tareas y panel. Para una sola
-  cosa, una automatización (690€ la sencilla); y si con el programa solo falta apuntar horas y material, un formulario en el
-  móvil, 690€ con un 15% menos. En el
-  móvil, la tablet y el ordenador, también sin cobertura; en cuentas a nombre del cliente (la base de datos, unos 25$/mes,
+  cosa, una automatización (690€ la sencilla); y quien no coja trabajos ni obras y quiera apuntar horas y
+  material tiene un formulario en el móvil, 690€ con un 15% menos al ir con el programa. En el móvil, la tablet y el ordenador, también sin cobertura; en cuentas a nombre del cliente (la base de datos, unos 25$/mes,
   la paga él); el código es suyo cuando lo ha pagado. Siempre empieza por la auditoría (150€, se descuentan); lo que no
   esté en los procesos elegidos se presupuesta tras ella. Señal del 10% y 4 cuotas contra entregas. Formación, 1 semana de ajustes y el primer
   año de mantenimiento incluidos. Las facturas salen en PDF hasta que Verifactu sea obligatorio para ese cliente (antes del
